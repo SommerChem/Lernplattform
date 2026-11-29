@@ -1,3 +1,10 @@
+const replacedTasks = Object.freeze({
+    'dyn-stichprobe': 'dyn-intervallrate',
+    'dyn-grenze': 'dyn-rgt',
+    'hb-kreislauf': 'hb-ausbeute',
+    'hb-rate': 'hb-kompromiss',
+    'hb-abtrennung': 'hb-strom'
+});
 const taskList = chapters.flatMap(c => c.tasks);
 const storageKey = 'chemie-lk-2028:' + location.pathname.replace(/index\.html$/, '') + 'v1';
 const newProgress = () => ({ version: 1, records: {}, exams: {}, visited: [], last: '' });
@@ -35,6 +42,19 @@ function cleanProgress(raw) {
     const clean = newProgress(), str = (x, max = 16000) => typeof x === 'string' ? x.slice(0, max) : '';
     clean.visited = chapters.filter(c => Array.isArray(raw.visited) && raw.visited.includes(c.id)).map(c => c.id);
     clean.last = chapters.some(c => c.id === raw.last) ? raw.last : '';
+    // Retain previous answers in exports. Only current tasks count in the dashboard.
+    for (const oldId of Object.keys(replacedTasks)) {
+        const r = raw.records[oldId];
+        if (r && typeof r === 'object') {
+            clean.records[oldId] = {
+                answer: str(r.answer), values: Array.isArray(r.values) ? r.values.slice(0,4).map(v => str(v,140)) : [],
+                checked: Array.isArray(r.checked) ? r.checked.slice(0,4).map(v => str(v,140)) : null,
+                result: ['right','wrong'].includes(r.result) ? r.result : null, marked: r.marked === true,
+                hints: Number.isInteger(r.hints) ? Math.max(0,Math.min(3,r.hints)) : 0,
+                revealed: r.revealed === true, self: ['offen','teilweise','sicher'].includes(r.self) ? r.self : null
+            };
+        }
+    }
     for (const t of taskList) {
         const r = raw.records[t.id];
         if (!r || typeof r !== 'object')

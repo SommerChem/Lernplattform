@@ -16,7 +16,7 @@ function diagram(series, { xlabel, ylabel, xmax, ymax, ticks = 4, marker = null,
         const points = a.xy.map(([xx, yy]) => x(xx).toFixed(2) + ',' + y(yy).toFixed(2)).join(' ');
         s += '<polyline points="' + points + '" stroke="' + colors[i % 3] + '" fill="none" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="' + (['none', '9 5', '2 4'][i % 3]) + '"/>';
     });
-    marks.forEach(([xx, yy]) => s += '<circle cx="' + x(xx) + '" cy="' + y(yy) + '" r="5" fill="' + fg + '" stroke="#fff" stroke-width="2"/>');
+    marks.forEach(([xx, yy, title]) => s += '<circle cx="' + x(xx) + '" cy="' + y(yy) + '" r="5" fill="' + fg + '" stroke="#fff" stroke-width="2"/>' + (title ? label(x(xx) + 8, y(yy) - 8, title, 'start') : ''));
     return s + '</svg>';
 }
 function heroDiagram() {
@@ -79,7 +79,7 @@ function labMarkup(id) {
         return head('Einen Eingriff untersuchen', '<p>' + dimerEq + ' · Dimerbildung exotherm. Wähle einen Eingriff und trenne Sprung und Neueinstellung.</p><label for="s-input">Eingriff bei t = 2</label><select id="s-input"><option value="-1">Ohne Eingriff</option>' + shiftOptions.map((a, i) => '<option value="' + i + '">' + a[0] + '</option>').join('') + '</select><div class="lab-plot" id="s-plot"></div><p class="caption">━ NO₂ &nbsp; ┄ N₂O₄ · Modellkurven</p><p id="s-caption" role="status"></p><div id="s-data"></div><button class="soft" id="s-reset">Ausgangszustand zeigen</button>');
     if (id === 'haber')
         return head('Ausbeute und Anfangsrate', '<p>Vergleiche zwei Drücke bei gleicher Temperatur. Verändere dann nur die Temperatur. Wie ändern sich die beiden Ergebnisgrößen?</p><label for="h-temp">Temperatur</label><select id="h-temp">' + temperatures.map(t => '<option>' + t + ' °C</option>').join('') + '</select><label for="h-press">Druck</label><select id="h-press">' + pressures.map(p => '<option>' + p + ' bar</option>').join('') + '</select><div class="lab-plot" id="h-plot"></div><p class="caption">━ 100 bar &nbsp; ┄ 150 bar &nbsp; ··· 200 bar</p><p id="h-out" role="status"></p><button class="soft" id="h-reset">Zurücksetzen</button><p class="caption">Didaktische Modelldaten für stöchiometrisches Frischgas. Die Anfangsrate ist ein relativer Modellindex für die gleiche anfängliche Eduktzusammensetzung. Der Referenzwert 1,00 gilt bei 450 °C und 150 bar.</p>');
-    return head('Austausch am Kristall', '<p>Verfolge Ag⁺ und Cl⁻ im gesättigten Modell. Gib Chlorid hinzu und vergleiche die Zahl gelöster Silber-Ionen vor und nach dem Eingriff.</p><div class="lab-plot" id="salt-scene"></div><div class="button-row"><button id="salt-step">Ein Ereignis</button><button id="salt-play" aria-pressed="false">Start</button><button id="salt-add">Chlorid zugeben</button><button id="salt-reset">Zurücksetzen</button></div><p id="salt-label" aria-live="off"></p><p class="caption">Vereinfachte Teilchenstichprobe. Jedes Ereignis löst oder bindet ein Ionenpaar. Gegenionen des zugesetzten Chlorids sind ausgeblendet. Die kleinen Teilchenzahlen schwanken. Das bewegte Symbol am Rand markiert den zuletzt erfolgten Paartransfer.</p>');
+    return head('Austausch am Kristall', '<p>Verfolge Ag⁺ und Cl⁻ im gesättigten Modell. Gib Chlorid hinzu und vergleiche die Zahl gelöster Silber-Ionen vor und nach dem Eingriff.</p><div class="lab-plot" id="salt-scene"></div><div class="button-row"><button id="salt-step">Ein Ereignis</button><button id="salt-play" aria-pressed="false">Start</button><button id="salt-add">Chlorid zugeben</button><button id="salt-reset">Zurücksetzen</button></div><p id="salt-label" aria-live="off"></p><p class="caption">Vereinfachte Teilchenstichprobe. Jedes Ereignis löst oder bindet ein Ionenpaar. Gegenionen des zugesetzten Chlorids sind ausgeblendet. Die kleinen Teilchenzahlen schwanken. Der Kristall liegt am Boden des Becherglases. Der gestrichelte Ring zeigt, in welche Richtung beim letzten Ereignis ein Ionenpaar gewechselt hat.</p>');
 }
 let labCleanup = () => { };
 function initLab(id) {
@@ -148,19 +148,27 @@ function initLab(id) {
     let silver = 8, extra = 0, solid = 24, events = 0, last = '', timer = 0;
     function draw() {
         const chloride = silver + extra;
-        let svg = '<svg viewBox="0 0 400 224" role="img" aria-label="Teilchenmodell mit ' + silver + ' gelösten Silber-Ionen, ' + chloride + ' Chlorid-Ionen und ' + solid + ' festen Paaren"><rect x="0" y="0" width="400" height="224" fill="#f7faf3"/><path d="M114 5v214" stroke="#aabbac" stroke-dasharray="4 4"/><g font-family="system-ui" font-size="12" fill="#27483e"><text x="9" y="19">Bodenkörper</text><text x="123" y="19">Lösung · ● Ag⁺ · □ Cl⁻</text></g>';
-        for (let k = 0; k < solid; k++) {
-            const x = 12 + (k % 5) * 19, y = 203 - Math.floor(k / 5) * 18;
-            svg += '<circle cx="' + x + '" cy="' + y + '" r="4.5" fill="#267765"/><rect x="' + (x + 5) + '" y="' + (y - 4) + '" width="8" height="8" fill="#bd7946"/>';
+        const desc = 'Becherglas mit ' + silver + ' gelösten Ag⁺, ' + chloride + ' gelösten Cl⁻ und ' + solid + ' Ionenpaaren am Boden.';
+        let svg = '<svg viewBox="0 0 400 265" role="img" aria-label="' + desc + '"><path d="M40 49 Q110 45 195 49 T331 49 V216 Q331 231 316 231 H58 Q43 231 43 216Z" fill="#e3f2f2"/><path d="M30 23 Q43 28 43 40 V215 Q43 231 59 231 H316 Q332 231 332 215 V24" fill="none" stroke="#51797f" stroke-width="3.5"/><path d="M44 49 Q96 45 178 49 T331 49" fill="none" stroke="#67a7b1" stroke-width="2"/><g stroke="#8db0b6" stroke-width="1.5"><path d="M314 77h15m-10 24h10m-15 24h15m-10 24h10m-15 24h15"/></g>';
+        const ion = (x,y,ag) => ag
+            ? '<circle cx="'+x+'" cy="'+y+'" r="4.5" fill="#207269"/>'
+            : '<rect x="'+(x-4)+'" y="'+(y-4)+'" width="8" height="8" fill="#b56632"/>';
+        for (let k=0; k<solid; k++) {
+            const row = Math.floor(k/12), x=65+(k%12)*18, y=224-row*10;
+            svg += ion(x,y,row%2===0) + ion(x+9,y,row%2===1);
         }
-        for (let k = 0; k < silver + chloride; k++) {
-            const col = (k * 13) % 29, row = (k * 11) % 19, x = 125 + col * 8.7, y = 37 + row * 9;
-            svg += k < silver ? '<circle cx="' + x + '" cy="' + y + '" r="5" fill="#267765"/>' : '<rect x="' + (x - 4) + '" y="' + (y - 4) + '" width="8" height="8" fill="#bd7946"/>';
+        // A permutation distributes distinct liquid positions across the full beaker.
+        for (let k=0; k<silver+chloride; k++) {
+            const slot=(k*37)%96, col=slot%12, row=Math.floor(slot/12);
+            svg += ion(59+col*22+((slot*41)%9)-4, 65+row*17+((slot*19)%11)-5, k<silver);
         }
-        if (last === 'Lösen' || last === 'Anlagern') {
-            const backwards = last === 'Anlagern', x1 = backwards ? 157 : 87, x2 = backwards ? 87 : 157;
-            svg += '<g><circle cx="0" cy="0" r="5" fill="#267765"/><rect x="7" y="-4" width="8" height="8" fill="#bd7946"/><animateTransform attributeName="transform" type="translate" from="' + x1 + ' 102" to="' + x2 + ' 102" dur=".46s" fill="freeze"/></g>';
+        if (last==='Lösen' || last==='Anlagern') {
+            const surface = 219 - Math.floor(Math.max(0,solid-1)/12)*10;
+            const from = last==='Lösen' ? '160 '+surface : '185 154';
+            const to = last==='Lösen' ? '185 154' : '160 '+surface;
+            svg += '<g aria-hidden="true" transform="translate('+to+')"><circle r="8" fill="none" stroke="#306e73" stroke-width="2" stroke-dasharray="3 2"/><path d="M-3 0h6" stroke="#306e73"/><animateTransform attributeName="transform" type="translate" from="'+from+'" to="'+to+'" dur=".5s" fill="freeze"/></g>';
         }
+        svg += '<g class="plot-label" fill="#23464d"><text x="73" y="253">Bodenkörper · AgCl</text><text x="249" y="253">Ag⁺</text><text x="302" y="253">Cl⁻</text></g>' + ion(239,249,true) + ion(292,249,false);
         $('salt-scene').innerHTML = svg + '</svg>';
         $('salt-label').textContent = 'Gelöst: ' + silver + ' Ag⁺ und ' + chloride + ' Cl⁻. Kristall: ' + solid + ' Paare. Ereignisse: ' + events + '. ' + (last ? 'Zuletzt: ' + last + '.' : '');
     }
