@@ -9,7 +9,7 @@ function taskUrl(t) {
     return chapterUrl(c, c.tasks.indexOf(t) < c.practiceCount ? 'ueben' : 'vertiefen', t.id);
 }
 function chapterPicker() {
-    return '<div class="crumb"><a href="#start">← Modulübersicht</a><label><span class="visually-hidden">Kapitel wechseln</span><select id="jump"><option value="">Kapitel wechseln …</option>' + chapters.map((c, i) => '<option value="' + chapterUrl(c) + '">' + nn(i + 1) + ' · ' + c.short + '</option>').join('') + '<option value="#training">06 · Abiturtraining</option></select></label></div>';
+    return '<div class="crumb"><a href="#start">← Modulübersicht</a><label><span class="visually-hidden">Kapitel wechseln</span><select id="jump"><option value="">Kapitel wechseln …</option>' + chapters.map((c, i) => '<option value="' + chapterUrl(c) + '">' + nn(i + 1) + ' · ' + c.short + '</option>').join('') + '<option value="#training">06 · Abiturtraining</option><option value="#originale">07 · Abituraufgaben</option></select></label></div>';
 }
 function stat(n, label) {
     return '<div class="stat"><strong>' + n + '</strong><span>' + label + '</span></div>';
@@ -17,7 +17,7 @@ function stat(n, label) {
 function home() {
     const s = stats(), last = chapters.find(c => c.id === progress.last) || chapters[0];
     const hero = '<section class="hero"><div class="hero-copy"><div class="eyeline">Themenmodul 01 · Leistungsfach</div><h1>Chemisches<br>Gleichgewicht</h1><p>Vom dynamischen Teilchenmodell zur begründeten Entscheidung im technischen Verfahren.</p>' + link(chapterUrl(last), progress.last ? 'Kapitel fortsetzen' : 'Mit Grundlagen starten', 'btn primary') + '</div><div class="hero-art">' + heroDiagram() + '</div></section>';
-    const list = chapters.map((c, i) => chapterCard(i, c.title, c.topic, chapterUrl(c))).join('') + chapterCard(5, 'Kapitelübergreifendes Abiturtraining', 'Vier materialgestützte Aufgabenkomplexe', '#training');
+    const list = chapters.map((c, i) => chapterCard(i, c.title, c.topic, chapterUrl(c))).join('') + chapterCard(5, 'Abiturtraining', 'Vier materialgestützte Aufgabenkomplexe', '#training') + chapterCard(6, 'Abituraufgaben', 'Haupttermine in Baden-Württemberg von 2019 bis 2024', '#originale');
     return hero + '<div class="home-grid"><section>' + sectionTitle('Kapitelübersicht', 'Freie Kapitelwahl') + '<div class="chapter-list">' + list + '</div></section><aside class="home-side"><section class="panel manual"><span class="kicker">Auf diesem Gerät</span><h2>Dein Lernstand</h2><div class="stats">' + stat(s.touched + ' / ' + s.total, 'Aufgaben bearbeitet') + stat(s.total - s.touched, 'noch offen') + stat(s.correct + ' / ' + s.checked, 'automatisch richtig / geprüft') + stat(s.self, 'selbst bewertet') + '</div><div class="meter"><i style="width:' + 100 * s.touched / s.total + '%"></i></div><p class="tiny">' + chapters.filter(c => c.tasks.some(t => isTouched(progress.records[t.id]))).length + ' von '+chapters.length+' Fachkapiteln bearbeitet · ' + progress.visited.length + ' geöffnet · ' + s.marked + ' markiert · ' + s.hints + ' Hilfestufen genutzt</p>' + link('#fortschritt', 'Lernübersicht öffnen →', 'text-link') + '</section><section class="panel"><h2>Wiedervorlage</h2><p class="tiny">' + (s.review ? s.review + ' Aufgaben sind für eine weitere Runde vorgemerkt.' : 'Hier findest du markierte Aufgaben und Aufgaben mit Übungsbedarf.') + '</p>' + link('#wiederholen', 'Wiederholung öffnen →', 'text-link') + '</section></aside></div>' + additionalModuleLinks();
 }
 function additionalModuleLinks() {
@@ -26,7 +26,7 @@ function additionalModuleLinks() {
     return '<section class="panel chapter-progress">' + sectionTitle('Weitere Themenmodule') + additionalModules.map(m => '<div class="chapter-progress"><h3><a href="' + esc(m.href) + '">' + esc(m.title) + '</a></h3><p>' + esc(m.description) + '</p></div>').join('') + '</section>';
 }
 function chapterCard(i, title, desc, href) {
-    return '<a href="' + href + '" class="chapter-link"><span class="cell-num">' + nn(i + 1) + '</span><span class="atlas-icon">' + icon(i) + '</span><span class="link-title"><b>' + title + '</b><small>' + desc + '</small></span><span class="link-end" aria-hidden="true">↗</span></a>';
+    return '<a href="' + href + '" class="chapter-link"><span class="cell-num">' + nn(i + 1) + '</span><span class="atlas-icon">' + icon(Math.min(i, 5)) + '</span><span class="link-title"><b>' + title + '</b><small>' + desc + '</small></span><span class="link-end" aria-hidden="true">↗</span></a>';
 }
 function chapter(c, tab, id) {
     if (!progress.visited.includes(c.id))
@@ -34,12 +34,7 @@ function chapter(c, tab, id) {
     progress.last = c.id;
     persist();
     const i = chapters.indexOf(c);
-    const head = chapterPicker() + '<div class="chapter-head"><span class="kicker">Chemisches Gleichgewicht · Kapitel ' + nn(i + 1) + '</span><h1>' + c.title + '</h1><p>' + c.intro + '</p></div><nav class="tabs" aria-label="Lernbereiche">' + [['wiederholen', 'Wiederholen'], ['ueben', 'Üben · ' + c.practiceCount], ['vertiefen', 'Vertiefen · ' + (c.tasks.length - c.practiceCount)], ['abiturtraining','Abiturtraining'], ['originale','Original-Abituraufgaben']].map(([k, t]) => '<a href="' + chapterUrl(c, k) + '" ' + (tab === k ? 'aria-current="page"' : '') + '>' + t + '</a>').join('') + '</nav>';
-    if (tab === 'originale') return head + '<section class="panel"><h2>Original-Abituraufgaben</h2>' + originalArchive[c.id] + '</section>';
-    if (tab === 'abiturtraining') {
-        const exam = cases.find(item => item.id === chapterExam[c.id]);
-        return head + '<section class="panel"><span class="kicker">Abiturorientierte Eigenaufgabe</span><h2>' + exam.title + '</h2><p>' + exam.intro + '</p>' + link('#pruefung/'+exam.id,'Aufgabenkomplex öffnen →') + '</section>';
-    }
+    const head = chapterPicker() + '<div class="chapter-head"><span class="kicker">Chemisches Gleichgewicht · Kapitel ' + nn(i + 1) + '</span><h1>' + c.title + '</h1><p>' + c.intro + '</p></div><nav class="tabs" aria-label="Lernbereiche">' + [['wiederholen', 'Wiederholen'], ['ueben', 'Üben · ' + c.practiceCount], ['vertiefen', 'Vertiefen · ' + (c.tasks.length - c.practiceCount)]].map(([k, t]) => '<a href="' + chapterUrl(c, k) + '" ' + (tab === k ? 'aria-current="page"' : '') + '>' + t + '</a>').join('') + '</nav>';
     if (tab === 'wiederholen')
         return head + '<div class="learning-grid"><div class="reading-card">' + c.reading + '</div><aside class="lab">' + labMarkup(c.lab) + '</aside></div><div class="pager"><span></span>' + link(chapterUrl(c, 'ueben'), 'Zu den Übungen →') + '</div>';
     const slice = tab === 'ueben' ? c.tasks.slice(0, c.practiceCount) : c.tasks.slice(c.practiceCount), t = slice.find(x => x.id === (replacedTasks[id] || id)) || slice[0], idx = slice.indexOf(t);
@@ -209,7 +204,7 @@ function wireDashboard() {
     };
 }
 function training() {
-    return chapterPicker() + '<div class="chapter-head"><span class="kicker">Chemisches Gleichgewicht · Kapitel 06</span><h1>Abiturtraining</h1><p>Wähle einen Aufgabenkomplex. Bearbeite die Materialien im Zusammenhang. Nach der Abgabe kannst du Teilpunkte aus der gemeinsamen Kursbesprechung eintragen.</p></div><div class="case-grid">' + cases.map((e, i) => '<section class="panel case-card"><span class="kicker">Komplex ' + nn(i + 1) + ' · ' + e.time + ' min · ' + examMax(e) + ' BE</span><h2>' + e.title + '</h2><strong class="tiny">' + e.focus + '</strong><p>' + e.intro + '</p>' + link('#pruefung/' + e.id, progress.exams[e.id]?.done ? 'Zur Auswertung →' : progress.exams[e.id] ? 'Komplex fortsetzen →' : 'Abiturmodus öffnen →') + '</section>').join('') + '</div>';
+    return chapterPicker() + '<div class="chapter-head"><span class="kicker">Chemisches Gleichgewicht · Kapitel 06</span><h1>Abiturtraining</h1><p>Wähle einen Aufgabenkomplex. Bearbeite die Materialien im Zusammenhang. Nach der Abgabe kannst du Teilpunkte aus der gemeinsamen Kursbesprechung eintragen.</p></div><div class="case-grid">' + cases.map((e, i) => '<section class="panel case-card"><span class="kicker">Komplex ' + nn(i + 1) + ' · ' + e.time + ' min · ' + examMax(e) + ' BE</span><h2>' + e.title + '</h2><strong class="tiny">' + e.focus + '</strong><p>' + e.intro + '</p>' + link('#pruefung/' + e.id, progress.exams[e.id]?.done ? 'Zur Auswertung →' : progress.exams[e.id] ? 'Komplex fortsetzen →' : 'Abiturmodus öffnen →') + '</section>').join('') + '</div><div class="pager"><span></span>' + link('#originale', 'Zu den Abituraufgaben →') + '</div>';
 }
 function scoreSummary(e, r) {
     const vals = e.parts.flatMap(p => p.rubric.map((_, i) => r?.scores?.[p.id]?.[i]));
@@ -310,10 +305,18 @@ function render(move = false) {
     examCleanup();
     examCleanup = () => { };
     const [route = 'start', cid, area, id] = location.hash.slice(1).split('/');
+    if (route === 'kapitel' && ['originale','abiturtraining'].includes(area)) {
+        location.replace(area === 'originale' ? '#originale' : '#training');
+        return;
+    }
     let c = chapters.find(x => x.id === cid), e = cases.find(x => x.id === cid);
     let active = 'start', tab = ['wiederholen', 'ueben', 'vertiefen', 'abiturtraining', 'originale'].includes(area) ? area : 'wiederholen';
     if (route === 'kapitel' && c)
         main.innerHTML = chapter(c, tab, id);
+    else if (route === 'originale') {
+        active = 'originale';
+        main.innerHTML = chapterPicker() + '<div class="chapter-head"><span class="kicker">Chemisches Gleichgewicht · Kapitel 07</span><h1>Abituraufgaben</h1></div>' + originalArchive;
+    }
     else if (route === 'training') {
         active = 'training';
         main.innerHTML = training();

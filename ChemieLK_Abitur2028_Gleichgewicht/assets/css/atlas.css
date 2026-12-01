@@ -1096,3 +1096,5 @@ main:focus {
 }
 
 .original{border-top:1px solid currentColor;padding:1em 0;overflow-wrap:anywhere}.original h3{margin:.5em 0}.original .over,.original .note{font-size:.87em}.original p{margin:.45em 0}.tabs{flex-wrap:wrap}
+
+.archive-year{margin:2rem 0}.archive-year .original{padding:1rem;margin:.75rem 0;background:var(--panel);border-radius:.5rem}.archive-year h2{margin-bottom:.4rem}
