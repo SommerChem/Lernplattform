@@ -26,25 +26,26 @@ cases.push(...[
         "rubric": [
           [
             1,
-            "Teilkriterium 1 · Punkte aus der Kursbesprechung"
+            "Anfangstrend mit zwei Messwerten"
           ],
           [
             1,
-            "Teilkriterium 2 · Punkte aus der Kursbesprechung"
+            "Abflachen und Plateau mit Zeiten"
           ],
           [
             1,
-            "Teilkriterium 3 · Punkte aus der Kursbesprechung"
+            "Messunsicherheit für die zeitliche Abgrenzung berücksichtigt"
           ],
           [
             1,
-            "Teilkriterium 4 · Punkte aus der Kursbesprechung"
+            "Makroskopische Konstanz genannt"
           ],
           [
             2,
-            "Teilkriterium 5 · Punkte aus der Kursbesprechung"
+            "Fortlaufende Hin- und Rückreaktion (1), gleiche mittlere Raten (1)"
           ]
-        ]
+        ],
+        "worked": "<details class=\"loesungsweg\"><summary>Lösungsweg zu a</summary><div><p>Bis Minute 8 sinkt c(Säure) stark von 0,84 auf 0,39 mol/L, danach langsamer. Bei 32 und 48 min liegt sie bei 0,30 mol/L. Bereits der Wert bei 16 min ist im Rahmen der Unsicherheit mit dem Plateau vereinbar. Die Konzentrationen bleiben makroskopisch konstant. Auf Teilchenebene laufen Hin- und Rückreaktion mit gleichen, von null verschiedenen mittleren Raten weiter.</p></div></details>"
       },
       {
         "id": "abi-ester-b",
@@ -54,25 +55,26 @@ cases.push(...[
         "rubric": [
           [
             1,
-            "Teilkriterium 1 · Punkte aus der Kursbesprechung"
+            "Stoffbilanz mit 1 : 1 : 1 : 1"
           ],
           [
             1,
-            "Teilkriterium 2 · Punkte aus der Kursbesprechung"
+            "Vier Gleichgewichtskonzentrationen mit Einheit"
           ],
           [
             1,
-            "Teilkriterium 3 · Punkte aus der Kursbesprechung"
+            "Vollständiger MWG-Ausdruck"
           ],
           [
             1,
-            "Teilkriterium 4 · Punkte aus der Kursbesprechung"
+            "Kc = 3,24, ohne Einheit in dieser Konvention"
           ],
           [
             1,
-            "Teilkriterium 5 · Punkte aus der Kursbesprechung"
+            "Rolle des Wassers begründet"
           ]
-        ]
+        ],
+        "worked": "<details class=\"loesungsweg\"><summary>Lösungsweg zu b</summary><div><p>Δc(Säure) = −0,54 mol/L. Es bleiben je 0,30 mol/L Säure und Methanol, es entstehen je 0,54 mol/L Ester und Wasser. Kc = 0,54²/0,30² = 3,24. Wasser ist veränderliche Reaktionskomponente des homogenen Gemischs.</p></div></details>"
       },
       {
         "id": "abi-ester-c",
@@ -82,21 +84,22 @@ cases.push(...[
         "rubric": [
           [
             1,
-            "Teilkriterium 1 · Punkte aus der Kursbesprechung"
+            "Spätere Änderung quantitativ belegt"
           ],
           [
             1,
-            "Teilkriterium 2 · Punkte aus der Kursbesprechung"
+            "Messunsicherheit bzw. fehlendes Plateau gewürdigt"
           ],
           [
             1,
-            "Teilkriterium 3 · Punkte aus der Kursbesprechung"
+            "Folgerung für Kc"
           ],
           [
             1,
-            "Teilkriterium 4 · Punkte aus der Kursbesprechung"
+            "Ratenvergleich richtig erklärt"
           ]
-        ]
+        ],
+        "worked": "<details class=\"loesungsweg\"><summary>Lösungsweg zu c</summary><div><p>Nach Minute 4 sinkt die Säurekonzentration um weitere 0,25 mol/L. Das übersteigt die Messunsicherheit deutlich. Der Wert liegt vor dem Plateau und eignet sich nicht zur Ermittlung von Kc. Säure wird netto verbraucht, daher überwiegt die Hinreaktion.</p></div></details>"
       },
       {
         "id": "abi-ester-d",
@@ -106,25 +109,26 @@ cases.push(...[
         "rubric": [
           [
             1,
-            "Teilkriterium 1 · Punkte aus der Kursbesprechung"
+            "Katalyse kinetisch begründet"
           ],
           [
             1,
-            "Teilkriterium 2 · Punkte aus der Kursbesprechung"
+            "Gleiche Gleichgewichtsausbeute bei A"
           ],
           [
             1,
-            "Teilkriterium 3 · Punkte aus der Kursbesprechung"
+            "Sprung und Nachbildung bei B"
           ],
           [
             1,
-            "Teilkriterium 4 · Punkte aus der Kursbesprechung"
+            "Gesamtmenge und Reaktorkonzentration unterschieden"
           ],
           [
             1,
-            "Teilkriterium 5 · Punkte aus der Kursbesprechung"
+            "Zielbezogenes Urteil mit Bedingung"
           ]
-        ]
+        ],
+        "worked": "<details class=\"loesungsweg\"><summary>Lösungsweg zu d</summary><div><p>A erreicht das gleiche Plateau früher. Bei ausreichender Reaktionszeit liefert A pro Ansatz dieselbe Estermenge. Bei B sinkt c(Ester) sofort. Danach bildet sich aus verbliebenen Edukten weiterer Ester. Entnommener plus verbleibender Ester können zusammen die vorherige Estermenge übersteigen. Für das Mengenziel eignet sich B, sofern die Trennung tatsächlich selektiv gelingt.</p></div></details>"
       }
     ]
   },
@@ -155,29 +159,30 @@ cases.push(...[
         "rubric": [
           [
             1,
-            "Teilkriterium 1 · Punkte aus der Kursbesprechung"
+            "Ausgeglichene Gleichung mit Phasen"
           ],
           [
             1,
-            "Teilkriterium 2 · Punkte aus der Kursbesprechung"
+            "Kondensation und Abtrennung"
           ],
           [
             1,
-            "Teilkriterium 3 · Punkte aus der Kursbesprechung"
+            "Rückführung der Edukte"
           ],
           [
             1,
-            "Teilkriterium 4 · Punkte aus der Kursbesprechung"
+            "Hinreaktion exotherm"
           ],
           [
             1,
-            "Teilkriterium 5 · Punkte aus der Kursbesprechung"
+            "Eisenbasierter Katalysator"
           ],
           [
             1,
-            "Teilkriterium 6 · Punkte aus der Kursbesprechung"
+            "Zutreffende Verwendung"
           ]
-        ]
+        ],
+        "worked": "<details class=\"loesungsweg\"><summary>Lösungsweg zu a</summary><div><p>N₂(g) + 3 H₂(g) ⇌ 2 NH₃(g). Durch Abkühlen kondensiert Ammoniak und kann als Flüssigkeit abgezogen werden. Nicht umgesetzter Stickstoff und Wasserstoff gelangen wieder in den Reaktor. Die Hinreaktion ist exotherm. Ein typischer Katalysator ist eisenbasiert. NH₃ dient unter anderem als Ausgangsstoff für Stickstoffdünger.</p></div></details>"
       },
       {
         "id": "abi-hb-b",
@@ -187,21 +192,22 @@ cases.push(...[
         "rubric": [
           [
             1,
-            "Teilkriterium 1 · Punkte aus der Kursbesprechung"
+            "Konstanten Druck und steigendes T erkannt"
           ],
           [
             1,
-            "Teilkriterium 2 · Punkte aus der Kursbesprechung"
+            "Gleichgewichtswerte und exotherme Richtung"
           ],
           [
             1,
-            "Teilkriterium 3 · Punkte aus der Kursbesprechung"
+            "Tatsächliche Umsätze belegt"
           ],
           [
             1,
-            "Teilkriterium 4 · Punkte aus der Kursbesprechung"
+            "Kinetik und Verweilzeit verknüpft"
           ]
-        ]
+        ],
+        "worked": "<details class=\"loesungsweg\"><summary>Lösungsweg zu b</summary><div><p>Bei 150 bar sinkt der Gleichgewichtsumsatz beim Erwärmen von 46 auf 33 %, weil die Ammoniakbildung exotherm ist. Der tatsächliche Umsatz steigt von 18 auf 25 %. Die höhere Temperatur beschleunigt die Einstellung, sodass in der verfügbaren Verweilzeit mehr umgesetzt wird.</p></div></details>"
       },
       {
         "id": "abi-hb-c",
@@ -211,21 +217,22 @@ cases.push(...[
         "rubric": [
           [
             1,
-            "Teilkriterium 1 · Punkte aus der Kursbesprechung"
+            "Allgemeiner Ansatz mit Faktor zwei"
           ],
           [
             1,
-            "Teilkriterium 2 · Punkte aus der Kursbesprechung"
+            "A korrekt mit Einheit"
           ],
           [
             1,
-            "Teilkriterium 3 · Punkte aus der Kursbesprechung"
+            "B und C korrekt mit Einheit"
           ],
           [
             1,
-            "Teilkriterium 4 · Punkte aus der Kursbesprechung"
+            "Druckwirkung über Gasstoffmengen begründet"
           ]
-        ]
+        ],
+        "worked": "<details class=\"loesungsweg\"><summary>Lösungsweg zu c</summary><div><p>Je mol N₂ entstehen zwei mol NH₃. A: 2 · 100 · 0,18 = 36 mol/min. B: 50 mol/min. C: 60 mol/min. Bei gleicher Temperatur begünstigt Verdichten die Produktseite mit zwei statt vier stöchiometrischen Gasanteilen.</p></div></details>"
       },
       {
         "id": "abi-hb-d",
@@ -235,25 +242,26 @@ cases.push(...[
         "rubric": [
           [
             1,
-            "Teilkriterium 1 · Punkte aus der Kursbesprechung"
+            "A mit Liefermenge ausgeschlossen"
           ],
           [
             1,
-            "Teilkriterium 2 · Punkte aus der Kursbesprechung"
+            "C mit ursprünglicher Grenze ausgeschlossen und B gewählt"
           ],
           [
             1,
-            "Teilkriterium 3 · Punkte aus der Kursbesprechung"
+            "Neue zulässige Varianten bestimmt"
           ],
           [
             1,
-            "Teilkriterium 4 · Punkte aus der Kursbesprechung"
+            "Beide spezifischen Arbeitswerte richtig berechnet"
           ],
           [
             1,
-            "Teilkriterium 5 · Punkte aus der Kursbesprechung"
+            "Zielbezogen entschieden"
           ]
-        ]
+        ],
+        "worked": "<details class=\"loesungsweg\"><summary>Lösungsweg zu d</summary><div><p>Bei Grenze 3,5 ist nur B zulässig. A verfehlt die Liefermenge, C überschreitet die Arbeitsgrenze. Bei 4,5 erfüllen B und C beide Mindestbedingungen. Arbeit je mol: B 3,0/50 = 0,060, C 4,4/60 ≈ 0,073 Energieeinheiten/mol. Nach dem neuen Ziel bleibt B günstiger.</p></div></details>"
       }
     ]
   },
@@ -284,25 +292,26 @@ cases.push(...[
         "rubric": [
           [
             1,
-            "Teilkriterium 1 · Punkte aus der Kursbesprechung"
+            "Korrekte Gleichung mit Phasen und Ladungen"
           ],
           [
             1,
-            "Teilkriterium 2 · Punkte aus der Kursbesprechung"
+            "KL-Ausdruck mit Exponent"
           ],
           [
             1,
-            "Teilkriterium 3 · Punkte aus der Kursbesprechung"
+            "Festphase und Austausch erläutert"
           ],
           [
             1,
-            "Teilkriterium 4 · Punkte aus der Kursbesprechung"
+            "Hydrathüllen aus polaren Molekülen"
           ],
           [
             2,
-            "Teilkriterium 5 · Punkte aus der Kursbesprechung"
+            "Passende Dipolseite am Kation (1) und am Anion (1)"
           ]
-        ]
+        ],
+        "worked": "<details class=\"loesungsweg\"><summary>Lösungsweg zu a</summary><div><p>CaF₂(s) ⇌ Ca²⁺(aq) + 2 F⁻(aq). KL = c(Ca²⁺) · c(F⁻)². Der reine Feststoff liefert keinen variablen Konzentrationsterm. Solange Feststoff vorhanden ist, können Ionen an seiner Oberfläche ausgetauscht werden. Die polaren Wassermoleküle bilden Hydrathüllen. Die partiell negativ geladene Sauerstoffseite zeigt zum Calcium-Ion, die partiell positiv geladene Wasserstoffseite zum Fluorid-Ion.</p></div></details>"
       },
       {
         "id": "abi-salz-b",
@@ -312,25 +321,26 @@ cases.push(...[
         "rubric": [
           [
             1,
-            "Teilkriterium 1 · Punkte aus der Kursbesprechung"
+            "Gesamtvolumen und Verdünnungsansatz"
           ],
           [
             1,
-            "Teilkriterium 2 · Punkte aus der Kursbesprechung"
+            "Calcium richtig"
           ],
           [
             1,
-            "Teilkriterium 3 · Punkte aus der Kursbesprechung"
+            "Fluorid richtig"
           ],
           [
             1,
-            "Teilkriterium 4 · Punkte aus der Kursbesprechung"
+            "Ionenprodukt mit Einheit"
           ],
           [
             1,
-            "Teilkriterium 5 · Punkte aus der Kursbesprechung"
+            "Vergleich mit KL und Entscheidung"
           ]
-        ]
+        ],
+        "worked": "<details class=\"loesungsweg\"><summary>Lösungsweg zu b</summary><div><p>V = 0,600 L. c(Ca²⁺) = 0,200 · 0,0030/0,600 = 0,0010 mol/L. c(F⁻) = 0,400 · 0,0018/0,600 = 0,0012 mol/L. Das Ionenprodukt beträgt 0,0010 · 0,0012² = 1,44 · 10⁻⁹ mol³/L³. Es ist 45-mal so groß wie KL. CaF₂ kann ausfallen.</p></div></details>"
       },
       {
         "id": "abi-salz-c",
@@ -340,21 +350,22 @@ cases.push(...[
         "rubric": [
           [
             1,
-            "Teilkriterium 1 · Punkte aus der Kursbesprechung"
+            "Übersättigung vor sichtbarem Niederschlag"
           ],
           [
             1,
-            "Teilkriterium 2 · Punkte aus der Kursbesprechung"
+            "Zeitliche Verzögerung physikalisch gedeutet"
           ],
           [
             1,
-            "Teilkriterium 3 · Punkte aus der Kursbesprechung"
+            "Unabhängige Herkunft der Ionen"
           ],
           [
             1,
-            "Teilkriterium 4 · Punkte aus der Kursbesprechung"
+            "Stöchiometrie gilt für Änderungen"
           ]
-        ]
+        ],
+        "worked": "<details class=\"loesungsweg\"><summary>Lösungsweg zu c</summary><div><p>Übersättigung beschreibt die thermodynamische Möglichkeit der Fällung. Keimbildung, Wachstum und Sichtbarkeit brauchen Zeit. Die gelösten Ionen stammen aus separat dosierten Strömen. Nur ihre durch CaF₂-Fällung verursachten Stoffmengenänderungen stehen im Verhältnis 2 : 1.</p></div></details>"
       },
       {
         "id": "abi-salz-d",
@@ -364,25 +375,26 @@ cases.push(...[
         "rubric": [
           [
             1,
-            "Teilkriterium 1 · Punkte aus der Kursbesprechung"
+            "Volumenfaktor vier"
           ],
           [
             1,
-            "Teilkriterium 2 · Punkte aus der Kursbesprechung"
+            "Kubische Änderung erklärt"
           ],
           [
             1,
-            "Teilkriterium 3 · Punkte aus der Kursbesprechung"
+            "Neuer Wert mit Einheit"
           ],
           [
             1,
-            "Teilkriterium 4 · Punkte aus der Kursbesprechung"
+            "Fällungsentscheidung begründet"
           ],
           [
             1,
-            "Teilkriterium 5 · Punkte aus der Kursbesprechung"
+            "Konzentration und Stoffmenge unterschieden"
           ]
-        ]
+        ],
+        "worked": "<details class=\"loesungsweg\"><summary>Lösungsweg zu d</summary><div><p>Das Volumen steigt von 0,60 auf 2,40 L. Beide Konzentrationen betragen ein Viertel. Das Ionenprodukt sinkt um Faktor 4³ = 64 auf 2,25 · 10⁻¹¹ mol³/L³. Dieser Wert liegt unter KL. Unter den Modellbedingungen verhindert das die Fällung. Die Fluoridstoffmenge bleibt unverändert: Verdünnen entfernt kein Fluorid.</p></div></details>"
       }
     ]
   },
@@ -413,29 +425,30 @@ cases.push(...[
         "rubric": [
           [
             1,
-            "Teilkriterium 1 · Punkte aus der Kursbesprechung"
+            "Sprung beider Größen mit Werten"
           ],
           [
             1,
-            "Teilkriterium 2 · Punkte aus der Kursbesprechung"
+            "Beide Verläufe und Endwerte"
           ],
           [
             1,
-            "Teilkriterium 3 · Punkte aus der Kursbesprechung"
+            "Änderungsverhältnis erkannt"
           ],
           [
             1,
-            "Teilkriterium 4 · Punkte aus der Kursbesprechung"
+            "Versuch II ohne Sprung beschrieben"
           ],
           [
             1,
-            "Teilkriterium 5 · Punkte aus der Kursbesprechung"
+            "Verläufe und Endwerte von II"
           ],
           [
             1,
-            "Teilkriterium 6 · Punkte aus der Kursbesprechung"
+            "Zeitliche Konstanz am jeweiligen Endniveau"
           ]
-        ]
+        ],
+        "worked": "<details class=\"loesungsweg\"><summary>Lösungsweg zu a</summary><div><p>Beide Konzentrationen springen von 0,20 auf 0,40 mol/L. Danach sinkt c(A) stetig auf 0,30 mol/L. Gleichzeitig steigt c(A₂) auf 0,45 mol/L. Die nachfolgenden Änderungen stehen betragsmäßig im Verhältnis 2 : 1. In II springen die Konzentrationen zunächst nicht. Danach steigt c(A) auf 0,30 mol/L und c(A₂) fällt auf 0,15 mol/L. An beiden Endniveaus bleiben die makroskopischen Konzentrationen bei konstanten Bedingungen zeitlich konstant.</p></div></details>"
       },
       {
         "id": "abi-gas-b",
@@ -445,25 +458,26 @@ cases.push(...[
         "rubric": [
           [
             1,
-            "Teilkriterium 1 · Punkte aus der Kursbesprechung"
+            "Ausdruck und Ausgangswert"
           ],
           [
             1,
-            "Teilkriterium 2 · Punkte aus der Kursbesprechung"
+            "Endwert I mit Einheit"
           ],
           [
             1,
-            "Teilkriterium 3 · Punkte aus der Kursbesprechung"
+            "Endwert II mit Einheit"
           ],
           [
             1,
-            "Teilkriterium 4 · Punkte aus der Kursbesprechung"
+            "Versuch I aus Sprung und Kc identifiziert"
           ],
           [
             1,
-            "Teilkriterium 5 · Punkte aus der Kursbesprechung"
+            "Versuch II aus Kc und Verlauf identifiziert"
           ]
-        ]
+        ],
+        "worked": "<details class=\"loesungsweg\"><summary>Lösungsweg zu b</summary><div><p>Kc = c(A₂)/c(A)². Zunächst 0,20/0,20² = 5,0 L/mol. I: 0,45/0,30² = 5,0 L/mol. Die gleichzeitige Verdopplung beider Konzentrationen und der gleiche Kc-Wert passen zur isothermen Halbierung des Volumens. II: 0,15/0,30² ≈ 1,67 L/mol. Keine sofortigen Konzentrationssprünge und ein geändertes Kc passen zur Temperaturänderung bei festem V.</p></div></details>"
       },
       {
         "id": "abi-gas-c",
@@ -473,17 +487,18 @@ cases.push(...[
         "rubric": [
           [
             1,
-            "Teilkriterium 1 · Punkte aus der Kursbesprechung"
+            "Richtung mit Material belegt"
           ],
           [
             1,
-            "Teilkriterium 2 · Punkte aus der Kursbesprechung"
+            "Vorzeichen für die Bildung abgeleitet"
           ],
           [
             1,
-            "Teilkriterium 3 · Punkte aus der Kursbesprechung"
+            "Katalysatorwirkung richtig erklärt"
           ]
-        ]
+        ],
+        "worked": "<details class=\"loesungsweg\"><summary>Lösungsweg zu c</summary><div><p>Erwärmen begünstigt den Zerfall des Dimers, da c(A₂) sinkt. Zerfall ist endotherm, Dimerbildung exotherm. Der Katalysator beschleunigt beide Richtungen und ändert das neue Plateau bei festgehaltener Temperatur nicht.</p></div></details>"
       },
       {
         "id": "abi-gas-d",
@@ -493,21 +508,254 @@ cases.push(...[
         "rubric": [
           [
             1,
-            "Teilkriterium 1 · Punkte aus der Kursbesprechung"
+            "Übereinstimmenden Einzelwert eingeordnet"
           ],
           [
             1,
-            "Teilkriterium 2 · Punkte aus der Kursbesprechung"
+            "Unterschied anhand weiterer Messgröße belegt"
           ],
           [
             1,
-            "Teilkriterium 3 · Punkte aus der Kursbesprechung"
+            "Grenze der makroskopischen Auflösung erklärt"
           ],
           [
             1,
-            "Teilkriterium 4 · Punkte aus der Kursbesprechung"
+            "Geeignete weitere Information mit Bezug zur Frage"
           ]
-        ]
+        ],
+        "worked": "<details class=\"loesungsweg\"><summary>Lösungsweg zu d</summary><div><p>Obwohl c(A) gleich endet, unterscheiden sich c(A₂), Kc und die äußeren Bedingungen. Damit liegen unterschiedliche Zustände vor. Ein makroskopisches Konzentrationsdiagramm mittelt über sehr viele Ereignisse. Ein erster Einzelstoß lässt sich daraus nicht ablesen. Dafür wären zeit- und teilchenaufgelöste Beobachtungen oder ein explizites Teilchenmodell mit gekennzeichneten Modellereignissen nötig.</p></div></details>"
+      }
+    ]
+  },
+  {
+    "id": "esterprozess",
+    "title": "Ein Estergleichgewicht für die Produktion auslegen",
+    "intro": "Ein Betrieb will in einem geschlossenen Modellansatz mindestens 80 % der eingesetzten Säure umsetzen. Prüfe Rezeptur und Auswertungsmethode anhand zweier Messreihen.",
+    "time": 45,
+    "focus": "MWG · Stoffbilanz · Versuchsplanung",
+    "materials": [
+      [
+        "M1",
+        "Ansatz A bei konstanter Temperatur",
+        "<p>Säure + Alkohol ⇌ Ester + Wasser, alle Komponenten bilden eine homogene Phase. Das Volumen bleibt konstant, anfangs sind keine Produkte vorhanden. Konzentrationen in mol/L.</p><table><tr><th>Probe</th><th>Säure</th><th>Alkohol</th><th>Ester</th><th>Wasser</th></tr><tr><th>Start</th><td>0,80</td><td>0,80</td><td>0</td><td>0</td></tr><tr><th>Nach 8 min</th><td>0,40</td><td>0,40</td><td>0,40</td><td>0,40</td></tr><tr><th>Plateau</th><td>0,25</td><td>0,25</td><td>0,55</td><td>0,55</td></tr></table>"
+      ],
+      [
+        "M2",
+        "Entscheidungen für den Folgeansatz",
+        "<p>Bei gleicher Temperatur startet B mit 0,80 mol/L Säure und 1,60 mol/L Alkohol ohne Produkte. Zur Wahl stehen mehr Alkohol, ein wirksamerer Katalysator oder mehr Reaktionszeit. Aufarbeitungsenergie und Verbrauch sollen möglichst gering bleiben. Das Plateau in A ist an drei zeitlich getrennten Proben bestätigt.</p>"
+      ]
+    ],
+    "parts": [
+      {
+        "id": "abi-esterprozess-a",
+        "title": "a) Bestand und Umsatz",
+        "prompt": "Begründe die Konzentrationsänderungen in M1 mit der Reaktionsgleichung. Berechne den Säureumsatz am Plateau.",
+        "afb": 1,
+        "rubric": [
+          [
+            2,
+            "Änderung der vier Stoffmengen im Verhältnis 1:1:1:1 erklärt"
+          ],
+          [
+            2,
+            "Säureumsatz aus dem Verbrauch berechnet"
+          ]
+        ],
+        "worked": "<details class=\"loesungsweg\"><summary>Lösungsweg zu a</summary><div><p>Jeder Umsatz verbraucht je ein Teilchen Säure und Alkohol und bildet je eines Ester und Wasser. 0,80 − 0,25 = 0,55 mol/L verbrauchte Säure entsprechen genau 0,55 mol/L gebildetem Ester. Der Säureumsatz beträgt 0,55/0,80 = 68,75 %.</p></div></details>"
+      },
+      {
+        "id": "abi-esterprozess-b",
+        "title": "b) Gleichgewicht erkennen",
+        "prompt": "Berechne den MWG-Quotienten für beide Proben und erkläre, welcher Wert als Kc eingesetzt werden darf.",
+        "afb": 2,
+        "rubric": [
+          [
+            2,
+            "Momentane Quotienten mit beiden Datensätzen berechnet"
+          ],
+          [
+            3,
+            "Plateau mit der Bedingung für Kc verknüpft"
+          ]
+        ],
+        "worked": "<details class=\"loesungsweg\"><summary>Lösungsweg zu b</summary><div><p>Q = c(Ester)c(Wasser)/[c(Säure)c(Alkohol)] beschreibt das momentane Verhältnis. Bei 8 min ist Q = 0,40²/0,40² = 1. Am Plateau ist Q = 0,55²/0,25² = 4,84. Nur der beständige Gleichgewichtszustand liefert hier Kc. Dass in der ersten Probe alle Werte gleich sind, genügt nicht.</p></div></details>"
+      },
+      {
+        "id": "abi-esterprozess-c",
+        "title": "c) Zielumsatz testen",
+        "prompt": "Prüfe für B mit einer Stoffbilanz, in welche Richtung das System bei genau 80 % Umsatz reagieren würde.",
+        "afb": 2,
+        "rubric": [
+          [
+            2,
+            "Rest- und Produktkonzentrationen bei 80 % bilanziert"
+          ],
+          [
+            3,
+            "Quotienten berechnet und Vorhersage zur Reaktionsrichtung begründet"
+          ]
+        ],
+        "worked": "<details class=\"loesungsweg\"><summary>Lösungsweg zu c</summary><div><p>Bei 80 % sind 0,64 mol/L Säure umgesetzt. Übrig sind 0,16 mol/L Säure und 0,96 mol/L Alkohol. Beide Produktkonzentrationen sind 0,64 mol/L. Q = 0,64²/(0,16 · 0,96) = 2,67. Q liegt unter 4,84, also entsteht weiterer Ester. B überschreitet das Ziel im Gleichgewicht.</p></div></details>"
+      },
+      {
+        "id": "abi-esterprozess-d",
+        "title": "d) Die Mindestmenge bestimmen",
+        "prompt": "Berechne die kleinste anfängliche Alkoholkonzentration, mit der 80 % Säureumsatz im Gleichgewicht erreichbar sind.",
+        "afb": 3,
+        "rubric": [
+          [
+            2,
+            "Alkoholrest y − 0,64 angesetzt"
+          ],
+          [
+            2,
+            "MWG für den Zielumsatz aufgestellt"
+          ],
+          [
+            2,
+            "Mindestkonzentration mit Einheit bestimmt"
+          ]
+        ],
+        "worked": "<details class=\"loesungsweg\"><summary>Lösungsweg zu d</summary><div><p>Gesucht ist y mit 4,84 = 0,64²/[0,16 · (y−0,64)]. Umstellen ergibt y = 0,64 + 0,64²/(4,84 · 0,16) = 1,169 mol/L. Rund 1,17 mol/L genügen unter den Modellannahmen, deutlich weniger als 1,60 mol/L.</p></div></details>"
+      },
+      {
+        "id": "abi-esterprozess-e",
+        "title": "e) Eine Empfehlung absichern",
+        "prompt": "Empfiehl eine Änderung gegenüber A und formuliere einen Messplan, der kinetische und thermodynamische Wirkungen trennt.",
+        "afb": 3,
+        "rubric": [
+          [
+            2,
+            "Thermodynamisch wirksame Änderung begründet"
+          ],
+          [
+            2,
+            "Versuchsvergleich mit kontrollierter Temperatur und getrennter Auswertung geplant"
+          ],
+          [
+            1,
+            "Aufarbeitungs- oder Energiekosten einbezogen"
+          ]
+        ],
+        "worked": "<details class=\"loesungsweg\"><summary>Lösungsweg zu e</summary><div><p>Alkoholüberschuss verschiebt bei unverändertem Kc den erreichbaren Umsatz. Zwei Ansätze mit gleichem Überschuss und unterschiedlicher Katalysatormenge bei gleicher Temperatur messen. Vergleiche Zeit bis zum Plateau und Endkonzentrationen. Ein guter Katalysator verkürzt die Einstellzeit. Für die Kostenentscheidung zusätzlich Alkoholrückgewinnung und Energieaufwand erfassen.</p></div></details>"
+      }
+    ]
+  },
+  {
+    "id": "kalkwasser",
+    "title": "Welche Dosierung entfernt Calcium?",
+    "intro": "Eine Modellanlage soll Calcium als Carbonat ausfällen. Beurteile zwei Dosierungen und eine vereinfachte Auswertungsregel. Es zählen die freien Ionen im Gleichgewicht.",
+    "time": 50,
+    "focus": "Löslichkeitsprodukt · Massenbilanz · Modellkritik",
+    "materials": [
+      [
+        "M1",
+        "Wasserprobe und Zielwert",
+        "<p>Nach Zusammengeben der Lösungen liegen vor jeder Fällung rechnerisch 1,00 mmol/L Ca²⁺ vor. Das Volumen beträgt 1,00 L. K_L(CaCO₃) = 3,60 · 10⁻⁹ (mol/L)². Bei Dosierung A beträgt die anfängliche freie Carbonatkonzentration ebenfalls 1,00 mmol/L, bei B beträgt sie 1,20 mmol/L. Das Modell vernachlässigt zunächst Carbonatprotolyse und Komplexbildung.</p>"
+      ],
+      [
+        "M2",
+        "Grenze und Prüfmessung",
+        "<p>Die Restkonzentration von freiem Calcium soll höchstens 0,0200 mmol/L betragen. Eine Messung unter Betriebsbedingungen nach Dosierung B ergibt 0,0280 mmol/L freies Ca²⁺. Die Temperatur stimmt mit M1 überein. Unter diesen Bedingungen kann ein Teil des Carbonats als Hydrogencarbonat vorliegen.</p>"
+      ]
+    ],
+    "parts": [
+      {
+        "id": "abi-kalkwasser-a",
+        "title": "a) Eine Fällung vorhersagen",
+        "prompt": "Formuliere das Lösungsgleichgewicht. Prüfe mithilfe des anfänglichen Ionenprodukts, ob A einen Niederschlag bildet.",
+        "afb": 1,
+        "rubric": [
+          [
+            1,
+            "Lösungsgleichgewicht angegeben"
+          ],
+          [
+            2,
+            "Ionenprodukt berechnet und mit K_L verglichen"
+          ]
+        ],
+        "worked": "<details class=\"loesungsweg\"><summary>Lösungsweg zu a</summary><div><p>CaCO₃(s) ⇌ Ca²⁺(aq) + CO₃²⁻(aq). Anfangs ist c(Ca²⁺) · c(CO₃²⁻) = (0,00100 mol/L)² = 1,00 · 10⁻⁶ (mol/L)². Es liegt über K_L. Die Fällung senkt das Produkt.</p></div></details>"
+      },
+      {
+        "id": "abi-kalkwasser-b",
+        "title": "b) Dosierung A bilanzieren",
+        "prompt": "Bestimme für A die Restkonzentration, den gefällten Anteil und das Urteil zum Zielwert.",
+        "afb": 2,
+        "rubric": [
+          [
+            2,
+            "Gleiche Restkonzentrationen begründet und berechnet"
+          ],
+          [
+            2,
+            "Fällungsanteil berechnet und Ziel geprüft"
+          ]
+        ],
+        "worked": "<details class=\"loesungsweg\"><summary>Lösungsweg zu b</summary><div><p>1:1-Fällung aus gleichen Mengen hinterlässt gleiche Konzentrationen. Beide sind √K_L = 6,00 · 10⁻⁵ mol/L = 0,0600 mmol/L. 94,0 % des Calciums fallen aus, doch die Restkonzentration überschreitet das Ziel.</p></div></details>"
+      },
+      {
+        "id": "abi-kalkwasser-c",
+        "title": "c) Den Überschuss berücksichtigen",
+        "prompt": "Berechne die exakte Restkonzentration für B im Modell. Nutze mmol/L und beachte die Umrechnung von K_L.",
+        "afb": 2,
+        "rubric": [
+          [
+            2,
+            "K_L korrekt in (mmol/L)² umgerechnet"
+          ],
+          [
+            2,
+            "Carbonatüberschuss im Ansatz berücksichtigt"
+          ],
+          [
+            2,
+            "Positive Lösung bestimmt und Ziel geprüft"
+          ]
+        ],
+        "worked": "<details class=\"loesungsweg\"><summary>Lösungsweg zu c</summary><div><p>K_L = 0,00360 (mmol/L)². Nach der Fällung ist freies Carbonat um 0,200 mmol/L höher konzentriert als Calcium. Für x = c(Ca²⁺) in mmol/L gilt x(x+0,200) = 0,00360. Die positive Lösung ist (−0,200 + √0,0544)/2 = 0,0166. B erfüllt das Ziel im Modell.</p></div></details>"
+      },
+      {
+        "id": "abi-kalkwasser-d",
+        "title": "d) Eine Rechenregel beurteilen",
+        "prompt": "Eine Gruppe setzt nach der Fällung direkt c(CO₃²⁻) = 1,20 mmol/L ein. Prüfe das Ergebnis und erkläre den Fehler quantitativ.",
+        "afb": 3,
+        "rubric": [
+          [
+            2,
+            "Ergebnis der vereinfachten Rechnung bestimmt"
+          ],
+          [
+            2,
+            "Carbonatverbrauch bilanziert"
+          ],
+          [
+            1,
+            "Richtung des Fehlers erklärt"
+          ]
+        ],
+        "worked": "<details class=\"loesungsweg\"><summary>Lösungsweg zu d</summary><div><p>Die Gruppe erhält 0,00360/1,20 = 0,00300 mmol/L Ca²⁺. Tatsächlich werden bei der Fällung 1,00 − 0,0166 = 0,9834 mmol/L Carbonat verbraucht. Im Gleichgewicht verbleiben rund 0,2166 mmol/L. Mit der Anfangskonzentration im Nenner wird der Restcalciumwert stark unterschätzt.</p></div></details>"
+      },
+      {
+        "id": "abi-kalkwasser-e",
+        "title": "e) Messung und Modell vergleichen",
+        "prompt": "Bestimme aus M2 die freie Carbonatkonzentration, die zum Messwert passen würde. Erläutere eine Ursache der Abweichung und schlage eine unabhängige Prüfung vor.",
+        "afb": 3,
+        "rubric": [
+          [
+            2,
+            "Freie Carbonatkonzentration aus dem Messwert berechnet"
+          ],
+          [
+            2,
+            "Mögliche Abweichung vom Modell chemisch erklärt"
+          ],
+          [
+            2,
+            "Grenzwert beurteilt und unabhängige Messgröße gewählt"
+          ]
+        ],
+        "worked": "<details class=\"loesungsweg\"><summary>Lösungsweg zu e</summary><div><p>Bei Sättigung folgt c(CO₃²⁻) = 0,00360/0,0280 = 0,129 mmol/L. Das ist weniger freies Carbonat als in c). Protonierung zu HCO₃⁻ kann Carbonat binden und den Calciumrest erhöhen. Prüfe pH und anorganischen Gesamtkohlenstoff oder bestimme freies Carbonat unabhängig. Unter Betriebsbedingungen verfehlt B den Zielwert.</p></div></details>"
       }
     ]
   }

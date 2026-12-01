@@ -1,5 +1,5 @@
 addChapter({
-  "practiceCount": 6,
+  "practiceCount": 7,
   "id": "loeslichkeit",
   "short": "Löslichkeitsgleichgewichte",
   "title": "Löslichkeitsgleichgewichte",
@@ -41,7 +41,8 @@ addChapter({
       "hints": [
         "Trenne Koeffizient und Ladung.",
         "Die reine feste Phase entfällt."
-      ]
+      ],
+      "worked": "<details class=\"loesungsweg\"><summary>Lösungsweg anzeigen</summary><div><p>Die reine feste Phase entfällt.</p><p>KL = c(Pb²⁺) · c(I⁻)². Die Einheit des Konzentrationsprodukts ist mol³/L³.</p></div></details>"
     },
     {
       "id": "salz-saett",
@@ -75,7 +76,8 @@ addChapter({
       "hints": [
         "Was bleibt im Filter hängen?",
         "Prüfe, ob sich c der gelösten Ionen ändert."
-      ]
+      ],
+      "worked": "<details class=\"loesungsweg\"><summary>Lösungsweg anzeigen</summary><div><p>Prüfe, ob sich c der gelösten Ionen ändert.</p><p>Das Filtrat bleibt gesättigt und sein Ionenprodukt entspricht KL. Sichtbarer Feststoff ist kein notwendiges Merkmal einer gesättigten Lösung.</p></div></details>"
     },
     {
       "id": "salz-elf",
@@ -85,7 +87,7 @@ addChapter({
       "fields": [
         {
           "label": "c(M⁺)",
-          "value": 0.000025,
+          "value": 2.5e-05,
           "unit": "mol/L",
           "tip": "Beim Wurzelziehen halbiert sich der Exponent von 10⁻¹⁰.",
           "tolerance": 0.015,
@@ -95,7 +97,8 @@ addChapter({
       "hints": [
         "Beide Ionensorten entstehen in gleicher Menge.",
         "KL ist hier das Quadrat einer Ionenkonzentration."
-      ]
+      ],
+      "worked": "<details class=\"loesungsweg\"><summary>Lösungsweg anzeigen</summary><div><p>KL ist hier das Quadrat einer Ionenkonzentration.</p><p>c(M⁺) = √KL = 2,50 · 10⁻⁵ mol/L. Rückprobe: (2,50 · 10⁻⁵)² = 6,25 · 10⁻¹⁰.</p></div></details>"
     },
     {
       "id": "salz-kalk",
@@ -113,7 +116,7 @@ addChapter({
         },
         {
           "label": "KL",
-          "value": 0.000006912,
+          "value": 6.912e-06,
           "unit": "mol³/L³",
           "tip": "Setze die gemessene Hydroxidkonzentration im Quadrat ein.",
           "tolerance": 0.015,
@@ -123,7 +126,8 @@ addChapter({
       "hints": [
         "Schreibe die Lösungsgleichung.",
         "Die Kationenkonzentration entspricht der Hälfte der Anionenkonzentration."
-      ]
+      ],
+      "worked": "<details class=\"loesungsweg\"><summary>Lösungsweg anzeigen</summary><div><p>Die Kationenkonzentration entspricht der Hälfte der Anionenkonzentration.</p><p>Ca(OH)₂(s) ⇌ Ca²⁺(aq) + 2 OH⁻(aq). c(Ca²⁺) = 0,024/2 = 0,012 mol/L. KL = 0,012 · 0,024² = 6,912 · 10⁻⁶ mol³/L³.</p></div></details>"
     },
     {
       "id": "salz-blei",
@@ -151,7 +155,8 @@ addChapter({
       "hints": [
         "Welche beiden Konzentrationen gehören in KL?",
         "Ersetze c(I⁻) durch 2 · c(Pb²⁺)."
-      ]
+      ],
+      "worked": "<details class=\"loesungsweg\"><summary>Lösungsweg anzeigen</summary><div><p>Ersetze c(I⁻) durch 2 · c(Pb²⁺).</p><p>c(Pb²⁺) = ∛(1,35 · 10⁻⁸/4) = 1,50 · 10⁻³ mol/L. c(I⁻) = 3,00 · 10⁻³ mol/L.</p></div></details>"
     },
     {
       "id": "salz-mischen",
@@ -182,6 +187,19 @@ addChapter({
       "hints": [
         "Die ursprünglichen Lösungen haben verschiedene Volumina.",
         "Für Ag⁺ gilt der Verdünnungsfaktor 10/50, für Cl⁻ der Faktor 40/50."
+      ],
+      "worked": "<details class=\"loesungsweg\"><summary>Lösungsweg anzeigen</summary><div><p>Für Ag⁺ gilt der Verdünnungsfaktor 10/50, für Cl⁻ der Faktor 40/50.</p><p>c(Ag⁺) = 2,0 · 10⁻⁵, c(Cl⁻) = 1,6 · 10⁻⁵ mol/L. Produkt = 3,2 · 10⁻¹⁰ mol²/L² > KL. AgCl kann ausfallen.</p></div></details>"
+    },
+    {
+      "id": "u4-salze",
+      "title": "Vorhersagen, ob ein Niederschlag entsteht",
+      "afb": 2,
+      "fields": [],
+      "prompt": "<p>Je 50,0 mL AgNO₃ und NaCl mit jeweils 2,00 · 10⁻⁴ mol/L werden gemischt. K_L(AgCl) = 1,80 · 10⁻¹⁰ (mol/L)².</p><section class=\"teilaufgabe\"><h3>a) Einstieg</h3><p>Berechne beide Ionenkonzentrationen unmittelbar nach dem Mischen vor der Fällung.</p><details class=\"loesungsweg\"><summary>Lösungsweg zu a</summary><div><p>Bei additiven Volumina verdoppelt sich für jede Lösung das verfügbare Volumen. c(Ag⁺) = c(Cl⁻) = 1,00 · 10⁻⁴ mol/L.</p></div></details></section><section class=\"teilaufgabe\"><h3>b) Anwendung</h3><p>Prüfe die Fällung und berechne die verbleibende Silberkonzentration im Gleichgewicht.</p><details class=\"loesungsweg\"><summary>Lösungsweg zu b</summary><div><p>Das anfängliche Ionenprodukt ist 1,00 · 10⁻⁸ (mol/L)² und übersteigt K_L. Es fällt AgCl aus. Gleiche Ausgangsmengen und eine 1:1-Fällung bedeuten auch im Gleichgewicht gleiche Konzentrationen. Beide sind √K_L = 1,34 · 10⁻⁵ mol/L.</p></div></details></section><section class=\"teilaufgabe\"><h3>c) Transfer</h3><p>Berechne den ausgefällten Anteil und erkläre die Wirkung weiterer Chloridzugabe bei vernachlässigbarer Volumenänderung.</p><details class=\"loesungsweg\"><summary>Lösungsweg zu c</summary><div><p>(1,00 · 10⁻⁴ − 1,34 · 10⁻⁵)/(1,00 · 10⁻⁴) = 0,866. Rund 86,6 % des Silbers fallen aus. Weiteres Chlorid erhöht das Ionenprodukt erneut. Durch weitere Fällung sinkt die freie Silberkonzentration.</p></div></details></section>",
+      "worked": "",
+      "hints": [
+        "Berechne beide Ionenkonzentrationen unmittelbar nach dem Mischen vor der Fällung.",
+        "Prüfe die Fällung und berechne die verbleibende Silberkonzentration im Gleichgewicht."
       ]
     },
     {
@@ -192,7 +210,7 @@ addChapter({
       "fields": [
         {
           "label": "c(Ag⁺)",
-          "value": 9e-9,
+          "value": 9e-09,
           "unit": "mol/L",
           "tip": "Die gesamte Gleichgewichtskonzentration von Cl⁻ ist bereits bekannt.",
           "tolerance": 0.015,
@@ -202,7 +220,8 @@ addChapter({
       "hints": [
         "Gilt c(Ag⁺) = c(Cl⁻) bei Chloridüberschuss?",
         "Forme KL = c(Ag⁺) · c(Cl⁻) um."
-      ]
+      ],
+      "worked": "<details class=\"loesungsweg\"><summary>Lösungsweg anzeigen</summary><div><p>Forme KL = c(Ag⁺) · c(Cl⁻) um.</p><p>c(Ag⁺) = 1,8 · 10⁻¹⁰/0,020 = 9,0 · 10⁻⁹ mol/L. Bereits vorhandenes Chlorid verhindert die Gleichsetzung der Gesamtkonzentrationen.</p></div></details>"
     },
     {
       "id": "salz-vergleich",
@@ -213,7 +232,8 @@ addChapter({
       "hints": [
         "Die Einheiten der beiden Konstanten unterscheiden sich.",
         "Für MX ziehst du die Quadratwurzel, für MY₂ eine Kubikwurzel."
-      ]
+      ],
+      "worked": "<details class=\"loesungsweg\"><summary>Lösungsweg anzeigen</summary><div><p>MX: √(1,0 · 10⁻⁸) = 1,0 · 10⁻⁴ mol/L. MY₂: ∛(4,0 · 10⁻¹²/4) = 1,0 · 10⁻⁴ mol/L. Beide sind molar gleich löslich. Aus den bloßen KL-Zahlen ließe sich das bei unterschiedlicher Stöchiometrie nicht ablesen.</p></div></details>"
     },
     {
       "id": "salz-waerme",
@@ -224,7 +244,8 @@ addChapter({
       "hints": [
         "Vergleiche jede Zeile für sich.",
         "Erwärmen begünstigt die endotherme Richtung."
-      ]
+      ],
+      "worked": "<details class=\"loesungsweg\"><summary>Lösungsweg anzeigen</summary><div><p>Bei A nimmt die gelöste Menge zu. Lösen wird durch Wärmezufuhr begünstigt und ist im betrachteten Bereich endotherm. Bei B sinkt die Sättigungskonzentration. Hier ist Lösen exotherm. B liefert ein Gegenbeispiel zur allgemeinen Aussage.</p></div></details>"
     }
   ]
 });

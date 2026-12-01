@@ -69,8 +69,15 @@ function shiftCurve(i) {
 }
 const temperatures = [400, 425, 450, 475, 500], pressures = [100, 150, 200];
 const yields = [[36, 30, 24, 19, 15], [46, 39, 33, 27, 22], [53, 46, 39, 33, 27]];
+const labSolutions = {
+  "ester": "<details class=\"loesungsweg\"><summary>Beobachtung erklären</summary><div><p>Beide Ansätze haben dieselbe Gesamtstoffbilanz. Beim Start mit Säure und Alkohol steigt die Esterkonzentration, beim Start mit Ester und Wasser sinkt sie. Am gemeinsamen Plateau laufen Hin- und Rückreaktion mit gleichen positiven mittleren Raten weiter.</p></div></details>",
+  "mwg": "<details class=\"loesungsweg\"><summary>Beobachtung erklären</summary><div><p>Bei 2 NO₂ ⇌ N₂O₄ steht das Produkt N₂O₄ im Zähler. Der Koeffizient 2 wird im Nenner zum Exponenten. Kc = c(N₂O₄)/c(NO₂)² hat in dieser Konzentrationsschreibweise die Einheit L/mol.</p></div></details>",
+  "shift": "<details class=\"loesungsweg\"><summary>Beobachtung erklären</summary><div><p>Beim Halbieren des Volumens verdoppeln sich beide Konzentrationen zunächst. Weil die Eduktkonzentration quadratisch eingeht, fällt der Quotient auf Kc/2. Anschließend bildet sich Dimer. Beim Erwärmen gibt es bei festem Volumen keinen sofortigen Konzentrationssprung. Die endotherme Rückreaktion wird begünstigt und Kc sinkt.</p></div></details>",
+  "haber": "<details class=\"loesungsweg\"><summary>Beobachtung erklären</summary><div><p>Bei gleichem T begünstigt höherer Druck die NH₃-Seite mit weniger Gasteilchen. Zugleich erhöht sich im Modell die Anfangsrate. Beim Erwärmen steigt die Rate, aber das exotherme Bildungsgleichgewicht liefert einen kleineren NH₃-Anteil. Vergleiche deshalb den gleichen Druck in zwei Temperaturzeilen.</p></div></details>",
+  "salz": "<details class=\"loesungsweg\"><summary>Beobachtung erklären</summary><div><p>Am Kristall lösen sich Ionenpaare und lagern sich wieder an. Eine Chloridzugabe erhöht zunächst c(Ag⁺) · c(Cl⁻) über K_L. Es fällt AgCl aus und die Zahl gelöster Silber-Ionen sinkt im Mittel. Die Ereigniszahlen schwanken in einem kleinen Teilchenmodell.</p></div></details>"
+};
 function labMarkup(id) {
-    const head = (title, body) => '<span class="kicker">Modelllabor</span><h3>' + title + '</h3>' + body;
+    const head = (title, body) => '<span class="kicker">Modelllabor</span><h3>' + title + '</h3>' + body + (labSolutions[id] || labSolutions.salz);
     if (id === 'ester')
         return head('Das Gleichgewicht von beiden Seiten erreichen', '<p>Starte mit den Edukten und danach mit den Produkten. Vergleiche Konzentrationsverläufe und Raten. Beobachte am Plateau, welche Teilchen weiter reagieren.</p>' + eqn(esterEq) + '<a class="btn primary" href="labor/ester.html">Teilchenlabor öffnen →</a><p class="caption">Zwei Startansätze · Teilchenanimation · zwei Zeitdiagramme</p>');
     if (id === 'mwg')

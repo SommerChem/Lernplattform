@@ -1,5 +1,5 @@
 addChapter({
-  "practiceCount": 6,
+  "practiceCount": 7,
   "id": "mwg",
   "short": "Massenwirkungsgesetz",
   "title": "Massenwirkungsgesetz",
@@ -41,7 +41,8 @@ addChapter({
       "hints": [
         "Beginne mit dem Produkt.",
         "Prüfe jeden stöchiometrischen Koeffizienten."
-      ]
+      ],
+      "worked": "<details class=\"loesungsweg\"><summary>Lösungsweg anzeigen</summary><div><p>Prüfe jeden stöchiometrischen Koeffizienten.</p><p>Kc = c(NH₃)² / [c(N₂) · c(H₂)³]. Die schulische Einheit ist L²/mol².</p></div></details>"
     },
     {
       "id": "mwg-phasen",
@@ -73,7 +74,8 @@ addChapter({
       "hints": [
         "Lies die Phasenangaben.",
         "Reinstoffphase und Mischungsbestandteil haben verschiedene Rollen."
-      ]
+      ],
+      "worked": "<details class=\"loesungsweg\"><summary>Lösungsweg anzeigen</summary><div><p>Im homogenen Estergemisch steht c(Wasser) im Zähler. Beim Carbonatgleichgewicht sind beide Feststoffe reine Phasen. Es bleibt Kc = c(CO₂), solange beide Festphasen vorhanden sind.</p></div></details>"
     },
     {
       "id": "mwg-ester",
@@ -93,7 +95,8 @@ addChapter({
       "hints": [
         "Orientiere dich an der geschriebenen Richtung.",
         "Alle vier Exponenten sind eins."
-      ]
+      ],
+      "worked": "<details class=\"loesungsweg\"><summary>Lösungsweg anzeigen</summary><div><p>Alle vier Exponenten sind eins.</p><p>Kc = (0,60 · 0,75)/(0,30 · 0,50) = 0,45/0,15 = 3,0. Die Einheiten kürzen sich.</p></div></details>"
     },
     {
       "id": "mwg-bilanz",
@@ -129,7 +132,8 @@ addChapter({
       "hints": [
         "Aus einem Endwert lässt sich die Änderung bestimmen.",
         "Endwert minus Startwert ergibt die Änderung."
-      ]
+      ],
+      "worked": "<details class=\"loesungsweg\"><summary>Lösungsweg anzeigen</summary><div><p>Endwert minus Startwert ergibt die Änderung.</p><p>Δc(Methanol) = 0,24 − 0,60 = −0,36 mol/L. Säure: 0,90 − 0,36 = 0,54 mol/L. Ester: 0 + 0,36 = 0,36 mol/L.</p></div></details>"
     },
     {
       "id": "mwg-volumen",
@@ -165,7 +169,8 @@ addChapter({
       "hints": [
         "Welches Volumen gehört zu den Stoffmengen?",
         "c = n/V für beide Stoffe."
-      ]
+      ],
+      "worked": "<details class=\"loesungsweg\"><summary>Lösungsweg anzeigen</summary><div><p>c = n/V für beide Stoffe.</p><p>c(NO₂) = 0,080/0,40 = 0,20 mol/L. c(N₂O₄) = 0,032/0,40 = 0,080 mol/L. Kc = 0,080/0,20² = 2,0 L/mol.</p></div></details>"
     },
     {
       "id": "mwg-rueck",
@@ -185,6 +190,19 @@ addChapter({
       "hints": [
         "Welcher Stoff trägt den Exponenten 2?",
         "Multipliziere Kc mit beiden Eduktkonzentrationen."
+      ],
+      "worked": "<details class=\"loesungsweg\"><summary>Lösungsweg anzeigen</summary><div><p>Multipliziere Kc mit beiden Eduktkonzentrationen.</p><p>c(HI)² = 36 · 0,070² (mol/L)². Die positive Wurzel ergibt 0,42 mol/L.</p></div></details>"
+    },
+    {
+      "id": "u4-mwg",
+      "title": "Erreicht jeder Ansatz denselben Umsatz?",
+      "afb": 2,
+      "fields": [],
+      "prompt": "<p>Säure + Alkohol ⇌ Ester + Wasser, homogen bei konstanter Temperatur. A startet mit je 0,600 mol/L Säure und Alkohol ohne Produkte. Im Gleichgewicht liegen 0,400 mol/L Ester vor.</p><section class=\"teilaufgabe\"><h3>a) Einstieg</h3><p>Vervollständige die Gleichgewichtsbilanz von A.</p><details class=\"loesungsweg\"><summary>Lösungsweg zu a</summary><div><p>Bei 1:1:1:1-Stöchiometrie entstehen je 0,400 mol/L Ester und Wasser. Von Säure und Alkohol verbleiben jeweils 0,600 − 0,400 = 0,200 mol/L.</p></div></details></section><section class=\"teilaufgabe\"><h3>b) Anwendung</h3><p>Berechne Kc und den prozentualen Säureumsatz.</p><details class=\"loesungsweg\"><summary>Lösungsweg zu b</summary><div><p>Kc = (0,400 · 0,400)/(0,200 · 0,200) = 4,00. Die Einheiten kürzen sich. Der Säureumsatz beträgt 0,400/0,600 = 66,7 %.</p></div></details></section><section class=\"teilaufgabe\"><h3>c) Transfer</h3><p>B startet mit 0,600 mol/L Säure und 1,20 mol/L Alkohol ohne Produkte. Prüfe, ob ein Säureumsatz von 66,7 % bereits Gleichgewicht bedeutet.</p><details class=\"loesungsweg\"><summary>Lösungsweg zu c</summary><div><p>Bei diesem Umsatz wären die Konzentrationen 0,200 und 0,800 mol/L auf der Eduktseite und jeweils 0,400 mol/L auf der Produktseite. Der momentane Quotient wäre 0,400²/(0,200 · 0,800) = 1. Für das Gleichgewicht muss er 4 erreichen. Es entsteht weiterer Ester.</p></div></details></section>",
+      "worked": "",
+      "hints": [
+        "Vervollständige die Gleichgewichtsbilanz von A.",
+        "Berechne Kc und den prozentualen Säureumsatz."
       ]
     },
     {
@@ -213,7 +231,8 @@ addChapter({
       "hints": [
         "Die beiden Eduktwerte bleiben untereinander gleich. Dasselbe gilt für die Produkte.",
         "Bezeichne die gebildete Esterkonzentration mit x."
-      ]
+      ],
+      "worked": "<details class=\"loesungsweg\"><summary>Lösungsweg anzeigen</summary><div><p>Bezeichne die gebildete Esterkonzentration mit x.</p><p>x = 2,5 · (0,70 − x), also 3,5x = 1,75 mol/L. Ester und Wasser: je 0,50 mol/L. Säure und Alkohol: je 0,20 mol/L.</p></div></details>"
     },
     {
       "id": "mwg-kritik",
@@ -224,7 +243,8 @@ addChapter({
       "hints": [
         "Vergleiche die Summe der Exponenten.",
         "Setze probeweise für jedes c den Ausdruck n/V ein."
-      ]
+      ],
+      "worked": "<details class=\"loesungsweg\"><summary>Lösungsweg anzeigen</summary><div><p>Kc = 0,060 / 0,15² = 2,67 L/mol. Beim Dimer bleibt ein Volumenfaktor, denn im Nenner stehen zwei Konzentrationsfaktoren und im Zähler einer. Beim Ester kürzt sich bei gemeinsamem Volumen V² gegen V².</p></div></details>"
     },
     {
       "id": "mwg-diagnose",
@@ -235,7 +255,8 @@ addChapter({
       "hints": [
         "Ein einzelner Zeitpunkt belegt kein Plateau.",
         "Halte Temperatur und Stoffbilanz konstant."
-      ]
+      ],
+      "worked": "<details class=\"loesungsweg\"><summary>Lösungsweg anzeigen</summary><div><p>Ein Katalysator beschleunigt die Einstellung in beiden Richtungen. Er ändert bei gleicher Temperatur den Gleichgewichtswert nicht. Die unterschiedlichen Probenzeiten und mögliche Messfehler erlauben keinen solchen Schluss. Beide Ansätze bis zu stabilen Konzentrationen verfolgen, mehrfach bestimmen und die Kc-Werte mit ihren Unsicherheiten vergleichen.</p></div></details>"
     }
   ]
 });

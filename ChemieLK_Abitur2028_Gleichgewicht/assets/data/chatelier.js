@@ -1,5 +1,5 @@
 addChapter({
-  "practiceCount": 6,
+  "practiceCount": 7,
   "id": "le-chatelier",
   "short": "Le Chatelier",
   "title": "Prinzip von Le Chatelier",
@@ -41,7 +41,8 @@ addChapter({
       "hints": [
         "Bestimme die jeweilige Rolle des Stoffes.",
         "Eine Reaktion wirkt der Störung teilweise entgegen."
-      ]
+      ],
+      "worked": "<details class=\"loesungsweg\"><summary>Lösungsweg anzeigen</summary><div><p>Eine Reaktion wirkt der Störung teilweise entgegen.</p><p>Zugegebenes Methanol wird bei der Esterbildung teilweise verbraucht. Entnommener Ester wird ebenfalls durch die Hinreaktion nachgebildet.</p></div></details>"
     },
     {
       "id": "lc-waerme",
@@ -74,7 +75,8 @@ addChapter({
       "hints": [
         "Lies die Gleichung von links nach rechts.",
         "Das Vorzeichen der Rückreaktion ist umgekehrt."
-      ]
+      ],
+      "worked": "<details class=\"loesungsweg\"><summary>Lösungsweg anzeigen</summary><div><p>Das Vorzeichen der Rückreaktion ist umgekehrt.</p><p>Die endotherme Dissoziation wird begünstigt. Für die geschriebene Dimerbildung sinkt Kc.</p></div></details>"
     },
     {
       "id": "lc-kat",
@@ -107,7 +109,8 @@ addChapter({
       "hints": [
         "Betrachte Stoffbestand und Umsätze getrennt.",
         "Die Barriere sinkt in beiden Richtungen."
-      ]
+      ],
+      "worked": "<details class=\"loesungsweg\"><summary>Lösungsweg anzeigen</summary><div><p>Die Barriere sinkt in beiden Richtungen.</p><p>Die gleichen Hin- und Rückraten nehmen beide zu. Die Nettorate bleibt null. Konzentrationen und Kc bleiben gleich.</p></div></details>"
     },
     {
       "id": "lc-kompress",
@@ -146,7 +149,8 @@ addChapter({
       "hints": [
         "Für die kurze Kompression vernachlässige den Reaktionsumsatz.",
         "Jede Stoffmenge bleibt zunächst gleich."
-      ]
+      ],
+      "worked": "<details class=\"loesungsweg\"><summary>Lösungsweg anzeigen</summary><div><p>Sofort ändern sich beide Werte um den Faktor 1,5 auf 0,24 und 0,18 mol/L. Erst anschließend verschiebt sich die Zusammensetzung zum Dimer. Gegenüber den Werten unmittelbar nach der Kompression sinkt c(NO₂), während c(N₂O₄) steigt.</p></div></details>"
     },
     {
       "id": "lc-gleichzahl",
@@ -157,7 +161,8 @@ addChapter({
       "hints": [
         "Zähle die Koeffizienten gasförmiger Stoffe.",
         "Bei gleicher Temperatur braucht weniger Gasstoffmenge bei gleichem Druck weniger Volumen."
-      ]
+      ],
+      "worked": "<details class=\"loesungsweg\"><summary>Lösungsweg anzeigen</summary><div><p>Die Ammoniakbildung vermindert die Gasstoffmenge von vier auf zwei stöchiometrische Anteile und wird begünstigt. Bei HI stehen zwei Anteile auf jeder Seite. Trotz höherer Konzentrationen ändert sich hier im idealen Gasmodell der Gleichgewichtsumsatz nicht.</p></div></details>"
     },
     {
       "id": "lc-konzkurve",
@@ -168,6 +173,19 @@ addChapter({
       "hints": [
         "Trenne den Zeitpunkt t = 2 von den späteren Zeitpunkten.",
         "Die Stoffzugabe betrifft direkt nur NO₂."
+      ],
+      "worked": "<details class=\"loesungsweg\"><summary>Lösungsweg anzeigen</summary><div><p>Nur c(NO₂) springt nach oben. Danach sinkt c(NO₂) vom Sprungwert, während c(N₂O₄) stetig zunimmt. Im Verlauf nach dem Sprung ist die Abnahme von c(NO₂) doppelt so groß wie die Zunahme von c(N₂O₄).</p></div></details>"
+    },
+    {
+      "id": "u4-chatelier",
+      "title": "Sprung oder Neueinstellung?",
+      "afb": 2,
+      "fields": [],
+      "prompt": "<p>Für das exotherme Gleichgewicht 2 NO₂ ⇌ N₂O₄ wird bei konstanter Temperatur das Gasvolumen abrupt halbiert.</p><section class=\"teilaufgabe\"><h3>a) Einstieg</h3><p>Beschreibe die unmittelbare Änderung beider Konzentrationen.</p><details class=\"loesungsweg\"><summary>Lösungsweg zu a</summary><div><p>Während des sehr schnellen mechanischen Eingriffs sind die Stoffmengen praktisch unverändert. Mit c = n/V führt das halbe Volumen zunächst zur doppelten Konzentration beider Gase.</p></div></details></section><section class=\"teilaufgabe\"><h3>b) Anwendung</h3><p>Leite die anschließende Verschiebung aus dem MWG ab.</p><details class=\"loesungsweg\"><summary>Lösungsweg zu b</summary><div><p>Der Zähler c(N₂O₄) verdoppelt sich, der Nenner c(NO₂)² vervierfacht sich. Der neue Quotient beträgt Kc/2. Durch Dimerbildung steigt er wieder auf Kc an. Nach dem Sprung nimmt c(NO₂) ab.</p></div></details></section><section class=\"teilaufgabe\"><h3>c) Transfer</h3><p>Ein Inertgas erhöht bei konstantem Volumen den Gesamtdruck. Prognostiziere die Wirkung für ideale Gase.</p><details class=\"loesungsweg\"><summary>Lösungsweg zu c</summary><div><p>Die Stoffmengen und Konzentrationen der Reaktionspartner bleiben gleich. Auch ihre Partialdrücke und der MWG-Quotient bleiben gleich. Es erfolgt keine Verschiebung.</p></div></details></section>",
+      "worked": "",
+      "hints": [
+        "Beschreibe die unmittelbare Änderung beider Konzentrationen.",
+        "Leite die anschließende Verschiebung aus dem MWG ab."
       ]
     },
     {
@@ -179,7 +197,8 @@ addChapter({
       "hints": [
         "Welche Teilchen werden in A und B dichter?",
         "Prüfe die Konzentration jedes Reaktionspartners."
-      ]
+      ],
+      "worked": "<details class=\"loesungsweg\"><summary>Lösungsweg anzeigen</summary><div><p>A: Beide reagierenden Gase werden verdichtet, Dimerbildung wird begünstigt. B: Der Druckanstieg stammt vom inerten Gas. Die Konzentrationen und Partialdrücke von NO₂ und N₂O₄ bleiben gleich. Es erfolgt im idealen Modell keine Verschiebung.</p></div></details>"
     },
     {
       "id": "lc-beleg",
@@ -190,7 +209,8 @@ addChapter({
       "hints": [
         "Gleiche Verschiebungsrichtung bedeutet noch keine eindeutige Ursache.",
         "Welche Größe reagiert auf T?"
-      ]
+      ],
+      "worked": "<details class=\"loesungsweg\"><summary>Lösungsweg anzeigen</summary><div><p>Bei isothermer Kompression bleibt Kc gleich. Bei Abkühlen steigt Kc der exothermen Dimerbildung. Zwei innerhalb der Messunsicherheit gleiche Werte erlauben nur eine eingeschränkte Entscheidung. Eine unabhängige Temperaturmessung erhöht die Aussagekraft.</p></div></details>"
     },
     {
       "id": "lc-versuch",
@@ -201,7 +221,8 @@ addChapter({
       "hints": [
         "Was wurde gleichzeitig verändert?",
         "Welche Beobachtung zeigt die Einstellzeit, welche die Lage?"
-      ]
+      ],
+      "worked": "<details class=\"loesungsweg\"><summary>Lösungsweg anzeigen</summary><div><p>Gleiche Ausgangskonzentrationen, Volumina und Temperaturen wählen. Nur die Katalysatormenge variieren, Zusatzvolumen ausgleichen. Bis über das Plateau hinaus dieselbe Konzentration wiederholt messen. Eine raschere Annäherung bei übereinstimmenden Plateaus spricht für einen kinetischen Einfluss.</p></div></details>"
     }
   ]
 });

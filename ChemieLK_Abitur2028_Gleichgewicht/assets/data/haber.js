@@ -1,5 +1,5 @@
 addChapter({
-  "practiceCount": 6,
+  "practiceCount": 7,
   "id": "haber-bosch",
   "short": "Haber-Bosch",
   "title": "Haber-Bosch-Verfahren",
@@ -35,7 +35,8 @@ addChapter({
       "hints": [
         "Lies die Koeffizienten.",
         "Setze n(N₂) als Bezug."
-      ]
+      ],
+      "worked": "<details class=\"loesungsweg\"><summary>Lösungsweg anzeigen</summary><div><p>Setze n(N₂) als Bezug.</p><p>n(H₂) = 3 · 2,40 = 7,20 mol. Bei vollständigem Umsatz entstehen maximal 4,80 mol NH₃.</p></div></details>"
     },
     {
       "id": "hb-fluss",
@@ -80,7 +81,8 @@ addChapter({
       "hints": [
         "Folge im Schema dem Frischgas.",
         "Wann wird aus einem Gas ein Flüssigkeitsstrom?"
-      ]
+      ],
+      "worked": "<details class=\"loesungsweg\"><summary>Lösungsweg anzeigen</summary><div><p>Wann wird aus einem Gas ein Flüssigkeitsstrom?</p><p>Verdichten erhöht den Druck. Kühlen ermöglicht die Abtrennung von NH₃. Die Rückführung nutzt verbliebene Edukte in weiteren Durchläufen.</p></div></details>"
     },
     {
       "id": "hb-geschichte",
@@ -91,7 +93,8 @@ addChapter({
       "hints": [
         "Unterscheide Syntheseprinzip und technische Umsetzung.",
         "Welche Hürde entsteht beim Übergang zur Großanlage?"
-      ]
+      ],
+      "worked": "<details class=\"loesungsweg\"><summary>Lösungsweg anzeigen</summary><div><p>Haber entwickelte die katalytische Synthese aus den Elementen im Labor. Bosch und sein Team realisierten den großtechnischen Hochdruckprozess. Ammoniak ermöglichte die Herstellung großer Mengen Stickstoffdünger, was die Ernteerträge steigern kann.</p></div></details>"
     },
     {
       "id": "hb-diagramm",
@@ -102,7 +105,8 @@ addChapter({
       "hints": [
         "Halte die Temperatur fest.",
         "Lies am gleichen x-Wert beide y-Werte."
-      ]
+      ],
+      "worked": "<details class=\"loesungsweg\"><summary>Lösungsweg anzeigen</summary><div><p>Die 200-bar-Kurve liegt bei 450 °C über der 100-bar-Kurve. Im Modell steigt die Ausbeute von 24 % auf 39 %, also um 15 Prozentpunkte. Höherer Druck durch Kompression begünstigt die Seite mit geringerer Gasstoffmenge (zwei statt vier).</p></div></details>"
     },
     {
       "id": "hb-ausbeute",
@@ -147,7 +151,8 @@ addChapter({
       "hints": [
         "Betrachte jeden Eingriff einzeln.",
         "Die Hinreaktion gibt Wärme ab und verringert die Gasstoffmenge."
-      ]
+      ],
+      "worked": "<details class=\"loesungsweg\"><summary>Lösungsweg anzeigen</summary><div><p>Das Abkühlen begünstigt die exotherme Hinreaktion. Im Modell steigt die Gleichgewichtsausbeute von 33 % auf 46 %. Verdichten begünstigt die Seite mit weniger Gasteilchen und erhöht die Ausbeute bei 450 °C auf 39 %. Ein aktiverer Katalysator kann die Einstellung beschleunigen. Bei gleicher Temperatur und gleichem Druck bleibt die Gleichgewichtsausbeute gleich.</p></div></details>"
     },
     {
       "id": "hb-kompromiss",
@@ -158,6 +163,19 @@ addChapter({
       "hints": [
         "Lies Ausbeute und Anfangsrate getrennt.",
         "Bei kurzer Verweilzeit kann das Gas den Reaktor vor Erreichen des Gleichgewichts verlassen."
+      ],
+      "worked": "<details class=\"loesungsweg\"><summary>Lösungsweg anzeigen</summary><div><p>450 °C sind als Arbeitshypothese plausibel. Die höhere Anfangsrate kann bei kurzer Verweilzeit mehr Umsatz ermöglichen, während die Gleichgewichtsausbeute von 46 % auf 33 % sinkt. Aus der Anfangsrate allein folgt keine sichere Vorhersage des Endumsatzes. Entscheidend ist der gemessene NH₃-Ausstoß pro Zeit bei vergleichbarem Gasdurchsatz. Auch 400 °C sind bei einem entsprechend belegten Betriebsvorteil vertretbar.</p></div></details>"
+    },
+    {
+      "id": "u4-haber",
+      "title": "Ausbeute oder Durchsatz?",
+      "afb": 2,
+      "fields": [],
+      "prompt": "<p>Bei gleichem Druck und Einsatzgemisch liefert ein Modellreaktor bei 400 °C im Gleichgewicht 24 % NH₃ und bei 480 °C 15 %. Die Zeiten bis zum vergleichbaren Annäherungsgrad sind 120 s bzw. 30 s.</p><section class=\"teilaufgabe\"><h3>a) Einstieg</h3><p>Erkläre den Einfluss der Temperatur auf die Gleichgewichtsausbeute.</p><details class=\"loesungsweg\"><summary>Lösungsweg zu a</summary><div><p>Die Bildung von NH₃ ist exotherm. Wärmezufuhr begünstigt die endotherme Rückreaktion. Deshalb sinkt bei höherer Temperatur der NH₃-Anteil im Gleichgewicht.</p></div></details></section><section class=\"teilaufgabe\"><h3>b) Anwendung</h3><p>Vergleiche beide Betriebsweisen anhand von Anteils-Prozentpunkten pro Sekunde als grober Modellkennzahl.</p><details class=\"loesungsweg\"><summary>Lösungsweg zu b</summary><div><p>24/120 = 0,20 und 15/30 = 0,50 Prozentpunkte pro Sekunde. Die zweite Kennzahl ist 2,5-mal so groß. Sie gewichtet auch die kürzere Zeit.</p></div></details></section><section class=\"teilaufgabe\"><h3>c) Transfer</h3><p>Erkläre zwei Grenzen dieser Kennzahl und nenne eine passende zusätzliche Messgröße.</p><details class=\"loesungsweg\"><summary>Lösungsweg zu c</summary><div><p>Ein Gasanteil gibt ohne Gesamtstoffstrom keinen NH₃-Massenstrom an. Zudem sagen Gleichgewichtswerte wenig über reale Verweilzeiten und Energiebedarf aus. Für die Planung sind etwa kg NH₃ pro Stunde und Energiebedarf je kg Produkt zu messen.</p></div></details></section>",
+      "worked": "",
+      "hints": [
+        "Erkläre den Einfluss der Temperatur auf die Gleichgewichtsausbeute.",
+        "Vergleiche beide Betriebsweisen anhand von Anteils-Prozentpunkten pro Sekunde als grober Modellkennzahl."
       ]
     },
     {
@@ -169,7 +187,8 @@ addChapter({
       "hints": [
         "Berechne für beide Größen die Differenz.",
         "Prozentpunkte beschreiben den Abstand zwischen zwei Prozentwerten."
-      ]
+      ],
+      "worked": "<details class=\"loesungsweg\"><summary>Lösungsweg anzeigen</summary><div><p>B bringt sechs Prozentpunkte mehr Gleichgewichtsausbeute und benötigt 30 kWh mehr Verdichterstrom je Tonne NH₃. Bei knappem erneuerbarem Strom spricht der niedrigere spezifische Bedarf für A. B kann vertretbar sein, wenn erneuerbarer Überschussstrom verfügbar ist und gemessene Produktionsdaten einen relevanten Mehrertrag zeigen. Die Gleichgewichtsausbeute allein legt die Produktionsmenge je Stunde nicht fest.</p></div></details>"
     },
     {
       "id": "hb-auswahl",
@@ -180,7 +199,8 @@ addChapter({
       "hints": [
         "Prüfe erst die Nebenbedingung.",
         "Vergleiche die verbleibenden Optionen nach derselben Zielgröße."
-      ]
+      ],
+      "worked": "<details class=\"loesungsweg\"><summary>Lösungsweg anzeigen</summary><div><p>Für 28 mol/min erfüllen B und C die Anforderung. B hat mit 0,79 den niedrigeren spezifischen Energieeinsatz. A scheidet trotz 0,72 aus. Werden 31 mol/min gefordert, bleibt nur C. Die Wahl hängt somit vom Produktionsziel ab.</p></div></details>"
     },
     {
       "id": "hb-folgen",
@@ -191,7 +211,8 @@ addChapter({
       "hints": [
         "Trenne Herstellung und Anwendung.",
         "Wo entsteht bei der konventionellen Herstellung CO₂?"
-      ]
+      ],
+      "worked": "<details class=\"loesungsweg\"><summary>Lösungsweg anzeigen</summary><div><p>Erneuerbar erzeugter Wasserstoff kann die herstellungsbedingten CO₂-Emissionen gegenüber der fossilen Bereitstellung senken. Ein Stickstoffüberschuss auf dem Feld und mögliche Nitratausträge bleiben bestehen. Eine bedarfsgerechte Düngemenge und zeitlich angepasste Ausbringung adressieren die Nutzung. Die Nährstoffversorgung der Kultur ist dabei zu sichern.</p></div></details>"
     }
   ]
 });

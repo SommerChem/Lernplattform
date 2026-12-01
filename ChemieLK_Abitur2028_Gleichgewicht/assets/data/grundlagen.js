@@ -1,5 +1,5 @@
 addChapter({
-  "practiceCount": 6,
+  "practiceCount": 7,
   "id": "grundlagen",
   "short": "Grundlagen",
   "title": "Dynamisches Gleichgewicht",
@@ -39,7 +39,8 @@ addChapter({
       "hints": [
         "Denke an Messgerät und Modell.",
         "Eine Ebene beschreibt das Gemisch als Ganzes."
-      ]
+      ],
+      "worked": "<details class=\"loesungsweg\"><summary>Lösungsweg anzeigen</summary><div><p>Eine Ebene beschreibt das Gemisch als Ganzes.</p><p>Die Konzentrationen gehören zur Stoffebene. Einzelne Umwandlungen gehören zur Teilchenebene.</p></div></details>"
     },
     {
       "id": "dyn-raten",
@@ -67,7 +68,8 @@ addChapter({
       "hints": [
         "Beide Richtungen laufen.",
         "Die Gesamtänderung ist die Differenz."
-      ]
+      ],
+      "worked": "<details class=\"loesungsweg\"><summary>Lösungsweg anzeigen</summary><div><p>Die Gesamtänderung ist die Differenz.</p><p>Rückrate = 0,014 mol/(L·min). Nettorate = 0,014 − 0,014 = 0 mol/(L·min).</p></div></details>"
     },
     {
       "id": "dyn-start",
@@ -99,7 +101,8 @@ addChapter({
       "hints": [
         "Markiere die beiden Stoffe im Startgemisch.",
         "Lies den Doppelpfeil zunächst von rechts nach links."
-      ]
+      ],
+      "worked": "<details class=\"loesungsweg\"><summary>Lösungsweg anzeigen</summary><div><p>Lies den Doppelpfeil zunächst von rechts nach links.</p><p>Zuerst wird Ester hydrolysiert. Dabei entstehen Methansäure und Methanol. Sobald beide vorhanden sind, kann auch die Esterbildung einsetzen.</p></div></details>"
     },
     {
       "id": "dyn-messreihe",
@@ -110,7 +113,8 @@ addChapter({
       "hints": [
         "Vergleiche die Änderungen zwischen aufeinanderfolgenden Messungen.",
         "Welche Prozesse bilden und verbrauchen Ester?"
-      ]
+      ],
+      "worked": "<details class=\"loesungsweg\"><summary>Lösungsweg anzeigen</summary><div><p>Die Konzentration steigt zunächst rasch und dann langsamer. Ab dem Messpunkt bei 20 min liegt sie bei 0,55 mol/L. Der genaue Beginn des Plateaus bleibt zwischen den Messpunkten offen. Im dynamischen Gleichgewicht werden weiterhin Estermoleküle gebildet und hydrolysiert. Pro Zeit sind beide Umsätze im Mittel gleich groß.</p></div></details>"
     },
     {
       "id": "dyn-bilanz",
@@ -138,7 +142,8 @@ addChapter({
       "hints": [
         "Lies die Höhe des markierten Punkts ab.",
         "Bilde die Differenz zum Anfangswert."
-      ]
+      ],
+      "worked": "<details class=\"loesungsweg\"><summary>Lösungsweg anzeigen</summary><div><p>Bei 20 min beträgt c(Säure) 0,29 mol/L. Der Verbrauch von 0,75 − 0,29 = 0,46 mol/L entspricht der gebildeten Esterkonzentration. Methanol wird im gleichen Umfang wie Säure verbraucht. Es bleiben 0,29 mol/L Methanol.</p></div></details>"
     },
     {
       "id": "dyn-intervallrate",
@@ -166,6 +171,19 @@ addChapter({
       "hints": [
         "Eine mittlere Rate beschreibt die Konzentrationsänderung pro Zeit.",
         "Für das zweite Intervall liegen zwischen den Messungen zehn Minuten."
+      ],
+      "worked": "<details class=\"loesungsweg\"><summary>Lösungsweg anzeigen</summary><div><p>Im ersten Intervall beträgt die mittlere Rate 0,20/5 = 0,040 mol/(L·min), im zweiten 0,18/10 = 0,018 mol/(L·min). Der Esterbestand wächst weiter, aber langsamer. Die Messung erfasst die Differenz aus Bildung und Hydrolyse.</p></div></details>"
+    },
+    {
+      "id": "u4-grundlagen",
+      "title": "Vom Plateau zur Teilchenebene",
+      "afb": 2,
+      "fields": [],
+      "prompt": "<p>In einem geschlossenen Esteransatz steigt c(Ester) von 0 auf 0,24 mol/L in 4 min und dann auf 0,36 mol/L in 12 min. Ab 24 min liegen mehrere Werte bei 0,40 mol/L.</p><section class=\"teilaufgabe\"><h3>a) Einstieg</h3><p>Berechne die Nettobildungsraten für die ersten beiden Intervalle.</p><details class=\"loesungsweg\"><summary>Lösungsweg zu a</summary><div><p>Δc/Δt beträgt 0,24/4 = 0,060 mol/(L·min) und (0,36−0,24)/(12−4) = 0,015 mol/(L·min). Der Konzentrationsanstieg verlangsamt sich.</p></div></details></section><section class=\"teilaufgabe\"><h3>b) Anwendung</h3><p>Deute die Messung am Plateau auf Stoff- und Teilchenebene.</p><details class=\"loesungsweg\"><summary>Lösungsweg zu b</summary><div><p>Die Esterkonzentration bleibt messbar gleich. Im dynamischen Gleichgewicht laufen Esterbildung und Hydrolyse weiter. Gleiche mittlere Umsätze pro Zeit ergeben netto Δc/Δt = 0.</p></div></details></section><section class=\"teilaufgabe\"><h3>c) Transfer</h3><p>Schlage eine Beobachtung vor, die auch am Plateau eine Rückreaktion belegt.</p><details class=\"loesungsweg\"><summary>Lösungsweg zu c</summary><div><p>Ersetze eine kleine Menge vorhandenen Esters durch chemisch gleichartigen, am Carbonyl-C markierten Ester. Taucht das markierte C anschließend in der freien Carbonsäure auf, muss Ester hydrolysiert worden sein. Kontrolliere die Gesamtkonzentrationen parallel.</p></div></details></section>",
+      "worked": "",
+      "hints": [
+        "Berechne die Nettobildungsraten für die ersten beiden Intervalle.",
+        "Deute die Messung am Plateau auf Stoff- und Teilchenebene."
       ]
     },
     {
@@ -177,7 +195,8 @@ addChapter({
       "hints": [
         "Vergleiche zunächst A und B.",
         "Für die Hydrolyse von einem mol Ester wird ein mol Wasser benötigt."
-      ]
+      ],
+      "worked": "<details class=\"loesungsweg\"><summary>Lösungsweg anzeigen</summary><div><p>A und B sind über einen Umsatz im Verhältnis 1 : 1 : 1 : 1 ineinander überführbar. Sie haben dieselbe Stoffbilanz und erreichen bei gleichem Volumen und gleicher Temperatur dieselben Gleichgewichtskonzentrationen. C enthält gegenüber B zusätzlich 1,00 mol Wasser.</p></div></details>"
     },
     {
       "id": "dyn-tracer",
@@ -188,7 +207,8 @@ addChapter({
       "hints": [
         "Verfolge die CH₃-Gruppe des Methanols.",
         "Im Ester gibt es zwei chemisch verschiedene C-Atome."
-      ]
+      ],
+      "worked": "<details class=\"loesungsweg\"><summary>Lösungsweg anzeigen</summary><div><p>Die Markierung erscheint in der Methoxygruppe des Esters, H–C(=O)–O–¹³CH₃. Nimmt der Anteil markierter Ester gegenüber der ersten Probe zu, muss markiertes Methanol zu neuem Ester reagiert haben. Die insgesamt konstante Esterkonzentration passt dazu, dass gleichzeitig Ester hydrolysiert wird.</p></div></details>"
     },
     {
       "id": "dyn-rgt",
@@ -199,7 +219,8 @@ addChapter({
       "hints": [
         "Zähle die Temperaturschritte von je 10 K.",
         "Multipliziere den Faktor für jeden Schritt."
-      ]
+      ],
+      "worked": "<details class=\"loesungsweg\"><summary>Lösungsweg anzeigen</summary><div><p>Zwei Schritte ergeben näherungsweise 2 · 2 = 4 und damit 0,048 mol/(L·min). Die RGT-Regel schätzt eine Geschwindigkeitsänderung. Die Gleichgewichtsausbeute folgt daraus nicht, weil auch die Rückreaktion temperaturabhängig ist. Vergleichen lassen sich die Esterkonzentrationen beider Ansätze nach Erreichen ihres jeweiligen Gleichgewichts bei gleichem Volumen.</p></div></details>"
     }
   ]
 });
