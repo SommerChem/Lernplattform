@@ -16,3 +16,13 @@ h1,h2,h3,p{margin:0}h1,h2,.serif{font-family:Georgia,"Times New Roman",serif;fon
 @media(max-width:620px){.picker{margin-left:0}.picker select{width:100%;min-width:0}.exercise>p,.taskmat p{text-align:left}.course-stack .eq{font-size:15px}.tabs{gap:0}.tabs a{font-size:14px}}
 @page{size:A4 portrait;margin:17mm 17mm 16mm}
 @media print{html,body{background:white!important;color:#111!important;color-scheme:light;--ink:#111;--dim:#333;--accent:#111;--gold:#333;--line:#777;--panel:white;--paper:white;--pale:white}.skip,.top,.tabs,.foot,.next,.crumb,.chapterhead,.print-action,.sheet-directory,.picker,.revision~a,.print-hide,button{display:none!important}.course-stack,.stack{display:block}.wrap,.course-stack{max-width:none;width:100%;margin:0}.revision,.revsummary{padding:0;border:0;border-radius:0;break-inside:auto}.revision h2,.revsummary h1{font-size:22pt;margin:5mm 0 4mm}.revision h3,.revsummary h2{break-after:avoid}.revision p,.revision li,.revsummary p,.revsummary td{font-size:10.5pt;line-height:1.42}.schema,.eq,.course-figure,.revsummary tr{break-inside:avoid}.revision .schema span{border:1px solid #555}.revsummary .print-next{break-before:page}.revsummary table{font-size:10pt}.course-figure .trace{stroke:#111}.course-figure .second{stroke:#555}.course-figure figcaption{color:#222}}
+
+.photo-cover {padding:0;gap:0;grid-template-columns:1.05fr 1fr}
+.photo-cover>div{padding:clamp(24px,5vw,56px)}
+.photo-cover figure{height:clamp(235px,31vw,330px);margin:0;background:#101414}
+.photo-cover img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 49%}
+.archive-year{margin:2rem 0}.archive-year h2{margin-bottom:.4rem}.archive-year article{margin:.75rem 0;padding:1rem 1.25rem}.archive-year h3{margin:0 0 .45rem}
+.proton-path,.marker-buttons{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;margin:.8rem 0}.marker-buttons button[aria-pressed=true]{background:var(--accent);color:var(--paper);outline:2px solid var(--accent);outline-offset:2px}
+.course-stack{grid-template-columns:minmax(0,1fr)}.course-stack>*{min-width:0}.booklet-choice{margin:.8rem 0}.booklet-choice input{max-width:100%}.booklet-choice summary{cursor:pointer}.proton-path label{display:block}.course-stack .sample li{overflow-wrap:anywhere}.course-stack .sheet h3{margin:1rem 0 .35rem}
+.picker select{min-width:0}.course-stack .eq{overflow-wrap:anywhere}
+@media(max-width:680px){.photo-cover{grid-template-columns:1fr}.photo-cover figure{height:210px}.photo-cover>div{padding:24px}.picker{width:100%}.picker select{width:100%}}
