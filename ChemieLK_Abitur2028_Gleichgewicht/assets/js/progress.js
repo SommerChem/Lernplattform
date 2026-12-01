@@ -84,7 +84,11 @@ function cleanProgress(raw) {
 let progress = loadProgress();
 function loadProgress() {
     try {
-        const v = localStorage.getItem(storageKey);
+        let v = localStorage.getItem(storageKey);
+        if (!v && location.pathname.includes('/ChemieLK_Abitur2028_Gleichgewicht/')) {
+            const parentPath = location.pathname.split('ChemieLK_Abitur2028_Gleichgewicht/')[0];
+            v = localStorage.getItem('chemie-lk-2028:' + parentPath + 'v1');
+        }
         return v ? cleanProgress(JSON.parse(v)) : newProgress();
     }
     catch {

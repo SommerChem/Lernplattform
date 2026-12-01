@@ -49,24 +49,25 @@
   document.querySelectorAll('[data-exam]').forEach(el=>{el.value=get(el.dataset.exam)||'';el.addEventListener('input',()=>set(el.dataset.exam,el.value))});
   const nav=document.querySelector('.tabs'),panes=[...document.querySelectorAll('[data-pane]')];
   const file=location.pathname.split('/').pop()||'index.html';
-  const chapters={protonen:'Protonenübertragung',staerke:'Säure- und Basenstärke',ph:'pH-Werte berechnen',titration:'Titrationskurven auswerten',puffer:'Puffersysteme'};
+  const chapters={"protonen": "Säuren und Basen nach Brønsted", "paare": "Korrespondierende Paare und Ampholyte", "nachweise": "Ammonium und Carbonat nachweisen", "wasser": "Autoprotolyse und Ionenprodukt", "skala": "pH und pOH lesen und umrechnen", "staerke": "Säure- und Basenstärke vergleichen", "konstanten": "Vom MWG zu Kₛ und Kᵦ", "ph": "pH starker Säuren und Hydroxidlösungen", "schwach": "pH schwacher Säuren und Basen", "salzloesungen": "Warum Salzlösungen sauer oder alkalisch sind", "mehrprotonig": "Mehrprotonige Säuren", "puffer": "Pufferwirkung und Pufferkapazität", "pufferrechnung": "Puffer berechnen und auslegen", "indikatoren": "Säure-Base-Indikatoren", "chromatografie": "Indikatorgemische chromatografieren", "neutralisation": "Neutralisation und Stoffmengenbilanz", "massanalyse": "Eine Säure-Base-Titration planen", "titration": "Titrationskurven und Halbäquivalenz", "leitfaehigkeit": "Leitfähigkeitstitration"};
   const chapterKey=file.replace('.html','');
   function selectPane(scroll=false){
     if(!nav||!panes.length)return;
     const fragment=location.hash.slice(1);
     if(fragment==='inhalt' && panes.some(p=>p.hidden)){document.getElementById('inhalt')?.focus();return}
-    const pane=panes.find(p=>fragment===p.dataset.pane||fragment.startsWith(p.dataset.pane+'-'))||panes[0];
+    const anchored=document.getElementById(fragment)?.closest('[data-pane]');
+    const pane=anchored||panes.find(p=>fragment===p.dataset.pane||fragment.startsWith(p.dataset.pane+'-'))||panes[0];
     for(const p of panes)p.hidden=p!==pane;
     nav.querySelectorAll('a').forEach(a=>{if(a.hash==='#'+pane.dataset.pane)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
     if(Object.hasOwn(chapters,chapterKey))set('last',file+'#'+pane.dataset.pane);
     const target=document.getElementById(fragment);
-    if(target)target.scrollIntoView();else if(scroll)nav.scrollIntoView({block:'start'});
+    if(target && target!==pane)target.scrollIntoView();else if(scroll || fragment)nav.scrollIntoView({block:'start'});
   }
   selectPane();window.addEventListener('hashchange',()=>selectPane(true));
   document.querySelector('[data-jump]')?.addEventListener('change',e=>{if(e.target.value)location.href=e.target.value});
   function summary(){
     const el=document.querySelector('[data-summary]');if(!el)return;
-    const ids=['p1','p2','p3','p4','s1','s2','s3','s4','h1','h2','h3','h4','h5','t1','t2','t3','t4','t5','b1','b2','b3','b4'];
+    const ids=["p1", "p2", "p3", "p4", "s1", "s2", "s3", "s4", "h1", "h2", "h3", "h4", "h5", "b1", "b2", "b3", "b4", "t1", "t2", "t3", "t4", "t5", "sb2-protonen-1", "sb2-protonen-2", "sb2-protonen-3", "sb2-protonen-4", "sb2-protonen-5", "sb2-paare-1", "sb2-paare-2", "sb2-paare-3", "sb2-paare-4", "sb2-paare-5", "sb2-nachweise-1", "sb2-nachweise-2", "sb2-nachweise-3", "sb2-nachweise-4", "sb2-nachweise-5", "sb2-wasser-1", "sb2-wasser-2", "sb2-wasser-3", "sb2-wasser-4", "sb2-wasser-5", "sb2-skala-1", "sb2-skala-2", "sb2-skala-3", "sb2-skala-4", "sb2-skala-5", "sb2-staerke-1", "sb2-staerke-2", "sb2-staerke-3", "sb2-staerke-4", "sb2-staerke-5", "sb2-konstanten-1", "sb2-konstanten-2", "sb2-konstanten-3", "sb2-konstanten-4", "sb2-konstanten-5", "sb2-ph-1", "sb2-ph-2", "sb2-ph-3", "sb2-ph-4", "sb2-ph-5", "sb2-schwach-1", "sb2-schwach-2", "sb2-schwach-3", "sb2-schwach-4", "sb2-schwach-5", "sb2-salzloesungen-1", "sb2-salzloesungen-2", "sb2-salzloesungen-3", "sb2-salzloesungen-4", "sb2-salzloesungen-5", "sb2-mehrprotonig-1", "sb2-mehrprotonig-2", "sb2-mehrprotonig-3", "sb2-mehrprotonig-4", "sb2-mehrprotonig-5", "sb2-puffer-1", "sb2-puffer-2", "sb2-puffer-3", "sb2-puffer-4", "sb2-puffer-5", "sb2-pufferrechnung-1", "sb2-pufferrechnung-2", "sb2-pufferrechnung-3", "sb2-pufferrechnung-4", "sb2-pufferrechnung-5", "sb2-indikatoren-1", "sb2-indikatoren-2", "sb2-indikatoren-3", "sb2-indikatoren-4", "sb2-indikatoren-5", "sb2-chromatografie-1", "sb2-chromatografie-2", "sb2-chromatografie-3", "sb2-chromatografie-4", "sb2-chromatografie-5", "sb2-neutralisation-1", "sb2-neutralisation-2", "sb2-neutralisation-3", "sb2-neutralisation-4", "sb2-neutralisation-5", "sb2-massanalyse-1", "sb2-massanalyse-2", "sb2-massanalyse-3", "sb2-massanalyse-4", "sb2-massanalyse-5", "sb2-titration-1", "sb2-titration-2", "sb2-titration-3", "sb2-titration-4", "sb2-titration-5", "sb2-leitfaehigkeit-1", "sb2-leitfaehigkeit-2", "sb2-leitfaehigkeit-3", "sb2-leitfaehigkeit-4", "sb2-leitfaehigkeit-5"];
     const done=ids.filter(id=>get(id+':done')===true).length;
     const started=ids.filter(id=>get(id+':note')||get(id+':field0')||get(id+':done')).length;
     const exams=['Aa','Ab','Ac','Ad','Ba','Bb','Bc','Bd'].filter(id=>(get('antwort-'+id)||'').trim()).length;
@@ -74,7 +75,7 @@
     const target=document.querySelector('[data-continue]'),last=get('last')||'';
     const [pg,tab]=last.split('#'),k=pg.replace('.html','');
     target.replaceChildren();
-    if(Object.hasOwn(chapters,k)&&['wiederholen','ueben','vertiefen'].includes(tab)){
+    if(Object.hasOwn(chapters,k)&&["wiederholen", "ueben", "vertiefen", "abiturtraining", "originale", "lernzettel"].includes(tab)){
       const a=document.createElement('a');a.href=last;a.textContent='Fortsetzen · '+chapters[k]+' →';a.className='btn';target.append(a);
     }
   }

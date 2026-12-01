@@ -34,7 +34,12 @@ function chapter(c, tab, id) {
     progress.last = c.id;
     persist();
     const i = chapters.indexOf(c);
-    const head = chapterPicker() + '<div class="chapter-head"><span class="kicker">Chemisches Gleichgewicht · Kapitel ' + nn(i + 1) + '</span><h1>' + c.title + '</h1><p>' + c.intro + '</p></div><nav class="tabs" aria-label="Lernbereiche">' + [['wiederholen', 'Wiederholen'], ['ueben', 'Üben · ' + c.practiceCount], ['vertiefen', 'Vertiefen · ' + (c.tasks.length - c.practiceCount)]].map(([k, t]) => '<a href="' + chapterUrl(c, k) + '" ' + (tab === k ? 'aria-current="page"' : '') + '>' + t + '</a>').join('') + '</nav>';
+    const head = chapterPicker() + '<div class="chapter-head"><span class="kicker">Chemisches Gleichgewicht · Kapitel ' + nn(i + 1) + '</span><h1>' + c.title + '</h1><p>' + c.intro + '</p></div><nav class="tabs" aria-label="Lernbereiche">' + [['wiederholen', 'Wiederholen'], ['ueben', 'Üben · ' + c.practiceCount], ['vertiefen', 'Vertiefen · ' + (c.tasks.length - c.practiceCount)], ['abiturtraining','Abiturtraining'], ['originale','Original-Abituraufgaben']].map(([k, t]) => '<a href="' + chapterUrl(c, k) + '" ' + (tab === k ? 'aria-current="page"' : '') + '>' + t + '</a>').join('') + '</nav>';
+    if (tab === 'originale') return head + '<section class="panel"><h2>Original-Abituraufgaben</h2>' + originalArchive[c.id] + '</section>';
+    if (tab === 'abiturtraining') {
+        const exam = cases.find(item => item.id === chapterExam[c.id]);
+        return head + '<section class="panel"><span class="kicker">Abiturorientierte Eigenaufgabe</span><h2>' + exam.title + '</h2><p>' + exam.intro + '</p>' + link('#pruefung/'+exam.id,'Aufgabenkomplex öffnen →') + '</section>';
+    }
     if (tab === 'wiederholen')
         return head + '<div class="learning-grid"><div class="reading-card">' + c.reading + '</div><aside class="lab">' + labMarkup(c.lab) + '</aside></div><div class="pager"><span></span>' + link(chapterUrl(c, 'ueben'), 'Zu den Übungen →') + '</div>';
     const slice = tab === 'ueben' ? c.tasks.slice(0, c.practiceCount) : c.tasks.slice(c.practiceCount), t = slice.find(x => x.id === (replacedTasks[id] || id)) || slice[0], idx = slice.indexOf(t);
@@ -49,7 +54,7 @@ function taskForm(t) {
         return '<div class="field"><label for="' + fid + '">' + f.label + (f.unit ? ' <span class="unit">' + f.unit + '</span>' : '') + '</label>' + (f.type === 'select' ? '<select data-field="' + i + '" id="' + fid + '"><option value="">Bitte wählen …</option>' + f.options.map((v, j) => '<option value="' + j + '" ' + (String(j) === r.values[i] ? 'selected' : '') + '>' + esc(v) + '</option>').join('') + '</select>' : '<input data-field="' + i + '" id="' + fid + '" type="text" autocomplete="off" spellcheck="false" value="' + esc(r.values[i]) + '">') + '</div>';
     });
     const fields = t.id === 'mwg-bilanz' ? table(['c / (mol/L)', 'Säure', 'Methanol', 'Ester', 'Wasser'], [['Start', '0,90', '0,60', '0', '0'], ['Änderung', 'wie bei Methanol', renderedFields[0], 'Betrag des Methanolverbrauchs', 'wie beim Ester'], ['Gleichgewicht', renderedFields[1], '0,24', renderedFields[2], 'wie Ester']], 'Bilanz des homogenen Gemischs') : renderedFields.join('');
-    return '<div class="statusline"><span class="kicker">AFB ' + ['', 'I', 'II', 'III'][t.afb] + ' · ' + (t.fields.length ? 'Automatische Prüfung' : 'Selbstkontrolle') + '</span><button class="soft mark" id="mark-task" aria-pressed="' + r.marked + '">' + (r.marked ? '✓ Zur Wiederholung markiert' : '☆ Später wiederholen') + '</button></div><h2>' + t.title + '</h2><div class="prompt">' + t.prompt + '</div>' + taskModelPanel(t) + (t.fields.length ? (t.id === 'mwg-bilanz' ? fields : '<div class="field-grid">' + fields + '</div>') + (t.fields.some(f => f.type === 'number') ? '<details class="working"><summary>Eigenen Rechenweg festhalten</summary><label for="working-notes">Ansatz, Rechnung und Einheit</label><textarea id="working-notes" maxlength="16000">' + esc(r.answer) + '</textarea></details>' : '') : '<label for="written">Deine Antwort</label><textarea id="written" maxlength="16000" placeholder="Formuliere deine Begründung …">' + esc(r.answer) + '</textarea>') + '<div class="button-row">' + (t.fields.length ? '<button class="primary" id="check-task">Antwort prüfen</button>' : '') + '<button id="hint-task" ' + (r.hints >= 3 ? 'disabled' : '') + '>Hinweis ' + (r.hints < 3 ? (r.hints + 1) + ' von 3' : '3 von 3 genutzt') + '</button><button id="show-task" aria-expanded="false">Musterlösung ansehen</button></div><div id="feedback" role="status"></div><div id="hint-box"></div><div id="solution-box"></div>';
+    return '<div class="statusline"><span class="kicker">AFB ' + ['', 'I', 'II', 'III'][t.afb] + ' · ' + (t.fields.length ? 'Automatische Prüfung' : 'Selbstkontrolle') + '</span><button class="soft mark" id="mark-task" aria-pressed="' + r.marked + '">' + (r.marked ? '✓ Zur Wiederholung markiert' : '☆ Später wiederholen') + '</button></div><h2>' + t.title + '</h2><div class="prompt">' + t.prompt + '</div>' + taskModelPanel(t) + (t.fields.length ? (t.id === 'mwg-bilanz' ? fields : '<div class="field-grid">' + fields + '</div>') + (t.fields.some(f => f.type === 'number') ? '<details class="working"><summary>Eigenen Rechenweg festhalten</summary><label for="working-notes">Ansatz, Rechnung und Einheit</label><textarea id="working-notes" maxlength="16000">' + esc(r.answer) + '</textarea></details>' : '') : '<label for="written">Deine Antwort</label><textarea id="written" maxlength="16000" placeholder="Formuliere deine Begründung …">' + esc(r.answer) + '</textarea>') + '<div class="button-row">' + (t.fields.length ? '<button class="primary" id="check-task">Antwort prüfen</button>' : '') + '<button id="hint-task" ' + (r.hints >= t.hints.length ? 'disabled' : '') + '>Hinweis ' + (r.hints < t.hints.length ? (r.hints + 1) + ' von '+t.hints.length : 'Alle Hinweise genutzt') + '</button><button id="show-task" aria-expanded="false">Selbsteinschätzung</button></div><div id="feedback" role="status"></div><div id="hint-box"></div><div id="solution-box"></div>';
 }
 function wireTask(t) {
     const el = document.getElementById('active-task'), r = record(t);
@@ -65,7 +70,7 @@ function wireTask(t) {
     };
     function showFeedback(test) {
         const ok = test.status === 'right';
-        $('feedback').innerHTML = '<div class="feedback ' + (ok ? '' : 'issue') + '">' + (ok ? '<b>Richtig.</b> ' + t.solution : '<b>' + (test.status === 'invalid' ? 'Prüfe die Eingabe.' : 'Prüfe deinen Ansatz.') + '</b><ul>' + test.items.map((v, i) => v === 'right' ? '' : '<li>' + t.fields[i].label + ' · ' + (v === 'invalid' ? (t.fields[i].type === 'select' ? 'Wähle eine Antwort.' : 'Gib nur den Zahlenwert ein, z. B. 0,025 oder 2,5e-2.') : t.fields[i].tip) + '</li>').join('') + '</ul>') + '</div>';
+        $('feedback').innerHTML = '<div class="feedback ' + (ok ? '' : 'issue') + '">' + (ok ? '<b>Richtig.</b> Prüfe noch deine Einheit und Begründung.' : '<b>' + (test.status === 'invalid' ? 'Prüfe die Eingabe.' : 'Prüfe deinen Ansatz.') + '</b><ul>' + test.items.map((v, i) => v === 'right' ? '' : '<li>' + t.fields[i].label + ' · ' + (v === 'invalid' ? (t.fields[i].type === 'select' ? 'Wähle eine Antwort.' : 'Gib nur den Zahlenwert ein, z. B. 0,025 oder 2,5e-2.') : t.fields[i].tip) + '</li>').join('') + '</ul>') + '</div>';
     }
     function hints() {
         const tags = ['Denkanstoß', 'Ansatz', 'Lösungsweg'];
@@ -73,8 +78,8 @@ function wireTask(t) {
     }
     function solution(open) {
         $('show-task').setAttribute('aria-expanded', open);
-        $('show-task').textContent = open ? 'Musterlösung schließen' : 'Musterlösung ansehen';
-        $('solution-box').innerHTML = open ? '<section class="solution"><h3>Musterlösung</h3><p>' + t.solution + '</p>' + (t.criteria?.length ? '<h3>Kriterien für deine Antwort</h3><ul>' + t.criteria.map(x => '<li>' + x + '</li>').join('') + '</ul><label for="self">Meine Einschätzung</label><select id="self"><option value="">Bitte wählen …</option>' + [['offen', 'Noch unsicher'], ['teilweise', 'Teilweise erfüllt'], ['sicher', 'Alle Kriterien erfüllt']].map(([k, v]) => '<option value="' + k + '" ' + (r.self === k ? 'selected' : '') + '>' + v + '</option>').join('') + '</select><p class="tiny">Für eine Selbsteinschätzung ist eine eigene Antwort nötig.</p>' : '') + '</section>' : '';
+        $('show-task').textContent = open ? 'Selbsteinschätzung schließen' : 'Selbsteinschätzung';
+        $('solution-box').innerHTML = open ? '<section class="solution"><h3>Eigene Ausarbeitung prüfen</h3><p>Prüfe, ob du den Arbeitsauftrag vollständig beantwortet, die Materialangaben genutzt und deine Schlussfolgerung begründet hast.</p>' + (!t.fields.length ? '<label for="self">Meine Einschätzung</label><select id="self"><option value="">Bitte wählen …</option>' + [['offen','Noch unsicher'],['teilweise','Teilweise erfüllt'],['sicher','Alle Kriterien erfüllt']].map(([key,title]) => '<option value="' + key + '" ' + (r.self === key ? 'selected' : '') + '>' + title + '</option>').join('') + '</select>' : '') + '</section>' : '';
         if ($('self')) {
             $('self').disabled = !r.answer.trim();
             $('self').onchange = e => {
@@ -117,11 +122,11 @@ function wireTask(t) {
             showFeedback(test);
         };
     $('hint-task').onclick = e => {
-        r.hints = Math.min(3, r.hints + 1);
+        r.hints = Math.min(t.hints.length, r.hints + 1);
         persist();
         hints();
-        e.target.disabled = r.hints === 3;
-        e.target.textContent = r.hints === 3 ? '3 von 3 Hinweisen genutzt' : 'Hinweis ' + (r.hints + 1) + ' von 3';
+        e.target.disabled = r.hints >= t.hints.length;
+        e.target.textContent = r.hints >= t.hints.length ? 'Alle Hinweise genutzt' : 'Hinweis ' + (r.hints + 1) + ' von '+t.hints.length;
     };
     $('show-task').onclick = () => {
         const open = $('show-task').getAttribute('aria-expanded') !== 'true';
@@ -149,7 +154,7 @@ function review() {
 }
 function dashboard() {
     const s = stats();
-    return '<header class="chapter-head"><span class="kicker">Chemie LK · Abitur 2028</span><h1>Dein Lernstand</h1><p>Deine Antworten bleiben in diesem Browser. Sichere sie beim Gerätewechsel oder vor dem Löschen der Browserdaten über den Export.</p></header><div class="panel"><div class="stats wide">' + stat(s.touched + ' / ' + s.total, 'Fachaufgaben bearbeitet') + stat(s.total - s.touched, 'noch ohne eigene Antwort') + stat(s.correct + ' / ' + s.checked, 'aktuell richtig / automatisch geprüft') + stat(s.self, 'offene Aufgaben selbst bewertet') + stat(s.marked, 'zur Wiederholung markiert') + stat(s.hints, 'Hilfestufen genutzt') + stat(s.seen, 'Musterlösungen angefordert') + stat(Object.values(progress.exams).filter(e => e.done).length + ' / ' + cases.length, 'Abiturkomplexe abgegeben') + '</div><p class="tiny">„Bearbeitet“ zählt eigene Eingaben. Automatische Ergebnisse beziehen sich auf die zuletzt geprüfte, seither unveränderte Antwort. Hilfen und aufgerufene Lösungen werden gesondert gezählt.</p>' + link('#wiederholen', 'Wiedervorlage öffnen (' + s.review + ')') + '</div><section class="panel chapter-progress"><h2>Nach Kapiteln</h2>' + table(['Kapitel', 'Geöffnet', 'Bearbeitet', 'Richtig / geprüft', 'Selbst bewertet'], chapters.map(c => {
+    return '<header class="chapter-head"><span class="kicker">Chemie LK · Abitur 2028</span><h1>Dein Lernstand</h1><p>Deine Antworten bleiben in diesem Browser. Sichere sie beim Gerätewechsel oder vor dem Löschen der Browserdaten über den Export.</p></header><div class="panel"><div class="stats wide">' + stat(s.touched + ' / ' + s.total, 'Fachaufgaben bearbeitet') + stat(s.total - s.touched, 'noch ohne eigene Antwort') + stat(s.correct + ' / ' + s.checked, 'aktuell richtig / automatisch geprüft') + stat(s.self, 'offene Aufgaben selbst bewertet') + stat(s.marked, 'zur Wiederholung markiert') + stat(s.hints, 'Hilfestufen genutzt') + stat(s.seen, 'Selbstkontrollen geöffnet') + stat(Object.values(progress.exams).filter(e => e.done).length + ' / ' + cases.length, 'Abiturkomplexe abgegeben') + '</div><p class="tiny">„Bearbeitet“ zählt eigene Eingaben. Automatische Ergebnisse beziehen sich auf die zuletzt geprüfte, seither unveränderte Antwort. Hilfen und aufgerufene Selbstkontrollen werden gesondert gezählt.</p>' + link('#wiederholen', 'Wiedervorlage öffnen (' + s.review + ')') + '</div><section class="panel chapter-progress"><h2>Nach Kapiteln</h2>' + table(['Kapitel', 'Geöffnet', 'Bearbeitet', 'Richtig / geprüft', 'Selbst bewertet'], chapters.map(c => {
         const rr = c.tasks.map(t => progress.records[t.id]);
         return ['<a href="' + chapterUrl(c) + '">' + c.short + '</a>', progress.visited.includes(c.id) ? 'ja' : '–', rr.filter(isTouched).length + ' / ' + rr.length, rr.filter(r => currentResult(r) === 'right').length + ' / ' + rr.filter(r => currentResult(r)).length, rr.filter(r => r?.self).length];
     })) + '<h2>Abiturtraining</h2>' + table(['Komplex', 'Bearbeitung', 'Selbstbewertung'], cases.map(e => {
@@ -204,7 +209,7 @@ function wireDashboard() {
     };
 }
 function training() {
-    return chapterPicker() + '<div class="chapter-head"><span class="kicker">Chemisches Gleichgewicht · Kapitel 06</span><h1>Abiturtraining</h1><p>Wähle einen Aufgabenkomplex. Bearbeite die Materialien im Zusammenhang. Nach der Abgabe vergleichst du deine Antworten mit dem Erwartungshorizont und vergibst Teilpunkte.</p></div><div class="case-grid">' + cases.map((e, i) => '<section class="panel case-card"><span class="kicker">Komplex ' + nn(i + 1) + ' · ' + e.time + ' min · ' + examMax(e) + ' BE</span><h2>' + e.title + '</h2><strong class="tiny">' + e.focus + '</strong><p>' + e.intro + '</p>' + link('#pruefung/' + e.id, progress.exams[e.id]?.done ? 'Zur Auswertung →' : progress.exams[e.id] ? 'Komplex fortsetzen →' : 'Abiturmodus öffnen →') + '</section>').join('') + '</div>';
+    return chapterPicker() + '<div class="chapter-head"><span class="kicker">Chemisches Gleichgewicht · Kapitel 06</span><h1>Abiturtraining</h1><p>Wähle einen Aufgabenkomplex. Bearbeite die Materialien im Zusammenhang. Nach der Abgabe kannst du Teilpunkte aus der gemeinsamen Kursbesprechung eintragen.</p></div><div class="case-grid">' + cases.map((e, i) => '<section class="panel case-card"><span class="kicker">Komplex ' + nn(i + 1) + ' · ' + e.time + ' min · ' + examMax(e) + ' BE</span><h2>' + e.title + '</h2><strong class="tiny">' + e.focus + '</strong><p>' + e.intro + '</p>' + link('#pruefung/' + e.id, progress.exams[e.id]?.done ? 'Zur Auswertung →' : progress.exams[e.id] ? 'Komplex fortsetzen →' : 'Abiturmodus öffnen →') + '</section>').join('') + '</div>';
 }
 function scoreSummary(e, r) {
     const vals = e.parts.flatMap(p => p.rubric.map((_, i) => r?.scores?.[p.id]?.[i]));
@@ -214,7 +219,7 @@ function examView(e) {
     const r = currentExam(e), s = scoreSummary(e, r);
     return '<div class="crumb"><a href="#training">← Alle Aufgabenkomplexe</a><span>Abiturorientierte Eigenaufgabe</span></div><div class="chapter-head"><span class="kicker">Abiturmodus · ' + e.time + ' min empfohlen · ' + examMax(e) + ' BE</span><h1>' + e.title + '</h1><p>' + e.intro + '</p></div><div class="statusline"><b>' + (r.done ? 'Auswertung · Selbstbewertung' : 'In Bearbeitung') + '</b><span id="clock"></span>' + (!r.done ? '<button class="soft" id="timer">' + (r.timer ? 'Zeitmessung pausieren' : 'Zeitmessung starten') + '</button>' : '') + '</div>' +
         '<h2 class="section-h">Materialien</h2>' + e.materials.map(([id, title, html]) => '<section class="exam-material"><span class="kicker">Material ' + id + '</span><h3>' + title + '</h3>' + html + '</section>').join('') + '<h2 class="section-h">Arbeitsaufträge</h2>' +
-        e.parts.map(p => '<section class="panel exam-part"><span class="kicker">' + maxPoints(p) + ' BE' + (r.done ? ' · AFB ' + ['', 'I', 'II', 'III'][p.afb] : '') + '</span><h3>' + p.title + '</h3><p>' + p.prompt + '</p>' + (r.done ? '<h4>Deine Antwort</h4><div class="exam-answer">' + (esc(r.answers[p.id]) || 'Ohne Antwort abgegeben.') + '</div><h4>Erwartungshorizont</h4><p>' + p.solution + '</p>' + p.rubric.map(([max, txt], i) => '<div class="score"><label for="' + p.id + '-' + i + '">' + txt + ' (' + max + ' BE)</label><select class="rubric" id="' + p.id + '-' + i + '" data-part="' + p.id + '" data-i="' + i + '"><option value="">Offen</option>' + Array.from({ length: max + 1 }, (_, j) => '<option value="' + j + '" ' + (r.scores[p.id]?.[i] === j ? 'selected' : '') + '>' + j + ' BE</option>').join('') + '</select></div>').join('') : '<label for="' + p.id + '">Deine Ausarbeitung</label><textarea maxlength="16000" data-part="' + p.id + '" id="' + p.id + '">' + esc(r.answers[p.id]) + '</textarea>') + '</section>').join('') +
+        e.parts.map(p => '<section class="panel exam-part"><span class="kicker">' + maxPoints(p) + ' BE' + (r.done ? ' · AFB ' + ['', 'I', 'II', 'III'][p.afb] : '') + '</span><h3>' + p.title + '</h3><p>' + p.prompt + '</p>' + (r.done ? '<h4>Deine Antwort</h4><div class="exam-answer">' + (esc(r.answers[p.id]) || 'Ohne Antwort abgegeben.') + '</div><h4>Bewertung nach der Kursbesprechung</h4>' + p.rubric.map(([max, txt], i) => '<div class="score"><label for="' + p.id + '-' + i + '">' + txt + ' (' + max + ' BE)</label><select class="rubric" id="' + p.id + '-' + i + '" data-part="' + p.id + '" data-i="' + i + '"><option value="">Offen</option>' + Array.from({ length: max + 1 }, (_, j) => '<option value="' + j + '" ' + (r.scores[p.id]?.[i] === j ? 'selected' : '') + '>' + j + ' BE</option>').join('') + '</select></div>').join('') : '<label for="' + p.id + '">Deine Ausarbeitung</label><textarea maxlength="16000" data-part="' + p.id + '" id="' + p.id + '">' + esc(r.answers[p.id]) + '</textarea>') + '</section>').join('') +
         (r.done ? '<section class="panel"><h2>Deine Bewertung</h2><p>Vergib die BE je Kriterium. Gleichwertige, fachlich richtige Lösungswege zählen ebenfalls.</p><p id="exam-total" role="status">' + scoreLabel(e, s) + '</p><button class="soft" id="exam-restart">Komplex erneut bearbeiten</button></section>' : '<div class="button-row"><button class="primary" id="submit-exam">Abgeben und auswerten</button></div>') + '<p class="tiny">Die optionale Uhr zählt die Zeit im geöffneten, sichtbaren Komplex. Es gibt kein Zeitlimit.</p>';
 }
 function scoreLabel(e, s) {
@@ -275,7 +280,7 @@ function wireExam(e) {
     if ($('submit-exam'))
         $('submit-exam').onclick = () => {
             const missing = e.parts.filter(p => !r.answers[p.id]?.trim()).length;
-            if (!confirm((missing ? missing + ' Teilaufgabe(n) ohne Antwort. ' : '') + 'Jetzt abgeben und Erwartungshorizont öffnen?'))
+            if (!confirm((missing ? missing + ' Teilaufgabe(n) ohne Antwort. ' : '') + 'Jetzt abgeben und die Punkteübersicht öffnen?'))
                 return;
             clock();
             r.timer = false;
@@ -306,7 +311,7 @@ function render(move = false) {
     examCleanup = () => { };
     const [route = 'start', cid, area, id] = location.hash.slice(1).split('/');
     let c = chapters.find(x => x.id === cid), e = cases.find(x => x.id === cid);
-    let active = 'start', tab = ['wiederholen', 'ueben', 'vertiefen'].includes(area) ? area : 'wiederholen';
+    let active = 'start', tab = ['wiederholen', 'ueben', 'vertiefen', 'abiturtraining', 'originale'].includes(area) ? area : 'wiederholen';
     if (route === 'kapitel' && c)
         main.innerHTML = chapter(c, tab, id);
     else if (route === 'training') {
@@ -341,7 +346,7 @@ function render(move = false) {
                 flow.innerHTML = flowDiagram();
             initLab(c.lab);
         }
-        else {
+        else if (tab === 'ueben' || tab === 'vertiefen') {
             const t = taskList.find(x => x.id === document.getElementById('active-task').dataset.id);
             wireTask(t);
         }

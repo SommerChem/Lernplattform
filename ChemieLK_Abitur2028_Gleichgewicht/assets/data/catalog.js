@@ -15,9 +15,7 @@ function example(title, html) {
 function note(html) {
     return '<aside class="note"><strong>Merke</strong><p>' + html + '</p></aside>';
 }
-function q(id, afb, title, prompt, fields, hints, solution, criteria = []) {
-    return { id, afb, title, prompt, fields, hints, solution, criteria };
-}
+
 function num(label, value, unit, tip, tolerance = .015) {
     return { label, value, unit, tip, tolerance, type: 'number' };
 }

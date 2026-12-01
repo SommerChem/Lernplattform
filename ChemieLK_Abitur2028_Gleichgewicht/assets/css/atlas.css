@@ -1094,3 +1094,5 @@ main:focus {
   [data-theme=dark] .exam-plot .caption { color:#38574f }
   [data-theme=dark] .flow-svg { background:#f7faf3; border-radius:6px }
 }
+
+.original{border-top:1px solid currentColor;padding:1em 0;overflow-wrap:anywhere}.original h3{margin:.5em 0}.original .over,.original .note{font-size:.87em}.original p{margin:.45em 0}.tabs{flex-wrap:wrap}
