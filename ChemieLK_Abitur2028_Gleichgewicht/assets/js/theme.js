@@ -112,7 +112,8 @@
             buttons[next].focus();
         });
         control.addEventListener('focusout', event => {
-            if (!control.contains(event.relatedTarget)) closeOptions();
+            // Safari can blur a button before a click without moving focus to another element.
+            if (event.relatedTarget && !control.contains(event.relatedTarget)) closeOptions();
         });
         document.addEventListener('pointerdown', event => {
             if (!control.contains(event.target)) closeOptions();
