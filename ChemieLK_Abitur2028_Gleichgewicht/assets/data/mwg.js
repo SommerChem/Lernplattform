@@ -198,11 +198,11 @@ addChapter({
       "title": "Erreicht jeder Ansatz denselben Umsatz?",
       "afb": 2,
       "fields": [],
-      "prompt": "<p>Säure + Alkohol ⇌ Ester + Wasser, homogen bei konstanter Temperatur. A startet mit je 0,600 mol/L Säure und Alkohol ohne Produkte. Im Gleichgewicht liegen 0,400 mol/L Ester vor.</p><section class=\"teilaufgabe\"><h3>a) Einstieg</h3><p>Vervollständige die Gleichgewichtsbilanz von A.</p><details class=\"loesungsweg\"><summary>Lösungsweg zu a</summary><div><p>Bei 1:1:1:1-Stöchiometrie entstehen je 0,400 mol/L Ester und Wasser. Von Säure und Alkohol verbleiben jeweils 0,600 − 0,400 = 0,200 mol/L.</p></div></details></section><section class=\"teilaufgabe\"><h3>b) Anwendung</h3><p>Berechne Kc und den prozentualen Säureumsatz.</p><details class=\"loesungsweg\"><summary>Lösungsweg zu b</summary><div><p>Kc = (0,400 · 0,400)/(0,200 · 0,200) = 4,00. Die Einheiten kürzen sich. Der Säureumsatz beträgt 0,400/0,600 = 66,7 %.</p></div></details></section><section class=\"teilaufgabe\"><h3>c) Transfer</h3><p>B startet mit 0,600 mol/L Säure und 1,20 mol/L Alkohol ohne Produkte. Prüfe, ob ein Säureumsatz von 66,7 % bereits Gleichgewicht bedeutet.</p><details class=\"loesungsweg\"><summary>Lösungsweg zu c</summary><div><p>Bei diesem Umsatz wären die Konzentrationen 0,200 und 0,800 mol/L auf der Eduktseite und jeweils 0,400 mol/L auf der Produktseite. Der momentane Quotient wäre 0,400²/(0,200 · 0,800) = 1. Für das Gleichgewicht muss er 4 erreichen. Es entsteht weiterer Ester.</p></div></details></section>",
+      "prompt": "<p>Säure + Alkohol ⇌ Ester + Wasser, homogen bei konstanter Temperatur und konstantem Volumen. A startet mit je 0,600 mol/L Säure und Alkohol ohne Produkte. Im Gleichgewicht liegen 0,400 mol/L Ester vor.</p><section class=\"teilaufgabe\"><h3>a) Einstieg</h3><p>Vervollständige die Gleichgewichtsbilanz von A.</p><details class=\"loesungsweg\"><summary>Lösungsweg zu a</summary><div><p>Bei 1:1:1:1-Stöchiometrie entstehen je 0,400 mol/L Ester und Wasser. Von Säure und Alkohol verbleiben jeweils 0,600 − 0,400 = 0,200 mol/L.</p></div></details></section><section class=\"teilaufgabe\"><h3>b) Anwendung</h3><p>Berechne Kc und den prozentualen Säureumsatz.</p><details class=\"loesungsweg\"><summary>Lösungsweg zu b</summary><div><p>Kc = (0,400 · 0,400)/(0,200 · 0,200) = 4,00. Die Einheiten kürzen sich. Der Säureumsatz beträgt 0,400/0,600 = 66,7 %.</p></div></details></section><section class=\"teilaufgabe\"><h3>c) Transfer</h3><p>B startet mit 0,600 mol/L Säure und 1,20 mol/L Alkohol ohne Produkte. Prüfe, ob ein Säureumsatz von 66,7 % bereits Gleichgewicht bedeutet.</p><details class=\"loesungsweg\"><summary>Lösungsweg zu c</summary><div><p>Bei diesem Umsatz wären die Konzentrationen 0,200 und 0,800 mol/L auf der Eduktseite und jeweils 0,400 mol/L auf der Produktseite. Der momentane Quotient wäre 0,400²/(0,200 · 0,800) = 1. Für das Gleichgewicht muss er 4 erreichen. Es entsteht weiterer Ester.</p></div></details></section>",
       "worked": "",
       "hints": [
-        "Vervollständige die Gleichgewichtsbilanz von A.",
-        "Berechne Kc und den prozentualen Säureumsatz."
+        "Welche Stoffe werden pro mol gebildetem Ester verbraucht und welche entstehen?",
+        "Vergleiche bei B zuerst den momentanen Konzentrationsquotienten mit dem Gleichgewichtswert aus A."
       ]
     },
     {
@@ -232,19 +232,19 @@ addChapter({
         "Die beiden Eduktwerte bleiben untereinander gleich. Dasselbe gilt für die Produkte.",
         "Bezeichne die gebildete Esterkonzentration mit x."
       ],
-      "worked": "<details class=\"loesungsweg\"><summary>Lösungsweg anzeigen</summary><div><p>Bezeichne die gebildete Esterkonzentration mit x.</p><p>x = 2,5 · (0,70 − x), also 3,5x = 1,75 mol/L. Ester und Wasser: je 0,50 mol/L. Säure und Alkohol: je 0,20 mol/L.</p></div></details>"
+      "worked": "<details class=\"loesungsweg\"><summary>Lösungsweg anzeigen</summary><div><p>Sei x die gebildete Esterkonzentration. Bei konstantem Volumen gilt Kc = x²/(0,70 mol/L − x)² = 6,25. Beide Konzentrationen sind positiv. Wurzelziehen ergibt x/(0,70 mol/L − x) = 2,5.</p><p>x = 2,5 · (0,70 mol/L − x), also 3,5x = 1,75 mol/L. Ester und Wasser: je 0,50 mol/L. Säure und Alkohol: je 0,20 mol/L.</p></div></details>"
     },
     {
       "id": "mwg-kritik",
       "afb": 3,
       "title": "Eine Rechnung beurteilen",
-      "prompt": "Eine Gruppe berechnet für 2 NO₂(g) ⇌ N₂O₄(g) aus den Stoffmengen 0,12 mol N₂O₄ und 0,30 mol NO₂ den Wert 1,33 und meldet ihn als Kc. Das Gefäß fasst 2,00 L. Beurteile die Rechnung und erkläre, warum derselbe Kurzweg beim Estergleichgewicht funktionieren kann.",
+      "prompt": "Eine Gruppe berechnet für 2 NO₂(g) ⇌ N₂O₄(g) aus den im Gleichgewicht gemessenen Stoffmengen 0,12 mol N₂O₄ und 0,30 mol NO₂ den Wert 1,33 und meldet ihn als Kc. Das Gefäß fasst 2,00 L. Beurteile die Rechnung und erkläre, warum derselbe Kurzweg beim Estergleichgewicht funktionieren kann.",
       "fields": [],
       "hints": [
         "Vergleiche die Summe der Exponenten.",
         "Setze probeweise für jedes c den Ausdruck n/V ein."
       ],
-      "worked": "<details class=\"loesungsweg\"><summary>Lösungsweg anzeigen</summary><div><p>Kc = 0,060 / 0,15² = 2,67 L/mol. Beim Dimer bleibt ein Volumenfaktor, denn im Nenner stehen zwei Konzentrationsfaktoren und im Zähler einer. Beim Ester kürzt sich bei gemeinsamem Volumen V² gegen V².</p></div></details>"
+      "worked": "<details class=\"loesungsweg\"><summary>Lösungsweg anzeigen</summary><div><p>Aus n/V folgen 0,060 mol/L Dimer und 0,15 mol/L Monomer. Kc = 0,060 / 0,15² L/mol = 2,666… L/mol, gerundet 2,7 L/mol. Beim Dimer bleibt ein Volumenfaktor, denn im Nenner stehen zwei Konzentrationsfaktoren und im Zähler einer. Beim Ester kürzt sich bei gemeinsamem Volumen V² gegen V².</p></div></details>"
     },
     {
       "id": "mwg-diagnose",

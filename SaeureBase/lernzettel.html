@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#112f36"><title>Lernzettel Säure-Base · Chemie LK 2028</title><link rel="icon" href="../ChemieLK_Abitur2028_Gleichgewicht/assets/zeichen.svg"><script src="../ChemieLK_Abitur2028_Gleichgewicht/assets/js/theme.js?v=4"></script><link rel="stylesheet" href="atlas.css?v=4"><link rel="stylesheet" href="../kursdesign.css?v=4"><style>
+  .sheet-directory { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: .75rem 1.75rem; }
+  .sheet-directory h2 { font-size: 1.05rem; }
+  .sheet-directory ol { padding-inline-start: 1.6em; margin: .25rem 0 0; }
+  .sheet-directory li { padding-block: .16rem; }
+  .lernzettel-gruppe > section { margin-block-start: 1.15rem; overflow-wrap: anywhere; }
+  .lernzettel-gruppe > section + section { padding-block-start: .2rem; border-block-start: 1px solid var(--kurs-linie); }
+  .lernzettel-gruppe .data { width: 100%; }
+  @media print {
+    .kurskopf { display: none; }
+    .lernzettel-kopf { display: block !important; }
+    .lernzettel-gruppe { break-inside: auto; margin-block-end: 6mm; }
+    .lernzettel-gruppe > section { break-inside: avoid; margin-block-start: 4mm; }
+    .lernzettel-gruppe h2 { break-after: avoid; }
+  }
+</style>
+</head>
+<body><a class="skip" href="#inhalt">Zum Inhalt</a><header class="kurskopf"><div class="wrap kurskopf-innen"><a class="brand" href="../index.html"><img alt="" src="../ChemieLK_Abitur2028_Gleichgewicht/assets/zeichen.svg"><span><span class="brand-line"><span>Chemie LK</span><span class="course-school">Kepler-Gymnasium Pforzheim</span><span class="course-teacher">Sommer</span></span><small>Abitur 2028 · Baden-Württemberg</small></span></a><nav aria-label="Hauptnavigation"><a href="../index.html">Themen</a><a href="index.html">Modulübersicht</a><a href="lernzettel.html" aria-current="page">Lernzettel</a><a href="training.html">Abiturtraining</a><a href="index.html#lernstand">Lernstand</a><a href="https://km.baden-wuerttemberg.de/fileadmin/redaktion/m-km/intern/PDF/Dateien/Gymnasium/Dokumente_Abitur/Abitur_2027/M_Mathematisch-naturwissenschaftliche_Formelsammlung.pdf#page=10" title="IQB-Formelsammlung · Gleichgewichte und Protonenübergänge, S. 10" target="_blank" rel="noopener noreferrer">IQB-Formelsammlung ↗</a><button type="button" data-theme-button>Farbmodus</button></nav></div></header><main class="wrap" id="inhalt" tabindex="-1">
+<div class="crumb"><a href="../index.html">Themen</a> › <a href="index.html">Säure-Base-Gleichgewichte</a> › Lernzettel</div>
+<div class="chapterhead lernzettel-kopf">
+  <h1>Lernzettel Säure-Base</h1>
+  <p>Tritt zuerst die Stoffmengenbilanz in den Vordergrund oder bestimmt ein Gleichgewicht den pH? Die Kapitelbeispiele zeigen den passenden Ansatz.</p>
+</div>
+
+<nav class="sheet sheet-directory" id="themen" aria-label="Themen des Lernzettels">
+  <div>
+    <h2>Protonen und Gleichgewichte</h2>
+    <ol>
+      <li><a href="#s01">Brønsted und Protolyse</a></li>
+      <li><a href="#s02">Paare und Ampholyte</a></li>
+      <li><a href="#s03">Autoprotolyse und Ionenprodukt</a></li>
+      <li><a href="#s04">pH und pOH</a></li>
+      <li><a href="#s05">Säure- und Basenkonstanten</a></li>
+      <li><a href="#s06">Säure- und Basenstärke</a></li>
+    </ol>
+  </div>
+  <div>
+    <h2>pH berechnen</h2>
+    <ol start="7">
+      <li><a href="#s07">Starke Säuren und Hydroxide</a></li>
+      <li><a href="#s08">Schwache Säuren und Basen</a></li>
+      <li><a href="#s09">Salzlösungen</a></li>
+      <li><a href="#s10">Mehrprotonige Säuren</a></li>
+    </ol>
+  </div>
+  <div>
+    <h2>Puffer und Indikatoren</h2>
+    <ol start="11">
+      <li><a href="#s11">Pufferwirkung und Kapazität</a></li>
+      <li><a href="#s12">Pufferrechnung und Auslegung</a></li>
+      <li><a href="#s13">Indikatorgleichgewicht</a></li>
+      <li><a href="#s14">Dünnschichtchromatografie</a></li>
+    </ol>
+  </div>
+  <div>
+    <h2>Quantitative Analyse</h2>
+    <ol start="15">
+      <li><a href="#s15">Neutralisation und Stoffbilanz</a></li>
+      <li><a href="#s16">Maßanalyse</a></li>
+      <li><a href="#s17">Titrationskurven und Halbäquivalenz</a></li>
+      <li><a href="#s18">Leitfähigkeitstitration</a></li>
+    </ol>
+  </div>
+</nav>
+
+<p>Die Rechnungen verwenden das Konzentrationsmodell für verdünnte wässrige Lösungen. Tabellenwerte und Zahlenbeispiele beziehen sich, soweit temperaturabhängig, auf 25&nbsp;°C. Runde erst am Ende.</p>
+
+<div class="stack course-stack">
+  <section class="sheet lernzettel-gruppe" aria-labelledby="grundlagen">
+    <h2 id="grundlagen">Protonen und Gleichgewichte</h2>
+
+    <section id="s01">
+      <h3>S 01 · Brønsted und Protolyse</h3>
+      <p>Eine Säure gibt H⁺ ab (Donator), eine Base nimmt H⁺ auf (Akzeptor). Bei jeder Protolyse bleiben Atome und Gesamtladung erhalten. HCl(g) + NH₃(g) → NH₄Cl(s) erklärt den weißen Rauch. In Wasser gilt HCl + H₂O → H₃O⁺ + Cl⁻ und NH₃ + H₂O ⇌ NH₄⁺ + OH⁻. H₃O⁺ steht für das hydratisierte Proton.</p>
+      <p>Für den Ammoniumnachweis setzt OH⁻ aus NH₄⁺ Ammoniak frei. NH₄⁺ + OH⁻ → NH₃ + H₂O. Feuchtes Indikatorpapier zeigt die basische Reaktion von NH₃ mit Wasser. Für den Carbonatnachweis setzt Säure CO₂ frei. CO₃²⁻ + 2 H₃O⁺ → CO₂ + 3 H₂O. CO₂ trübt Kalkwasser durch Bildung von CaCO₃.</p>
+      <p class="print-hide"><a href="protonen.html#beispiel-protonenuebergang">Protonenübergang in Gasphase und Wasser</a> · <a href="protonen.html#n-p3">Ammonium- und Carbonatnachweis</a></p>
+    </section>
+
+    <section id="s02">
+      <h3>S 02 · Korrespondierende Paare und Ampholyte</h3>
+      <p>Säure und zugehörige Base unterscheiden sich um genau ein H⁺ und eine Ladungseinheit. Ein Ampholyt kann je nach Partner H⁺ abgeben oder aufnehmen. HCO₃⁻ bildet mit H₃O⁺ zunächst H₂CO₃ und H₂O, mit OH⁻ dagegen CO₃²⁻ und H₂O. Wasser gehört je nach Rolle zum Paar H₃O⁺/H₂O oder H₂O/OH⁻.</p>
+      <p class="print-hide"><a href="paare.html#beispiel-ampholyt">Beide Rollen von Hydrogencarbonat</a> · <a href="paare.html#n-sb2-paare-4">Oxid-Ionen und Wasser</a></p>
+    </section>
+
+    <section id="s03">
+      <h3>S 03 · Autoprotolyse und Ionenprodukt</h3>
+      <p>2 H₂O ⇌ H₃O⁺ + OH⁻. Im MWG steht c(H₂O)² im Nenner. Bei praktisch konstanter Wasserkonzentration wird dieser Faktor in K<sub>W</sub> einbezogen. K<sub>W</sub> = c(H₃O⁺) · c(OH⁻) ≈ 1,0 · 10<sup>−14</sup> (mol/L)² bei 25&nbsp;°C.</p>
+      <p>Neutral bedeutet c(H₃O⁺) = c(OH⁻) = √K<sub>W</sub>. Bei 25&nbsp;°C sind das je 1,0 · 10<sup>−7</sup>&nbsp;mol/L. Beim Erwärmen nimmt K<sub>W</sub> zu und der neutrale pH sinkt. In sauren Lösungen überwiegt H₃O⁺, in alkalischen OH⁻.</p>
+      <p class="print-hide"><a href="wasser.html#beispiel-ionenprodukt">Ionenkonzentrationen in reinem Wasser berechnen</a></p>
+    </section>
+
+    <section id="s04">
+      <h3>S 04 · pH und pOH</h3>
+      <p>Mit c° = 1&nbsp;mol/L gilt pH ≈ −lg[c(H₃O⁺)/c°] und pOH ≈ −lg[c(OH⁻)/c°]. Rückrechnung etwa mit c(H₃O⁺) ≈ 10<sup>−pH</sup> · c° bzw. c(OH⁻) ≈ 10<sup>−pOH</sup> · c°. Ein pH-Schritt entspricht einem Faktor zehn in c(H₃O⁺). pH und pOH sind einheitenlos.</p>
+      <p>Im Konzentrationsmodell gilt pH + pOH = pK<sub>W</sub> = −lg[K<sub>W</sub>/(c°)²]. Der Neutralpunkt liegt bei pK<sub>W</sub>/2. Beispiel bei 25&nbsp;°C mit c(OH⁻) = 2,0 · 10<sup>−3</sup>&nbsp;mol/L ergibt pOH ≈ 2,70, pH ≈ 11,30 und c(H₃O⁺) ≈ 5,0 · 10<sup>−12</sup>&nbsp;mol/L.</p>
+      <p class="print-hide"><a href="skala.html#beispiel-ph-poh">pH, pOH und Konzentrationen umrechnen</a></p>
+    </section>
+
+    <section id="s05">
+      <h3>S 05 · Vom MWG zu K<sub>S</sub> und K<sub>B</sub></h3>
+      <p>HA + H₂O ⇌ A⁻ + H₃O⁺ und B + H₂O ⇌ BH⁺ + OH⁻. Fasse c(H₂O) als konstant auf. Dann gilt K<sub>S</sub> = c(A⁻) · c(H₃O⁺)/c(HA) und K<sub>B</sub> = c(BH⁺) · c(OH⁻)/c(B). Setze Gleichgewichtskonzentrationen ein. K<sub>S</sub> und K<sub>B</sub> haben hier die Einheit mol/L, pK = −lg(K/c°) ist einheitenlos.</p>
+      <p>Für ein korrespondierendes Paar gilt K<sub>S</sub> · K<sub>B</sub> = K<sub>W</sub> und pK<sub>S</sub> + pK<sub>B</sub> = 14,00 bei 25&nbsp;°C. IQB-Werte (pK<sub>S</sub>/pK<sub>B</sub>) sind 3,75/10,25 für Methansäure/Formiat, 4,75/9,25 für Essigsäure/Acetat, 9,25/4,75 für Ammonium/Ammoniak und 7,21/6,79 für H₂PO₄⁻/HPO₄²⁻.</p>
+      <p class="print-hide"><a href="konstanten.html#herleitung-mwg">Ausgangs-MWG und Herleitung</a> · <a href="konstanten.html#beispiel-konstante">Konstante aus einer Gleichgewichtsprobe</a></p>
+    </section>
+
+    <section id="s06">
+      <h3>S 06 · Säure- und Basenstärke</h3>
+      <p>Bei gleichem Lösungsmittel und gleicher Temperatur bedeutet größeres K bzw. kleineres pK eine stärkere Säure oder Base. Ein Unterschied von 1 im pK entspricht einem Faktor zehn im K. Je stärker die Säure, desto schwächer ihre Partnerbase.</p>
+      <p>Für einen Vergleich über den pH muss auch die formale Konzentration c₀ übereinstimmen. Der Protolysegrad einer zunächst reinen HA-Lösung ist α = c(A⁻)/c₀(HA). Er hängt auch von c₀ ab. Sehr starke einprotonige Säuren bilden in Wasser praktisch vollständig H₃O⁺. Bei gleichem c₀ sind ihre pH-Werte daher fast gleich (Nivellierung). Bei sehr starken Basen wirkt Wasser entsprechend als Protonendonator und bildet OH⁻.</p>
+      <p class="print-hide"><a href="staerke.html#beispiel-staerkevergleich">Methansäure, Essigsäure und ihre Partner vergleichen</a></p>
+    </section>
+  </section>
+
+  <section class="sheet lernzettel-gruppe" aria-labelledby="ph-modelle">
+    <h2 id="ph-modelle">pH berechnen</h2>
+
+    <section id="s07">
+      <h3>S 07 · Starke Säuren und Hydroxidlösungen</h3>
+      <p>Starke einprotonige Säuren liefern praktisch ein Mol H₃O⁺ pro Mol Säure. Bei Hydroxiden zählt die Zahl der OH⁻ pro gelöster Formeleinheit, etwa zwei bei Ca(OH)₂. Rechne beim Verdünnen zuerst n = c₀ · V, dann c = n/V<sub>Ende</sub> und schließlich pH oder pOH. Aus 0,400 mmol HCl in 0,2000 L folgt pH ≈ 2,70.</p>
+      <p>Liegt der formale Überschuss nahe √K<sub>W</sub>, gehören H₃O⁺ und OH⁻ in die Ladungsbilanz. Beispiel HCl mit c₀ = 1,00 · 10<sup>−8</sup>&nbsp;mol/L in CO₂-freiem Wasser ergibt mit c(H₃O⁺) − c(OH⁻) = c₀ und K<sub>W</sub> einen pH von rund 6,98.</p>
+      <p class="print-hide"><a href="ph.html#beispiel-verduennung">Salzsäure verdünnen</a> · <a href="ph.html#n-sb2-ph-4">Grenzfall mit Ladungsbilanz</a></p>
+    </section>
+
+    <section id="s08">
+      <h3>S 08 · Schwache Säuren und Basen</h3>
+      <p>Bei einer zunächst reinen einprotonigen Säure oder Base und kleinem Wasserbeitrag gilt K ≈ x²/(c₀ − x), mit x ≈ c(H₃O⁺) für HA bzw. x ≈ c(OH⁻) für B. Prüfe für x ≈ √(K · c₀) getrennt x/c₀ ≲ 5&nbsp;% und x ≫ √K<sub>W</sub>. Für 0,0800-molare Essigsäure ergibt die Wurzel rund 1,49&nbsp;% Umsatz und pH ≈ 2,92.</p>
+      <p>Bei größerem Umsatz und weiterhin kleinem Wasserbeitrag löse x² + Kx − Kc₀ = 0 mit der positiven Wurzel. Bei merklicher Autoprotolyse brauchst du MWG, Stoff- und Ladungsbilanz sowie K<sub>W</sub>. Bei Basen führst du die Konzentration über pOH zum pH.</p>
+      <p class="print-hide"><a href="schwach.html#beispiel-wurzelnaeherung">Wurzelnäherung und Gültigkeit</a> · <a href="schwach.html#quadratische-bilanz">Quadratische Bilanz</a> · <a href="schwach.html#beispiel-ammoniak">Ammoniak berechnen</a></p>
+    </section>
+
+    <section id="s09">
+      <h3>S 09 · Salzlösungen</h3>
+      <p>Schreibe die Dissoziation des Salzes auf. Entscheide dann, welche Ionen mit Wasser reagieren. Na⁺, K⁺, Cl⁻ und NO₃⁻ sind in den behandelten verdünnten Lösungen Zuschauerionen. NH₄⁺ + H₂O ⇌ NH₃ + H₃O⁺ erklärt die saure Wirkung von NH₄Cl. CH₃COO⁻ + H₂O ⇌ CH₃COOH + OH⁻ erklärt die alkalische Wirkung von Natriumacetat.</p>
+      <p>Setze für das reagierende Ion die passende Partnerkonstante und seine formale Konzentration ein. Bei 0,100 mol/L Natriumacetat ergibt die Wurzelnäherung mit pK<sub>B</sub> = 9,25 den pH 8,88. Reagieren beide Ionen, bilanziere sie gemeinsam. Ammoniumacetat ergibt bei äquimolaren Ionen und gleichen Konstanten im idealen Modell pH 7,00.</p>
+      <p class="print-hide"><a href="salzloesungen.html#beispiel-salzloesung">Natriumacetat berechnen</a> · <a href="salzloesungen.html#gekoppelte-gleichgewichte">Gekoppelte Bilanz für Ammoniumacetat</a></p>
+    </section>
+
+    <section id="s10">
+      <h3>S 10 · Mehrprotonige Säuren</h3>
+      <p>Bilanziere jede Protonenabgabe einzeln. H₃PO₄ → H₂PO₄⁻ → HPO₄²⁻ → PO₄³⁻ hat die IQB-pK<sub>S</sub>-Werte 2,16 / 7,21 / 12,32. Für jedes benachbarte Paar gilt c(Base)/c(Säure) ≈ 10<sup>pH − pKₛ</sup>. Bei pH = pK<sub>S</sub> sind beide gleich konzentriert. Prüfe bei Zwischenformen beide Nachbarstufen.</p>
+      <p>Den Anfangs-pH von 0,100-molarer Phosphorsäure liefert überwiegend die erste Stufe (quadratische Bilanz, pH ≈ 1,64). Beim Titrieren zählt jedes umgesetzte H⁺ stöchiometrisch. Für 1,00 mmol H₃PO₄ mit 0,100 mol/L NaOH liegen die ersten beiden Äquivalentvolumina bei 10,0 und insgesamt 20,0 mL. Ein erkennbarer Sprung hängt zusätzlich von Stufenabstand und Konzentration ab.</p>
+      <p class="print-hide"><a href="mehrprotonig.html#beispiel-phosphorsaeure">Stufen und Anfangs-pH</a> · <a href="mehrprotonig.html#aequivalentvolumina">Äquivalentvolumina</a> · <a href="mehrprotonig.html#n-sb2-mehrprotonig-3">Schwefelsäure bilanzieren</a></p>
+    </section>
+  </section>
+
+  <section class="sheet lernzettel-gruppe" aria-labelledby="puffer-indikatoren">
+    <h2 id="puffer-indikatoren">Puffer und Indikatoren</h2>
+
+    <section id="s11">
+      <h3>S 11 · Pufferwirkung und Pufferkapazität</h3>
+      <p>Ein Puffersystem enthält beide Formen eines korrespondierenden Paares. A⁻ + H₃O⁺ → HA + H₂O fängt Säure ab. HA + OH⁻ → A⁻ + H₂O fängt Lauge ab. Beispiel Phosphatpuffer mit H₂PO₄⁻/HPO₄²⁻ und pK<sub>S</sub> 7,21. Im offenen Hydrogencarbonatpuffer des Bluts verschiebt CO₂-Abgabe die gekoppelten Gleichgewichte. Dabei werden H₃O⁺-Ionen verbraucht.</p>
+      <p>Der Arbeitsbereich liegt ungefähr bei pK<sub>S</sub> ± 1. Das Verhältnis der Partner bestimmt näherungsweise den pH, ihre Konzentrationen bestimmen die Kapazität pro Liter für eine bestimmte pH-Änderung. Die stöchiometrische Reserve beträgt n(A⁻) gegen Säure und n(HA) gegen Lauge. Das geforderte pH-Fenster kann schon vorher verlassen werden.</p>
+      <p class="print-hide"><a href="puffer.html#beispiel-pufferwirkung">Säurezugabe zum Acetatpuffer</a> · <a href="puffer.html#pufferkapazitaet">Arbeitsbereich und Belastbarkeit</a> · <a href="puffer.html#n-sb2-puffer-4">CO₂-Abgabe im offenen System</a></p>
+    </section>
+
+    <section id="s12">
+      <h3>S 12 · Henderson-Hasselbalch und Auslegung</h3>
+      <p>Bilanziere zugegebene starke Säure oder Base zuerst im Verhältnis 1 : 1. Aus dem MWG folgt pH ≈ pK<sub>S</sub> + lg[c(A⁻)/c(HA)]. Im gemeinsamen Endvolumen kannst du die formalen Restmengen einsetzen, wenn ein Paar dominiert und beide Mengen durch die Gleichgewichtseinstellung nur wenig verändert werden. 3,00/2,00 mmol Acetat/Essigsäure in 100,0 mL ergeben pH ≈ 4,93. Je 0,500 mmol HCl bzw. NaOH in 5,00 mL zu getrennten Proben ergeben 4,75 bzw. 5,12.</p>
+      <p>Für einen Ziel-pH gilt r = n(A⁻)/n(HA) ≈ 10<sup>pH − pKₛ</sup>. Mit n<sub>ges</sub> erhältst du n(HA) ≈ n<sub>ges</sub>/(1 + r) und n(A⁻) ≈ r · n(HA). Bei erschöpfter Reserve bilanziere den verbliebenen Partner, bei deutlichem Überschuss die starke Zugabe im Gesamtvolumen. Bei starker Verdünnung oder sehr kleiner Restmenge prüfe mit der vollständigen Bilanz.</p>
+      <p class="print-hide"><a href="pufferrechnung.html#beispiel-pufferrechnung">Säure- und Laugenzugabe berechnen</a> · <a href="pufferrechnung.html#puffer-modellwahl">Grenzen der Puffergleichung</a></p>
+    </section>
+
+    <section id="s13">
+      <h3>S 13 · Säure-Base-Indikatoren</h3>
+      <p>HInd + H₂O ⇌ Ind⁻ + H₃O⁺. Unterschiedliche Farben der beiden Formen machen die Gleichgewichtslage sichtbar. Für r = c(Ind⁻)/c(HInd) gilt r ≈ 10<sup>pH − pKₛ,Ind</sup> und der Anteil Ind⁻ ist r/(1 + r). Im Modell mit pK<sub>S,Ind</sub> = 7,0 ergeben pH 6,0 / 7,0 / 8,0 rund 9 / 50 / 91&nbsp;% Ind⁻.</p>
+      <p>pK<sub>S,Ind</sub> ± 1 beschreibt den modellhaften Umschlag. Wähle bei einer Titration nach dem empirischen Bereich und dem steilen Kurvenabschnitt um den ÄP. IQB-Beispiele sind Methylorange 3,0–4,4, Bromthymolblau 6,0–7,6 und Phenolphthalein 8,2–10,0. Eigenfarbe kann den Umschlag verdecken.</p>
+      <p class="print-hide"><a href="indikatoren.html#beispiel-indikatoranteil">Farbanteile aus dem pH berechnen</a> · <a href="indikatoren.html#indikatorwahl">Empirische Umschlagsbereiche und Auswahl</a></p>
+    </section>
+
+    <section id="s14">
+      <h3>S 14 · Dünnschichtchromatografie (DC)</h3>
+      <p>Ein Universalindikator ist ein Gemisch. Das Laufmittel bildet die mobile Phase, etwa Kieselgel die stationäre. Häufigerer Aufenthalt in der stationären Phase bedeutet unter gleichen Bedingungen kürzere Wanderung. R<sub>f</sub> = Strecke zur Fleckmitte / Strecke zur Laufmittelfront. Beide Strecken ab derselben Startlinie messen. R<sub>f</sub> ist dimensionslos. Beispiel bei 6,0 cm Front und 1,8/4,2 cm Fleckstrecke ergibt 0,30/0,70.</p>
+      <p>Die Startlinie über dem Laufmittel halten, nach dem Lauf die Front sofort markieren. Probe und Referenzen auf derselben Platte unter gleichen Bedingungen vergleichen. Eine Mischspur oder ein zweites Laufmittel helfen bei der Zuordnung. Gleichlauf ist ein Hinweis. Verschiedene Stoffe können zusammen wandern, farblose oder schwache Flecke können unentdeckt bleiben.</p>
+      <p class="print-hide"><a href="chromatografie.html#beispiel-rf">DC-Spur auswerten</a> · <a href="chromatografie.html#n-sb4-chromatografie">Referenz- und Mischspur beurteilen</a></p>
+    </section>
+  </section>
+
+  <section class="sheet lernzettel-gruppe" aria-labelledby="analyse">
+    <h2 id="analyse">Quantitative Analyse</h2>
+
+    <section id="s15">
+      <h3>S 15 · Neutralisation und Stoffmengenbilanz</h3>
+      <p>H₃O⁺ + OH⁻ → 2 H₂O und HA + OH⁻ → A⁻ + H₂O verlaufen 1 : 1. Bis zur zweiten Stufe reagiert H₂A dagegen mit zwei OH⁻ je Molekül. Leite den Faktor aus der ausgeglichenen Gleichung ab. Der ÄP ist erreicht, wenn die zugegebene Menge dem stöchiometrischen Bedarf entspricht.</p>
+      <p>n = c · V. Am ÄP benötigen 0,150 mmol gelöstes Ca(OH)₂ wegen der zwei OH⁻ je Formeleinheit 0,300 mmol HCl, also 6,00 mL bei 0,0500 mol/L. Teile einen deutlichen H₃O⁺- oder OH⁻-Überschuss für den pH durch das Gesamtvolumen. Für die Konzentration der ursprünglichen Probe gilt das Probenvolumen.</p>
+      <p class="print-hide"><a href="neutralisation.html#beispiel-stoffmengenbilanz">Calciumhydroxid vollständig umsetzen</a></p>
+    </section>
+
+    <section id="s16">
+      <h3>S 16 · Maßanalyse</h3>
+      <p>Schätze den Verbrauch ab und wähle Aliquot, Bürette und Maßlösung. Pipettiere die Probe, fülle die Bürettenspitze luftblasenfrei, lies den Meniskus in Augenhöhe ab, mische und dosiere nahe dem Endpunkt in kleinen Schritten. Der beobachtete Endpunkt (z.&nbsp;B. bleibender Farbumschlag) liefert eine Schätzung für das stöchiometrische ÄP-Volumen.</p>
+      <p>Verbrauch = Endstand − Anfangsstand. Rechne über n(Maßlösung) = c · V und das Stoffmengenverhältnis auf die Probe zurück. Bei Vorverdünnung multipliziere mit V<sub>Messkolben</sub>/V<sub>Originalaliquot</sub>. Im Essigmodell ergeben 16,40 mL Verbrauch an 0,1000-molarer NaOH 1,640 mmol und für das 10,00-mL-Aliquot 0,1640 mol/L Essigsäure. Faktor 5,000 ergibt 0,8200 mol/L in der Originalprobe. Wiederholungen zeigen die Streuung. Prüfe Endpunkt und Ablesung zusätzlich auf systematische Fehler.</p>
+      <p class="print-hide"><a href="massanalyse.html#beispiel-massanalyse">Bürettenstände und Verdünnung auswerten</a></p>
+    </section>
+
+    <section id="s17">
+      <h3>S 17 · Titrationskurven, ÄP und HÄP</h3>
+      <ul>
+        <li><strong>ÄP.</strong> Stöchiometrisch passende Stoffmenge. Der Wendebereich eines gut aufgelösten Sprungs hilft bei der Schätzung. Der pH ergibt sich aus der Lösung am ÄP, etwa aus der Protolyse von Acetat.</li>
+        <li><strong>HÄP.</strong> Halbierter Verbrauch der betrachteten Stufe. Bei einer schwachen einprotonigen Säure ist c(A⁻)/c(HA) ≈ 1 und somit pH ≈ pK<sub>S</sub>. Für eine schwache Base gilt entsprechend pOH ≈ pK<sub>B</sub> bzw. pH ≈ pK<sub>S</sub> ihrer Partnersäure. Für spätere Stufen liegt das Halbäquivalenzvolumen mittig zwischen den benachbarten ÄP-Volumina, sofern die Stufen getrennt auswertbar sind.</li>
+        <li><strong>Endpunkt.</strong> Beobachtetes Messkriterium. Ein zu früher Umschlag ergibt einen zu kleinen Verbrauch, ein zu später einen zu großen.</li>
+      </ul>
+      <p>Simulierte pH-Werte für je 20,0 mL HCl bzw. Essigsäure (je 0,100 mol/L), titriert mit 0,100-molarer NaOH bei 25&nbsp;°C. Ideales Konzentrationsmodell mit additiven Volumina und pK<sub>S</sub>(Essigsäure) = 4,75.</p>
+      <table class="data">
+        <thead><tr><th scope="col">V(NaOH) / mL</th><th scope="col">pH HCl</th><th scope="col">pH Essigsäure</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">0,0</th><td>1,00</td><td>2,88</td></tr>
+          <tr><th scope="row">10,0</th><td>1,48</td><td>4,75</td></tr>
+          <tr><th scope="row">19,9</th><td>3,60</td><td>7,05</td></tr>
+          <tr><th scope="row">20,0 (ÄP)</th><td>7,00</td><td>8,72</td></tr>
+          <tr><th scope="row">20,1</th><td>10,40</td><td>10,40</td></tr>
+        </tbody>
+      </table>
+      <p>Am Anfang gilt das Säuremodell. Vor dem ÄP rechnest du bei HCl mit dem H₃O⁺-Rest, bei Essigsäure im Pufferbereich mit dem Paar HA/A⁻. Am ÄP entscheidet das Salz, danach bei hinreichender Zugabe der OH⁻-Überschuss im Gesamtvolumen. Nahe dem ÄP können Wasser und Anionenprotolyse neben einem sehr kleinen Überschuss ins Gewicht fallen.</p>
+      <p class="print-hide"><a href="titration.html#beispiel-titrationskurven">Beide Kurven abschnittsweise rechnen</a> · <a href="titration.html#n-t4">Zweiprotonige Säure</a> · <a href="titration.html#n-sb2-titration-4">Fallende Kurve einer schwachen Base</a></p>
+    </section>
+
+    <section id="s18">
+      <h3>S 18 · Leitfähigkeitstitration</h3>
+      <p>In verdünnten Lösungen gilt näherungsweise κ ≈ ∑ λ<sub>i</sub> · c<sub>i</sub>. κ ist die Leitfähigkeit (z.&nbsp;B. in mS/cm), λ<sub>i</sub> die molare Ionenleitfähigkeit und c<sub>i</sub> die Konzentration des jeweiligen Ions. Setze zueinander passende Einheiten ein. Vor dem ÄP ersetzt Na⁺ in der HCl-Titration das beweglichere H₃O⁺. Das Signal fällt. Danach kommen Na⁺ und überschüssiges OH⁻ hinzu, das Signal steigt. Na⁺ und Cl⁻ leiten auch am ÄP. Temperatur und Messbedingungen konstant halten.</p>
+      <p>Bei merklicher Verdünnung korrigiere κ näherungsweise mit (V₀ + V)/V₀, sofern λ<sub>i</sub> ungefähr konstant bleibt. Der Schnitt der beiden angepassten Geraden schätzt V<sub>ÄP</sub>. Im Modell mit v = V/(1&nbsp;mL) gelten S₁ = 4,0 − 0,15 v und S₂ = 1,0 + 0,10 v. Das verdünnungskorrigierte, simulierte Signal ergibt V<sub>ÄP</sub> = 12,0 mL und S = 2,20 relative Einheiten. Für 20,0 mL HCl und 0,100-molare NaOH folgt c(HCl) = 0,0600 mol/L.</p>
+      <p class="print-hide"><a href="leitfaehigkeit.html#beispiel-leitfaehigkeit">Schnitt der Leitfähigkeitsäste berechnen</a></p>
+    </section>
+  </section>
+</div>
+
+<p class="print-hide"><a href="#themen">Zum Inhaltsverzeichnis ↑</a> · <a href="index.html">Zur Modulübersicht</a></p>
+<p><small>Formeln und Tabellenwerte nach IQB, Mathematisch-naturwissenschaftliche Formelsammlung, Stand 14.02.2024, S. 10–12 und 63. <a class="print-hide" href="https://km.baden-wuerttemberg.de/fileadmin/redaktion/m-km/intern/PDF/Dateien/Gymnasium/Dokumente_Abitur/Abitur_2027/M_Mathematisch-naturwissenschaftliche_Formelsammlung.pdf#page=63" target="_blank" rel="noopener noreferrer">IQB-Tabelle öffnen ↗</a></small></p>
+</main><div class="wrap"><footer class="foot"><span>Chemie · Leistungsfach · Abitur 2028</span><a href="../index.html" class="">Zur Themenauswahl ↑</a></footer></div></body></html>

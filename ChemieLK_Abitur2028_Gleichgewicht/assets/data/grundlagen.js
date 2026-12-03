@@ -69,7 +69,7 @@ addChapter({
         "Beide Richtungen laufen.",
         "Die Gesamtänderung ist die Differenz."
       ],
-      "worked": "<details class=\"loesungsweg\"><summary>Lösungsweg anzeigen</summary><div><p>Die Gesamtänderung ist die Differenz.</p><p>Rückrate = 0,014 mol/(L·min). Nettorate = 0,014 − 0,014 = 0 mol/(L·min).</p></div></details>"
+      "worked": "<details class=\"loesungsweg\"><summary>Lösungsweg anzeigen</summary><div><p>Im dynamischen Gleichgewicht sind beide auf dieselbe Reaktionsgleichung bezogenen Raten gleich groß. Deshalb gilt Rückrate = 0,014 mol/(L·min). Nettorate = 0,014 − 0,014 = 0 mol/(L·min).</p></div></details>"
     },
     {
       "id": "dyn-start",
@@ -114,7 +114,7 @@ addChapter({
         "Vergleiche die Änderungen zwischen aufeinanderfolgenden Messungen.",
         "Welche Prozesse bilden und verbrauchen Ester?"
       ],
-      "worked": "<details class=\"loesungsweg\"><summary>Lösungsweg anzeigen</summary><div><p>Die Konzentration steigt zunächst rasch und dann langsamer. Ab dem Messpunkt bei 20 min liegt sie bei 0,55 mol/L. Der genaue Beginn des Plateaus bleibt zwischen den Messpunkten offen. Im dynamischen Gleichgewicht werden weiterhin Estermoleküle gebildet und hydrolysiert. Pro Zeit sind beide Umsätze im Mittel gleich groß.</p></div></details>"
+      "worked": "<details class=\"loesungsweg\"><summary>Lösungsweg anzeigen</summary><div><p>Die Konzentration steigt zunächst rasch und dann langsamer. Ab dem Messpunkt bei 20 min liegt sie bei 0,55 mol/L. Innerhalb der Auflösung von 0,01 mol/L ist ab dort keine Änderung erkennbar. Aus der Messreihe allein lässt sich eine fortlaufende Rückreaktion nicht nachweisen. Im dynamischen Gleichgewicht werden weiterhin Estermoleküle gebildet und hydrolysiert. Pro Zeit sind beide Umsätze im Mittel gleich groß.</p></div></details>"
     },
     {
       "id": "dyn-bilanz",
@@ -179,11 +179,11 @@ addChapter({
       "title": "Vom Plateau zur Teilchenebene",
       "afb": 2,
       "fields": [],
-      "prompt": "<p>In einem geschlossenen Esteransatz steigt c(Ester) von 0 auf 0,24 mol/L in 4 min und dann auf 0,36 mol/L in 12 min. Ab 24 min liegen mehrere Werte bei 0,40 mol/L.</p><section class=\"teilaufgabe\"><h3>a) Einstieg</h3><p>Berechne die Nettobildungsraten für die ersten beiden Intervalle.</p><details class=\"loesungsweg\"><summary>Lösungsweg zu a</summary><div><p>Δc/Δt beträgt 0,24/4 = 0,060 mol/(L·min) und (0,36−0,24)/(12−4) = 0,015 mol/(L·min). Der Konzentrationsanstieg verlangsamt sich.</p></div></details></section><section class=\"teilaufgabe\"><h3>b) Anwendung</h3><p>Deute die Messung am Plateau auf Stoff- und Teilchenebene.</p><details class=\"loesungsweg\"><summary>Lösungsweg zu b</summary><div><p>Die Esterkonzentration bleibt messbar gleich. Im dynamischen Gleichgewicht laufen Esterbildung und Hydrolyse weiter. Gleiche mittlere Umsätze pro Zeit ergeben netto Δc/Δt = 0.</p></div></details></section><section class=\"teilaufgabe\"><h3>c) Transfer</h3><p>Schlage eine Beobachtung vor, die auch am Plateau eine Rückreaktion belegt.</p><details class=\"loesungsweg\"><summary>Lösungsweg zu c</summary><div><p>Ersetze eine kleine Menge vorhandenen Esters durch chemisch gleichartigen, am Carbonyl-C markierten Ester. Taucht das markierte C anschließend in der freien Carbonsäure auf, muss Ester hydrolysiert worden sein. Kontrolliere die Gesamtkonzentrationen parallel.</p></div></details></section>",
+      "prompt": "<p>In einem geschlossenen Esteransatz steigt c(Ester) von 0 auf 0,24 mol/L in 4 min und dann auf 0,36 mol/L in 12 min. Ab 24 min liegen mehrere Werte bei 0,40 mol/L.</p><section class=\"teilaufgabe\"><h3>a) Einstieg</h3><p>Berechne die Nettobildungsraten für die ersten beiden Intervalle.</p><details class=\"loesungsweg\"><summary>Lösungsweg zu a</summary><div><p>Δc/Δt beträgt 0,24/4 = 0,060 mol/(L·min) und (0,36−0,24)/(12−4) = 0,015 mol/(L·min). Der Konzentrationsanstieg verlangsamt sich.</p></div></details></section><section class=\"teilaufgabe\"><h3>b) Anwendung</h3><p>Deute die Messung am Plateau auf Stoff- und Teilchenebene.</p><details class=\"loesungsweg\"><summary>Lösungsweg zu b</summary><div><p>Die Esterkonzentration bleibt innerhalb der Messauflösung gleich. Das ist mit einem dynamischen Gleichgewicht vereinbar. In diesem Fall laufen Esterbildung und Hydrolyse weiter. Gleiche mittlere Umsätze pro Zeit ergeben netto Δc/Δt = 0.</p></div></details></section><section class=\"teilaufgabe\"><h3>c) Transfer</h3><p>Schlage eine Beobachtung vor, die auch am Plateau eine Rückreaktion belegt.</p><details class=\"loesungsweg\"><summary>Lösungsweg zu c</summary><div><p>Ersetze eine kleine Menge vorhandenen Esters durch chemisch gleichartigen, am Carbonyl-C markierten Ester. Taucht das markierte C anschließend in der freien Carbonsäure auf, muss Ester hydrolysiert worden sein. Kontrolliere die Gesamtkonzentrationen parallel.</p></div></details></section>",
       "worked": "",
       "hints": [
-        "Berechne die Nettobildungsraten für die ersten beiden Intervalle.",
-        "Deute die Messung am Plateau auf Stoff- und Teilchenebene."
+        "Welche Konzentrationsdifferenz und welche Zeitdifferenz gehören jeweils zum selben Intervall?",
+        "Überlege, wie der Esterbestand konstant bleiben kann, obwohl einzelne Estermoleküle umgesetzt werden."
       ]
     },
     {
