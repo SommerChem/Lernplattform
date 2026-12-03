@@ -32,3 +32,374 @@ html body .exam-material table{display:block;max-width:100%;overflow-x:auto;bord
 @media(max-width:700px){html body .wrap,html body .shell{width:calc(100% - 28px)}.kurskopf .kurskopf-innen{gap:4px;padding-block:9px}html body .kurskopf nav{gap:0 2px}html body .kurskopf nav :is(a,button){min-height:33px;padding:6px;font-size:12px}html body .tabs a{padding:7px 9px}.kurskopf .brand .brand-line{column-gap:.45rem}.kurskopf .brand .course-school,.kurskopf .brand .course-teacher{font-size:11px}.kurskopf .brand .course-teacher{margin-left:.25rem}}
 @media print{html body .kurskopf,.exam-actions,.exam-draft,.kurskopf nav{display:none}.loesungsweg:not([open]){display:none}.original-reader img{break-inside:avoid}}
 
+/* Farbauswahl und gemeinsame Paletten. Diagrammfarben sind weiter unten festgelegt. */
+@media screen {
+  .kurskopf .palette-control { display: flex; }
+  html body .kurskopf nav .palette-toggle {
+    justify-content: center;
+    width: 36px;
+    min-height: 36px;
+    padding: 4px;
+  }
+  html body .kurskopf nav .palette-toggle:is(:hover, [aria-expanded=true]) {
+    background: var(--palette-nav-hover, #325457);
+  }
+  .palette-options {
+    position: absolute;
+    z-index: 20;
+    top: calc(100% + 6px);
+    right: max(14px, (100% - 1150px) / 2);
+    width: min(238px, 100% - 28px);
+    max-height: min(65vh, 23rem);
+    overflow: auto;
+    padding: 6px;
+    border: 1px solid var(--palette-control-line, var(--kurs-linie));
+    border-radius: 9px;
+    background: var(--kurs-karte);
+    box-shadow: 0 8px 26px #0003;
+  }
+  .palette-options[hidden] { display: none; }
+  html body .kurskopf nav .palette-options button {
+    display: grid;
+    grid-template-columns: auto 1fr 1em;
+    gap: 9px;
+    width: 100%;
+    min-height: 40px;
+    padding: 6px 9px;
+    border: 0;
+    background: transparent;
+    color: var(--kurs-text);
+    text-align: left;
+  }
+  html body .kurskopf nav .palette-options button:is(:hover, [aria-pressed=true]) {
+    background: var(--kurs-hell);
+    color: var(--kurs-akzent);
+  }
+  html body .kurskopf nav .palette-options button:focus-visible {
+    outline: 2px solid var(--kurs-akzent);
+    outline-offset: -2px;
+  }
+  .palette-check { visibility: hidden; }
+  [aria-pressed=true] > .palette-check { visibility: visible; }
+  .palette-swatch {
+    width: 30px;
+    height: 15px;
+    border: 1px solid var(--palette-control-line, #80918b);
+    border-radius: 4px;
+    background: linear-gradient(90deg, var(--palette-page) 33%, var(--palette-accent) 33% 66%, var(--palette-nav) 66%);
+  }
+  [data-palette-option=original] {
+    --palette-page: #f5f5ee;
+    --palette-accent: #14685d;
+    --palette-nav: #15393c;
+  }
+  [data-theme=dark] [data-palette-option=original] {
+    --palette-page: #11252a;
+    --palette-accent: #9ce2c9;
+    --palette-nav: #10292e;
+  }
+
+  :is([data-palette=petrol], [data-palette-option=petrol]) {
+    --palette-page: #e7f2ef;
+    --palette-card: #f8fdfa;
+    --palette-tint: #d7eee7;
+    --palette-text: #173835;
+    --palette-muted: #405d58;
+    --palette-accent: #06665c;
+    --palette-secondary: #405e32;
+    --palette-line: #b5d1c8;
+    --palette-control-line: #66867f;
+    --palette-nav: #104747;
+    --palette-nav-hover: #276362;
+    --palette-trim: #80baaa;
+  }
+  [data-theme=dark][data-palette=petrol], [data-theme=dark] [data-palette-option=petrol] {
+    --palette-page: #102a2b;
+    --palette-card: #173637;
+    --palette-tint: #204641;
+    --palette-text: #edf9f4;
+    --palette-muted: #bacfc8;
+    --palette-accent: #90e2ce;
+    --palette-secondary: #c6db9d;
+    --palette-line: #426c65;
+    --palette-control-line: #80a39a;
+    --palette-nav: #0c393a;
+    --palette-nav-hover: #215452;
+    --palette-trim: #65af9d;
+  }
+  :is([data-palette=salbei], [data-palette-option=salbei]) {
+    --palette-page: #edf0e3;
+    --palette-card: #fcfcf5;
+    --palette-tint: #e0e9d7;
+    --palette-text: #2b3826;
+    --palette-muted: #4d5e43;
+    --palette-accent: #3e6036;
+    --palette-secondary: #65562e;
+    --palette-line: #bfcbb2;
+    --palette-control-line: #768565;
+    --palette-nav: #364d34;
+    --palette-nav-hover: #506744;
+    --palette-trim: #a1b58b;
+  }
+  [data-theme=dark][data-palette=salbei], [data-theme=dark] [data-palette-option=salbei] {
+    --palette-page: #212a1d;
+    --palette-card: #2b3626;
+    --palette-tint: #374631;
+    --palette-text: #f0f5e8;
+    --palette-muted: #c4cfb9;
+    --palette-accent: #b8d5a5;
+    --palette-secondary: #dfcd9a;
+    --palette-line: #54684e;
+    --palette-control-line: #889f7e;
+    --palette-nav: #2c4029;
+    --palette-nav-hover: #42593b;
+    --palette-trim: #91ae7f;
+  }
+  :is([data-palette=sand], [data-palette-option=sand]) {
+    --palette-page: #f5ecde;
+    --palette-card: #fffbf3;
+    --palette-tint: #f0e2cc;
+    --palette-text: #403127;
+    --palette-muted: #635344;
+    --palette-accent: #804a29;
+    --palette-secondary: #68522d;
+    --palette-line: #d7c4a9;
+    --palette-control-line: #8d775d;
+    --palette-nav: #563d30;
+    --palette-nav-hover: #70513e;
+    --palette-trim: #caaa7a;
+  }
+  [data-theme=dark][data-palette=sand], [data-theme=dark] [data-palette-option=sand] {
+    --palette-page: #2c231e;
+    --palette-card: #393027;
+    --palette-tint: #49392b;
+    --palette-text: #fcf1e4;
+    --palette-muted: #d7c6b3;
+    --palette-accent: #edbe8e;
+    --palette-secondary: #e6ce9e;
+    --palette-line: #725b49;
+    --palette-control-line: #aa9076;
+    --palette-nav: #432f25;
+    --palette-nav-hover: #5a4434;
+    --palette-trim: #bd9167;
+  }
+  :is([data-palette=violett], [data-palette-option=violett]) {
+    --palette-page: #f0ebf7;
+    --palette-card: #fdfaff;
+    --palette-tint: #eadef4;
+    --palette-text: #362d43;
+    --palette-muted: #584a6a;
+    --palette-accent: #62428a;
+    --palette-secondary: #764563;
+    --palette-line: #d2c3e3;
+    --palette-control-line: #827298;
+    --palette-nav: #47345f;
+    --palette-nav-hover: #624980;
+    --palette-trim: #b69acb;
+  }
+  [data-theme=dark][data-palette=violett], [data-theme=dark] [data-palette-option=violett] {
+    --palette-page: #282237;
+    --palette-card: #332b44;
+    --palette-tint: #423451;
+    --palette-text: #f7effc;
+    --palette-muted: #d2c4df;
+    --palette-accent: #d9baf2;
+    --palette-secondary: #ebb8d0;
+    --palette-line: #665475;
+    --palette-control-line: #9d88ad;
+    --palette-nav: #38294f;
+    --palette-nav-hover: #51416b;
+    --palette-trim: #af91cd;
+  }
+  :is([data-palette=ocean], [data-palette-option=ocean]) {
+    --palette-page: #eaf1fa;
+    --palette-card: #f8fcff;
+    --palette-tint: #dceaf8;
+    --palette-text: #243650;
+    --palette-muted: #435873;
+    --palette-accent: #23578c;
+    --palette-secondary: #1d6476;
+    --palette-line: #bdcfe3;
+    --palette-control-line: #6a829e;
+    --palette-nav: #233f66;
+    --palette-nav-hover: #36567e;
+    --palette-trim: #87b6d4;
+  }
+  [data-theme=dark][data-palette=ocean], [data-theme=dark] [data-palette-option=ocean] {
+    --palette-page: #17273a;
+    --palette-card: #203449;
+    --palette-tint: #293f59;
+    --palette-text: #edf5fd;
+    --palette-muted: #bfcfe1;
+    --palette-accent: #acd5fa;
+    --palette-secondary: #a2dcdf;
+    --palette-line: #45627e;
+    --palette-control-line: #819db9;
+    --palette-nav: #1a3454;
+    --palette-nav-hover: #304d73;
+    --palette-trim: #77a6cf;
+  }
+
+  html[data-palette]:not([data-palette=original]) {
+    --kurs-seite: var(--palette-page);
+    --kurs-karte: var(--palette-card);
+    --kurs-text: var(--palette-text);
+    --kurs-sekund: var(--palette-muted);
+    --kurs-linie: var(--palette-line);
+    --kurs-akzent: var(--palette-accent);
+    --kurs-hell: var(--palette-tint);
+    --kurs-nav: var(--palette-nav);
+    --kurs-gold: var(--palette-trim);
+
+    /* Vorhandene Variablen der Säure-Base-Seiten und des Themenstarts. */
+    --paper: var(--palette-page);
+    --panel: var(--palette-card);
+    --ink: var(--palette-text);
+    --dim: var(--palette-muted);
+    --line: var(--palette-line);
+    --accent: var(--palette-accent);
+    --pale: var(--palette-tint);
+    --gold: var(--palette-secondary);
+    --nav: var(--palette-nav);
+    --grid: var(--palette-line);
+
+    --palette-nav-muted: color-mix(in srgb, white 86%, var(--palette-trim));
+    --plot-primary: #05665b;
+    --plot-secondary: #935016;
+    --answer-ok: #216046;
+    --answer-issue: #653c19;
+    --answer-issue-bg: #fff0da;
+  }
+  html[data-theme=dark][data-palette]:not([data-palette=original]) {
+    --plot-primary: #86e2c3;
+    --plot-secondary: #ffbe72;
+    --answer-ok: #a4e1b8;
+    --answer-issue: #ffe5b7;
+    --answer-issue-bg: #4e3926;
+  }
+
+  /* Kurven, Stoffe und Legenden behalten ihre Zuordnung in jedem Farbmodus. */
+  [data-palette]:not([data-palette=original]) :where(svg, .marks, .puffer-legende, .bars, .course-figure) {
+    --accent: var(--plot-primary);
+    --gold: var(--plot-secondary);
+  }
+  [data-palette]:not([data-palette=original]) :is(.lab, .sample, .material, .metric, .tile, .trainlink) {
+    background-color: var(--palette-card);
+  }
+  [data-palette]:not([data-palette=original]) .feedback:not(.wrong, .issue) { color: var(--answer-ok); }
+  [data-palette]:not([data-palette=original]) :is(button, .btn, input[type=text], input[type=number], textarea, select) {
+    border-color: var(--palette-control-line);
+  }
+  html[data-palette]:not([data-palette=original]) body textarea { border-color: var(--palette-control-line); }
+  [data-palette]:not([data-palette=original]) :where(a, button, summary, select, input, textarea):focus-visible {
+    outline: 3px solid var(--palette-accent);
+    outline-offset: 3px;
+  }
+
+  html[data-palette]:not([data-palette=original]) body .kurskopf nav > :is(a, button):hover,
+  html[data-palette]:not([data-palette=original]) body .kurskopf nav a[aria-current=page] {
+    background: var(--palette-nav-hover);
+  }
+  html[data-palette]:not([data-palette=original]) body .kurskopf nav > button,
+  html[data-palette]:not([data-palette=original]) body .kurskopf nav .palette-toggle {
+    border-color: var(--palette-trim);
+  }
+  html body .kurskopf .palette-toggle:focus-visible,
+  html[data-palette]:not([data-palette=original]) body .kurskopf nav > :is(a, button):focus-visible,
+  [data-palette]:not([data-palette=original]) .hero .btn:focus-visible { outline-color: #f3f8f2; }
+  [data-palette]:not([data-palette=original]) :is(.kurskopf .brand small, .kurskopf .course-teacher, .cover .over, .cover p, .cover figcaption) {
+    color: var(--palette-nav-muted);
+  }
+  [data-palette]:not([data-palette=original]) .cover figcaption { border-color: var(--palette-trim); }
+
+  /* Breite Formeln und Tabellen dürfen die Lesespalte mobil nicht aufweiten. */
+  .equilibrium :is(.learning-grid, .workspace) > * { min-width: 0; }
+
+  /* Das Gleichgewichtsmodul verwendet zusätzlich ältere, direkte Farbregeln. */
+  [data-palette]:not([data-palette=original]) .equilibrium {
+    --ink: var(--palette-text);
+    --green: var(--palette-accent);
+    --teal: var(--palette-accent);
+    --paper: var(--palette-card);
+    --line: var(--palette-line);
+    --muted: var(--palette-muted);
+  }
+  [data-palette]:not([data-palette=original]) .equilibrium :is(a, .kicker, .cell-num, .link-end, .equation, summary) {
+    color: var(--palette-accent);
+  }
+  [data-palette]:not([data-palette=original]) .equilibrium :is(.unit, .tabs a, .switch a, .task-menu a) {
+    color: var(--palette-muted);
+  }
+  [data-palette]:not([data-palette=original]) .equilibrium :is(
+    .manual, .example, .note, .exam-answer, thead, .skip:focus,
+    .chapter-link:hover, .task-menu a:hover, .switch a[aria-current], .task-menu a[aria-current]
+  ) {
+    background: var(--palette-tint);
+    color: var(--palette-text);
+  }
+  [data-palette]:not([data-palette=original]) .equilibrium :is(.example, .note) { border-left-color: var(--palette-accent); }
+  [data-palette]:not([data-palette=original]) .equilibrium :is(.warning, .feedback.issue) {
+    background: var(--answer-issue-bg);
+    color: var(--answer-issue);
+  }
+  [data-palette]:not([data-palette=original]) .equilibrium .feedback:not(.issue) {
+    background: var(--palette-tint);
+    color: var(--answer-ok);
+  }
+  [data-palette]:not([data-palette=original]) .equilibrium :is(.atlas-icon, .chapter-link:nth-child(2n) .atlas-icon) {
+    background: var(--palette-tint);
+    color: var(--palette-accent);
+    border-color: var(--palette-line);
+  }
+  [data-palette]:not([data-palette=original]) .equilibrium .hero { background: var(--palette-nav); }
+  [data-palette]:not([data-palette=original]) .equilibrium .hero-art {
+    background: radial-gradient(ellipse at 70% 48%, var(--palette-nav-hover), transparent 70%);
+  }
+  [data-palette]:not([data-palette=original]) .equilibrium :is(.hero p, .hero .eyeline) { color: var(--palette-nav-muted); }
+  [data-palette]:not([data-palette=original]) .equilibrium .hero .eyeline::before { background: var(--palette-trim); }
+  [data-palette]:not([data-palette=original]) .equilibrium :is(.btn, button.soft, .button-row button, .pager a, .chip, select, .field input) {
+    background: var(--palette-card);
+    color: var(--palette-text);
+    border-color: var(--palette-control-line);
+  }
+  [data-palette]:not([data-palette=original]) .equilibrium :is(.btn.primary, button.action, .button-row button.primary) {
+    background: var(--palette-accent);
+    color: var(--palette-page);
+    border-color: var(--palette-accent);
+  }
+  [data-palette]:not([data-palette=original]) .equilibrium .hero .btn.primary {
+    background: var(--palette-nav-muted);
+    color: var(--palette-nav);
+    border-color: var(--palette-nav-muted);
+  }
+  [data-palette]:not([data-palette=original]) .equilibrium .meter { background: var(--palette-tint); }
+  [data-palette]:not([data-palette=original]) .equilibrium .meter i { background: var(--palette-accent); }
+  [data-palette]:not([data-palette=original]) .equilibrium :is(input[type=checkbox], input[type=range]) {
+    accent-color: var(--palette-accent);
+  }
+
+  /* Die Canvas-Flächen im Esterlabor behalten den hellen Kontrastgrund. */
+  [data-palette]:not([data-palette=original]) .ester-lab { --muted: var(--palette-muted); }
+  [data-palette]:not([data-palette=original]) .ester-lab :is(.card, .mode, .reaction, details, main button, select) {
+    background: var(--palette-card);
+    color: var(--palette-text);
+    border-color: var(--palette-control-line);
+  }
+  [data-palette]:not([data-palette=original]) .ester-lab :is(.controls, .eq-status, .formula, .tag, .track, .counters > div) {
+    background: var(--palette-tint);
+    color: var(--palette-text);
+    border-color: var(--palette-line);
+  }
+  [data-palette]:not([data-palette=original]) .ester-lab :is(main button.primary, main button[aria-pressed=true]) {
+    background: var(--palette-accent);
+    color: var(--palette-page);
+    border-color: var(--palette-accent);
+  }
+  [data-palette]:not([data-palette=original]) .ester-lab #back-chapter { color: var(--palette-accent) !important; }
+  [data-palette]:not([data-palette=original]) .ester-lab .plot { background: #fffefa; }
+  [data-palette]:not([data-palette=original]) .ester-lab .eq-status.reached { color: var(--answer-ok); }
+}
+
+@media print {
+  .palette-control { display: none; }
+}
