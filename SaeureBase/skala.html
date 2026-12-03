@@ -3,12 +3,27 @@
 <article class="sheet">
   <h2>Vom Ionenkonzentrationsvergleich zur pH-Skala</h2>
   <p>In <a href="wasser.html">S 03</a> hast du Lösungen über ihre Ionenkonzentrationen eingeordnet. Bei 25 °C enthält neutrales Wasser von beiden Ionen je 1,0 · 10⁻⁷ mol/L. Überwiegt H₃O⁺, ist die Lösung sauer. Überwiegt OH⁻, ist sie alkalisch.</p>
-  <p>Teile jede Konzentration durch die Bezugskonzentration c° = 1 mol/L. So erhältst du eine dimensionslose Konzentrationszahl. Beispielsweise wird aus 10⁻⁵ mol/L die Zahl 10⁻⁵. Der Zehnerlogarithmus ergibt den Exponenten −5. Ein Vorzeichenwechsel macht daraus pH 5. Mit OH⁻ funktioniert dieselbe Zuordnung für den pOH.</p>
-  <p class="eq">pH ≈ −lg[c(H₃O⁺)/c°] &nbsp; · &nbsp; pOH ≈ −lg[c(OH⁻)/c°]</p>
-  <p>Für die Rückrechnung kehrst du beide Schritte um. Setze den negativen pH bzw. pOH als Zehnerexponenten ein und multipliziere mit c°, damit die Konzentration wieder eine Einheit hat.</p>
-  <p class="eq">c(H₃O⁺) ≈ 10<sup>−pH</sup> · c° &nbsp; · &nbsp; c(OH⁻) ≈ 10<sup>−pOH</sup> · c°</p>
-  <p>Das Produkt der beiden Konzentrationszahlen ist K<sub>W</sub>/(c°)². Beim Logarithmieren wird aus dem Produkt eine Summe. Multiplizierst du mit −1, ergibt sich pH + pOH ≈ −lg[K<sub>W</sub>/(c°)²] = pK<sub>W</sub>. Bei 25 °C sind das 14,00. Der Neutralpunkt liegt bei pH = pOH = pK<sub>W</sub>/2. Bei anderer Temperatur ändert sich K<sub>W</sub>.</p>
-  <p>Die Konzentrationsrechnung gilt näherungsweise in verdünnten Lösungen. pH und pOH haben keine Einheit. c° ist die Bezugsgröße der Rechnung. c₀ bezeichnet die formale Konzentration des eingesetzten Stoffs.</p>
+  <p>Für verdünnte Lösungen rechnest du mit dem <strong>Zahlenwert der Stoffmengenkonzentration in mol/L</strong>. Die geschweiften Klammern stehen wie in der Formelsammlung für diesen Zahlenwert. pH und pOH sind dimensionslos.</p>
+  <p class="eq">pH ≈ −lg {c(H₃O⁺)} &nbsp; · &nbsp; pOH ≈ −lg {c(OH⁻)}</p>
+  <p>Für das einfachste Rechenbeispiel setzt du die Konzentrationszahl 1 ein. Es gilt −lg(1) = 0. Das Konzentrationsmodell liefert also für c(H₃O⁺) = 1 mol/L den Rechenwert pH 0. Bei einer so konzentrierten Lösung kann der tatsächliche pH davon abweichen.</p>
+  <p>Für die Rückrechnung setzt du den negativen pH bzw. pOH als Zehnerexponenten ein. Gib die berechnete Konzentration wieder in mol/L an.</p>
+  <p class="eq">c(H₃O⁺) ≈ 10<sup>−pH</sup> mol/L &nbsp; · &nbsp; c(OH⁻) ≈ 10<sup>−pOH</sup> mol/L</p>
+  <p>Die beiden Konzentrationszahlen ergeben multipliziert den Zahlenwert von K<sub>W</sub> in (mol/L)². Beim Logarithmieren wird aus dem Produkt eine Summe. Mit dem Minuszeichen folgt pH + pOH ≈ −lg {K<sub>W</sub>} = pK<sub>W</sub>. Bei 25 °C sind das 14,00. Der Neutralpunkt liegt bei pH = pOH = pK<sub>W</sub>/2. Bei anderer Temperatur ändert sich K<sub>W</sub>.</p>
+  <details>
+    <summary>Formale Schreibweise mit Bezugskonzentration</summary>
+    <p>Der Zahlenwert {c(H₃O⁺)} lässt sich auch als Quotient c(H₃O⁺)/c° schreiben, mit c° = 1 mol/L. Das Ausschreiben von c° ist optional. Der Quotient ist dimensionslos und liefert dieselbe Zahl. c₀ bezeichnet dagegen die formale Konzentration des eingesetzten Stoffs.</p>
+    <p>Die genaue Definition pH = −lg a(H⁺) verwendet die dimensionslose Aktivität der Wasserstoffionen in Lösung. In verdünnten Lösungen wird sie für die Schulrechnung durch die Konzentrationszahl angenähert.</p>
+  </details>
+</article>
+<article class="sheet">
+  <h2 id="dekadischer-logarithmus">Mathematischer Exkurs zum dekadischen Logarithmus</h2>
+  <p>Der Logarithmus lg(x) gibt an, mit welchem Exponenten du 10 potenzieren musst, um x zu erhalten. Für x &gt; 0 gilt lg(x) = y genau dann, wenn 10<sup>y</sup> = x.</p>
+  <ul>
+    <li>10<sup>2</sup> = 100, also lg(100) = 2.</li>
+    <li>10<sup>0</sup> = 1, also lg(1) = 0.</li>
+    <li>10<sup>−2</sup> = 0,01, also lg(0,01) = −2. Das Minuszeichen in der pH-Formel ergibt daraus pH 2.</li>
+  </ul>
+  <p>Für 2,0 · 10<sup>−3</sup> gilt lg(2,0 · 10<sup>−3</sup>) = lg(2,0) − 3 ≈ −2,70. Auf dem Taschenrechner verwendest du dafür die Taste <strong>log</strong> (Basis 10). Im Konzentrationsmodell steigt der pH um eine Einheit, wenn die Oxoniumionenkonzentration auf ein Zehntel sinkt.</p>
 </article>
 <article class="sample">
   <h2 id="beispiel-ph-poh">Eine alkalische Lösung einordnen</h2>
