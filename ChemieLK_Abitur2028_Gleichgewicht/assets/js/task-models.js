@@ -14,8 +14,8 @@ function taskModelPanel(task) {
         content = labMarkup('haber');
     } else {
         const controls = kind === 'energy'
-            ? '<label class="switch-line"><input type="checkbox" id="energy-catalyst"> Katalysierten Weg einblenden</label><div id="energy-plot"></div>'
-            : '<label for="piston-volume">Kolbenvolumen <output id="piston-value" for="piston-volume"></output></label><input id="piston-volume" type="range" min="2" max="3" step="0.1" value="3"><div id="piston-plot"></div><div class="button-row"><button type="button" id="piston-compress">Auf 2,0 L komprimieren</button><button type="button" id="piston-react">Gleichgewicht einstellen</button><button type="button" id="piston-reset">Zurücksetzen</button></div><p id="piston-data" aria-live="polite"></p><p class="caption">Bei jeder Volumenwahl gehst du vom ursprünglichen Gemisch bei 3,0 L aus. Die Temperatur bleibt konstant. Die Teilchenzahlen im Bild sind gerundet.</p>';
+            ? '<label class="switch-line"><input type="checkbox" id="energy-catalyst"> Katalysierten Weg einblenden</label><div class="plot-scroll" id="energy-plot"></div>'
+            : '<label for="piston-volume">Kolbenvolumen <output id="piston-value" for="piston-volume"></output></label><input id="piston-volume" type="range" min="2" max="3" step="0.1" value="3"><div class="plot-scroll" id="piston-plot"></div><div class="button-row"><button type="button" id="piston-compress">Auf 2,0 L komprimieren</button><button type="button" id="piston-react">Gleichgewicht einstellen</button><button type="button" id="piston-reset">Zurücksetzen</button></div><p id="piston-data" aria-live="polite"></p><p class="caption">Bei jeder Volumenwahl gehst du vom ursprünglichen Gemisch bei 3,0 L aus. Die Temperatur bleibt konstant. Die Teilchenzahlen im Bild sind gerundet.</p>';
         content = '<span class="kicker">Modelllabor</span><h3>' + titles[kind] + '</h3>' + controls;
     }
     return '<section class="lab task-lab" aria-label="Modelllabor zur Aufgabe">' + content + '</section>';
@@ -27,9 +27,9 @@ function esterTaskFigure() {
         const t = i / 2, e = Math.exp(-coefficient * t);
         return [t, .75 - .5 * (1 - e) / (1 - e/3)];
     });
-    return '<figure class="task-figure"><figcaption>Methansäure im geschlossenen Esteransatz</figcaption>' +
+    return '<figure class="task-figure"><figcaption>Methansäure im geschlossenen Esteransatz · Modellkurve der Aufgabe</figcaption>' + '<div class="plot-scroll">' +
         diagram([{name: 'Methansäure', xy: samples}], {xlabel:'Zeit / min', ylabel:'c(Methansäure) / (mol/L)', xmax:40, ymax:1, ticks:4, marker:20, marks:[[20,.29, '0,29 mol/L']]}) +
-        '<details><summary>Kurvenwerte als Tabelle</summary>' + table(['Zeit / min','0','10','20','30','40'], [['c / (mol/L)', ...[0,20,40,60,80].map(i => format(samples[i][1],2))]]) + '</details></figure>';
+        '</div><details><summary>Kurvenwerte als Tabelle</summary>' + table(['Zeit / min','0','10','20','30','40'], [['c / (mol/L)', ...[0,20,40,60,80].map(i => format(samples[i][1],2))]]) + '</details></figure>';
 }
 function drawEnergy(catalysed) {
     const path = (peak, color, dashed) => '<path d="M68 134 C112 134 138 '+peak+' 204 '+peak+' S302 178 357 178" fill="none" stroke="'+color+'" stroke-width="4" '+(dashed?'stroke-dasharray="8 5"':'')+'/>';

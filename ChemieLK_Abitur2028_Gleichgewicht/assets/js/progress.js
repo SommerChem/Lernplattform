@@ -31,8 +31,10 @@ function evaluate(fields, values) {
         const n = parseDecimal(raw);
         if (n === null)
             return 'invalid';
-        const tol = f.value === 0 ? 1e-12 : Math.max(Number.EPSILON * Math.abs(f.value) * 4, Math.abs(f.value) * f.tolerance);
-        return Math.abs(n - f.value) <= tol ? 'right' : 'wrong';
+        const magnitude = Math.abs(f.value);
+        // Keep decimal values on the inclusive tolerance boundary despite floating-point subtraction.
+        const tolerance = magnitude === 0 ? 1e-12 : magnitude * (f.tolerance + 4 * Number.EPSILON);
+        return Math.abs(n - f.value) <= tolerance ? 'right' : 'wrong';
     });
     return { items, status: items.includes('invalid') ? 'invalid' : items.includes('wrong') ? 'wrong' : 'right' };
 }

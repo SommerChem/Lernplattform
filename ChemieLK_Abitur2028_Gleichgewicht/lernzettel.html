@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#112f3b">
+  <title>Lernzettel Chemisches Gleichgewicht · Chemie LK 2028</title>
+  <link rel="icon" href="assets/zeichen.svg" type="image/svg+xml">
+  <script src="assets/js/theme.js?v=5.7.1"></script>
+  <link rel="stylesheet" href="assets/css/atlas.css?v=4">
+  <link rel="stylesheet" href="../kursdesign.css?v=5.7">
+  <link rel="stylesheet" href="assets/css/modul.css?v=5.2c">
+  <style>
+    .sheet-directory ol { padding-inline-start: 1.5em; margin: .6rem 0 0; }
+    .sheet-directory a { display: inline-block; padding-block: .3em; }
+    .lernzettel-abschnitt { margin-block: 1.1rem; scroll-margin-block-start: 1rem; overflow-wrap: anywhere; }
+    .lernzettel-abschnitt > p, .lernzettel-abschnitt .example > :is(p, ol), .lernzettel-abschnitt > dl { max-width: 80ch; }
+    .lernzettel-abschnitt :is(h3, dt) { margin-block: 1em .3em; }
+    .lernzettel-abschnitt dt { font-weight: 700; }
+    .lernzettel-abschnitt dd { margin-inline-start: 0; }
+    .lernzettel-abschnitt .example { margin-block: .8rem; }
+    .lernzettel-abschnitt .example h3 { margin-top: 0; }
+    .lernzettel-abschnitt li + li { margin-block-start: .45em; }
+    .lernzettel-wege { display: flex; flex-wrap: wrap; gap: .55rem 1rem; margin-block-start: 1rem; }
+    @media screen and (min-width: 760px) {
+      .sheet-directory ol { columns: 2; column-gap: 2rem; }
+      .sheet-directory li { break-inside: avoid; }
+    }
+    @media print {
+      .kurskopf, .sheet-directory, .lernzettel-wege { display: none; }
+      .lernzettel-abschnitt { break-inside: auto; }
+      .lernzettel-abschnitt :is(h2,h3) { break-after: avoid; }
+    }
+  </style>
+</head>
+<body class="equilibrium">
+  <a class="skip" href="#inhalt">Zum Inhalt</a>
+  <header class="kurskopf">
+    <div class="wrap kurskopf-innen">
+      <a class="brand" href="../index.html"><img alt="" src="assets/zeichen.svg"><span><span class="brand-line"><span>Chemie LK</span><span class="course-school">Kepler-Gymnasium Pforzheim</span><span class="course-teacher">Sommer</span></span><small>Abitur 2028 · Baden-Württemberg</small></span></a>
+      <nav aria-label="Hauptnavigation">
+        <a href="../index.html">Themen</a>
+        <a href="index.html#start">Modulübersicht</a>
+        <a href="lernzettel.html" aria-current="page">Lernzettel</a>
+        <a href="index.html#training">Abiturtraining</a>
+        <a href="index.html#fortschritt">Lernstand</a>
+        <a href="https://km.baden-wuerttemberg.de/fileadmin/redaktion/m-km/intern/PDF/Dateien/Gymnasium/Dokumente_Abitur/Abitur_2027/M_Mathematisch-naturwissenschaftliche_Formelsammlung.pdf#page=10" title="IQB-Formelsammlung · Gleichgewichte und Protonenübergänge, S. 10" target="_blank" rel="noopener noreferrer">IQB-Formelsammlung ↗</a>
+        <button type="button" data-theme-button>Farbmodus</button>
+      </nav>
+    </div>
+  </header>
+  <main class="shell" id="inhalt" tabindex="-1">
+    <div class="crumb"><a href="../index.html">Themen</a><span aria-hidden="true">›</span><a href="index.html#start">Chemisches Gleichgewicht</a></div>
+    <div class="chapter-head">
+      <h1>Lernzettel Chemisches Gleichgewicht</h1>
+      <p>Wiederholung für Klausur und Abitur. Die Rechenbeispiele zeigen, wann du eine Stoffbilanz, das MWG oder einen Vergleich mit der Gleichgewichtskonstanten brauchst.</p>
+    </div>
+    <nav class="sheet sheet-directory" id="themen" aria-labelledby="themen-titel" tabindex="-1">
+      <h2 id="themen-titel">Themen</h2>
+      <ol>
+        <li><a href="#grundlagen">Dynamisches Gleichgewicht</a></li>
+        <li><a href="#mwg">Massenwirkungsgesetz</a></li>
+        <li><a href="#le-chatelier">Störungen nach Le Chatelier</a></li>
+        <li><a href="#haber-bosch">Haber-Bosch-Verfahren</a></li>
+        <li><a href="#loeslichkeit">Löslichkeitsgleichgewichte</a></li>
+      </ol>
+    </nav>
+
+    <section class="sheet lernzettel-abschnitt" id="grundlagen" aria-labelledby="g01-titel" tabindex="-1">
+      <h2 id="g01-titel">G 01 · Dynamisches Gleichgewicht</h2>
+      <p>In einem geschlossenen System kann eine umkehrbare Reaktion bei festen Bedingungen ein dynamisches Gleichgewicht erreichen. Die mittleren Hin- und Rückraten sind dann gleich groß und positiv. Dadurch bleiben die Konzentrationen im Mittel konstant. Die Gleichgewichtslage beschreibt die Zusammensetzung. Die Einstellzeit hängt von der Reaktionskinetik ab.</p>
+      <div class="example">
+        <h3>Beispiel · Das Esterplateau auswerten</h3>
+        <p>HCOOH + CH₃OH ⇌ HCOOCH₃ + H₂O. Im homogenen Ansatz bei festem Volumen liefert jeder Hinumsatz ein Estermolekül, jeder Rückumsatz verbraucht eines. Deshalb gilt für dasselbe Zeitintervall Δc(Ester)/Δt = v̄<sub>hin</sub> − v̄<sub>rück</sub>.</p>
+        <p>Von 0 bis 5 min steigt c(Ester) von 0,00 auf 0,32 mol/L. Die mittlere Netto-Bildungsrate beträgt (0,32 − 0,00) mol/L ÷ 5 min = <strong>0,064 mol/(L·min)</strong>. Bei 20, 30 und 40 min werden jeweils 0,55 mol/L gemessen. Aus den Messwerten folgt für 20 bis 40 min (0,55 − 0,55) mol/L ÷ 20 min = <strong>0 mol/(L·min)</strong>. Änderungen unterhalb der Auflösung von 0,01 mol/L bleiben dabei möglicherweise verborgen.</p>
+        <p>Entstehen im Teilchenmodell in einem Intervall 12 Estermoleküle und werden 12 hydrolysiert, bleibt ein Bestand von 80 bei 80. Die Zahl der Umsetzungen kann in kurzen Intervallen schwanken. Ein Markierungsversuch kann den fortlaufenden Stoffumsatz zeigen, den das Plateau allein offenlässt.</p>
+      </div>
+      <p><strong>Merke.</strong> Das Plateau zeigt die makroskopisch konstante Zusammensetzung. Die beiden gleich großen Bruttoraten erklären sie auf der Teilchenebene.</p>
+      <p><strong>Modellbezug.</strong> Das Esterlabor verwendet zwei Startgemische mit derselben Stoffbilanz und eigenen Ratenkonstanten. Bei jeweils 1,00 mol/L der beiden anfangs vorhandenen Stoffe erreichen beide Ansätze rund 0,67 mol/L Ester. Die 0,55 mol/L stammen aus der separaten Messreihe oben.</p>
+      <nav class="lernzettel-wege" aria-label="Weiter zu G 01">
+        <a href="index.html#kapitel/grundlagen/wiederholen">Kapitel G 01</a>
+        <a href="index.html#kapitel/grundlagen/wiederholen/modell">Esterlabor</a>
+        <a href="index.html#kapitel/grundlagen/ueben/u4-grundlagen">Plateau deuten</a>
+        <a href="index.html#pruefung/ester">Training · Estergleichgewicht</a>
+        <a href="index.html#pruefung/mutarotation/abi-mutarotation-a">Training · Glucose im Polarimeter</a>
+        <a href="index.html#pruefung/esteranalyse/abi-esteranalyse-a">Training · Estergleichgewicht messen</a>
+        <a href="index.html#originale/kapitel-grundlagen">Originalaufgaben</a>
+        <a href="#themen">↑ Themen</a>
+      </nav>
+    </section>
+
+    <section class="sheet lernzettel-abschnitt" id="mwg" aria-labelledby="g02-titel" tabindex="-1">
+      <h2 id="g02-titel">G 02 · Massenwirkungsgesetz</h2>
+      <p>Für a A + b B ⇌ d D + e E gilt im Konzentrationsmodell K<sub>c</sub> = c(D)<sup>d</sup> · c(E)<sup>e</sup> / [c(A)<sup>a</sup> · c(B)<sup>b</sup>]. Produkte stehen im Zähler, Edukte im Nenner. Die Koeffizienten der ausgeglichenen Gleichung werden zu Exponenten. Die Einheit folgt aus den Konzentrationsfaktoren in mol/L. K<sub>c</sub> gilt für die so formulierte Gleichung bei der jeweiligen Temperatur.</p>
+      <p>Reine feste oder flüssige Phasen gehen mit Aktivität eins ein. Bei CaCO₃(s) ⇌ CaO(s) + CO₂(g) gilt daher K<sub>c</sub> = c(CO₂), solange beide Festphasen vorliegen. Im homogenen Esteransatz verändert Wasser seine Konzentration und gehört in den Ausdruck.</p>
+      <div class="example">
+        <h3>Beispiel · K<sub>c</sub> aus einer Esterprobe berechnen</h3>
+        <ol>
+          <li>Je 0,40 mol Säure und Methanol in 0,50 L ergeben je 0,80 mol/L. Ester und Wasser fehlen am Anfang. Das Volumen bleibt konstant.</li>
+          <li>Bei 0,48 mol/L Ester im Gleichgewicht liegen wegen der 1 : 1 : 1 : 1-Bilanz auch 0,48 mol/L Wasser vor. Bei beiden Edukten bleiben 0,80 − 0,48 = 0,32 mol/L.</li>
+          <li>K<sub>c</sub> = [(0,48 mol/L) · (0,48 mol/L)] / [(0,32 mol/L) · (0,32 mol/L)] = <strong>2,25</strong>. Die Einheiten kürzen sich. Für das Esterlabor folgt aus dem Verhältnis seiner Modell-Ratenkonstanten ein eigenes K<sub>c</sub> = 0,040/0,010 = 4,0.</li>
+        </ol>
+      </div>
+      <h3>Reaktionsrichtung mit dem Reaktionsquotienten prüfen</h3>
+      <p>Q<sub>c</sub> hat denselben Ausdruck und dieselbe Einheit wie K<sub>c</sub>. In Q<sub>c</sub> setzt du die momentanen Konzentrationen ein. Vergleiche beide für dieselbe Gleichung, dieselbe Temperatur und dasselbe Konzentrationsmodell. Bei Q<sub>c</sub> &lt; K<sub>c</sub> läuft die Hinreaktion netto ab, bei Q<sub>c</sub> &gt; K<sub>c</sub> die Rückreaktion. Bei Gleichheit besteht Gleichgewicht.</p>
+      <p><strong>Beispiel.</strong> Bei 2 NO₂(g) ⇌ N₂O₄(g) mit je 0,20 mol/L im Gleichgewicht ist K<sub>c</sub> = (0,20 mol/L)/(0,20 mol/L)² = 5,0 L/mol. Eine schnelle NO₂-Zugabe bei festem Volumen und fester Temperatur hebt c(NO₂) auf 0,40 mol/L. Unmittelbar danach ist Q<sub>c</sub> = (0,20 mol/L)/(0,40 mol/L)² = 1,25 L/mol. Da 1,25 &lt; 5,0, bildet sich netto N₂O₄.</p>
+      <p><strong>Merke.</strong> Stelle zuerst die Stoffbilanz auf. Zur Berechnung von K<sub>c</sub> brauchst du Gleichgewichtskonzentrationen. Für die Gleichgewichtslage und für die Reaktionsgeschwindigkeit gelten unterschiedliche Zusammenhänge.</p>
+      <nav class="lernzettel-wege" aria-label="Weiter zu G 02">
+        <a href="index.html#kapitel/mwg/wiederholen">Kapitel G 02</a>
+        <a href="index.html#kapitel/mwg/wiederholen/modell">MWG-Werkstatt</a>
+        <a href="index.html#kapitel/mwg/ueben/u4-mwg">Startgemische vergleichen</a>
+        <a href="index.html#pruefung/esterprozess">Training · Esterprozess</a>
+        <a href="index.html#pruefung/mutarotation/abi-mutarotation-b">Training · K<sub>c</sub> aus einem Drehwinkel</a>
+        <a href="index.html#pruefung/esteranalyse/abi-esteranalyse-b">Training · K<sub>c</sub> aus einer Titration</a>
+        <a href="index.html#originale/kapitel-mwg">Originalaufgaben</a>
+        <a href="#themen">↑ Themen</a>
+      </nav>
+    </section>
+
+    <section class="sheet lernzettel-abschnitt" id="le-chatelier" aria-labelledby="g03-titel" tabindex="-1">
+      <h2 id="g03-titel">G 03 · Störungen nach Le Chatelier</h2>
+      <ul>
+        <li><strong>Zugabe oder Entnahme.</strong> Bei festem T wird netto der zugesetzte Stoff verbraucht oder der entzogene Stoff gebildet, sofern der Eingriff den Reaktionsquotienten verändert.</li>
+        <li><strong>Isotherme Kompression idealer Gase.</strong> Das kleinere Volumen begünstigt die Seite mit weniger Mol Gas. Bei gleicher Summe der Gaskoeffizienten bleibt die Lage gleich. Inertgaszugabe bei festem V und T ändert die Partialdrücke und Konzentrationen der Reaktionspartner nicht.</li>
+        <li><strong>Temperatur.</strong> Erwärmen begünstigt die endotherme Richtung, Abkühlen die exotherme. K<sub>c</sub> ändert sich. Bei der exothermen Dimerbildung ist K<sub>c</sub> bei höherer Temperatur kleiner.</li>
+        <li><strong>Katalysator.</strong> Er beschleunigt Hin- und Rückreaktion. Gleichgewichtslage und K<sub>c</sub> bleiben gleich.</li>
+      </ul>
+      <div class="example">
+        <h3>Beispiel · Volumen im Kurvenlabor halbieren</h3>
+        <ol>
+          <li>Im geschlossenen System 2 NO₂(g) ⇌ N₂O₄(g) liegen zunächst je 0,20 mol/L vor. K<sub>c</sub> = (0,20 mol/L)/(0,20 mol/L)² = 5,0 L/mol.</li>
+          <li>Die schnelle isotherme Kompression halbiert V. Unmittelbar dabei bleiben die Stoffmengen praktisch gleich. Nach c = n/V springen beide Konzentrationen auf 0,40 mol/L. Der Reaktionsquotient Q<sub>c</sub>, berechnet aus diesen momentanen Konzentrationen, beträgt (0,40 mol/L)/(0,40 mol/L)² = 2,5 L/mol. Er liegt unter K<sub>c</sub>. Daher bildet sich netto N₂O₄.</li>
+          <li>Beim neuen, festen Volumen bleibt c(NO₂) + 2c(N₂O₄) = 1,20 mol/L. Setze u und v als Konzentrationszahlenwerte von NO₂ und N₂O₄ in mol/L. Aus dem MWG folgt v = 5,0u², aus der Bilanz u + 2v = 1,20. Die positive Lösung von 10u² + u − 1,20 = 0 ist u = (−1 + √49)/20 = 0,30. Dann ist v = 5,0 · 0,30² = 0,45.</li>
+          <li>Das neue Plateau liegt bei <strong>0,30 mol/L NO₂ und 0,45 mol/L N₂O₄</strong>. Die Rückprobe 0,45/0,30² L/mol = 5,0 L/mol bestätigt K<sub>c</sub>. Der NO₂-Endwert liegt unter dem Sprungwert von 0,40 mol/L und über dem alten Plateau von 0,20 mol/L.</li>
+        </ol>
+      </div>
+      <p><strong>Merke.</strong> Lies im Diagramm zuerst den Soforteffekt ab. Die danach einsetzende Änderung zeigt die Reaktionsrichtung. Kolbenaufgabe und Trainingskomplex liefern eigene Startwerte für dieselbe Dimerisierung.</p>
+      <nav class="lernzettel-wege" aria-label="Weiter zu G 03">
+        <a href="index.html#kapitel/le-chatelier/wiederholen">Kapitel G 03</a>
+        <a href="index.html#kapitel/le-chatelier/wiederholen/modell">Kurvenlabor</a>
+        <a href="index.html#kapitel/le-chatelier/ueben/lc-kompress">Kolbenmodell anwenden</a>
+        <a href="index.html#pruefung/gasprobe">Training · Gasprobe</a>
+        <a href="index.html#pruefung/mutarotation/abi-mutarotation-d">Training · Isotherme Verdünnung</a>
+        <a href="index.html#pruefung/esteranalyse/abi-esteranalyse-c">Training · Temperatureinfluss</a>
+        <a href="index.html#originale/kapitel-le-chatelier">Originalaufgaben</a>
+        <a href="#themen">↑ Themen</a>
+      </nav>
+    </section>
+
+    <section class="sheet lernzettel-abschnitt" id="haber-bosch" aria-labelledby="g04-titel" tabindex="-1">
+      <h2 id="g04-titel">G 04 · Haber-Bosch-Verfahren</h2>
+      <p>N₂(g) + 3 H₂(g) ⇌ 2 NH₃(g). Die Hinreaktion ist exotherm und verringert die Gasstoffmenge. Isothermes Verdichten begünstigt die NH₃-Bildung. Abkühlen erhöht die Gleichgewichtsausbeute, verlangsamt aber die Einstellung. Ein Fe-Katalysator beschleunigt beide Richtungen. Der Kühler ermöglicht die Abtrennung von flüssigem NH₃ unter Druck. Unverbrauchtes N₂ und H₂ gelangen als Rückgas in den Kreislauf.</p>
+      <dl>
+        <dt>Gleichgewichtsausbeute</dt><dd>NH₃-Menge im Gleichgewicht bezogen auf das stöchiometrische Maximum des jeweiligen Ansatzes.</dd>
+        <dt>Umsatz pro Durchlauf</dt><dd>Im Reaktor verbrauchte N₂-Menge bezogen auf die N₂-Menge am Reaktoreintritt dieses Durchlaufs.</dd>
+        <dt>Gesamtnutzung des Frischgases</dt><dd>Über alle betrachteten Durchläufe zu NH₃ umgesetzte N₂-Menge bezogen auf das eingesetzte Frischgas-N₂.</dd>
+        <dt>Produktion pro Zeit</dt><dd>Abgetrennte NH₃-Menge je Zeitintervall, z. B. in mol/min.</dd>
+      </dl>
+      <div class="example">
+        <h3>Beispiel · Modellbetriebspunkt und zwei Umläufe</h3>
+        <p><strong>Gleichgewicht.</strong> 100 mol N₂ + 300 mol H₂ liefern höchstens 200 mol NH₃. Das Ausbeutemodell gibt bei 450 °C und 150 bar 33 % an, also 0,33 · 200 mol = 66 mol NH₃ im Gleichgewicht. Bei 450 °C und 200 bar ergeben 39 % entsprechend 78 mol. Bei 400 °C und 150 bar ergeben 46 % entsprechend 92 mol. Der dimensionslose Anfangsratenindex bei 150 bar steigt beim Erwärmen von 400 auf 450 °C von 0,50 auf 1,00. Der NH₃-Stoffmengenanteil aus der Übung bezieht sich hingegen auf die gesamte Gasstoffmenge.</p>
+        <p><strong>Kreislauf.</strong> Ein separates Rechenmodell startet mit derselben Frischgasportion, setzt aber für jeden Durchlauf 20 % N₂-Umsatz, vollständige NH₃-Abtrennung und verlustfreie Rückführung voraus. Im ersten Umlauf reagieren 20 mol N₂ mit 60 mol H₂ zu 40 mol NH₃. Von den verbleibenden 80 mol N₂ reagieren im zweiten Umlauf 0,20 · 80 mol = 16 mol N₂ mit 48 mol H₂ zu 32 mol NH₃. Insgesamt wurden (20 + 16)/100 = <strong>36 %</strong> des Frischgas-N₂ genutzt. In zusammen 12 min beträgt die mittlere Produktion (40 + 32) mol ÷ 12 min = <strong>6,0 mol/min</strong>.</p>
+      </div>
+      <p><strong>Merke.</strong> Prüfe vor jedem Prozentvergleich die Bezugsmenge. Für den Betriebskompromiss zählen der tatsächliche NH₃-Austrag pro Zeit bei vergleichbarem Frischgasstrom und der Aufwand, etwa für die Verdichtung.</p>
+      <nav class="lernzettel-wege" aria-label="Weiter zu G 04">
+        <a href="index.html#kapitel/haber-bosch/wiederholen">Kapitel G 04 mit Fließbild</a>
+        <a href="index.html#kapitel/haber-bosch/wiederholen/modell">Ausbeutemodell</a>
+        <a href="index.html#kapitel/haber-bosch/ueben/u4-haber">Ausbeute und Durchsatz beurteilen</a>
+        <a href="index.html#pruefung/ammoniak">Training · Ammoniaksynthese</a>
+        <a href="index.html#pruefung/kreislauf">Training · Edelgas im Ammoniakkreislauf</a>
+        <a href="index.html#originale/kapitel-haber-bosch">Originalaufgaben</a>
+        <a href="#themen">↑ Themen</a>
+      </nav>
+    </section>
+
+    <section class="sheet lernzettel-abschnitt" id="loeslichkeit" aria-labelledby="g05-titel" tabindex="-1">
+      <h2 id="g05-titel">G 05 · Löslichkeitsgleichgewichte</h2>
+      <p>Am Bodenkörper lösen sich Ionen und werden hydratisiert. Gelöste Ionen können sich wieder anlagern. In der gesättigten Lösung mit Feststoff sind die mittleren Raten gleich. Die Aktivität des reinen Feststoffs beträgt eins. Für K<sub>L</sub> setzt du im Konzentrationsmodell der verdünnten Lösung die freien Ionenkonzentrationen bei Sättigung ein. Die Koeffizienten in der Auflösungsgleichung bestimmen die Exponenten.</p>
+      <div class="example">
+        <h3>Beispiel · Molare Löslichkeit von CaF₂</h3>
+        <p>CaF₂(s) ⇌ Ca²⁺(aq) + 2 F⁻(aq). Die molare Löslichkeit s ist die Stoffmenge gelöster Salz-Formeleinheiten je Liter gesättigter Lösung (mol/L). In anfangs reinem Wasser ohne Nebenreaktionen gilt c(Ca²⁺) = s und c(F⁻) = 2s. Bei bereits enthaltenen Ionen gilt das Verhältnis 1 : 2 für die Änderungen der Stoffmengen durch die Auflösung.</p>
+        <p>Mit dem Modellwert bei 25 °C gilt K<sub>L</sub> = c(Ca²⁺) · c(F⁻)² = s · (2s)² = 4s³ = 3,2 · 10<sup>−11</sup> (mol/L)³. Damit ist s = ∛(K<sub>L</sub>/4) = <strong>2,0 · 10<sup>−4</sup> mol/L</strong>. Rückprobe mit c(Ca²⁺) = 2,0 · 10<sup>−4</sup> und c(F⁻) = 4,0 · 10<sup>−4</sup> mol/L ergibt 3,2 · 10<sup>−11</sup> (mol/L)³. Mit M(CaF₂) = 78,1 g/mol entsprechen 2,0 · 10<sup>−4</sup> mol/L rund 16 mg/L gelöstem Salz.</p>
+      </div>
+      <h3>Ionenprodukt nach dem Mischen berechnen</h3>
+      <p>Das aktuelle Ionenprodukt Q verwendet dieselben Faktoren wie K<sub>L</sub>, eingesetzt werden die momentanen freien Ionenkonzentrationen. Es hat dieselbe Einheit wie K<sub>L</sub>, für AgCl etwa (mol/L)². Vergleiche beide für dasselbe Salz und dieselbe Temperatur. Q &lt; K<sub>L</sub> bedeutet ungesättigt, vorhandener Feststoff kann sich weiter lösen. Q = K<sub>L</sub> bedeutet gesättigt. Q &gt; K<sub>L</sub> bedeutet übersättigt, eine Fällung ist begünstigt. Kristallkeimbildung kann den Beginn verzögern.</p>
+      <p><strong>Beispiel.</strong> AgCl(s) ⇌ Ag⁺(aq) + Cl⁻(aq). Bei 25 °C werden je 20,0 mL AgNO₃- und NaCl-Lösung mit 4,0 · 10<sup>−5</sup> mol/L gemischt. Bei vollständiger Dissoziation, additiven Volumina und ohne Nebenreaktionen bringt jede Lösung n = c · V = 8,0 · 10<sup>−7</sup> mol des betreffenden Ions ein. Vor einer Fällung verteilen sich Ag⁺ und Cl⁻ auf 0,0400 L. Je Ion gilt c = 8,0 · 10<sup>−7</sup> mol / 0,0400 L = 2,0 · 10<sup>−5</sup> mol/L. Daher ist Q = c(Ag⁺) · c(Cl⁻) = <strong>4,0 · 10<sup>−10</sup> (mol/L)²</strong>. Q liegt über dem hier vorgegebenen K<sub>L</sub> = 1,7 · 10<sup>−10</sup> (mol/L)². AgCl kann ausfallen.</p>
+      <p><strong>Temperatur und Datensatz.</strong> Für AgCl nutzt der Temperaturvergleich in G 05 die Werte 1,56 · 10<sup>−10</sup> bei 25 °C und 13,21 · 10<sup>−10</sup> (mol/L)² bei 50 °C aus gg_03 M2. In anfangs reinem Wasser folgt aus der 1 : 1-Bilanz s = √K<sub>L</sub>. Die Wurzeln ergeben 1,25 · 10<sup>−5</sup> bzw. 3,63 · 10<sup>−5</sup> mol/L. Hier fördert Erwärmen das Lösen. Die Fällungsaufgaben setzen ihre eigenen Werte bei 25 °C an, etwa 1,8 · 10<sup>−10</sup> (mol/L)² in „Wie viel Silber fällt aus?“. Rechne jeweils mit der Angabe zum konkreten Versuch oder Modell.</p>
+      <p><strong>Merke.</strong> Bilanziere mit allen bereits vorhandenen Ionen. Bestimme nach dem Mischen die freien Konzentrationen mit dem Gesamtvolumen. Setze das Ionenprodukt erst für den gesättigten Zustand gleich K<sub>L</sub>.</p>
+      <nav class="lernzettel-wege" aria-label="Weiter zu G 05">
+        <a href="index.html#kapitel/loeslichkeit/wiederholen">Kapitel G 05</a>
+        <a href="index.html#kapitel/loeslichkeit/wiederholen/modell">Kristallmodell</a>
+        <a href="index.html#kapitel/loeslichkeit/ueben/u4-salze">Wie viel Silber fällt aus?</a>
+        <a href="index.html#pruefung/fluorid">Training · Fluorid</a>
+        <a href="index.html#pruefung/halogenidfenster">Training · Bromid selektiv abtrennen</a>
+        <a href="index.html#originale/kapitel-loeslichkeit">Originalaufgaben</a>
+        <a href="#themen">↑ Themen</a>
+      </nav>
+    </section>
+  </main>
+  <footer class="shell foot"><span>Chemie LK · Abitur 2028</span><a href="index.html#start">Zur Modulübersicht</a></footer>
+</body>
+</html>
