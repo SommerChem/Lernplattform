@@ -18,7 +18,7 @@ function taskModelPanel(task) {
             : '<label for="piston-volume">Kolbenvolumen <output id="piston-value" for="piston-volume"></output></label><input id="piston-volume" type="range" min="2" max="3" step="0.1" value="3"><div class="plot-scroll" id="piston-plot"></div><div class="button-row"><button type="button" id="piston-compress">Auf 2,0 L komprimieren</button><button type="button" id="piston-react">Gleichgewicht einstellen</button><button type="button" id="piston-reset">Zurücksetzen</button></div><p id="piston-data" aria-live="polite"></p><p class="caption">Bei jeder Volumenwahl gehst du vom ursprünglichen Gemisch bei 3,0 L aus. Die Temperatur bleibt konstant. Die Teilchenzahlen im Bild sind gerundet.</p>';
         content = '<span class="kicker">Modelllabor</span><h3>' + titles[kind] + '</h3>' + controls;
     }
-    return '<section class="lab task-lab" aria-label="Modelllabor zur Aufgabe">' + content + '</section>';
+    return '<section class="lab task-lab" aria-label="Modelllabor zur Aufgabe">' + content.replace(/(id|for)="([^"]+)"/g, (_, attr, name) => attr + '="' + task.id + '-' + name + '"') + '</section>';
 }
 function esterTaskFigure() {
     // A + B ⇌ E + W, c₀(A) = c₀(B) = 0.75, Kc = 4; c(A,20) = 0.29.
@@ -60,13 +60,13 @@ function pistonPicture(volume, data) {
     return '<svg class="lab-scene" viewBox="0 0 350 175" role="img" aria-label="Kolben mit '+format(volume,1)+' Litern. Einzelne Punkte stehen für NO₂, verbundene Paare für N₂O₄."><rect x="49" y="'+top+'" width="210" height="'+(139-top)+'" fill="#e5f1ec"/><path d="M48 16v124h213V16" stroke="#597b83" stroke-width="4" fill="none"/><path d="M154 0v'+top+'" stroke="#75898c" stroke-width="9"/><rect x="50" y="'+(top-5)+'" width="209" height="8" rx="2" fill="#4b6970"/>'+particles+
         '<g class="plot-label"><text x="272" y="'+(top+4)+'">'+volume.toLocaleString('de-DE',{minimumFractionDigits:1})+' L</text><text x="52" y="163">● NO₂</text><text x="150" y="163">●–● N₂O₄</text></g></svg>';
 }
-function wireTaskModel(task) {
-    const figure = document.querySelector('[data-figure="ester-curve"]');
+function wireTaskModel(task, card) {
+    const figure = card.querySelector('[data-figure="ester-curve"]');
     if (figure) figure.innerHTML = esterTaskFigure();
-    const $ = id => document.getElementById(id);
+    const $ = id => document.getElementById(task.id + '-' + id);
     switch (taskModels[task.id]) {
     case 'haber':
-        initLab('haber');
+        initLab('haber', $);
         break;
     case 'energy': {
         const toggle = $('energy-catalyst');

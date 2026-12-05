@@ -9,7 +9,7 @@
   <script src="assets/js/theme.js?v=5.7.1"></script>
   <link rel="stylesheet" href="assets/css/atlas.css?v=4">
   <link rel="stylesheet" href="../kursdesign.css?v=5.7">
-  <link rel="stylesheet" href="assets/css/modul.css?v=5.2c">
+  <link rel="stylesheet" href="assets/css/modul.css?v=5.9b">
   <style>
     .sheet-directory ol { padding-inline-start: 1.5em; margin: .6rem 0 0; }
     .sheet-directory a { display: inline-block; padding-block: .3em; }
@@ -23,7 +23,7 @@
     .lernzettel-abschnitt li + li { margin-block-start: .45em; }
     .lernzettel-wege { display: flex; flex-wrap: wrap; gap: .55rem 1rem; margin-block-start: 1rem; }
     @media screen and (min-width: 760px) {
-      .sheet-directory ol { columns: 2; column-gap: 2rem; }
+      .sheet-directory { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .sheet-directory li { break-inside: avoid; }
     }
     @media print {
@@ -41,7 +41,6 @@
       <nav aria-label="Hauptnavigation">
         <a href="../index.html">Themen</a>
         <a href="index.html#start">Modulübersicht</a>
-        <a href="lernzettel.html" aria-current="page">Lernzettel</a>
         <a href="index.html#training">Abiturtraining</a>
         <a href="index.html#fortschritt">Lernstand</a>
         <a href="https://km.baden-wuerttemberg.de/fileadmin/redaktion/m-km/intern/PDF/Dateien/Gymnasium/Dokumente_Abitur/Abitur_2027/M_Mathematisch-naturwissenschaftliche_Formelsammlung.pdf#page=10" title="IQB-Formelsammlung · Gleichgewichte und Protonenübergänge, S. 10" target="_blank" rel="noopener noreferrer">IQB-Formelsammlung ↗</a>
@@ -50,22 +49,25 @@
     </div>
   </header>
   <main class="shell" id="inhalt" tabindex="-1">
-    <div class="crumb"><a href="../index.html">Themen</a><span aria-hidden="true">›</span><a href="index.html#start">Chemisches Gleichgewicht</a></div>
+    <div class="crumb"><a href="../index.html">Themen</a><span aria-hidden="true">›</span><a href="index.html#start">Chemisches Gleichgewicht</a> › Lernzettel</div>
     <div class="chapter-head">
       <h1>Lernzettel Chemisches Gleichgewicht</h1>
       <p>Wiederholung für Klausur und Abitur. Die Rechenbeispiele zeigen, wann du eine Stoffbilanz, das MWG oder einen Vergleich mit der Gleichgewichtskonstanten brauchst.</p>
     </div>
     <nav class="sheet sheet-directory" id="themen" aria-labelledby="themen-titel" tabindex="-1">
-      <h2 id="themen-titel">Themen</h2>
+      <div><h2 id="themen-titel">Grundlagen und Gleichgewichtslage</h2>
       <ol>
         <li><a href="#grundlagen">Dynamisches Gleichgewicht</a></li>
         <li><a href="#mwg">Massenwirkungsgesetz</a></li>
         <li><a href="#le-chatelier">Störungen nach Le Chatelier</a></li>
+      </ol></div>
+      <div><h2>Technik und Lösungsgleichgewichte</h2><ol start="4">
         <li><a href="#haber-bosch">Haber-Bosch-Verfahren</a></li>
         <li><a href="#loeslichkeit">Löslichkeitsgleichgewichte</a></li>
-      </ol>
+      </ol></div>
     </nav>
 
+    <div class="course-stack revision-stack">
     <section class="sheet lernzettel-abschnitt" id="grundlagen" aria-labelledby="g01-titel" tabindex="-1">
       <h2 id="g01-titel">G 01 · Dynamisches Gleichgewicht</h2>
       <p>In einem geschlossenen System kann eine umkehrbare Reaktion bei festen Bedingungen ein dynamisches Gleichgewicht erreichen. Die mittleren Hin- und Rückraten sind dann gleich groß und positiv. Dadurch bleiben die Konzentrationen im Mittel konstant. Die Gleichgewichtslage beschreibt die Zusammensetzung. Die Einstellzeit hängt von der Reaktionskinetik ab.</p>
@@ -196,6 +198,7 @@
         <a href="#themen">↑ Themen</a>
       </nav>
     </section>
+    </div>
   </main>
   <footer class="shell foot"><span>Chemie LK · Abitur 2028</span><a href="index.html#start">Zur Modulübersicht</a></footer>
 </body>

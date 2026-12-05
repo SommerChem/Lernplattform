@@ -65,7 +65,7 @@ function cleanProgress(raw) {
         const answer = str(r.answer);
         const checked = Array.isArray(r.checked) && t.fields.length && r.checked.length === t.fields.length ? r.checked.map(x => str(x, 140)) : null;
         const grade = checked ? evaluate(t.fields, checked).status : null;
-        clean.records[t.id] = { values, answer, checked: grade === 'invalid' ? null : checked, result: grade === 'invalid' ? null : grade, marked: r.marked === true, hints: Math.max(0, Math.min(3, Number.isInteger(r.hints) ? r.hints : 0)), revealed: r.revealed === true, self: !t.fields.length && answer.trim() && ['teilweise', 'sicher', 'offen'].includes(r.self) ? r.self : null };
+        clean.records[t.id] = { ...(r.done === true ? {done: true} : {}), values, answer, checked: grade === 'invalid' ? null : checked, result: grade === 'invalid' ? null : grade, marked: r.marked === true, hints: Math.max(0, Math.min(3, Number.isInteger(r.hints) ? r.hints : 0)), revealed: r.revealed === true, self: !t.fields.length && answer.trim() && ['teilweise', 'sicher', 'offen'].includes(r.self) ? r.self : null };
     }
     for (const exam of cases) {
         let r = raw.exams[exam.id];
@@ -118,7 +118,7 @@ function persist() {
 function record(t) {
     return progress.records[t.id] ??= { values: [], answer: '', checked: null, result: null, marked: false, hints: 0, revealed: false, self: null };
 }
-const isTouched = r => !!(r && (r.answer?.trim() || r.values?.some(x => String(x).trim()) || r.result || r.self));
+const isTouched = r => !!(r && (r.done || r.answer?.trim() || r.values?.some(x => String(x).trim()) || r.result || r.self));
 const currentResult = r => r?.checked && r.checked.every((v, i) => v === (r.values[i] ?? '')) ? r.result : null;
 const repeatDue = r => !!(r && (r.marked || r.result === 'wrong' || r.self === 'teilweise' || r.self === 'offen'));
 function stats() {

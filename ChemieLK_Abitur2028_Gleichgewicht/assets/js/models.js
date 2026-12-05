@@ -111,8 +111,7 @@ function labMarkup(id) {
     return head('Austausch am Kristall', '<p>Verfolge Ag⁺ und Cl⁻ im gesättigten Modell. Gib Chlorid hinzu und vergleiche die Zahl gelöster Silber-Ionen vor und nach dem Eingriff.</p><div class="lab-plot" id="salt-scene"></div><div class="button-row"><button id="salt-step">Ein Ereignis</button><button id="salt-play" aria-pressed="false">Start</button><button id="salt-add">Chlorid zugeben</button><button id="salt-reset">Zurücksetzen</button></div><p id="salt-label" aria-live="off"></p><p><strong>Welches Ereignis ist wahrscheinlicher?</strong></p><label for="salt-chance">Anlagerung beim nächsten Ereignis</label> <meter id="salt-chance" min="0" max="1"></meter> <span id="salt-percent"></span><p id="salt-ratio"></p><p class="caption">Bei festem Modellvolumen ist das Zahlenprodukt N(Ag⁺) · N(Cl⁻) proportional zum Ionenprodukt. Der Startwert 8 · 8 = 64 steht für die Sättigung. Der Quotient aus Zahlenprodukt und 64 entspricht im Modell Q/K<sub>L</sub>. Er ist dimensionslos.</p><p class="caption">Vereinfachte Teilchenstichprobe. Jedes Ereignis löst oder bindet ein Ionenpaar. Gegenionen des zugesetzten Chlorids sind ausgeblendet. Die kleinen Teilchenzahlen schwanken. Der Kristall liegt am Boden des Becherglases. Der gestrichelte Ring zeigt, in welche Richtung beim letzten Ereignis ein Ionenpaar gewechselt hat.</p>');
 }
 let labCleanup = () => { };
-function initLab(id) {
-    const $ = x => document.getElementById(x);
+function initLab(id, $ = x => document.getElementById(x)) {
     if (id === 'ester')
         return;
     if (id === 'mwg') {

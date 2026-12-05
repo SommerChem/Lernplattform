@@ -288,3 +288,70 @@
   .equilibrium .exam-status { display: none; }
   :is(.equilibrium, .ester-lab) .skip { display: none; }
 }
+
+/* Die Kapitel verwenden wie Säure-Base eine gemeinsame, zentrierte Lesespalte. */
+.equilibrium .course-stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 870px;
+  margin-inline: auto;
+  gap: 16px;
+}
+.equilibrium .course-stack > * { min-width: 0; }
+.equilibrium .lightline, .equilibrium .lightline .picker,
+.equilibrium .chapter-resources, .equilibrium .task-marks {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px;
+}
+.equilibrium .lightline .picker { margin-inline-start: auto; font-weight: 600; gap: 8px; max-width: 100%; }
+.equilibrium .lightline select { max-width: 100%; min-width: 0; width: auto; }
+.equilibrium .crumb { font-size: 14px; gap: 9px; }
+.equilibrium .crumb a { text-decoration: none; }
+.equilibrium .crumb a:hover { text-decoration: underline; }
+.equilibrium .reading-stack > :is(.reading, .example, .note) {
+  padding: clamp(16px, 3vw, 27px);
+  margin: 0; border: 1px solid var(--kurs-linie); border-radius: 10px;
+  background: var(--kurs-karte); color: var(--kurs-text);
+}
+.equilibrium .reading-stack > .example { border-left: 4px solid var(--kurs-gold); }
+.equilibrium .reading-stack > .note { border-left: 3px solid var(--kurs-akzent); background: var(--kurs-hell); }
+.equilibrium .reading-stack .equation {
+  border-inline-start: 3px solid var(--kurs-akzent); padding: 9px 13px;
+  background: var(--kurs-hell); color: var(--kurs-text); font: inherit; font-weight: 600;
+}
+.equilibrium .reading-stack .chapter-question { color: var(--kurs-sekund); }
+.equilibrium .reading-stack > :is(.reading, .example) > h2,
+.equilibrium .course-stack .lab > h3,
+.equilibrium .task-stack .task > h2, .equilibrium .exam-lead h2 {
+  font: 500 26px/1.16 Georgia, "Times New Roman", serif;
+  letter-spacing: -.033em; margin: 5px 0 12px;
+}
+.equilibrium a.task-permalink { font: inherit; color: inherit; text-decoration: none; }
+.equilibrium a.task-permalink:hover { text-decoration: underline; }
+.equilibrium .task-stack .task { margin: 0; scroll-margin-block-start: 12px; }
+.equilibrium .task-stack .task label { display: block; font-size: 14px; font-weight: 600; margin: 12px 0 5px; }
+.equilibrium .task-stack .field input { width: min(100%, 13em); }
+.equilibrium .task-stack .field select { width: auto; max-width: 100%; }
+.equilibrium .task-stack [data-action="check-task"] { margin-top: 10px; }
+.equilibrium .task-stack textarea { min-height: 85px; }
+.equilibrium .task-hint { border-block-start: 1px solid var(--kurs-linie); margin-top: 12px; }
+.equilibrium .task-hint summary, .equilibrium .exam-directory summary {
+  color: var(--kurs-akzent); cursor: pointer; font-weight: 650; padding-block: 10px;
+}
+.equilibrium .exam-workspace { max-width: none; }
+.equilibrium .exam-workspace .exam-part { margin-block: 16px; }
+.equilibrium .exam-lead p { max-width: 65ch; color: var(--kurs-sekund); font-size: 18px; }
+.equilibrium .exam-directory .case-grid { margin-top: .75rem; }
+.equilibrium .lernzettel-einstieg { margin-block-start: 0; }
+.equilibrium .sheet-directory { display: grid; gap: .75rem 1.75rem; }
+.equilibrium .sheet-directory h2 { font-size: 1.05rem; }
+.equilibrium .revision-stack { margin-top: 1rem; }
+.equilibrium .revision-stack .lernzettel-abschnitt { margin: 0; }
+@media (max-width: 680px) {
+  .equilibrium .lightline .picker, .equilibrium .lightline select { margin: 0; width: 100%; }
+}
+@media print {
+  .equilibrium .course-stack { display: block; }
+  .equilibrium .task-marks, .equilibrium .lightline .picker { display: none; }
+}
+
+.equilibrium .task-stack .prompt > ol { list-style-type: lower-alpha; }
