@@ -324,15 +324,15 @@ html body .exam-material table{display:block;max-width:100%;overflow-x:auto;bord
     --line: var(--palette-line);
     --muted: var(--palette-muted);
   }
-  [data-palette]:not([data-palette=original]) .equilibrium :is(a, .kicker, .cell-num, .link-end, .equation, summary) {
+  [data-palette]:not([data-palette=original]) .equilibrium :is(.cell-num, .link-end, summary) {
     color: var(--palette-accent);
   }
-  [data-palette]:not([data-palette=original]) .equilibrium :is(.unit, .tabs a, .switch a, .task-menu a) {
+  [data-palette]:not([data-palette=original]) .equilibrium :is(.unit, .switch a, .task-menu a) {
     color: var(--palette-muted);
   }
   [data-palette]:not([data-palette=original]) .equilibrium :is(
     .manual, .example, .note, .exam-answer, thead, .skip:focus,
-    .chapter-link:hover, .task-menu a:hover, .switch a[aria-current], .task-menu a[aria-current]
+    .task-menu a:hover, .switch a[aria-current], .task-menu a[aria-current]
   ) {
     background: var(--palette-tint);
     color: var(--palette-text);
@@ -357,7 +357,7 @@ html body .exam-material table{display:block;max-width:100%;overflow-x:auto;bord
   }
   [data-palette]:not([data-palette=original]) .equilibrium :is(.hero p, .hero .eyeline) { color: var(--palette-nav-muted); }
   [data-palette]:not([data-palette=original]) .equilibrium .hero .eyeline::before { background: var(--palette-trim); }
-  [data-palette]:not([data-palette=original]) .equilibrium :is(.btn, button.soft, .button-row button, .pager a, .chip, select, .field input) {
+  [data-palette]:not([data-palette=original]) .equilibrium :is(.btn, button.soft, .button-row button, .pager a, .chip, .field input) {
     background: var(--palette-card);
     color: var(--palette-text);
     border-color: var(--palette-control-line);

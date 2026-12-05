@@ -1,20 +1,22 @@
 const format = (v, d = 2) => Number(v).toLocaleString('de-DE', { maximumFractionDigits: d });
 function diagram(series, { xlabel, ylabel, xmax, ymax, ticks = 4, marker = null, xmin = 0, marks = [], dark = false }) {
-    const W = 480, H = 274, L = 60, R = 454, T = 36, B = 220;
+    const [W, H, L, R, T, B] = dark ? [365, 207, 48, 328, 24, 160] : [480, 274, 60, 454, 36, 220];
     const x = v => L + (v - xmin) / (xmax - xmin) * (R - L), y = v => B - v / ymax * (B - T);
-    const fg = dark ? '#d8ece3' : '#435e55', grid = dark ? '#46636a' : '#d9e2da', colors = dark ? ['#b9ebcc', '#f3c287', '#b5bded'] : ['#19705d', '#a54b20', '#4e5894'];
-    const label = (a, b, t, align = 'middle', size = 12) => '<text x="' + a + '" y="' + b + '" text-anchor="' + align + '" font-size="' + size + '" fill="' + fg + '">' + escapeText(t) + '</text>';
-    let s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + escapeText(ylabel + ' über ' + xlabel + '. ' + series.map(a => a.name).join(', ')) + '" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif">';
+    const fg = dark ? '#efefe2' : '#435e55', grid = dark ? '#48666b' : '#d9e2da', colors = dark ? ['#9ce7ce', '#f9c271', '#b5bded'] : ['#19705d', '#a54b20', '#4e5894'];
+    const label = (a, b, t, align = 'middle', size = dark ? 13 : 12) => '<text x="' + a + '" y="' + b + '" text-anchor="' + align + '" font-size="' + size + '" fill="' + fg + '">' + escapeText(t) + '</text>';
+    let s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + escapeText(ylabel + ' über ' + xlabel + '. ' + series.map(a => a.name).join(', ')) + '" xmlns="http://www.w3.org/2000/svg" font-family="' + (dark ? 'Arial' : 'system-ui, sans-serif') + '">';
     for (let j = 0; j <= ticks; j++) {
         const yy = y(ymax * j / ticks), xx = x(xmin + (xmax - xmin) * j / ticks);
-        s += '<path stroke="' + grid + '" stroke-width=".8" d="M' + L + ' ' + yy + 'H' + R + ' M' + xx + ' ' + T + 'V' + B + '"/>' + label(L - 7, yy + 4, format(ymax * j / ticks, 3), 'end') + label(xx, B + 19, format(xmin + (xmax - xmin) * j / ticks, 1));
+        s += '<path stroke="' + grid + '" stroke-width=".8" d="M' + L + ' ' + yy + 'H' + R + ' M' + xx + ' ' + T + 'V' + B + '"/>' + label(L - 7, yy + 4, format(ymax * j / ticks, 3), 'end') + label(xx, B + (dark ? 21 : 19), format(xmin + (xmax - xmin) * j / ticks, 1));
     }
-    s += label(L, T - 12, ylabel, 'start', 13) + label(R, B + 41, xlabel, 'end', 13);
+    s += dark
+        ? label(9, T - 8, ylabel, 'start') + label((L + R) / 2, B + 40, xlabel)
+        : label(L, T - 12, ylabel, 'start', 13) + label(R, B + 41, xlabel, 'end', 13);
     if (marker !== null)
         s += '<path d="M' + x(marker) + ' ' + T + 'V' + B + '" stroke="' + fg + '" stroke-dasharray="2 5"/>';
     series.forEach((a, i) => {
         const points = a.xy.map(([xx, yy]) => x(xx).toFixed(2) + ',' + y(yy).toFixed(2)).join(' ');
-        s += '<polyline points="' + points + '" stroke="' + colors[i % 3] + '" fill="none" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="' + (['none', '9 5', '2 4'][i % 3]) + '"/>';
+        s += '<polyline points="' + points + '" stroke="' + colors[i % 3] + '" fill="none" stroke-width="' + (dark ? 2.8 : 3.6) + '" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="' + ((dark ? ['none', '6 3', '2 4'] : ['none', '9 5', '2 4'])[i % 3]) + '"/>';
     });
     marks.forEach(([xx, yy, title]) => s += '<circle cx="' + x(xx) + '" cy="' + y(yy) + '" r="5" fill="' + fg + '" stroke="#fff" stroke-width="2"/>' + (title ? label(x(xx) + 8, y(yy) - 8, title, 'start') : ''));
     return s + '</svg>';

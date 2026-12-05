@@ -15,11 +15,11 @@ function chapterHeader(number, title, description = '') {
     const options = destinations.map(([url, name], i) =>
         `<option value="${url}">${i + 1} · ${esc(name)}</option>`).join('');
     return `<nav class="crumb" aria-label="Brotkrumennavigation">
-        <a href="../index.html">Themen</a> › <a href="#start">Chemisches Gleichgewicht</a> › ${esc(title)}
+        <a href="../index.html">Themen</a><span aria-hidden="true">›</span><a href="#start">Chemisches Gleichgewicht</a><span aria-hidden="true">›</span><span>${esc(title)}</span>
         </nav><header class="chapter-head"><div class="lightline">
         <span class="kicker">Themenmodul 01 · Kapitel ${number} von ${destinations.length}</span>
         <label class="picker">Kapitel wechseln <select id="jump"><option value="">Kapitel wählen …</option>${options}</select></label>
-        </div><h1>${esc(title)}</h1>${description ? '<p>' + esc(description) + '</p>' : ''}</header>`;
+        </div><h1>${esc(title)}</h1>${description ? '<p class="lede">' + esc(description) + '</p>' : ''}</header>`;
 }
 function stat(n, label) {
     return '<div class="stat"><strong>' + n + '</strong><span>' + label + '</span></div>';
@@ -27,25 +27,31 @@ function stat(n, label) {
 function home() {
     const s = stats(), last = chapters.find(c => c.id === progress.last) || chapters[0];
     const cover = `<div class="crumb"><a href="../index.html">Themen</a><span aria-hidden="true">›</span><span>Chemisches Gleichgewicht</span></div>
-        <section class="cover hero">
-            <div class="hero-copy"><div class="kicker">Themenmodul 01</div><h1>Chemisches Gleichgewicht</h1>
+        <section class="cover">
+            <div><div class="kicker">Themenmodul 01</div><h1>Chemisches Gleichgewicht</h1>
             <p>Vom dynamischen Teilchenmodell zur begründeten Entscheidung im technischen Verfahren.</p>
             </div>
             ${heroDiagram()}
         </section>`;
-    const list = chapters.map((c, i) => chapterCard(i, c.title, c.topic, chapterUrl(c))).join('');
+    const cards = chapters.map((c, i) => chapterCard(i, c.title, c.topic, chapterUrl(c)));
     const exams = chapterCard(5, 'Abiturtraining', cases.length + ' materialgestützte Aufgabenkomplexe', '#training') +
         chapterCard(6, 'Abituraufgaben', 'Aufgabenregister zu Haupt- und Nachterminen 2019–2024', '#originale');
     const visited = chapters.filter(c => c.tasks.some(t => isTouched(progress.records[t.id]))).length;
-    return cover + `<section class="sheet lernzettel-einstieg" aria-labelledby="lernzettel-titel">
-        <h2 id="lernzettel-titel">Lernzettel zur Klausur- und Abiturvorbereitung</h2>
+    return cover + `<section class="sheet lernzettel-einstieg" id="lernzettel" aria-labelledby="lernzettel-titel">
+        <h2 id="lernzettel-titel">Lernzettel zur Klausurvorbereitung</h2>
         <p>Die fünf Kapitel im Überblick, mit Merksätzen, Beispielrechnungen und Links zum Üben.</p>
         ${link('lernzettel.html', 'Lernzettel öffnen →')}
-    </section><div class="home-grid">
-        <section>${sectionTitle('Kapitel')}<div class="chapter-list">${list}</div></section>
-        <section>${sectionTitle('Abiturvorbereitung')}<div class="chapter-list">${exams}</div></section>
+    </section>
+    <h2 class="section-h home-section">Kapitel</h2>
+    <h3 class="home-group">Grundlagen und Gleichgewichtslage</h3>
+    <div class="chapter-list">${cards.slice(0, 3).join('')}</div>
+    <h3 class="home-group">Technik und Lösungsgleichgewichte</h3>
+    <div class="chapter-list">${cards.slice(3).join('')}</div>
+    <h3 class="home-group">Abiturvorbereitung</h3>
+    <div class="chapter-list">${exams}</div>
+    <h2 class="section-h home-section">Dein Lernstand</h2>
         <div class="home-side">
-            <section class="sheet manual"><h2>Dein Lernstand</h2>
+            <section class="sheet manual" aria-label="Dein Lernstand">
                 <div class="stats">${stat(s.touched + ' / ' + s.total, 'Aufgaben bearbeitet')}${stat(s.total - s.touched, 'noch offen')}
                 ${stat(s.correct + ' / ' + s.checked, 'automatisch richtig / geprüft')}${stat(s.self, 'selbst bewertet')}</div>
                 <div class="meter" aria-hidden="true"><i style="width:${100 * s.touched / s.total}%"></i></div>
@@ -56,8 +62,7 @@ function home() {
                 <p>${s.review ? s.review + ' Aufgaben sind für eine weitere Runde vorgemerkt.' : 'Hier findest du markierte Aufgaben und Aufgaben mit Übungsbedarf.'}</p>
                 ${link('#wiederholen', 'Wiedervorlage öffnen →')}
             </section>
-        </div>
-    </div>` + additionalModuleLinks();
+        </div>` + additionalModuleLinks();
 }
 function additionalModuleLinks() {
     if (!additionalModules.length)
@@ -67,7 +72,7 @@ function additionalModuleLinks() {
 function chapterCard(i, title, desc, href) {
     return `<a href="${href}" class="chapter-row chapter-link"><span class="num">${nn(i + 1)}</span>
         <span class="link-title"><strong>${title}</strong><small>${desc}</small></span>
-        <span class="link-end" aria-hidden="true">→</span></a>`;
+        <b class="link-end" aria-hidden="true">→</b></a>`;
 }
 function chapter(c, tab) {
     if (!progress.visited.includes(c.id))
@@ -82,17 +87,18 @@ function chapter(c, tab) {
             `<a href="${chapterUrl(c, key)}" ${tab === key ? 'aria-current="page"' : ''}>${title}</a>`
         ).join('') + '</nav>';
     const resources = `<nav class="chapter-resources hideprint" aria-label="Zum Kapitel">${sheetLink} ${originalsLink}</nav>`;
+    const chapterEnd = next => `${resources}<div class="pager"><a class="return-link" href="#start">← Modulübersicht</a>${next}</div>`;
     if (tab === 'wiederholen')
         return head + `<div class="course-stack reading-stack">${c.reading}
             <aside class="lab" id="modell" tabindex="-1" aria-label="Modelllabor">${labMarkup(c.lab)}</aside>
-            ${resources}<div class="pager"><span></span>${link(chapterUrl(c, 'ueben'), 'Zu den Übungen →')}</div></div>`;
+            ${chapterEnd(link(chapterUrl(c, 'ueben'), 'Üben →'))}</div>`;
     const tasks = tab === 'ueben' ? c.tasks.slice(0, c.practiceCount) : c.tasks.slice(c.practiceCount);
     const next = tab === 'ueben' ? link(chapterUrl(c, 'vertiefen'), 'Zur Vertiefung →')
         : i + 1 < chapters.length ? link(chapterUrl(chapters[i + 1]), 'Zum nächsten Kapitel →')
         : link('#training', 'Zum Abiturtraining →');
     return head + `<div class="course-stack task-stack">${tasks.map(t =>
         `<article class="task" id="${t.id}" data-id="${t.id}" tabindex="-1"></article>`).join('')}
-        ${resources}<div class="pager"><span></span>${next}</div></div>`;
+        ${chapterEnd(next)}</div>`;
 }
 function taskForm(t, r) {
     const fields = t.fields.map((f, i) => {
@@ -116,7 +122,7 @@ function taskForm(t, r) {
         <div class="prompt">${t.prompt}</div>${taskModelPanel(t)}
         ${inputs}${fields.length ? '<button data-action="check-task">Antwort prüfen</button>' : ''}
         <div data-action="feedback" role="status"></div>
-        <label for="${t.id}-notes">${fields.length ? 'Dein Rechenweg oder deine Begründung' : 'Deine Antwort und Begründung'}</label>
+        <label for="${t.id}-notes">${fields.length ? 'Deine Notizen und Begründung' : 'Deine Antwort und Begründung'}</label>
         <textarea id="${t.id}-notes" data-action="written" maxlength="16000">${esc(r.answer)}</textarea>
         ${hints}<div class="task-solutions">${t.worked}</div>
         <button data-action="show-task" aria-expanded="false" aria-controls="${t.id}-self-box">Selbsteinschätzung</button>
@@ -310,9 +316,10 @@ function examPart(p, r) {
 function examView(e) {
     const r = currentExam(e), s = scoreSummary(e, r);
     const route = '#pruefung/' + e.id + '/';
-    const contents = '<nav class="crumb" aria-label="Materialien und Arbeitsaufträge">' +
-        e.materials.map(([id]) => link(route + id, 'Material ' + id, 'btn')).join('') +
-        e.parts.map(p => link(route + p.id, 'Aufgabe ' + p.title.split(')')[0] + ')', 'btn')).join('') + '</nav>';
+    const materialsNav = '<nav class="training-materials" aria-label="Materialien">' +
+        e.materials.map(([id, title]) => link(route + id, esc(id + ' · ' + title))).join('') + '</nav>';
+    const tasksNav = '<nav class="chapter-resources exam-jump" aria-label="Arbeitsaufträge">' +
+        e.parts.map(p => link(route + p.id, 'Aufgabe ' + p.title.split(')')[0] + ')', '')).join('') + '</nav>';
     const references = (e.chapters || []).map(id => {
         const i = chapters.findIndex(c => c.id === id);
         return link('lernzettel.html#' + id, 'Lernzettel · G ' + nn(i + 1), 'hideprint');
@@ -331,9 +338,10 @@ function examView(e) {
     return chapterHeader(6, 'Abiturtraining', 'Wähle einen Aufgabenkomplex. Bearbeite die Teilaufgaben mit den zugehörigen Materialien. Deine Entwürfe bleiben im Browser gespeichert. Nach der Abgabe kannst du mithilfe der Bewertungskriterien deine BE vergeben.') + trainingTabs(e) + `
         <div class="exam-lead"><span class="kicker">Aufgabenkomplex ${cases.indexOf(e) + 1} · ${examMax(e)} BE · ${e.time} min</span>
         <h2>${e.title}</h2><p>${e.intro}</p></div>
-        ${contents}<div class="exam-workspace"><div class="statusline sheet exam-status">
-        <b>${r.done ? 'Auswertung · Selbstbewertung' : 'In Bearbeitung'}</b><span id="clock"></span>${timeButton}</div>
-        <section class="sheet"><h2>Arbeitsaufträge</h2>${e.parts.map(p => examPart(p, r)).join('')}${actions}</section>
+        ${materialsNav}<div class="exam-workspace">
+        <section class="sheet"><h2>Arbeitsaufträge</h2>
+        <div class="statusline exam-status"><b>${r.done ? 'Auswertung · Selbstbewertung' : 'In Bearbeitung'}</b><span id="clock"></span>${timeButton}</div>
+        ${tasksNav}${e.parts.map(p => examPart(p, r)).join('')}${actions}</section>
         ${materials}<p class="tiny">Die optionale Uhr zählt die Zeit im geöffneten, sichtbaren Komplex. Es gibt kein Zeitlimit.</p>
         <nav class="chapter-resources">${link('lernzettel.html#themen', 'Lernzettel', 'hideprint')} ${references}</nav>
         ${examDirectory()}<div class="pager"><span></span>${link('#originale', 'Zu den Abituraufgaben →')}</div></div>`;

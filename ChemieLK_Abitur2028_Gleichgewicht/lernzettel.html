@@ -7,12 +7,14 @@
   <title>Lernzettel Chemisches Gleichgewicht · Chemie LK 2028</title>
   <link rel="icon" href="assets/zeichen.svg" type="image/svg+xml">
   <script src="assets/js/theme.js?v=5.7.1"></script>
-  <link rel="stylesheet" href="assets/css/atlas.css?v=4">
-  <link rel="stylesheet" href="../kursdesign.css?v=5.7">
-  <link rel="stylesheet" href="assets/css/modul.css?v=5.9b">
+  <link rel="stylesheet" href="assets/css/atlas.css?v=5.9c">
+  <link rel="stylesheet" href="../kursdesign.css?v=5.9c">
+  <link rel="stylesheet" href="assets/css/modul.css?v=5.9c">
   <style>
-    .sheet-directory ol { padding-inline-start: 1.5em; margin: .6rem 0 0; }
-    .sheet-directory a { display: inline-block; padding-block: .3em; }
+    .sheet-directory { grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
+    .sheet-directory ol { padding-inline-start: 1.6em; margin: .25rem 0 0; }
+    .sheet-directory li { padding-block: .16rem; margin-block: 6px; }
+    .lernzettel-kopf p { font: inherit; color: inherit; max-width: none; margin: 0; }
     .lernzettel-abschnitt { margin-block: 1.1rem; scroll-margin-block-start: 1rem; overflow-wrap: anywhere; }
     .lernzettel-abschnitt > p, .lernzettel-abschnitt .example > :is(p, ol), .lernzettel-abschnitt > dl { max-width: 80ch; }
     .lernzettel-abschnitt :is(h3, dt) { margin-block: 1em .3em; }
@@ -23,7 +25,6 @@
     .lernzettel-abschnitt li + li { margin-block-start: .45em; }
     .lernzettel-wege { display: flex; flex-wrap: wrap; gap: .55rem 1rem; margin-block-start: 1rem; }
     @media screen and (min-width: 760px) {
-      .sheet-directory { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .sheet-directory li { break-inside: avoid; }
     }
     @media print {
@@ -41,6 +42,7 @@
       <nav aria-label="Hauptnavigation">
         <a href="../index.html">Themen</a>
         <a href="index.html#start">Modulübersicht</a>
+        <a href="lernzettel.html" aria-current="page">Lernzettel</a>
         <a href="index.html#training">Abiturtraining</a>
         <a href="index.html#fortschritt">Lernstand</a>
         <a href="https://km.baden-wuerttemberg.de/fileadmin/redaktion/m-km/intern/PDF/Dateien/Gymnasium/Dokumente_Abitur/Abitur_2027/M_Mathematisch-naturwissenschaftliche_Formelsammlung.pdf#page=10" title="IQB-Formelsammlung · Gleichgewichte und Protonenübergänge, S. 10" target="_blank" rel="noopener noreferrer">IQB-Formelsammlung ↗</a>
@@ -50,7 +52,7 @@
   </header>
   <main class="shell" id="inhalt" tabindex="-1">
     <div class="crumb"><a href="../index.html">Themen</a><span aria-hidden="true">›</span><a href="index.html#start">Chemisches Gleichgewicht</a> › Lernzettel</div>
-    <div class="chapter-head">
+    <div class="chapter-head lernzettel-kopf">
       <h1>Lernzettel Chemisches Gleichgewicht</h1>
       <p>Wiederholung für Klausur und Abitur. Die Rechenbeispiele zeigen, wann du eine Stoffbilanz, das MWG oder einen Vergleich mit der Gleichgewichtskonstanten brauchst.</p>
     </div>

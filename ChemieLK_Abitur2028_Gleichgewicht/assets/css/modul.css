@@ -9,15 +9,37 @@
     --accent: var(--kurs-akzent);
     --control-line: var(--palette-control-line, #80948c);
   }
+  body.equilibrium {
+    --content-link: var(--palette-accent, #05665b);
+    --content-muted: var(--palette-muted, #496164);
+    --button-text: var(--palette-text, #172e32);
+    --button-line: var(--palette-control-line, #c5d2cd);
+    --button-surface: var(--palette-card, #fffefa);
+    --select-surface: var(--palette-page, #f6f5ef);
+    --example-accent: var(--palette-secondary, #935016);
+    --cover-text: #eff8f0;
+    --cover-background: var(--palette-nav, #112f36);
+  }
+  [data-theme=dark] body.equilibrium {
+    --content-link: var(--palette-accent, #86e2c3);
+    --content-muted: var(--palette-muted, #b7c9c8);
+    --button-text: var(--palette-text, #eff4e9);
+    --button-line: var(--palette-control-line, #465b60);
+    --button-surface: var(--palette-card, #1b3036);
+    --select-surface: var(--palette-page, #122329);
+    --example-accent: var(--palette-secondary, #ffbe72);
+    --cover-text: #f6faf2;
+    --cover-background: var(--palette-nav, #10282f);
+  }
 
   .equilibrium :is(main, .foot) a,
   .ester-lab #back-chapter {
-    color: var(--kurs-akzent);
+    color: var(--content-link, var(--kurs-akzent));
     text-underline-offset: .2em;
   }
 
   .equilibrium main { padding-top: 20px; }
-  .equilibrium .crumb { justify-content: flex-start; margin: 0 0 16px; }
+  .equilibrium .crumb { justify-content: flex-start; margin: 0 0 14px; color: var(--content-muted); }
   .equilibrium .crumb .picker { margin-inline-start: auto; min-width: 0; }
   .equilibrium .crumb select { width: min(100%, 22rem); }
   .equilibrium .picker select {
@@ -26,78 +48,96 @@
   }
 
   .equilibrium .cover {
+    display: grid;
+    display: grid;
+    overflow: hidden;
     grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
-    gap: clamp(18px, 3vw, 36px);
+    gap: 30px;
     align-items: center;
-    background: var(--kurs-nav);
+    background: var(--cover-background);
+    color: var(--cover-text);
     padding: clamp(22px, 4vw, 44px);
     margin-block: 25px 0;
     border-radius: 13px;
+    overflow: hidden;
   }
 
-  .equilibrium .cover .hero-copy { padding: 0; }
   .equilibrium .cover h1 {
     margin: 13px 0;
-    font-size: clamp(2.4rem, 5.3vw, 3.875rem);
-    hyphens: auto;
+    font-size: clamp(34px, 5vw, 62px);
+    overflow-wrap: break-word;
   }
-  .equilibrium .cover p { max-width: 46ch; margin: 0 0 1rem; }
-  html body.equilibrium .cover .kicker { color: #aedac9; }
-  .equilibrium .cover .btn::after { content: none; }
-  html body.equilibrium .cover .btn.primary {
-    background: #e7f2eb;
-    color: var(--kurs-nav);
-    border-color: #e7f2eb;
-  }
+  .equilibrium .cover p { max-width: 46ch; margin: 0; }
+  html body.equilibrium .cover .kicker { color: var(--palette-nav-muted, #aedac9); }
+  .equilibrium .cover :is(p, figcaption) { color: var(--palette-nav-muted, #d7e6de); }
   .equilibrium .cover .hero-figure {
     margin: 0;
     max-width: none;
     padding: 0;
     background: transparent;
     border: 0;
-  }
-  .equilibrium .cover svg { display: block; width: 100%; max-height: none; }
-  .equilibrium .cover figcaption {
-    border-top: 1px solid #799895;
-    padding-top: 8px;
     color: #e0efea;
+  }
+  .equilibrium .cover svg { display: block; width: 100%; height: auto; max-height: none; }
+  .equilibrium .cover figcaption {
+    border-top: 1px solid var(--palette-trim, #587373);
+    padding-top: 8px;
     font-size: 13px;
   }
 
-  .equilibrium :is(.kicker, .cell-num), .ester-lab .eyebrow {
+  .equilibrium .kicker {
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 750;
+    letter-spacing: .095em;
+    color: var(--content-link);
+  }
+  .equilibrium .cell-num, .ester-lab .eyebrow {
     font: 750 12px/1.35 "Avenir Next","Segoe UI",sans-serif;
     letter-spacing: .075em;
     color: var(--kurs-akzent);
   }
-  .equilibrium :is(.chapter-head p, .lede, .link-title small, .unit, caption, .caption) {
+  .equilibrium :is(.unit, caption, .caption) {
     color: var(--kurs-sekund);
   }
-  .equilibrium .home-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
-  .equilibrium .lernzettel-einstieg { margin-block-start: 20px; }
   .equilibrium .home-side {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
     gap: 16px;
   }
-  .equilibrium .chapter-list { display: grid; gap: 8px; border: 0; }
+  .equilibrium .chapter-list { display: grid; gap: 9px; border: 0; margin-top: 0; }
   html body.equilibrium .chapter-row {
     color: var(--kurs-text);
     gap: 20px;
     padding: 17px 21px;
+    margin: 0;
+    text-decoration: none;
   }
-  .equilibrium .chapter-row:hover { background: var(--kurs-hell); }
-  .equilibrium .chapter-row strong { display: block; font-size: 19px; line-height: 1.27; }
-  .equilibrium .chapter-row small { font-size: 14px; margin-top: .2rem; }
-  .equilibrium .num { color: var(--kurs-akzent); font: 24px Georgia, serif; }
-  .equilibrium .link-end { font-size: 1rem; color: var(--kurs-akzent); }
+  html body.equilibrium .chapter-row:hover { border-color: var(--content-link); }
+  .equilibrium .chapter-row strong { display: block; font-size: 19px; }
+  .equilibrium .chapter-row small { display: block; font-size: 14px; color: var(--content-muted); }
+  .equilibrium .num { color: var(--content-link); font: 24px Georgia, serif; font-variant-numeric: tabular-nums; }
+  .equilibrium .chapter-row .link-end { font-size: 1rem; color: var(--content-link); }
+  .equilibrium .home-section {
+    margin: 34px 0 15px;
+    font: 500 clamp(26px, 3vw, 36px)/1.16 Georgia, "Times New Roman", serif;
+    letter-spacing: -.033em;
+  }
+  .equilibrium .home-group {
+    margin: 25px 0 12px;
+    font-size: 20px;
+    line-height: 1.25;
+    letter-spacing: -.015em;
+  }
 
-  .equilibrium :is(.sheet, .reading-card, .lab) { padding: clamp(16px, 3vw, 27px); }
+  .equilibrium :is(.sheet, .panel, .reading-card, .lab) { padding: clamp(16px, 3vw, 27px); }
   .equilibrium :is(.sheet, .panel, .reading-card, .task, .lab, .exam-material) { min-width: 0; }
   .equilibrium :is(.sheet, .panel) h2, .ester-lab h2 {
     font: 500 26px/1.16 Georgia, "Times New Roman", serif;
     letter-spacing: -.033em;
   }
-  .equilibrium :is(.sheet, .panel) > p { margin: .6rem 0; }
+  .equilibrium :is(.sheet, .panel) > p { margin: 9px 0; }
+  .equilibrium :is(.sheet, .panel) > h2 { margin: 0; }
   .equilibrium .stats.wide {
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
     max-width: none;
@@ -121,7 +161,7 @@
     padding: .8rem 1rem;
   }
   .equilibrium .example { border-left-color: var(--kurs-gold); }
-  html body.equilibrium :is(.equation, .working summary, .lab summary, .example .kicker) {
+  html body.equilibrium :is(.working summary, .lab summary) {
     color: var(--kurs-akzent);
   }
   .equilibrium .equation { overflow-wrap: anywhere; }
@@ -144,19 +184,32 @@
     color: var(--kurs-akzent);
   }
   .equilibrium .task-menu a[aria-current] { box-shadow: inset 3px 0 var(--kurs-akzent); }
+  .equilibrium .tabs a { color: var(--kurs-sekund); }
   html body.equilibrium .tabs a[aria-current="page"] {
     background: var(--kurs-hell);
     color: var(--kurs-akzent);
   }
 
-  html body.equilibrium :is(.btn, main button, main select, main input[type="text"], main textarea) {
+  html body.equilibrium main :is(input[type="text"], textarea) {
     min-height: 44px;
     color: var(--kurs-text);
     background-color: var(--kurs-karte);
     border: 1px solid var(--control-line);
     max-width: 100%;
   }
-  .equilibrium main button { padding: .45rem .8rem; border-radius: 7px; }
+  html body.equilibrium main :is(.btn, button, select) {
+    min-height: 44px;
+    max-width: 100%;
+    font: inherit;
+    font-weight: 600;
+    padding: 8px 15px;
+    border-radius: 7px;
+    color: var(--button-text);
+    background-color: var(--button-surface);
+    border: 1px solid var(--button-line);
+  }
+  .equilibrium main .lightline .picker select { background-color: var(--select-surface); }
+  .equilibrium .crumb .btn { font-size: 16px; line-height: 1.58; }
   html body.equilibrium :is(.btn.primary, main button.primary, main button.action) {
     background: var(--kurs-akzent);
     color: var(--kurs-seite);
@@ -269,17 +322,21 @@
 }
 
 @media screen and (max-width: 720px) {
-  .equilibrium .cover { grid-template-columns: minmax(0, 1fr); margin-top: 14px; }
-  .equilibrium .cover .hero-figure { max-width: 360px; }
   .equilibrium .crumb .picker { width: 100%; margin-inline-start: 0; }
   .equilibrium .crumb select { width: 100%; }
-  html body.equilibrium .chapter-row { gap: 12px; padding: 13px; }
-  .equilibrium .chapter-row strong { font-size: 1rem; }
   .equilibrium .task-menu { display: none; }
   .equilibrium .task-picker { display: block; font-size: .9rem; font-weight: 650; }
   .equilibrium .task-picker select { display: block; width: 100%; margin-top: .3rem; }
   .equilibrium .workspace { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .ester-lab .mode button { flex: 1 1 8rem; }
+}
+
+@media screen and (max-width: 620px) {
+  .equilibrium .cover { grid-template-columns: minmax(0, 1fr); gap: 18px; margin-top: 14px; }
+  .equilibrium .cover h1 { font-size: 39px; }
+  .equilibrium .cover .hero-figure { max-width: 350px; }
+  .equilibrium .kicker { font-size: 11px; }
+  html body.equilibrium .chapter-row { gap: 12px; padding: 13px; }
 }
 
 @media print {
@@ -303,27 +360,34 @@
   display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px;
 }
 .equilibrium .lightline .picker { margin-inline-start: auto; font-weight: 600; gap: 8px; max-width: 100%; }
-.equilibrium .lightline select { max-width: 100%; min-width: 0; width: auto; }
+.equilibrium .lightline select { max-width: 100%; min-width: 0; width: 25rem; }
 .equilibrium .crumb { font-size: 14px; gap: 9px; }
 .equilibrium .crumb a { text-decoration: none; }
 .equilibrium .crumb a:hover { text-decoration: underline; }
 .equilibrium .reading-stack > :is(.reading, .example, .note) {
   padding: clamp(16px, 3vw, 27px);
-  margin: 0; border: 1px solid var(--kurs-linie); border-radius: 10px;
+  margin: 0; border: 1px solid var(--kurs-linie); border-radius: 11px;
   background: var(--kurs-karte); color: var(--kurs-text);
 }
-.equilibrium .reading-stack > .example { border-left: 4px solid var(--kurs-gold); }
+html body.equilibrium .reading-stack > .example { border-left: 4px solid var(--example-accent); }
+.equilibrium .reading-stack > .example .kicker { color: var(--example-accent); }
 .equilibrium .reading-stack > .note { border-left: 3px solid var(--kurs-akzent); background: var(--kurs-hell); }
 .equilibrium .reading-stack .equation {
   border-inline-start: 3px solid var(--kurs-akzent); padding: 9px 13px;
-  background: var(--kurs-hell); color: var(--kurs-text); font: inherit; font-weight: 600;
+  background: var(--kurs-hell); color: var(--kurs-text); font: inherit; font-weight: 580;
+  font-variant-numeric: tabular-nums;
 }
-.equilibrium .reading-stack .chapter-question { color: var(--kurs-sekund); }
+.equilibrium .reading-stack > :is(.reading, .example) > p { margin: 9px 0; }
 .equilibrium .reading-stack > :is(.reading, .example) > h2,
-.equilibrium .course-stack .lab > h3,
-.equilibrium .task-stack .task > h2, .equilibrium .exam-lead h2 {
+.equilibrium .course-stack .lab > h3, .equilibrium .task-stack .task > h2,
+.equilibrium .exam-lead h2 {
   font: 500 26px/1.16 Georgia, "Times New Roman", serif;
-  letter-spacing: -.033em; margin: 5px 0 12px;
+  letter-spacing: -.033em; margin: 0;
+}
+.equilibrium .reading-stack .example > h2,
+.equilibrium .task-stack .task > h2 { line-height: 1.27; margin: 5px 0 12px; }
+.equilibrium .exam-lead h2 {
+  font-size: clamp(26px, 3vw, 36px);
 }
 .equilibrium a.task-permalink { font: inherit; color: inherit; text-decoration: none; }
 .equilibrium a.task-permalink:hover { text-decoration: underline; }
@@ -333,17 +397,42 @@
 .equilibrium .task-stack .field select { width: auto; max-width: 100%; }
 .equilibrium .task-stack [data-action="check-task"] { margin-top: 10px; }
 .equilibrium .task-stack textarea { min-height: 85px; }
+.equilibrium .task-stack .prompt { margin-bottom: 0; }
+.equilibrium .task-stack .prompt > :is(p, ol) { margin: 9px 0; }
+.equilibrium .task-stack .prompt > ol { list-style-type: lower-alpha; }
+.equilibrium .task-stack .prompt li + li { margin-top: 0; }
+.equilibrium .task-stack .task-hint summary { padding-block: 12px; color: var(--content-link); }
+.equilibrium .task-stack .task textarea + .task-hint { margin-top: 16px; }
 .equilibrium .task-hint { border-block-start: 1px solid var(--kurs-linie); margin-top: 12px; }
 .equilibrium .task-hint summary, .equilibrium .exam-directory summary {
   color: var(--kurs-akzent); cursor: pointer; font-weight: 650; padding-block: 10px;
 }
 .equilibrium .exam-workspace { max-width: none; }
 .equilibrium .exam-workspace .exam-part { margin-block: 16px; }
-.equilibrium .exam-lead p { max-width: 65ch; color: var(--kurs-sekund); font-size: 18px; }
+.equilibrium .training-materials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 34px 0 15px;
+}
+.equilibrium .exam-workspace .exam-status { padding: 0; margin-block: 12px; }
+.equilibrium .exam-jump { margin-block: .8rem; }
+.equilibrium .pager a.return-link {
+  display: inline;
+  min-height: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  text-decoration: underline;
+}
+.equilibrium :is(.exam-lead, .chapter-head:has(.picker)) > p {
+  max-width: 65ch; color: var(--content-muted); font-size: 18px; margin: 12px 0 0;
+}
 .equilibrium .exam-directory .case-grid { margin-top: .75rem; }
 .equilibrium .lernzettel-einstieg { margin-block-start: 0; }
 .equilibrium .sheet-directory { display: grid; gap: .75rem 1.75rem; }
-.equilibrium .sheet-directory h2 { font-size: 1.05rem; }
+.equilibrium .sheet-directory h2 { font-size: 1.05rem; margin: 0; }
 .equilibrium .revision-stack { margin-top: 1rem; }
 .equilibrium .revision-stack .lernzettel-abschnitt { margin: 0; }
 @media (max-width: 680px) {
@@ -354,4 +443,3 @@
   .equilibrium .task-marks, .equilibrium .lightline .picker { display: none; }
 }
 
-.equilibrium .task-stack .prompt > ol { list-style-type: lower-alpha; }
