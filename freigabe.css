@@ -1,0 +1,33 @@
+html body .kurs-schloss {
+  display: inline-block;
+  vertical-align: -.16em;
+  width: 1.18em;
+  height: 1.18em;
+  flex: none;
+}
+html body .sperrstatus {
+  color: var(--kurs-akzent);
+  font-weight: 650;
+}
+html body .tile.sperre .sperrstatus {
+  align-self: flex-start;
+  background: var(--kurs-hell);
+  border-radius: 2em;
+  padding: .3em .85em;
+  margin-top: auto;
+  font-size: .92rem;
+}
+html body .sperre:is(.tile,.chapter-row):hover { border-color: var(--kurs-linie); }
+html body .chapter-row.sperre :is(.num,.kurs-schloss) { color: var(--kurs-sekund); }
+html body .chapter-row.sperre strong { font-weight: 550; }
+html body .sperrseite { overflow-wrap: anywhere; }
+.sperrseite .sperrstatus { margin: 0 0 .75rem; }
+.sperrseite .rueckwege { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
+.sperrseite .rueckwege a { white-space: normal; }
+.kurskopf [data-route]:not([href]), .crumb[hidden] { display: none !important; }
+.kurs-verweis { font-weight: 600; }
+@media print {
+  .kurs-schloss { color: currentColor; }
+}
+html body .naturstoff-modul .sperrseite { margin-top: clamp(1rem, 3vw, 2rem); }
+html body .naturstoff-modul .freigabe-info { margin: 0 0 1rem; }

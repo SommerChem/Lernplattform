@@ -1,0 +1,49 @@
+ladungs-labor {display:block; font-variant-numeric:tabular-nums; min-width:0}
+.ion-grid,.ion-controls,.ion-data {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));align-items:center;gap:1rem 1.6rem}
+.ion-controls {margin-block:.65rem;grid-template-columns:auto minmax(0,1fr)}
+ladungs-labor:not([feld]) .ion-controls {grid-template-columns:1fr}
+.ion-controls label,.ion-controls select {display:block;font-weight:650}
+.ion-controls select,.ion-actions button {color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:.55rem;font:inherit;min-height:44px;padding:.4rem .8rem;max-width:100%}
+.ion-controls select {width:100%;margin-top:.3rem}
+.ion-controls input {display:block;width:100%;min-height:2rem;margin:0;accent-color:var(--accent)}
+.ion-controls output {color:var(--accent);font-size:1.15rem}
+.ion-actions {display:flex;flex-wrap:wrap;gap:.45rem;margin:0 0 1.1rem}
+.ion-actions button {font-size:.92rem;font-weight:650;cursor:pointer}
+.ion-actions button:hover,.ion-actions button[aria-pressed=true] {border-color:var(--accent);background:var(--pale)}
+.ion-actions button[data-reset] {margin-left:auto}
+.ion-plate,.ion-cloud {color:#f1faf9;background:linear-gradient(145deg,#102533,#214454);border-radius:.9rem;margin:0;padding:1rem}
+.ion-cloud {width:min(100%,22rem);justify-self:center}
+.ion-cloud svg,.ion-lane svg {display:block;width:100%;height:auto}
+.ion-plate figcaption,.ion-cloud figcaption {color:#dcf2f4;text-align:center;font-size:.85rem;line-height:1.5;margin:.65rem 0 0}
+.ion-ends,.ion-values,.ion-controls .ion-values,.ion-chain div {display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:.15rem .4rem}
+.ion-ends {font-weight:700;font-size:.94rem;margin-bottom:.6rem}
+.ion-plate .ion-lane strong,.ion-plate .ion-lane span {color:inherit}
+.ion-paper {border-inline:4px solid #a6bcc4;padding:0 .35rem}
+.ion-lane {padding:.4rem .55rem;font-size:.92rem;border-radius:.35rem}
+.ion-lane.active {background:#ffffff19;box-shadow:inset 0 0 0 1px #bde8ed}
+.ion-lane svg {height:2.1rem}
+.ion-chain div {padding:.58rem;border-bottom:1px solid var(--line)}
+.ion-pair,.ion-data>div,.ion-read {background:var(--pale);color:var(--ink)}
+.ion-pair {font-weight:700}
+.ion-data {align-items:stretch;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.6rem}
+.ion-data>div {padding:.95rem;border-radius:.6rem}
+.ion-data b {display:block}
+.ion-read {margin:1rem 0;border-left:4px solid var(--accent);border-radius:.4rem;padding:.9rem 1rem;font-weight:650}
+.ion-row {margin-bottom:1rem}
+.ion-row svg {background:#193746;width:1.55rem;vertical-align:middle;border-radius:.25rem;margin-right:.45rem}
+.ion-row .ion-values {margin:.3rem 0}
+.ion-bar {height:.5rem;border-radius:.4rem;background:var(--line);overflow:hidden}
+.ion-bar i {display:block;height:100%;background:var(--accent)}
+.ion-equation {line-height:1.85;overflow-wrap:anywhere;letter-spacing:.015em;font-weight:650}
+@media(max-width:620px){
+ .ion-controls {grid-template-columns:1fr}
+ .ion-plate,.ion-cloud {padding:.7rem}
+ .ion-lane,.ion-ends {font-size:.83rem}
+ .ion-lane {padding:.45rem .25rem}
+ .ion-actions button[data-reset] {margin-left:0}
+ .ion-lane svg {height:1.5rem}
+}
+
+.ion-fine {display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:.65rem;align-items:center}
+.ion-fine button {border-radius:.6rem;font-size:1.35rem;height:44px;color:var(--ink);background:var(--pale);border:1px solid var(--line);cursor:pointer}
+.ion-controls select {-webkit-appearance:none;appearance:none;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-size:6px 6px;background-position:calc(100% - 17px) 50%,calc(100% - 11px) 50%;background-repeat:no-repeat;padding-right:2rem}

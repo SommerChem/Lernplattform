@@ -1,0 +1,22 @@
+.dn-note{padding:.8rem 1rem;background:var(--pale);border-left:4px solid var(--accent);line-height:1.6;overflow-wrap:anywhere}
+faltungs-vergleich{display:block;min-width:0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+faltungs-vergleich .pep-row strong{margin-inline-start:.35rem;font-size:.95rem}
+.dn-pair,.dn-choice{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem}
+.dn-frame{margin:0;border-radius:.9rem;padding:.9rem 1rem 1rem;background:linear-gradient(145deg,#102533,#214454);color:#f4faff;text-align:center;min-width:0}
+.dn-frame figcaption{font-size:1.05rem;font-weight:700;color:#f4faff}
+.dn-frame svg{width:100%;height:auto;max-width:22rem;display:block;margin:auto}
+.dn-state{font-size:.96rem;color:#cbe9f5;margin-bottom:.6rem}
+.dn-metric{display:grid;align-items:center;gap:.45rem;grid-template-columns:1rem 1fr 6.6rem;line-height:1.65;font-size:.94rem;text-align:right}
+.dn-metric i,.dn-metric b{display:block;border-radius:4px;background:#486270;height:.55rem}
+.dn-metric b{background:#64e0c3}
+.dn-metric:last-child b{background:#ffdc7f}
+.dn-caption{font-size:.94rem;color:var(--dim)}
+.dn-choice fieldset{margin:.65rem 0;min-width:0;padding:.6rem;border:1px solid var(--line);border-radius:.7rem}
+.dn-choice legend{font-weight:700;max-width:100%;padding:0 .25rem}
+.dn-choice label{display:flex;align-items:flex-start;gap:.55rem;min-height:44px;padding:.45rem;margin:0;font-weight:400;cursor:pointer;line-height:1.45}
+.dn-choice label:has(:checked){background:var(--pale);border-radius:.4rem}
+.dn-choice input[type=radio]{appearance:auto;width:1.1rem;height:1.1rem;min-height:0;flex:none;margin:.18rem 0 0;accent-color:var(--accent)}
+faltungs-vergleich :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+@media(max-width:680px){.dn-pair,.dn-choice{grid-template-columns:minmax(0,1fr);gap:.6rem}.dn-frame{padding:.6rem}.dn-frame svg{max-width:16rem}.dn-choice fieldset{margin:.35rem 0}}
+.dn-choice fieldset:last-child{grid-column:1/-1}
+faltungs-vergleich [hidden]{display:none}

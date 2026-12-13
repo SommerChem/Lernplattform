@@ -1,0 +1,224 @@
+.naturstoff-modul .cover {
+  grid-template-columns: minmax(0, 1fr);
+  margin-bottom: 16px;
+}
+
+.naturstoff-modul .chapter-row {
+  overflow-wrap: anywhere;
+}
+
+.naturstoff-modul .chapter-row > span:nth-child(2) {
+  min-width: 0;
+}
+
+.naturstoff-modul .picker select {
+  max-width: min(100%, 28rem);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.naturstoff-modul .section + .group {
+  margin-top: 0;
+}
+
+.naturstoff-modul [data-route-heading]:focus {
+  outline: 2px solid var(--kurs-akzent);
+  outline-offset: 4px;
+}
+
+.naturstoff-modul .cover [data-route-heading]:focus {
+  outline-color: currentColor;
+}
+
+.modellkarte naturstoff-modell, .fachgrafik { display: block; margin: 0; }
+.modellkarte [hidden] { display: none !important; }
+.modellflaeche {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: #f3f6f1;
+}
+.modellflaeche > * { width: min(100%, 590px); }
+.modellflaeche img, .modellflaeche svg { display: block; height: auto; }
+.modellflaeche svg { width: 100%; touch-action: pan-y pinch-zoom; cursor: grab; user-select: none; }
+.modellflaeche svg:active { cursor: grabbing; }
+.modellflaeche svg:focus-visible { outline: 3px solid #185e64; outline-offset: -4px; }
+.fachgrafik figcaption { margin: .7rem 0 1rem; color: var(--dim); }
+.modellsteuerung { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .65rem; }
+.modellsteuerung button {
+  padding: .45rem .7rem; border: 1px solid var(--line); border-radius: 5px;
+  color: var(--ink); background: var(--panel); min-height: 44px;
+}
+.modellsteuerung button:hover { border-color: var(--accent); }
+.modellkarte [data-umschalten] { min-height: 44px; }
+.modellkarte [data-modellstatus], .modellquelle { font-size: .9rem; color: var(--dim); }
+.modellquelle { margin-bottom: 0; }
+
+.modellflaeche canvas { display: block; width: 100%; height: auto; touch-action: pan-y pinch-zoom; cursor: grab; }
+.modellflaeche canvas:active { cursor: grabbing; }
+.modellflaeche canvas:focus-visible { outline: 3px solid #185e64; outline-offset: -4px; }
+.modelloptionen { display: flex; align-items: end; flex-wrap: wrap; gap: .65rem 1rem; margin: 1rem 0 .5rem; }
+.modelloptionen label { max-width: 100%; font-size: .95rem; }
+.modelloptionen select { display: block; margin-top: .2rem; min-height: 44px; max-width: 100%; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 5px; padding: .3rem .55rem; font: inherit; }
+.modelloptionen label:has(input) { display: inline-flex; gap: .35rem; align-items: center; min-height: 44px; }
+.modelllegende { margin: .5rem 0 1rem; line-height: 1.5; }
+
+.modellflaeche [data-buehne] { position: relative; }
+.modell-webgl { position: absolute; inset: 0; overflow: hidden; }
+.modell-webgl + canvas { position: relative; opacity: 0; }
+.modellflaeche [data-buehne]:focus-within { outline: 3px solid #185e64; outline-offset: -4px; }
+
+.naturstoff-modul .task select {
+  max-width: 100%;
+}
+
+.strukturformel {
+  margin: 0 auto;
+  max-width: 280px;
+  color: var(--ink);
+}
+
+.strukturformel svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.strukturformel text {
+  fill: currentColor;
+  font: 600 16px Arial, sans-serif;
+  dominant-baseline: central;
+  text-anchor: middle;
+}
+
+.strukturformel line {
+  stroke: currentColor;
+  stroke-width: 1.65;
+}
+
+.formel-rahmen {
+  fill: var(--pale);
+  stroke: var(--dim);
+  stroke-width: 1;
+}
+
+.formel-rest {
+  color: var(--accent);
+}
+
+aminosaeure-atlas {
+  display: grid;
+  gap: 16px;
+}
+
+.atlas-filter form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .3rem 1rem;
+  align-items: start;
+  margin-top: 1rem;
+}
+
+.atlas-filter label {
+  grid-row: 1;
+  font-weight: 650;
+}
+
+.atlas-filter input, .atlas-filter select {
+  min-width: 0;
+  min-height: 44px;
+  padding: 9px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+.atlas-filter select {
+  appearance: none;
+  padding-inline-end: 2rem;
+  background-image: linear-gradient(45deg, transparent 50%, var(--ink) 50%),
+    linear-gradient(135deg, var(--ink) 50%, transparent 50%);
+  background-position: calc(100% - 17px) 50%, calc(100% - 12px) 50%;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+}
+
+.atlas-filter button {
+  justify-self: start;
+  min-height: 44px;
+  margin-top: .35rem;
+}
+
+.atlas-filter :is(input, select, button):focus {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.atlas-filter [data-atlas-treffer] {
+  color: var(--dim);
+  font-weight: 650;
+}
+
+.atlas-karten {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 248px), 1fr));
+  gap: 12px;
+}
+
+.atlas-karte {
+  padding: 16px;
+}
+
+.naturstoff-modul .atlas-kennung h3 {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.atlas-kennung {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 8px;
+}
+
+.atlas-kennung span {
+  color: var(--accent);
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.atlas-karte .atlas-klasse, .atlas-karte figcaption {
+  font-size: .9rem;
+}
+
+.atlas-karte figcaption {
+  margin-bottom: 0;
+}
+
+@media (min-width: 561px) {
+  .atlas-karte .atlas-klasse {
+    min-height: 3.1em;
+  }
+}
+
+@media (max-width: 560px) {
+  .atlas-filter form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .atlas-filter label {
+    grid-row: auto;
+  }
+
+  .atlas-filter label:not(:first-child) {
+    margin-top: .4rem;
+  }
+}
+.atomhinweis path {fill:none;stroke:currentColor;stroke-width:1.2}
+.strukturformel .atomhinweis text {font-size:13px}
+.atlas-karte details[open] .modellkarte {border:0;box-shadow:none;padding:.6rem 0}
+.atlas-karte details[open] .modellkarte h2 {font-size:1.1rem}

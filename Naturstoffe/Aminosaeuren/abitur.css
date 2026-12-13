@@ -1,0 +1,38 @@
+.a14 { min-width:0; overflow-wrap:anywhere; scroll-margin-top:1rem }
+.a14 .over { margin-bottom:.45rem }
+.a14 .a14-legende { font-size:.91rem; color:var(--dim); margin-top:.85rem }
+.a14 .a14-wege { display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; margin-top:.8rem }
+.a14-wege button,.a14-wege a {
+  font:inherit; font-size:.94rem; font-weight:650; color:var(--accent); background:var(--pale);
+  border:1px solid var(--line); padding:.55rem .8rem; border-radius:7px; min-height:44px; cursor:pointer
+}
+.a14-wege button:hover { border-color:currentColor }
+.a14 :focus-visible,.a14:focus-visible { outline:3px solid var(--accent); outline-offset:3px }
+.a14 textarea { width:100%; min-height:8rem; resize:vertical }
+.a14 summary,.a14 label:has(input[type=checkbox]) { min-height:44px; cursor:pointer }
+.a14 label:has(input[type=checkbox]) { display:flex; gap:.55rem; align-items:center }
+.a14 .a14-raster ul { padding:0; margin:.4rem 0; list-style:none }
+.a14 .a14-raster li { display:grid; grid-template-columns:3.3em 1fr; gap:.55rem; padding:.4rem 0; border-bottom:1px solid var(--line) }
+.a14 .a14-raster strong { color:var(--accent) }
+.a14 table { margin:.8rem 0; font-variant-numeric:tabular-nums }
+.a14 td,.a14 th { color:var(--ink); line-height:1.45 }
+.a14 svg { display:block; width:100%; max-width:370px; height:auto; color:var(--ink); margin:auto }
+.a14 svg text { fill:currentColor; font:600 16px system-ui,sans-serif; text-anchor:middle }
+.a14 svg path,.a14 svg polyline { fill:none; stroke:currentColor; stroke-width:1.6 }
+.a14 svg polyline { stroke:var(--accent); stroke-width:2.2 }
+.a14 svg circle { fill:currentColor }
+.a14 svg .a14-grid { stroke:var(--line); stroke-width:1 }
+.a14 .a14-streifen { fill:var(--pale); stroke:var(--line) }
+.a14 .a14-id { fill:var(--accent) }
+.a14-paar { display:flex; gap:1rem; flex-wrap:wrap; justify-content:center; padding:.6rem 0; background:var(--pale); border-radius:8px }
+.a14 .a14-paar svg,.a14 .loesungsweg svg { max-width:195px; margin:0 }
+.a14-daten { display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); align-items:center; gap:1rem }
+@media (max-width:680px) {
+  .a14-daten { grid-template-columns:minmax(0,1fr); gap:.25rem }
+  .a14 td,.a14 th { font-size:clamp(13px,3.8vw,15px); padding:7px 4px }
+  .a14 .chapter-row { gap:.6rem }
+  .a14 .a14-wege button { padding:.45rem .6rem }
+}
+.task.a14 .over { text-transform:none }
+.task.a14 .loesungsweg p { padding:0 .8rem; white-space:pre-line }
+.task.a14 .loesungsweg svg { margin-inline:auto }

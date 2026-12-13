@@ -1,0 +1,24 @@
+peptid-labor {display:block;min-width:0;font-variant-numeric:tabular-nums}
+.pep-row {display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;margin:.6rem 0 1rem}
+.pep-row :is(button,select),.pep-test select {font:inherit;font-weight:650;cursor:pointer;min-height:44px;max-width:100%;padding:.4rem .65rem}
+.pep-row button[aria-pressed=true],.pep-row button:hover:not(:disabled) {background:var(--pale);border-color:var(--accent);box-shadow:inset 0 -3px var(--accent)}
+.pep-row label {display:grid;gap:.15rem;min-width:0;font-weight:650}
+.pep-grid {display:grid;grid-template-columns: minmax(0,1.1fr) minmax(0,1fr);align-items:start;gap:1.35rem}
+.pep-grid>* {min-width:0}
+.pep-plate {background:linear-gradient(145deg,#102533,#214454);border-radius:1rem;color:#f6fafb;padding:.85rem .65rem;text-align:center;margin:0}
+.pep-plate svg {display:block;width:100%;height:auto;max-height:none;max-width:25rem;margin:auto}
+.pep-plate text {font:600 16px system-ui,sans-serif;fill:currentColor;text-anchor:middle}
+.pep-plate .pep-label {font-size:13px;font-weight:550}
+.pep-plate .pep-lime,.pep-lime {color:#8bf4cf}
+.pep-plate .pep-gold,.pep-gold {color:#ffd488}
+.pep-plate figcaption,.pep-plate .pep-note {color:#d8eaf3;line-height:1.5;font-size:.93rem;margin:.5rem auto 0}
+.pep-plate .pep-title {font-size:1.17rem;font-weight:650;color:#8bf4cf;line-height:1.5;padding-bottom:.6rem;border-bottom:1px solid #ffffff44}
+.pep-sum,.pep-test {padding:.9rem 1rem;background:var(--pale);border-radius:.7rem;line-height:1.65;margin:.75rem 0}
+.pep-sum div+div {border-top:1px solid var(--line);margin-top:.45rem;padding-top:.45rem}
+.pep-test label {display:block;font-weight:700}
+.pep-test select {width:100%;margin:.5rem 0;font-weight:500}
+.pep-test [role=status]:not(:empty) {margin-top:.65rem}
+.pep-grid h3 {margin-top:0}
+.pep-plate .pep-arrow {font-size:1.55rem;line-height:1.1;color:#ffd488}
+.pep-math {font-size:1.06rem;font-weight:650;overflow-wrap:anywhere;line-height:1.7;color:var(--accent)}
+@media(max-width:850px){.pep-grid{grid-template-columns:minmax(0,1fr);gap:1rem}.pep-plate{padding:.75rem .4rem}.pep-row {gap:.35rem}}

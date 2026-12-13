@@ -1,0 +1,24 @@
+.stereo-zeichnung { display:block; width:100%; max-width:23rem; height:auto; margin:auto; color:var(--ink, currentColor); fill:currentColor; }
+.stereo-zeichnung .strich { stroke:currentColor; fill:none; stroke-width:2; }
+.stereo-zeichnung text { font:600 16px system-ui,sans-serif; text-anchor:middle; paint-order:stroke; stroke:var(--panel); stroke-width:4px; stroke-linejoin:round; }
+.stereo-paar { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr)); gap:1rem; }
+.stereo-paar figure, fischer-werkstatt figure, .stereo-beispiel { margin:1rem 0; padding:.65rem; border:1px solid var(--line); border-radius:.75rem; background:var(--panel); }
+.stereo-paar figcaption { font-weight:700; text-align:center; }
+stereo-vergleich, fischer-werkstatt { display:block; }
+stereo-vergleich select, fischer-werkstatt select { max-width:100%; }
+[data-rechts] { touch-action:pan-y; cursor:grab; border-radius:.5rem; }
+[data-rechts]:focus-visible { outline:3px solid currentColor; }
+.stereo-steuerung { display:flex; flex-wrap:wrap; gap:.5rem; margin:.75rem 0; }
+.stereo-steuerung button { min-height:2.6rem; }
+fischer-werkstatt input { max-width:100%; vertical-align:middle; }
+.stereo-atompaare { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr)); gap:.8rem; }
+.stereo-atompaare > *, .stereo-paar > * { min-width:0; }
+
+.strukturformel .stereo-zeichnung text { dominant-baseline:auto; }
+
+stereo-vergleich [data-deckung] { margin:1rem 0; padding:1rem; border:1px solid var(--line); border-radius:.75rem; background:var(--pale); }
+stereo-vergleich [data-deckung] figcaption { font-weight:700; }
+stereo-vergleich [data-deckung] .stereo-zeichnung text { stroke:var(--pale); }
+stereo-vergleich select, fischer-werkstatt select { appearance:none; padding:.55rem 2rem .55rem .75rem; background-color:var(--panel); color:var(--ink); background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%); background-position:calc(100% - 14px) 50%,calc(100% - 9px) 50%; background-size:5px 5px; background-repeat:no-repeat; }
+weinsaeure-vergleich {display:block}
+weinsaeure-vergleich select {max-width:100%}

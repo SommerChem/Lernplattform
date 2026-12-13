@@ -1,0 +1,38 @@
+glycin-labor {display:block;min-width:0;font-variant-numeric:tabular-nums}
+glycin-labor .tit-wahl {grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));align-items:end;margin:1.2rem 0}
+.tit-labor {display:grid;grid-template-columns:minmax(0,1.65fr) minmax(17rem,1fr);gap:1.5rem;align-items:center}
+.tit-bild {background:linear-gradient(145deg,#102533,#214454);color:#f4fbfc;border-radius:1rem;padding:1rem;min-width:0}
+.tit-kopf,.tit-anteile div {display:flex;justify-content:space-between;align-items:center;gap:.3rem;flex-wrap:wrap}
+.tit-kopf {border-bottom:1px solid #ffffff44;padding-bottom:.6rem;font-weight:750;font-size:1.25rem}
+.tit-kopf output,.tit-anteile output,.tit-anteile span {color:inherit}
+.tit-kopf #tit-ph {color:#86f3ce}
+.tit-svg {margin:.3rem 0;cursor:crosshair}
+.tit-svg svg {display:block;width:100%;height:auto;max-height:none}
+.tit-svg text {fill:#eff7fa;font:600 13px system-ui,sans-serif}
+.tit-ohne rect {display:none}
+.tit-anteile div {border-top:1px solid #ffffff33;font-size:.94rem;padding:.25rem 0}
+.tit-anteile i {display:inline-block;width:1.55rem;border-top:3px solid;margin:0 .6rem .25rem 0}
+.tit-anteile div:nth-child(2) i {border-top-style:dashed}
+.tit-anteile div:nth-child(3) i {border-top-style:dotted}
+.tit-panel .ion-controls {display:block}
+.tit-bilanz,.tit-check {padding:1rem;background:var(--pale);border-radius:.7rem;line-height:1.7;margin-block:1rem}
+.tit-band {display:flex;align-items:center;gap:.6rem;cursor:pointer}
+.tit-band input {width:1.25rem;height:1.25rem;flex:none;accent-color:var(--accent)}
+.tit-zone {min-height:4.8em}
+.tit-check select {display:block;max-width:100%;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:.5rem;font:inherit;min-height:44px;margin:.7rem 0;padding:.4rem}
+.tit-check h3 {margin-top:0}
+.tit-check .tit-antwort {margin-bottom:0;font-weight:650}
+glycin-labor :focus-visible {outline:3px solid var(--accent);outline-offset:3px}
+@media(max-width:850px){
+ .tit-labor {grid-template-columns:minmax(0,1fr);gap:.5rem}
+ .tit-zone {min-height:0}
+}
+@media(max-width:490px){
+ .tit-bild {padding:.6rem;margin-inline:-.35rem}
+ .tit-anteile div {font-size:.84rem}
+ .tit-anteile i {width:1rem;margin-right:.35rem}
+ .tit-check {padding:.7rem}
+ .tit-check select {font-size:.9rem;width:100%}
+ .tit-kopf {font-size:1.08rem}
+}
+.tit-check select {-webkit-appearance:none;appearance:none;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-size:6px 6px;background-position:calc(100% - 17px) 50%,calc(100% - 11px) 50%;background-repeat:no-repeat;padding-right:2rem}

@@ -1,0 +1,390 @@
+(async () => {
+  'use strict';
+
+  const modul = naturstoffModul;
+  const kapitel = modul.gruppen.flatMap(gruppe => gruppe.kapitel);
+  const seiten = [...kapitel, modul.lernzettel, modul.beispiel];
+  const seitenNachId = new Map(seiten.map(seite => [seite.id, seite]));
+  const zugang = await kurszugang.modul03;
+  const frei = seite => zugang.erlaubt(seite.id);
+  const freieKapitel = kapitel.filter(frei);
+  const aufgabenVon = liste => liste.flatMap(seite => (seite.inhalte ?? []).flatMap(inhalt => inhalt.aufgaben ?? []));
+  const aufgaben = aufgabenVon(kapitel);
+  const speicherPraefix = 'chemie-lk-2028:' + new URL('.', location.href).pathname + 'naturstoffe:' + modul.schluessel + ':v1:';
+  const temporaer = new Map();
+  let speicherGesperrt = false;
+
+  const ansicht = document.querySelector('#modulansicht');
+  ansicht.addEventListener('error', event => {
+    const bild = event.target;
+    if (!bild.matches?.('img[data-ersatz]')) return;
+    const ersatz = bild.dataset.ersatz;
+    delete bild.dataset.ersatz;
+    bild.src = ersatz;
+  }, true);
+  const hauptinhalt = document.querySelector('#inhalt');
+  const modulLink = document.querySelector('[data-overview]');
+  const brotkrumenEnde = document.querySelector('[data-crumb-tail]');
+  const kopfLinks = document.querySelectorAll('.kurskopf [data-route]');
+  modulLink.textContent = modul.titel;
+  if (zugang.aktiv) {
+    document.querySelector('.crumb').hidden = false;
+    kopfLinks.forEach(link => {
+      const id = link.dataset.route;
+      if (!seitenNachId.has(id) || zugang.erlaubt(id)) link.href = '#' + id;
+    });
+  }
+
+  // Formatierte Blocktexte stammen aus den lokalen Kapiteldateien. Lernereingaben bleiben Feldwerte.
+  const text = wert => String(wert).replace(/[&<>"']/g, zeichen => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  })[zeichen]);
+  const route = (seite, inhalt) => '#' + seite.id + (inhalt ? '/' + inhalt.id : '');
+  const heading = titel => '<h1 tabindex="-1" data-route-heading>' + text(titel) + '</h1>';
+  const titelMitId = seite => kapitel.includes(seite) ? seite.id + ' · ' + seite.titel : seite.titel;
+
+  function lesen(key) {
+    if (temporaer.has(key)) return temporaer.get(key);
+    try {
+      return JSON.parse(localStorage.getItem(speicherPraefix + key));
+    } catch {
+      speicherGesperrt = true;
+      return null;
+    }
+  }
+
+  function speichern(key, wert) {
+    try {
+      localStorage.setItem(speicherPraefix + key, JSON.stringify(wert));
+      temporaer.delete(key);
+    } catch {
+      temporaer.set(key, wert);
+      speicherGesperrt = true;
+    }
+    speicherhinweis();
+  }
+
+  function speicherhinweis() {
+    const status = ansicht.querySelector('[data-status]');
+    if (!status) return;
+    const meldung = speicherGesperrt
+      ? 'Der Browserspeicher ist eingeschränkt. Neue Eingaben können beim Neuladen verloren gehen.'
+      : 'Antworten, Markierungen und Notizen werden in diesem Browser gespeichert.';
+    if (status.textContent !== meldung) status.textContent = meldung;
+  }
+
+  function kapitelwahl(seite) {
+    function option(eintrag) {
+      if (!frei(eintrag)) return '';
+      return `<option value="${route(eintrag)}"${eintrag === seite ? ' selected' : ''}>${text(titelMitId(eintrag))}</option>`;
+    }
+    return `
+      <form class="picker" data-kapitelwahl>
+        <label for="kapitelwahl">Kapitel wählen</label>
+        <select id="kapitelwahl">
+          ${modul.gruppen.filter(gruppe => gruppe.kapitel.some(frei)).map(gruppe => `
+            <optgroup label="${text(gruppe.titel)}">${gruppe.kapitel.map(option).join('')}</optgroup>`).join('')}
+          ${frei(modul.lernzettel) ? `<optgroup label="Weitere Seiten">${option(modul.lernzettel)}${option(modul.beispiel)}</optgroup>` : ''}
+        </select>
+        <button type="submit" class="btn">Öffnen</button>
+      </form>`;
+  }
+
+  function kapitelzeile(seite) {
+    if (!frei(seite)) return `
+      <div class="chapter-row sperre">
+        <span class="num">${seite.id}</span>
+        <span><strong>${text(seite.titel)}</strong><small>Noch nicht freigegeben</small></span>
+        ${kurszugang.schloss}
+      </div>`;
+    return `
+      <a class="chapter-row" href="${route(seite)}">
+        <span class="num">${seite.id}</span>
+        <span><strong>${text(seite.titel)}</strong><small>${seite.inhalte ? text(seite.thema) : 'In Vorbereitung'}</small></span>
+        <b aria-hidden="true">→</b>
+      </a>`;
+  }
+
+  function lernstand() {
+    const uebung = modul.beispiel.inhalte.find(inhalt => inhalt.aufgaben?.length);
+    const pruefAufgaben = zugang.alle ? uebung?.aufgaben ?? [] : [];
+    const fachAufgaben = aufgabenVon(freieKapitel);
+    const bearbeitet = liste => liste.filter(aufgabe => lesen(aufgabe.id + ':done') === true).length;
+    const anzahlFach = bearbeitet(fachAufgaben);
+    const anzahlBeispiel = bearbeitet(pruefAufgaben);
+    return `
+      <section id="lernstand" class="sheet" aria-labelledby="lernstand-titel">
+        <h2 id="lernstand-titel" tabindex="-1" data-route-heading>Dein Lernstand</h2>
+        ${zugang.einzeln ? `<p>Freigegeben sind ${fachAufgaben.length} von ${aufgaben.length} Fachaufgaben.</p>` : ''}${fachAufgaben.length ? `<p>${anzahlFach} von ${fachAufgaben.length} ${zugang.einzeln ? 'freigegebenen ' : ''}Fachaufgaben als bearbeitet markiert.</p>` : ''}
+        ${zugang.erlaubt('A14') ? seitenNachId.get('A14')?.training?.stand(lesen) ?? '' : ''}
+        ${zugang.alle ? `<p>${anzahlBeispiel} von ${pruefAufgaben.length} Aufgaben im technischen Beispiel als bearbeitet markiert.</p>
+        <a class="btn" href="${route(modul.beispiel, uebung)}">Zum technischen Beispiel →</a>` : ''}
+        <p class="status" data-status role="status"></p>
+      </section>`;
+  }
+
+  function uebersicht(unbekannt) {
+    return `
+      <section class="cover">
+        <div>
+          <div class="over">Themenmodul ${modul.nummer}</div>
+          ${heading(modul.titel)}
+          <p>${text(modul.einfuehrung)}</p>
+        </div>
+      </section>
+      ${unbekannt ? '<p class="warning" role="status">Dieser Modulabschnitt ist unter dem angegebenen Link nicht verfügbar.</p>' : ''}
+      ${zugang.einzeln ? `<p class="freigabe-info">${freieKapitel.length
+        ? `<strong>${freieKapitel.length} von ${kapitel.length} Kapiteln freigegeben</strong> · Die Kapitel mit Schloss folgen im Unterricht.`
+        : 'Noch kein Kapitel freigegeben. Hier siehst du schon den Ablauf der Unterrichtsreihe.'}</p>` : ''}
+      ${frei(modul.lernzettel) ? `<section class="sheet">
+        <h2>Lernzettel</h2>
+        <p>${modul.lernzettel.inhalte ? text(modul.lernzettel.thema) : 'In Vorbereitung'}</p>
+        <a class="btn" href="${route(modul.lernzettel)}">Lernzettel öffnen →</a>
+      </section>` : `<div class="sheet sperre"><strong>Lernzettel</strong> · <span class="sperrstatus">${kurszugang.schloss} Noch nicht freigegeben</span></div>`}
+      <section aria-labelledby="kapitel-titel">
+        <h2 class="section" id="kapitel-titel">Kapitel</h2>
+        ${modul.gruppen.map(gruppe => `
+          <h3 class="group">${text(gruppe.titel)}</h3>
+          <div class="chapter-list">${gruppe.kapitel.map(kapitelzeile).join('')}</div>
+        `).join('')}
+      </section>
+      <div class="section">${lernstand()}</div>`;
+  }
+
+  function aufgabenfeld(aufgabenId, feld) {
+    const feldId = aufgabenId + '-' + feld.id;
+    const eingabe = feld.optionen
+      ? `<select id="${feldId}" data-antwort="${feld.id}">
+          <option value="">Bitte auswählen</option>
+          ${feld.optionen.map(([wert, label]) => `<option value="${text(wert)}">${text(label)}</option>`).join('')}
+        </select>`
+      : `<input id="${feldId}" data-antwort="${feld.id}" type="text" inputmode="decimal" maxlength="60" autocomplete="off">`;
+    return `<label for="${feldId}">${text(feld.titel)}</label>${eingabe}`;
+  }
+
+  function aufgabe(aufgabe) {
+    const felder = aufgabe.felder ?? [];
+    const teile = aufgabe.teile ?? [];
+    const teilliste = schluessel => `<ol type="a">${teile.map(teil => `<li>${text(teil[schluessel])}</li>`).join('')}</ol>`;
+    const hinweise = aufgabe.hinweise ?? teile.map(teil => teil.hinweis);
+    return `
+      <article class="task" id="${aufgabe.id}" data-aufgabe="${aufgabe.id}">
+        <h2>${text(aufgabe.titel)}</h2>
+        <p>${text(aufgabe.frage)}</p>
+        ${aufgabe.material?.length ? `<div class="taskmat">${aufgabe.material.map(zeile => `<p>${text(zeile)}</p>`).join('')}</div>` : ''}
+        ${aufgabe.abbildung ? fachgrafik(aufgabe.abbildung) : ''}
+        ${teile.length ? teilliste('frage') : ''}
+        ${felder.map(feld => aufgabenfeld(aufgabe.id, feld)).join('')}
+        ${felder.length ? '<div class="control"><button class="btn" type="button" data-pruefen>Antwort prüfen</button></div><p class="feedback" data-feedback role="status"></p>' : ''}
+        <label for="${aufgabe.id}-notiz">${felder.length ? 'Deine Notizen und Begründung' : 'Deine Antwort und Notizen'}</label>
+        <textarea id="${aufgabe.id}-notiz" data-notiz maxlength="16000"></textarea>
+        ${hinweise.map((hinweis, index) => `<details><summary>${teile.length ? `Hinweis zu ${String.fromCharCode(97 + index)})` : `Hinweis ${index + 1}`}</summary><p>${text(hinweis)}</p></details>`).join('')}
+        <details class="loesungsweg">
+          <summary>Musterlösung</summary>
+          <div>${teile.length ? teilliste('loesung') : `<p>${text(aufgabe.loesung)}</p>`}</div>
+        </details>
+        <label><input type="checkbox" data-bearbeitet> Als bearbeitet markieren</label>
+      </article>`;
+  }
+
+  function fachgrafik(bild, mitBuehne = false) {
+    if (bild.svg) {
+      return `<figure class="fachgrafik">
+        <div class="strukturformel" role="img" aria-label="${text(bild.alt)}">${bild.svg}</div>
+        <figcaption>${text(bild.legende)}</figcaption>
+      </figure>`;
+    }
+    return `<figure class="fachgrafik">
+      <div class="modellflaeche">
+        <img src="${text(bild.datei)}"${bild.ersatz ? ` data-ersatz="${text(bild.ersatz)}"` : ''} width="${Number(bild.breite)}" height="${Number(bild.hoehe)}" alt="${text(bild.alt)}">
+        ${mitBuehne ? '<div data-buehne hidden></div>' : ''}
+      </div>
+      <figcaption>${text(bild.legende)}</figcaption>
+    </figure>`;
+  }
+
+  function modellkarte(modell) {
+    const id = text(modell.id);
+    return `
+      <article class="sheet modellkarte" aria-labelledby="titel-${id}">
+        <h2 id="titel-${id}">${text(modell.titel)}</h2>
+        <p id="frage-${id}">${text(modell.frage)}</p>
+        <naturstoff-modell data-modell="${id}" data-modellname="${text(modell.titel)}">
+          ${fachgrafik({...modell, datei:modell.bild || '../modelle/' + modell.id + '.svg', ersatz:modell.bild ? null : '../modelle/' + modell.id + '.png', breite:420, hoehe:282}, true)}
+          <button type="button" class="btn" data-umschalten hidden>3D-Modell öffnen</button>
+          <div class="modellsteuerung" data-steuerung hidden>
+            <button type="button" data-blick="links">Nach links drehen</button>
+            <button type="button" data-blick="rechts">Nach rechts drehen</button>
+            <button type="button" data-blick="oben">Nach oben kippen</button>
+            <button type="button" data-blick="unten">Nach unten kippen</button>
+            <button type="button" data-blick="mehr">Vergrößern</button>
+            <button type="button" data-blick="weniger">Verkleinern</button>
+            <button type="button" data-blick="start">Ausgangsansicht</button>
+          </div>
+          <p data-modellstatus role="status">Standbild · Ausgangsansicht</p>
+        </naturstoff-modell>
+        <p class="modellquelle"><a href="${text(modell.link)}">${text(modell.quelle)}</a></p>
+      </article>`;
+  }
+
+  function abschnitt(seite, inhalt) {
+    const nummer = freieKapitel.indexOf(seite);
+    const vorher = nummer > 0 ? freieKapitel[nummer - 1] : null;
+    const nachher = nummer >= 0 ? freieKapitel[nummer + 1] : null;
+    return `
+      <header class="chapterhead">
+        ${heading(titelMitId(seite))}
+        <p class="lede">${text(seite.thema)}</p>
+      </header>
+      <div class="lightline">
+        ${kapitelwahl(seite)}
+      </div>
+      ${seite.inhalte ? `
+        <nav class="tabs section" aria-label="Kapitelabschnitte">
+          ${seite.inhalte.filter(teil => teil.imMenue !== false).map(teil => `<a href="${route(seite, teil)}"${teil === inhalt ? ' aria-current="page"' : ''}>${text(teil.titel)}</a>`).join('')}
+        </nav>` : ''}
+      <div class="stack course-stack${inhalt ? '' : ' section'}">
+        ${seite.training ? seite.training.html(inhalt, lesen, aufgabenfeld) : inhalt
+          ? (inhalt.text ?? '') + (inhalt.abbildungen ?? []).map(bild => fachgrafik(bild)).join('') +
+            (inhalt.darstellung?.(fachgrafik, modellkarte) ?? '') + (inhalt.modelle ?? []).map(modellkarte).join('') +
+            (inhalt.aufgaben ?? []).map(aufgabe).join('')
+          : '<section class="sheet"><h2>In Vorbereitung</h2><p>Dieser Bereich wird noch ausgearbeitet.</p></section>'}
+        <nav class="next" aria-label="Seitennavigation">
+          ${vorher ? `<a href="${route(vorher)}">← ${vorher.id}</a>` : ''}
+          <a href="#start">Modulübersicht</a>
+          ${nachher ? `<a class="btn" href="${route(nachher)}">${nachher.id} →</a>` : ''}
+        </nav>
+        ${inhalt?.aufgaben?.length ? '<p class="status" data-status role="status"></p>' : ''}
+      </div>`;
+  }
+
+  function bindeAufgabe(aufgabenDaten) {
+    const element = document.getElementById(aufgabenDaten.id);
+    const felder = [...element.querySelectorAll('[data-antwort]')];
+    const notiz = element.querySelector('[data-notiz]');
+    const bearbeitet = element.querySelector('[data-bearbeitet]');
+    const feedback = element.querySelector('[data-feedback]');
+    const key = teil => aufgabenDaten.id + ':' + teil;
+
+    function bewerten() {
+      const eingegeben = felder.map(feld => feld.value.trim().replace('−', '-').replace(',', '.'));
+      const gueltig = eingegeben.every((wert, index) => wert && (
+        aufgabenDaten.felder[index].optionen || /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(wert)
+      ));
+      const richtig = gueltig && aufgabenDaten.felder.every((feld, index) =>
+        feld.optionen ? eingegeben[index] === feld.soll : Math.abs(Number(eingegeben[index]) - feld.soll) <= (feld.toleranz ?? 0)
+      );
+      feedback.textContent = aufgabenDaten.id.startsWith('A14-') ? (
+        !gueltig ? 'Gib eine Zahl ohne Einheit ein. Komma und Punkt sind möglich.'
+          : richtig ? 'Der Zahlenwert stimmt. Prüfe deinen Lösungsweg selbst am Erwartungshorizont.'
+            : 'Prüfe Zahlenwert und Rundung.'
+      ) : !gueltig ? 'Vervollständige die Auswahl und trage in jedes Zahlenfeld eine Zahl ein.'
+        : richtig ? (aufgabenDaten.teile ? 'Die Einträge stimmen. Vergleiche deine Begründung mit der Musterlösung.' : 'Die Antworten stimmen.')
+          : 'Prüfe deine Antworten mithilfe der Hinweise.';
+      feedback.classList.toggle('wrong', !richtig);
+    }
+
+    felder.forEach(feld => {
+      const feldKey = key('antwort:' + feld.dataset.antwort);
+      feld.value = lesen(feldKey) ?? '';
+      feld.addEventListener(feld.tagName === 'SELECT' ? 'change' : 'input', () => {
+        speichern(feldKey, feld.value);
+        speichern(key('geprueft'), false);
+        feedback.textContent = '';
+      });
+    });
+    notiz.value = lesen(key('notiz')) ?? '';
+    bearbeitet.checked = lesen(key('done')) === true;
+    notiz.addEventListener('input', () => speichern(key('notiz'), notiz.value));
+    bearbeitet.addEventListener('change', () => speichern(key('done'), bearbeitet.checked));
+    element.querySelector('[data-pruefen]')?.addEventListener('click', () => {
+      speichern(key('geprueft'), true);
+      bewerten();
+    });
+    if (felder.length && lesen(key('geprueft'))) bewerten();
+  }
+
+  function sperrseite(seite, navigation) {
+    const titel = zugang.aktiv ? titelMitId(seite) : modul.titel;
+    document.title = titel + ' · Noch nicht freigegeben · Chemie LK 2028';
+    brotkrumenEnde.hidden = true;
+    modulLink.removeAttribute('aria-current');
+    kopfLinks.forEach(link => link.removeAttribute('aria-current'));
+    ansicht.innerHTML = `
+      <section class="sheet sperrseite">
+        <p class="sperrstatus">${kurszugang.schloss} Noch nicht freigegeben</p>
+        <div class="chapterhead">${heading(titel)}</div>
+        <p>${zugang.aktiv
+          ? 'Dieser Bereich ist noch geschlossen. In der Modulübersicht findest du alle freigegebenen Kapitel.'
+          : 'Dieses Modul wird im Laufe der Unterrichtsreihe freigeschaltet.'}</p>
+        <div class="rueckwege">
+          ${zugang.aktiv ? '<a class="btn" href="#start">Zur Modulübersicht</a>' : ''}
+          <a class="${zugang.aktiv ? '' : 'btn'}" href="../../index.html">Zur Themenübersicht</a>
+        </div>
+      </section>`;
+    if (navigation) {
+      ansicht.querySelector('h1').focus();
+      window.scrollTo(0, 0);
+    }
+  }
+
+  // Auch Verweise aus den Fachtexten und Sammelbereichen berücksichtigen.
+  function pruefeVerweise() {
+    if (zugang.alle) return;
+    ansicht.querySelectorAll('a[href^="#"]').forEach(link => {
+      const id = link.hash.slice(1).split('/')[0];
+      if (!seitenNachId.has(id) || zugang.erlaubt(id)) return;
+      if (link.closest('lernblatt-chemie nav')) {
+        link.remove();
+        return;
+      }
+      const hinweis = document.createElement('span');
+      hinweis.className = 'kurs-verweis';
+      hinweis.textContent = link.textContent + ' (noch nicht freigegeben)';
+      link.replaceWith(hinweis);
+    });
+  }
+
+  function anzeigen(navigation = false) {
+    const fragment = location.hash.slice(1);
+    const [id, bereich] = fragment.split('/');
+    const seite = seitenNachId.get(id);
+    if (!zugang.aktiv || (seite && !frei(seite))) return sperrseite(seite, navigation);
+    const inhalt = seite?.inhalte?.find(teil => teil.id === bereich) ?? seite?.inhalte?.[0];
+    const istUebersicht = !seite;
+    const istLernstand = fragment === 'lernstand';
+    const kopfRoute = istLernstand ? 'lernstand' : seite?.id === 'A14' ? 'A14' : istUebersicht ? 'start' : '';
+    document.title = (istLernstand ? 'Lernstand' : seite?.titel ?? modul.titel) + ' · Chemie LK 2028';
+    brotkrumenEnde.hidden = istUebersicht && !istLernstand;
+    brotkrumenEnde.querySelector('[data-crumb-page]').textContent = istLernstand ? 'Lernstand' : seite ? titelMitId(seite) : '';
+    if (brotkrumenEnde.hidden) modulLink.setAttribute('aria-current', 'page');
+    else modulLink.removeAttribute('aria-current');
+    kopfLinks.forEach(link => {
+      if (link.dataset.route === kopfRoute) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    });
+
+    ansicht.innerHTML = istUebersicht
+      ? uebersicht(!['', 'start', 'inhalt', 'lernstand'].includes(fragment))
+      : abschnitt(seite, inhalt);
+    pruefeVerweise();
+    ansicht.querySelector('[data-kapitelwahl]')?.addEventListener('submit', event => {
+      event.preventDefault();
+      location.hash = event.currentTarget.querySelector('select').value;
+    });
+    inhalt?.aufgaben?.forEach(bindeAufgabe);
+    seite?.training?.binden(inhalt, ansicht, lesen, bindeAufgabe);
+    speicherhinweis();
+
+    const ziel = istLernstand ? ansicht.querySelector('#lernstand-titel') : ansicht.querySelector('h1');
+    if (navigation || istLernstand) ziel.focus();
+    if (navigation && !istLernstand) window.scrollTo(0, 0);
+  }
+
+  document.querySelector('.skip').addEventListener('click', event => {
+    event.preventDefault();
+    hauptinhalt.focus();
+  });
+  window.addEventListener('hashchange', () => anzeigen(true));
+  anzeigen();
+})();

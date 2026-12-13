@@ -1,0 +1,70 @@
+'use strict';
+
+const peptidKapitel=(()=>{
+  const daten=`<article class="sheet"><h2>Welche Gruppen zählen bei welchem pH?</h2>
+  <div class="ion-data"><div><b>N-Ende · 8,00</b>–NH₃⁺ ⇌ –NH₂ + H⁺</div><div><b>C-Ende · 3,67</b>–COOH ⇌ –COO⁻ + H⁺</div>
+  <div><b>Glu · 4,25</b>–CH₂–CH₂–COOH ⇌ –CH₂–CH₂–COO⁻ + H⁺</div><div><b>Lys · 10,40</b>–(CH₂)₄–NH₃⁺ ⇌ –(CH₂)₄–NH₂ + H⁺</div></div>
+  <p>H⁺ steht kurz für die Protonenabgabe an Wasser. Vergleiche den pH mit jedem pKₛ einzeln. Unter dem pKₛ überwiegt links die protonierte Form, darüber rechts die deprotonierte. Bei Gleichheit sind beide Formen dieses Zentrums gleich häufig.</p>
+  <p>Die Werte stammen aus Messungen an Alanin-Modellpentapeptiden mit gezielt blockierten Endgruppen bei 25 °C in 0,1 mol/L KCl (Thurlkill et al., <i>Protein Science</i> 2006, PMID 16597822). Wir übertragen sie näherungsweise auf unabhängige Zentren. Nachbarladungen, Sequenz und Lösungsmittel können die Werte verändern. Es sind keine Messwerte für die hier gebauten Sequenzen.</p>
+  <p>Das Modell betrachtet intakte, unverzweigte Peptide mit freien Enden. Gly und Ala haben hier keine titrierbare Seitenkette. Peptidgruppen bleiben neutral. An den pH-Rändern betrachten wir nur die Protonierung, keine zeitabhängige Spaltung. Gegenionen und Puffer sind ausgeblendet.</p></article>`;
+  const weg=`<article class="sheet"><h2>Was läuft im Reaktionsgefäß ab?</h2>
+  <p>Eine Peptidbindung entsteht beim Mischen freier Aminosäuren in Wasser bei Raumtemperatur nicht in nennenswertem Umfang von selbst. Häufig liegen Zwitterionen vor. Ein protoniertes Amino-N hat kein freies Elektronenpaar für den Angriff, und eine OH-Gruppe lässt sich vom Carboxyl-C nur schwer direkt als OH⁻ ablösen.</p>
+  <p><b>Aktivierung.</b> Am Ribosom ist die wachsende Kette über eine Esterbindung an eine Träger-RNA (tRNA) gebunden. Das Amino-N des nächsten, ebenfalls an tRNA gebundenen Bausteins greift am Carbonyl-C des Esters an. Die bisherige Träger-tRNA wird frei. Bei diesem Übertragungsschritt wird kein Wasser abgespalten. Der Vergleich mit freien Bausteinen bleibt als Stoffbilanz nützlich.</p>
+  <p><b>Spaltung.</b> Eine geeignete Peptidase beschleunigt die Hydrolyse bei passendem pH und passender Temperatur. Auch längeres Erhitzen mit wässriger Säure ermöglicht die Spaltung. Ein Katalysator senkt die Aktivierungsbarriere. Im sauren Medium werden zusätzlich Aminogruppen protoniert. Prüfe deshalb, ob die Aufgabe Ionen oder ungeladene Bilanzformeln verlangt.</p></article>`;
+  const info8=`<article class="sheet revision"><div class="over">Von zwei Bausteinen zu einer Bindung</div><h2>Warum entstehen aus einem Teilchen zwei?</h2>
+  <p>Nach der vollständigen Hydrolyse eines reinen Dipeptids findet man gleich viel Glycin und Alanin. Das erklärt die Zusammensetzung. Um die Stelle der Spaltung zu finden, lies die Formel von Glycylalanin (Gly–Ala).</p>
+  <p class="pep-math">H₂N–CH₂–<mark>C(=O)–NH</mark>–CH(CH₃)–COOH</p>
+  <p>Suche das N direkt neben einem Carbonyl-C. Die Bindung zwischen diesen beiden Atomen heißt <b>Peptidbindung</b>. Sie ist eine Amidbindung. Die markierte <b>Peptidgruppe</b> umfasst hier zusätzlich das O und das H. Das N links ist Teil einer freien Aminogruppe. Es ist an CH₂ gebunden.</p>
+  <p>Die Formeln geben die Verknüpfung an. Wir verwenden Glycin und ansonsten L-Bausteine. Die räumliche Konfiguration und die bei einem bestimmten pH überwiegenden Ionen sind in den ungeladenen Bilanzformeln ausgeblendet.</p></article>
+  <article class="sheet revision"><h2>Wie passt ein Wasser in die Lücke?</h2>
+  <p class="pep-math">H₂N–CH₂–C(=O)–OH + H₂N–CH(CH₃)–COOH<br>→ H₂N–CH₂–C(=O)–NH–CH(CH₃)–COOH + H₂O</p>
+  <ol><li><b>Kondensation.</b> Ordne dem Wasser formal OH aus der Carboxygruppe von Gly und ein H der Aminogruppe von Ala zu. Das Carbonyl-O bleibt beim ersten Baustein. Eine C–N-Bindung schließt die Lücke. Die eingebauten Bausteine heißen Reste.</li>
+  <li><b>Hydrolyse.</b> Lies die Gleichung rückwärts. Trenne die C–N-Bindung der Peptidgruppe. Ergänze OH am Carbonyl-C und H am N. Ein Wasser wird verbraucht.</li>
+  <li><b>Kontrolle.</b> Das Carbonyl-C hat wieder die Bindungsordnungssumme vier. Das neutrale N hat drei Bindungen und ein freies Elektronenpaar. Insgesamt stehen auf jeder Seite fünf C, zwölf H, zwei N und vier O. Die Zuordnung ist eine formale Bilanz. Einen realen Atomaustausch mit dem Lösungsmittel erfasst sie nicht.</li></ol>
+  <a href="#A08/modell">Verfolge die Atome in beiden Richtungen →</a></article>${weg}
+  <article class="sheet revision"><h2>Warum ist die C–N-Bindung so kurz?</h2>
+  <p>Ein Strukturvergleich ergibt etwa 147 pm im Amin und 132 pm in der Peptidgruppe (Klett, S. 197, B2, gerundete Vergleichswerte). Das freie Elektronenpaar des Amid-N kann mit dem π-System der Carbonylgruppe wechselwirken. Die beteiligten p-Orbitale überlappen besonders gut bei paralleler Ausrichtung.</p>
+  <p class="pep-math">–C(=O)–NH– ↔ –C(–O⁻)=N⁺H–</p>
+  <p>In der linken Grenzformel besitzt O zwei freie Paare und N eines. Zeichne das N-Paar als zusätzliche Bindung zum C und gleichzeitig das π-Paar der C=O-Bindung als drittes freies Paar am O. So bleibt das Oktett am C erhalten. Rechts hat N vier Bindungen und die Formalladung +1. O hat eine Bindung und die Formalladung −1. Zusammen bleibt die Gruppe neutral.</p>
+  <p>Beide Grenzformeln beschreiben dieselbe delokalisierte Elektronenverteilung. Die ungeladene Formel trägt stärker bei, da sie ohne Ladungstrennung auskommt. Der Mesomeriepfeil ↔ bedeutet kein chemisches Gleichgewicht ⇌.</p>
+  <p>Die C–N-Bindung hat partiellen Doppelbindungscharakter. Eine Verdrehung verringert die Überlappung und kostet Energie. Carbonyl-C, O, Amid-N, dessen H und die beiden benachbarten α-C-Atome liegen hier annähernd in einer Ebene. Um die angrenzenden Einfachbindungen ist mehr Bewegung möglich. Deshalb dürfen aufeinanderfolgende Ebenen verschieden orientiert sein.</p></article>`;
+  const ex8=`<article class="sample"><div class="over">Durchgearbeitetes Beispiel</div><h2>Was entsteht bei einem einzigen Schnitt?</h2>
+  <p>0,75 mmol Ala–Gly–Ala werden ausschließlich hinter dem ersten Ala-Rest gespalten. Gesucht sind die Fragmente und der Wasserverbrauch.</p>
+  <ol><li>Ein Schnitt bedeutet Teilhydrolyse. Markiere die erste Amidbindung in H₂N–CH(CH₃)–C(=O) <b>│</b> NH–CH₂–C(=O)–NH–CH(CH₃)–COOH.</li>
+  <li>Das erste Fragment erhält OH und wird zu H₂N–CH(CH₃)–COOH. Das zweite erhält H und wird zu H₂N–CH₂–C(=O)–NH–CH(CH₃)–COOH. Damit entstehen Ala und Gly–Ala im Verhältnis 1 zu 1.</li>
+  <li>Pro Kette wird eine Bindung gespalten. 1 · 0,75 mmol = 0,75 mmol Wasser liefern je 0,75 mmol beider Produkte. Kontrolle der Restemenge · 3 · 0,75 mmol = 1 · 0,75 mmol + 2 · 0,75 mmol = 2,25 mmol. Ein Amid bleibt pro Dipeptid erhalten.</li></ol></article>
+  <article class="sample"><div class="over">Angeleitetes Beispiel</div><h2>Was ändert die zweite Schnittstelle?</h2><p>Spalte dieselbe Probe stattdessen nur hinter Gly. Zeichne die Produkte. Wie viel Wasser benötigt die anschließende vollständige Hydrolyse zusätzlich?</p>
+  <details><summary>Hinweis</summary><p>Welche zwei Reste bleiben noch durch eine Amidgruppe verbunden?</p></details>
+  <details class="loesungsweg"><summary>Musterlösung</summary><p>OH ergänzt den Gly-Rest, H das N des letzten Ala-Rests. Es entstehen H₂N–CH(CH₃)–C(=O)–NH–CH₂–COOH und H₂N–CH(CH₃)–COOH, also Ala–Gly und Ala. Die 0,75 mmol Ala–Gly enthalten noch je eine Bindung. Zusätzlich werden 0,75 mmol H₂O verbraucht, insgesamt 1,50 mmol. Die Endprodukte sind 1,50 mmol Ala und 0,75 mmol Gly.</p></details></article>`;
+  const info9=`<article class="sheet revision"><div class="over">Sequenz und Eigenschaften</div><h2>Gleiches Hydrolysat, gleicher Stoff?</h2>
+  <p>Aus zwei Proben erhältst du nach vollständiger Hydrolyse jeweils gleich viel Gly und Ala. Vergleiche die ursprünglichen Ketten.</p>
+  <p class="pep-math">Gly–Ala · H₂N–CH₂–C(=O)–NH–CH(CH₃)–COOH<br>Ala–Gly · H₂N–CH(CH₃)–C(=O)–NH–CH₂–COOH</p>
+  <p>Beginne am freien Aminoende (N-Terminus) und folge dem Rückgrat bis zum freien Carboxyende (C-Terminus). Orientiere dich auch bei gedrehter Zeichnung an den Gruppen. „Frei“ bedeutet hier, dass die Gruppe keine Peptidbindung bildet. Sie kann geladen sein.</p>
+  <p>In Gly–Ala trägt der erste Rest H als Seitenkette, in Ala–Gly trägt er CH₃. Die Summenformel C₅H₁₀N₂O₃ ist gleich, doch die Bindungspartner unterscheiden sich. Solche Sequenzisomere sind Konstitutionsisomere. Ein vollständiger Abbau löscht die Reihenfolge. Eine Teilhydrolyse kann zusammenhängende Abschnitte erhalten.</p><a href="#A09/modell">Kehre die Folge im Baukasten um →</a></article>
+  <article class="sheet revision"><h2>Welche Bindungen zählen?</h2><p>Baue aus freien Aminosäuren eine einzige offene, unverzweigte Kette ohne weitere Verknüpfungen. Der erste Rest braucht noch keine Bindung. Jeder weitere fügt eine hinzu. Für n Reste entstehen n−1 Peptidbindungen und formal n−1 Wassermoleküle. Bei vollständiger Hydrolyse werden ebenso viele benötigt.</p>
+  <p>Bei einem Kopf-Schwanz-Ring kommt eine Bindung hinzu. Bei zwei getrennten offenen Ketten mit insgesamt n Resten entstehen nur n−2 Bindungen. Zähle im Zweifel die tatsächlich verknüpften Paare. Eine Umkehrung ergibt nur bei veränderter Folge ein neues Peptid. Gly–Ala–Gly bleibt gleich.</p></article>
+  <article class="sheet revision"><h2>Vom Rückgrat zur Wasserhülle</h2><p>Trenne drei Arten von Gruppen. Die beiden freien Enden können Protonen abgeben oder aufnehmen. Im Rückgrat sind die Amid-N-Atome durch Mesomerie viel weniger basisch als Amino-N-Atome. Seitenketten können weitere Zentren beisteuern, etwa Glu und Lys. Eine zusätzliche Aminogruppe von Lys ist kein zweiter N-Terminus.</p>
+  <p>Carbonyl-O kann Wasserstoffbrücken von Wasser aufnehmen, die N–H-Gruppe kann sie spenden. Geladene Gruppen ermöglichen zusätzlich Ion-Dipol-Wechselwirkungen. Auch eine insgesamt neutrale Struktur kann deshalb stark hydratisiert sein. Aus der Zahl der Ladungen allein folgt keine Löslichkeit. Dazu tragen auch Wechselwirkungen der Teilchen untereinander bei.</p></article>${daten}
+  <article class="sheet revision"><h2>Ein Teilchen oder die ganze Probe?</h2>
+  <p>Für eine bestimmte Struktur addierst du ganzzahlige Ladungszahlen z. In Lösung liegen mehrere Formen vor. Für die mittlere Ladungszahl z̄ gewichten wir jeden Beitrag mit dem Anteil der geladenen Form. Aus <a href="#A07">A07</a> folgt im Konzentrationsmodell für ein Zentrum</p>
+  <p class="pep-math">r = c(Base)/c(Säure) = 10<sup>pH − pKₛ</sup></p>
+  <p>Auf einen Teil Säure kommen r Teile Base, insgesamt 1 + r Teile. Eine Aminogruppe liefert im Mittel +1/(1 + r), eine Carboxygruppe −r/(1 + r). Addiere über alle freien Zentren. Für die Drift im elektrischen Feld zählt bei schnellem Protonenaustausch das Vorzeichen von z̄. Die Ladung der häufigsten Einzelstruktur kann dabei null sein.</p></article>`;
+  const ex9=`<article class="sample"><div class="over">Durchgearbeitetes Beispiel</div><h2>Warum kann ein Zwitterion in einer wandernden Probe vorkommen?</h2>
+  <p>Gly–Ala bei pH 6,00 im Modell mit pKₛ 8,00 und 3,67.</p><ol>
+  <li>Gly trägt das N-Ende, Ala das C-Ende. Das Amid-N und die Seitenketten liefern keinen Beitrag. Die häufigste Struktur ist H₃N⁺–CH₂–C(=O)–NH–CH(CH₃)–COO⁻. Ihre Ladungszahl beträgt +1 − 1 = 0.</li>
+  <li>N-Ende · r = 10^(6,00 − 8,00) = 0,01. Damit sind 1/1,01 ≈ 0,990099 protoniert. C-Ende · r = 10^(6,00 − 3,67) ≈ 213,80. Der Carboxylatanteil ist r/(1 + r) ≈ 0,995344.</li>
+  <li>z̄ ≈ 0,990099 − 0,995344 = −0,005245. Die Probe driftet im idealen Modell schwach zur positiven Anode. Die kleine Differenz ist empfindlich gegenüber geänderten pKₛ-Werten. Ein sichtbarer Weg ist damit nicht garantiert.</li></ol></article>
+  <article class="sample"><div class="over">Angeleitetes Beispiel</div><h2>Welchen Unterschied macht ein Lys-Rest?</h2><p>Hänge Lys an Gly–Ala an. Bestimme Enden, Wasserbilanz und beide Ladungsangaben bei pH 6,00. Der pKₛ der Lys-Seite beträgt 10,40.</p>
+  <details><summary>Hinweis</summary><p>Welches Ende wechselt seinen Platz? Übernimm die Endbeiträge nur im vereinbarten Modell.</p></details>
+  <details class="loesungsweg"><summary>Musterlösung</summary><p>Gly–Ala–Lys hat ein freies N-Ende an Gly und das C-Ende an Lys. Für die Verlängerung kommt eine Bindung und formal ein Wasser hinzu. Insgesamt sind es je zwei. Das frühere C-Ende von Ala ist gebunden. Die Lys-Seite liegt überwiegend als –(CH₂)₄–NH₃⁺ vor. Damit z = +1 − 1 + 1 = +1. Ihr mittlerer Beitrag ist 1/(1 + 10^(6,00 − 10,40)) ≈ 0,999960. Insgesamt z̄ ≈ −0,005245 + 0,999960 = +0,994715, also Drift zur Kathode.</p></details></article>`;
+  function chapter(id,info,examples,model,tasks,n){
+    const material=`<article class="sheet"><h2>Arbeitsgrundlage</h2><p>Verwende freie Enden und lineare, unverzweigte α-Peptide, sofern die Aufgabe nichts anderes angibt. Formeln ohne Ladungen dienen der Stoffbilanz. Rechne mit den angegebenen Modelldaten. Gib nur den gerundeten Zahlenwert ohne Einheit ein. Begründe deine weiteren Entscheidungen in den Notizen.</p><a href="#${id}/modell">Zum Modell →</a></article>`+(id==='A09'?daten:'');
+    return [{id:'information',titel:'Information & Wiederholung',text:info},{id:'beispiele',titel:'Beispiele',text:examples},
+      {id:'modell',titel:id==='A08'?'Peptidbindung':'Peptidbaukasten',text:model},
+      {id:'ueben',titel:'Üben',text:material,aufgaben:tasks.slice(0,n)},{id:'vertiefung',titel:'Vertiefung',text:material,aufgaben:tasks.slice(n)}];
+  }
+  return {
+    A08:chapter('A08',info8,ex8,`<article class="sheet"><div class="over">Glycin und Alanin</div><h2>Welche Atome wechseln ihren Bindungspartner?</h2><peptid-labor></peptid-labor></article>${weg}`,peptidAufgaben.slice(0,9),6),
+    A09:chapter('A09',info9,ex9,`<article class="sheet"><div class="over">Peptidbaukasten</div><h2>Was ändert sich beim Vertauschen der Reste?</h2><p>Vergleiche Gly–Ala mit Ala–Gly. Ersetze anschließend einen Rest durch Lys und ändere den pH. Welche Gruppen bestimmen jetzt die Ladung?</p><peptid-labor bau></peptid-labor></article>${daten}`,peptidAufgaben.slice(9),6)
+  };
+})();

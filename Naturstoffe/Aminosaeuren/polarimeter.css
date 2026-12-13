@@ -1,0 +1,32 @@
+polarimeter-labor {display:block}
+polarimeter-labor [hidden] {display:none!important}
+.pol-betrieb {display:inline-flex;flex-wrap:wrap;gap:.22rem;padding:.24rem;border:1px solid var(--line);border-radius:.8rem;background:var(--pale)}
+.pol-betrieb button {background:transparent;color:var(--ink);border:0;border-radius:.58rem;padding:.6rem 1rem}
+.pol-betrieb button[aria-pressed=true] {background:var(--ink);color:var(--panel)}
+.pol-instrument {margin:.8rem 0 1rem;border-radius:1rem;overflow:hidden;background:#162a36;color:#eaf1f3;border:1px solid #47616b}
+.pol-bank {background:linear-gradient(155deg,#102531,#263f50 66%,#162833);display:block;width:100%;height:auto;border-radius:.75rem}
+.pol-instrument .pol-bank {border-radius:0}
+.pol-instrument figcaption {display:flex;flex-wrap:wrap;justify-content:space-around;gap:.25rem .8rem;padding:.55rem .8rem;border-top:1px solid #46616f;color:#e4edf0;font-size:.84rem}
+.pol-parameter,.pol-messplatz {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12.5rem),1fr));gap:.8rem 1.15rem;align-items:start}
+.pol-parameter label,.pol-messplatz label {display:block;font-weight:650;font-size:.91rem}
+.pol-parameter select,.pol-parameter input,.pol-messplatz input {display:block;width:100%;margin:.3rem 0 0;box-sizing:border-box;min-width:0}
+.pol-parameter select {padding:.52rem .6rem;color:var(--ink);background-color:var(--panel);border:1px solid var(--line);border-radius:.55rem;font:inherit}
+.pol-parameter output,.pol-messplatz label output {display:block;color:var(--accent);font-variant-numeric:tabular-nums}
+.pol-parameter input,.pol-messplatz input {min-height:1.75rem;accent-color:var(--accent)}
+.pol-resultat {display:grid;grid-template-columns:minmax(8rem,1fr) 2fr;align-items:center;gap:1rem;margin:1rem 0;padding:1rem 1.2rem;background:var(--pale);border-left:4px solid var(--accent);border-radius:.55rem}
+.pol-resultat span,.pol-okular small {display:block;font-size:.85rem}
+.pol-resultat strong {font-variant-numeric:tabular-nums;font-size:2rem;color:var(--accent);line-height:1.25}
+.pol-resultat p {margin:0}
+.pol-achsen {display:grid;grid-template-columns:repeat(3,1fr);margin:1rem 0;border-block:1px solid var(--line);padding:.6rem 0}
+.pol-achsen div {text-align:center;font-size:.84rem;font-weight:650}
+.pol-achsen div+div {border-left:1px solid var(--line)}
+.pol-achsen svg {display:block;width:3.6rem;max-width:100%;margin:auto}
+.pol-messplatz {padding:1rem;margin:.9rem 0;background:var(--pale);border-radius:.7rem;grid-template-columns:1.25fr 1fr}
+.pol-messplatz h3 {margin:0;text-align:center}
+.pol-skala {display:block;width:100%;max-width:19rem;margin:auto;touch-action:none;cursor:crosshair}
+.pol-okular {display:grid;justify-items:center;gap:.35rem}
+.pol-okular [data-okular] {display:block;width:clamp(4rem,11vw,7.8rem);aspect-ratio:1;border-radius:50%;border:8px solid #344757;outline:2px solid #9aadb3;box-shadow:0 2px 6px #0005,inset 0 0 9px #0007;margin:.6rem}
+.pol-okular output {font-size:1.15rem;font-weight:700;font-variant-numeric:tabular-nums}
+.pol-fein {display:flex;gap:.45rem;justify-content:center}
+polarimeter-labor form>button:last-child {margin-top:.7rem}
+@media(max-width:550px){.pol-messplatz{gap:.65rem;grid-template-columns:1.2fr 1fr;padding:.6rem}.pol-resultat{grid-template-columns:1fr;gap:.25rem}.pol-instrument figcaption{justify-content:flex-start}.pol-fein{flex-wrap:wrap}.pol-parameter{grid-template-columns:1fr}.pol-messplatz h3{font-size:.92rem}}

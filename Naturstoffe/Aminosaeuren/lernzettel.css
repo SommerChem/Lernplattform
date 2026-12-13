@@ -1,0 +1,50 @@
+lernblatt-chemie {
+  display: grid;
+  gap: 1.25rem;
+  width: min(100%, 54rem);
+  margin-inline: auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+#modulansicht:has(lernblatt-chemie) .tabs { display:none }
+lernblatt-chemie .sheet { min-width:0; scroll-margin-top: 6rem }
+lernblatt-chemie h2:focus { outline:2px solid currentColor; outline-offset:3px }
+.lz-index nav { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr)); gap:.55rem }
+.lz-index a, .lz-karte nav a { color:var(--ink); text-decoration:underline; text-underline-offset:.2em; padding:.45rem 0 }
+.lz-index a { font-weight:700; border-top:1px solid var(--line) }
+.lz-suche,.lz-karte nav { display:flex; flex-wrap:wrap; gap:.4rem 1rem; align-items:end }
+.lz-suche label { flex:1 1 15rem; min-width:0; font-weight:700 }
+.lz-suche input { display:block; font:inherit; font-weight:400; width:100%; min-width:0; padding:.6rem; color:var(--ink); background:var(--paper); border:1px solid currentColor; border-radius:.6rem }
+.lz-suche button { font:inherit; cursor:pointer; padding:.55rem .85rem; border-radius:1.5rem }
+.lz-suche button:not(.btn) { color:var(--ink); background:var(--panel); border:1px solid currentColor }
+.lz-karte nav { border-top:1px solid var(--line); padding-top:.6rem }
+.lz-karte nav a:last-child { margin-left:auto }
+.lz-plan { font-weight:bold; font-size:.92em }
+.lz-karte figure,.lz-weg { background:var(--pale); color:var(--ink); padding:clamp(.65rem,2vw,1.3rem); margin:1rem 0; border-radius:.8rem }
+.lz-karte figure { text-align:center }
+.lz-karte svg { display:block; width:min(100%,23rem); height:auto; margin:0 auto .65rem }
+.lz-karte figcaption { color:inherit; font-size:.95em }
+.lz-weg > :first-child { margin-top:0 }
+.lz-weg > :last-child { margin-bottom:0 }
+.lz-karte li { margin-bottom:.6em }
+.lz-index [hidden], .lz-aus { display:none!important }
+.lz-druck { display:none }
+.lz-karte span { display:inline-block }
+@media print {
+  lernblatt-chemie .lz-druck { display:block; font-size:18pt; margin:0 0 12pt }
+  @page {size:A4; margin:14mm}
+  body:has(lernblatt-chemie) :is(.kurskopf,.crumb,.chapterhead,.lightline,.next,.foot,.skip,.lz-index,.lz-karte nav,[data-speicherhinweis]) {display:none!important}
+  body:has(lernblatt-chemie),body:has(lernblatt-chemie) :is(main,#modulansicht,.course-stack,lernblatt-chemie,.lz-karte) {
+    display:block!important; width:auto!important; max-width:none!important; padding:0!important; margin:0!important;
+    background:white!important; color:black!important; box-shadow:none!important; border:0!important; font:10.5pt/1.24 "Helvetica Neue",Arial,sans-serif;
+  }
+  lernblatt-chemie * { color:black!important; background:transparent!important; text-shadow:none!important }
+  .lz-karte:nth-of-type(odd):not(:first-of-type) {page-break-before:always;break-before:page}
+  lernblatt-chemie .lz-karte .over { margin:0; padding:0; font-size:9pt }
+  lernblatt-chemie .lz-karte h2 { font-size:16pt; line-height:1.15; margin:2pt 0 }
+  lernblatt-chemie .lz-karte h3 { font-size:11pt; margin:5pt 0 2pt }
+  lernblatt-chemie .lz-karte :is(p,ol,li,figcaption) { font-size:inherit; line-height:inherit; margin:3pt 0; max-width:none }
+  lernblatt-chemie .lz-karte :is(figure,.lz-weg) { padding:3pt 8pt; border-left:1.5pt solid black; border-radius:0; margin:5pt 0; break-inside:avoid }
+  lernblatt-chemie .lz-karte svg { width:186pt; margin-bottom:3pt }
+  .lz-karte:nth-of-type(even) .over { margin-top:13pt!important; border-top:1pt solid black; padding-top:7pt!important }
+}
