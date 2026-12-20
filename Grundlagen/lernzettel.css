@@ -1,0 +1,41 @@
+.blaetter {max-width:850px;margin:1.6rem auto}
+.papierkopf nav,.blattzeile {display:flex;align-items:center;gap:.55rem 1.2rem;flex-wrap:wrap}
+.blattzeile {justify-content:space-between;font-size:.88em;color:var(--kurs-sekund)}
+.blattzeile:first-child {font-weight:600;letter-spacing:.04em;border-bottom:1px solid var(--kurs-linie);padding-bottom:.5em}
+.blatt {padding:clamp(.85rem,4vw,2.4rem);margin:1.4rem auto;background:var(--kurs-karte);border:1px solid var(--kurs-linie);border-radius:14px;scroll-margin-top:5rem}
+.blatt h2 {font-size:clamp(1.45rem,3vw,2rem);line-height:1.14;margin:.6em 0 .3em}
+.blatt h3 {font-size:1.2em;margin:1.1em 0 .35em}
+.blatt p {margin:.5em 0}
+.blatt .frage {color:var(--kurs-akzent);font-weight:600}
+.blatt .merk,.blatt .formel {border-left:4px solid var(--kurs-akzent);background:var(--kurs-hell);padding:.65em .9em;margin:.8em 0}
+.blatt .formel {font-weight:bold;font-size:1.15em}
+.blatt table {display:table;width:100%;table-layout:fixed;min-width:0;border-collapse:collapse;font-size:.96em}
+.blatt th,.blatt td {font-size:inherit;padding:.45em;text-align:left;border:1px solid var(--kurs-linie);white-space:normal;vertical-align:top}
+.blatt th {background:var(--kurs-hell);color:var(--kurs-text)}
+.blatt ol {margin:.6em 0;padding-left:1.5em}
+.blatt li {margin:.28em 0}
+.blatt .ziele {padding:.6em 0;border-block:1px solid var(--kurs-linie);font-weight:600;margin:1em 0}
+.blatt a {display:inline-block;text-decoration:underline}
+@media(max-width:540px){
+ .blatt table {font-size:.875rem;hyphens:auto}
+ .blatt th,.blatt td {padding:.24em}
+ .blatt:nth-of-type(2) th:nth-child(2) {width:42%}
+ .blatt:nth-of-type(2) th:nth-child(3) {width:24%}
+}
+@media print{
+ @page {size:A4 portrait;margin:14mm}
+ html,body,body main.wrap,.blaetter {margin:0!important;padding:0!important;max-width:none!important;width:100%!important}
+ .papierkopf,#retour,.blaetter>a,.skip,.blaetter button {display:none!important}
+ .blaetter[data-einzeln="blatt1"] .blatt:not(#blatt1),.blaetter[data-einzeln="blatt2"] .blatt:not(#blatt2),.blaetter[data-einzeln="blatt3"] .blatt:not(#blatt3),.blaetter[data-einzeln="blatt4"] .blatt:not(#blatt4),.blaetter[data-einzeln="blatt5"] .blatt:not(#blatt5){display:none!important}
+ body .blaetter .blatt {margin:0;padding:0;border:0;border-radius:0;font:10.7pt/1.33 "Helvetica Neue",Arial,sans-serif;page-break-after:always;break-after:page}
+ .blaetter .blatt:last-child,body .blaetter[data-einzeln] .blatt,body .blaetter .blatt:last-of-type {page-break-after:auto;break-after:auto}
+ .blatt,.blatt * {color:#111!important;border-color:#555!important;background:white!important;box-shadow:none!important}
+ .blatt h2 {font-size:19pt;margin:.4em 0 .18em}
+ .blatt h3 {font-size:12pt;margin:.68em 0 .23em}
+ .blatt p,.blatt li,.blatt .frage {font-size:inherit;line-height:inherit;margin:.34em 0}
+ .blatt .formel,.blatt .merk {padding:.46em .7em;margin:.5em 0;border:1px solid;border-left-width:3pt}
+ .blatt .ziele {padding:.42em 0;margin:.7em 0}
+ .blatt table {font-size:10pt}
+ .blatt td,.blatt th {padding:.3em .45em}
+ .blatt a {text-decoration:none}
+}

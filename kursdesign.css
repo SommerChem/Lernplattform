@@ -871,3 +871,76 @@ html body .exam-material table{display:block;max-width:100%;overflow-x:auto;bord
   body.equilibrium .chapter-row > span { min-width: 0; overflow-wrap: anywhere; hyphens: auto; }
   html body .cover h1 { font-size: clamp(29px, 9.2vw, 38px); hyphens: auto; }
 }
+
+/* Weihnachten · Dekoration nur auf dem Bildschirm und außerhalb der Fachgrafiken. */
+@media screen {
+  :is([data-palette=weihnachten],[data-palette-option=weihnachten]) {
+    --spektrum: repeating-linear-gradient(120deg,#c41836 0 12px,#fff9e2 12px 17px,#087054 17px 24px,#fff9e2 24px 29px);
+    --palette-page:#fff6e3; --palette-card:#fffdf6; --palette-tint:#ffebd4;
+    --palette-text:#12382d; --palette-muted:#4f5142; --palette-accent:#ac1030;
+    --palette-secondary:#006643; --palette-nav:#073d30; --palette-nav-hover:#8e0b2a;
+    --palette-trim:#ffda7c;
+  }
+  [data-theme=dark][data-palette=weihnachten], [data-theme=dark] [data-palette-option=weihnachten] {
+    --palette-page:#071f1c; --palette-card:#10332b; --palette-tint:#194735;
+    --palette-text:#fff8df; --palette-muted:#d6e5d5; --palette-accent:#ff9eaa;
+    --palette-secondary:#8ce4b5;
+  }
+  [data-palette-option=weihnachten] .palette-swatch::after {
+    content:"🎄"; display:block; font-size:18px; text-align:center; line-height:1.15;
+  }
+  html[data-palette=weihnachten] {
+    --banner:linear-gradient(112deg,#073b2d,#07523e 50%,#8c1032 95%);
+    --lichter:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20240%2035'%3E%3Cpath%20d='M0%201%20Q60%2024%20120%201%20Q180%2024%20240%201'%20stroke='%23162720'%20stroke-width='2.6'%20fill='none'/%3E%3Cg%20transform='translate(15%206)%20rotate(14)'%3E%3Ccircle%20cy='10'%20r='10'%20fill='%23ff5463'%20opacity='.16'/%3E%3Crect%20x='-3'%20y='-1'%20width='6'%20height='6'%20rx='1'%20fill='%23153529'/%3E%3Cellipse%20cy='10'%20rx='4'%20ry='6.5'%20fill='%23ff5463'%20stroke='%23fffac6'/%3E%3Cellipse%20cx='-1'%20cy='8'%20rx='1'%20ry='2'%20fill='white'/%3E%3C/g%3E%3Cg%20transform='translate(45%2012)%20rotate(-9)'%3E%3Ccircle%20cy='10'%20r='10'%20fill='%23ffd451'%20opacity='.16'/%3E%3Crect%20x='-3'%20y='-1'%20width='6'%20height='6'%20rx='1'%20fill='%23153529'/%3E%3Cellipse%20cy='10'%20rx='4'%20ry='6.5'%20fill='%23ffd451'%20stroke='%23fffac6'/%3E%3Cellipse%20cx='-1'%20cy='8'%20rx='1'%20ry='2'%20fill='white'/%3E%3C/g%3E%3Cg%20transform='translate(75%2012)%20rotate(16)'%3E%3Ccircle%20cy='10'%20r='10'%20fill='%2361f1ab'%20opacity='.16'/%3E%3Crect%20x='-3'%20y='-1'%20width='6'%20height='6'%20rx='1'%20fill='%23153529'/%3E%3Cellipse%20cy='10'%20rx='4'%20ry='6.5'%20fill='%2361f1ab'%20stroke='%23fffac6'/%3E%3Cellipse%20cx='-1'%20cy='8'%20rx='1'%20ry='2'%20fill='white'/%3E%3C/g%3E%3Cg%20transform='translate(105%206)%20rotate(-14)'%3E%3Ccircle%20cy='10'%20r='10'%20fill='%23ffd451'%20opacity='.16'/%3E%3Crect%20x='-3'%20y='-1'%20width='6'%20height='6'%20rx='1'%20fill='%23153529'/%3E%3Cellipse%20cy='10'%20rx='4'%20ry='6.5'%20fill='%23ffd451'%20stroke='%23fffac6'/%3E%3Cellipse%20cx='-1'%20cy='8'%20rx='1'%20ry='2'%20fill='white'/%3E%3C/g%3E%3Cg%20transform='translate(135%206)%20rotate(14)'%3E%3Ccircle%20cy='10'%20r='10'%20fill='%2367dfff'%20opacity='.16'/%3E%3Crect%20x='-3'%20y='-1'%20width='6'%20height='6'%20rx='1'%20fill='%23153529'/%3E%3Cellipse%20cy='10'%20rx='4'%20ry='6.5'%20fill='%2367dfff'%20stroke='%23fffac6'/%3E%3Cellipse%20cx='-1'%20cy='8'%20rx='1'%20ry='2'%20fill='white'/%3E%3C/g%3E%3Cg%20transform='translate(165%2012)%20rotate(-9)'%3E%3Ccircle%20cy='10'%20r='10'%20fill='%23ff5765'%20opacity='.16'/%3E%3Crect%20x='-3'%20y='-1'%20width='6'%20height='6'%20rx='1'%20fill='%23153529'/%3E%3Cellipse%20cy='10'%20rx='4'%20ry='6.5'%20fill='%23ff5765'%20stroke='%23fffac6'/%3E%3Cellipse%20cx='-1'%20cy='8'%20rx='1'%20ry='2'%20fill='white'/%3E%3C/g%3E%3Cg%20transform='translate(195%2012)%20rotate(16)'%3E%3Ccircle%20cy='10'%20r='10'%20fill='%23fadc49'%20opacity='.16'/%3E%3Crect%20x='-3'%20y='-1'%20width='6'%20height='6'%20rx='1'%20fill='%23153529'/%3E%3Cellipse%20cy='10'%20rx='4'%20ry='6.5'%20fill='%23fadc49'%20stroke='%23fffac6'/%3E%3Cellipse%20cx='-1'%20cy='8'%20rx='1'%20ry='2'%20fill='white'/%3E%3C/g%3E%3Cg%20transform='translate(225%206)%20rotate(-14)'%3E%3Ccircle%20cy='10'%20r='10'%20fill='%2376f0be'%20opacity='.16'/%3E%3Crect%20x='-3'%20y='-1'%20width='6'%20height='6'%20rx='1'%20fill='%23153529'/%3E%3Cellipse%20cy='10'%20rx='4'%20ry='6.5'%20fill='%2376f0be'%20stroke='%23fffac6'/%3E%3Cellipse%20cx='-1'%20cy='8'%20rx='1'%20ry='2'%20fill='white'/%3E%3C/g%3E%3C/svg%3E");
+    --kolben:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20120%20120'%3E%20%3Cpath%20fill='%23fffdf3'%20stroke='%23fffdf3'%20stroke-width='10'%20stroke-linejoin='round'%20d='M43%2032Q45%2013%2063%208Q79%203%2098%2021L101%2033L89%2035L79%2025L75%2037L70%2043V53L96%2095Q100%20109%2084%20110H31Q16%20108%2022%2094L46%2053V39Z'/%3E%20%3Cpath%20fill='%23d3faf5'%20stroke='%23133f41'%20stroke-width='4'%20d='M46%2035H70V53L96%2095Q101%20108%2086%20109H31Q16%20108%2021%2095L46%2053Z'/%3E%20%3Cpath%20fill='%23078063'%20d='M40%2069Q51%2064%2062%2070T79%2072L93%2096Q97%20106%2086%20106H31Q20%20106%2025%2095Z'/%3E%20%3Cpath%20fill='%2311b697'%20d='M40%2069Q51%2064%2062%2070T79%2072L83%2079Q72%2081%2060%2076T35%2077Z'/%3E%20%3Cpath%20fill='%23e42442'%20stroke='%23851a36'%20stroke-width='3'%20d='M38%2031Q56%20-12%2097%2019L92%2028L78%2023L76%2035Z'/%3E%20%3Cpath%20fill='%23a70a2d'%20d='M57%2028L80%2015L74%2034Z'/%3E%20%3Cg%20fill='%23fffdee'%20stroke='%23133f41'%20stroke-width='3'%3E%3Crect%20x='34'%20y='27'%20width='47'%20height='13'%20rx='6'%20transform='rotate(6%2057%2034)'/%3E%3Ccircle%20cx='97'%20cy='24'%20r='10'/%3E%3C/g%3E%20%3Cpath%20stroke='%23fff'%20stroke-linecap='round'%20stroke-width='4'%20d='M52%2045V55L47%2063M37%2084L31%2095'/%3E%20%3Cg%20fill='%23072930'%3E%3Ccircle%20cx='47'%20cy='85'%20r='4'/%3E%3Ccircle%20cx='70'%20cy='85'%20r='4'/%3E%3C/g%3E%20%3Cpath%20fill='none'%20stroke='%23072930'%20stroke-width='3'%20stroke-linecap='round'%20d='M53%2091Q58%2098%2064%2091'/%3E%20%3Cg%20fill='%23ff999a'%3E%3Cellipse%20cx='42'%20cy='91'%20rx='4'%20ry='2.6'/%3E%3Cellipse%20cx='75'%20cy='91'%20rx='4'%20ry='2.6'/%3E%3C/g%3E%20%3Cpath%20fill='%23ffd349'%20stroke='%23fff'%20stroke-width='2'%20d='M22%2044L25%2053L34%2056L25%2059L22%2068L19%2059L10%2056L19%2053ZM96%2049L99%2056L106%2059L99%2061L96%2069L93%2061L86%2059L93%2056Z'/%3E%20%3Ccircle%20cx='62'%20cy='59'%20r='4'%20fill='%236acbb4'/%3E%3Ccircle%20cx='57'%20cy='51'%20r='2'%20fill='%23078063'/%3E%20%3C/svg%3E");
+  }
+  html[data-palette=weihnachten] body {
+    background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20175%20153'%3E%20%3Cg%20stroke='%23b6954b'%20stroke-width='1.5'%20opacity='.23'%20fill='none'%20stroke-linecap='round'%3E%20%3Cpath%20id='arm'%20d='M28%2010V36M24%2013L28%2017L32%2013M24%2033L28%2029L32%2033'/%3E%20%3Cuse%20href='%23arm'%20transform='rotate(60%2028%2023)'/%3E%3Cuse%20href='%23arm'%20transform='rotate(120%2028%2023)'/%3E%20%3Cpath%20d='M116%2080V98M107%2089H125M110%2083L122%2095M110%2095L122%2083'/%3E%20%3C/g%3E%20%3Cg%20fill='%23cf9939'%20opacity='.36'%3E%3Ccircle%20cx='97'%20cy='32'%20r='2'/%3E%3Ccircle%20cx='153'%20cy='136'%20r='2'/%3E%3Ccircle%20cx='37'%20cy='104'%20r='2'/%3E%3Cpath%20d='M64%20127l2%205%205%202-5%202-2%205-2-5-5-2%205-2Z'/%3E%3C/g%3E%20%3C/svg%3E");
+    background-size:175px 153px;
+  }
+  html[data-palette=weihnachten] body :is(.cover,.hero) {
+    background-image:var(--lichter),var(--banner);
+    background-position:center top,center;
+    background-repeat:repeat-x,no-repeat;
+    background-size:240px 35px,cover;
+    padding-top:clamp(43px,3.8vw,60px);
+  }
+  html[data-palette=weihnachten] body .photo-cover {padding:0}
+  html[data-palette=weihnachten] .photo-cover>div {padding-top:clamp(48px,5vw,62px)}
+  html[data-palette=weihnachten] .photo-cover figure {position:relative}
+  html[data-palette=weihnachten] .photo-cover figure::before {
+    content:""; position:absolute; inset:0 0 auto; height:35px;
+    background:var(--lichter) top center/240px 35px repeat-x;pointer-events:none;
+  }
+  html[data-palette=weihnachten] .photo-cover figure::after {
+    content:""; position:absolute; right:3%; bottom:6%; width:clamp(82px,11vw,134px);aspect-ratio:1;
+    background:var(--kolben) center/contain no-repeat; transform:rotate(10deg);
+    filter:drop-shadow(1px 5px 3px #05160c80);pointer-events:none;
+  }
+  html[data-palette=weihnachten] .themenmodule .section {
+    display:flex;align-items:center;gap:.45em;color:var(--palette-secondary);
+  }
+  html[data-palette=weihnachten] .themenmodule .section::after {
+    content:"";flex:1;height:2px;background:repeating-linear-gradient(90deg,#d2a13a 0 5px,transparent 5px 11px);
+  }
+  html[data-palette=weihnachten] .themenmodule .section::before,
+  html[data-palette=weihnachten] .themenmodule .over::after,
+  html[data-palette=weihnachten] .cover .over::after {
+    display:inline-block;transform:rotate(-10deg);line-height:1;letter-spacing:0;
+    filter:drop-shadow(0 2px 0 white) drop-shadow(0 -2px 0 white) drop-shadow(1px 2px 2px #35100938);
+  }
+  html[data-palette=weihnachten] #grundlagen::before {content:"🎄"}
+  html[data-palette=weihnachten] #gleichgewichte::before {content:"🔔"}
+  html[data-palette=weihnachten] #naturstoffe::before {content:"🎁"}
+  html[data-palette=weihnachten] .themenmodule .over::after {content:"🎅";font-size:27px;margin-left:12px;vertical-align:middle}
+  html[data-palette=weihnachten] [aria-labelledby=gleichgewichte] .tile:first-child .over::after {content:"⛄"}
+  html[data-palette=weihnachten] [aria-labelledby=gleichgewichte] .tile:last-child .over::after {content:"🦌"}
+  html[data-palette=weihnachten] #modul03 .over::after {content:"🍪"}
+  @media(max-width:480px){html[data-palette=weihnachten] .cover .over::after {display:none}}
+  html[data-palette=weihnachten] .cover .over::after {content:"🎄";font-size:24px;margin-left:.5em;vertical-align:middle}
+  html[data-palette=weihnachten] .kurskopf .brand::before {
+    content:"";display:block;width:43px;height:45px;flex:none;
+    background:var(--kolben) center/contain no-repeat;
+  }
+  html[data-palette=weihnachten] .kurskopf .brand>:is(img,svg) {display:none}
+}
