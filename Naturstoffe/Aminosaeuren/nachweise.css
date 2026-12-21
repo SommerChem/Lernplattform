@@ -14,3 +14,21 @@ nachweis-labor .dn-choice fieldset:last-child{grid-column:auto}
 .nw-rack figcaption,.nw-rack b,.nw-rack strong{color:#f4faff;line-height:1.4;font-size:1rem}
 .nw-rack span{display:block;color:#cbe9f5;font-size:.94rem;margin-top:.25rem}
 @media(max-width:720px){.nw-rack{grid-template-columns:repeat(2,minmax(0,1fr))}.nw-rack svg{max-width:3.3rem}.nw-rack figure{padding:.55rem .18rem}.nw-rack strong,.nw-rack b{font-size:.92rem}}
+
+@media print {
+  #modulansicht:has(.tabs :is([href^="#A12/"],[href^="#A13/"])) .course-stack {display:block}
+  #modulansicht:has(.tabs :is([href^="#A12/"],[href^="#A13/"])) :is(.status,.lightline,.task > :is(label,textarea,input,select,.control,.feedback),details:not([open]),fruehere-antworten,[data-speicherhinweis]) {display:none!important}
+  #modulansicht:has(.tabs :is([href^="#A12/"],[href^="#A13/"])) :is(.task,.sample,.sheet) {margin:0 0 3mm;padding:2mm 0;border:none;box-shadow:none}
+  #modulansicht:has(.tabs :is([href^="#A12/"],[href^="#A13/"])) :is(.task,.sample,.sheet) :is(p,li,label,details,summary) {font-size:10.5pt;line-height:1.28;margin-block:1.2mm}
+  #modulansicht:has(.tabs :is([href^="#A12/"],[href^="#A13/"])) :is(.task,.sample,.sheet) h2 {font-size:16pt;margin:1mm 0 2mm;break-after:avoid}
+  #modulansicht:has(.tabs :is([href^="#A12/"],[href^="#A13/"])) .taskmat {padding:1mm 3mm;margin:1mm 0}
+  #modulansicht:has(.tabs :is([href^="#A12/"],[href^="#A13/"])) .task > p:first-of-type {break-after:avoid}
+  #modulansicht:has(.tabs :is([href^="#A12/"],[href^="#A13/"])) :is(.task,.sample,.ion-data,.sheet li,.task details) {break-inside:avoid}
+  #modulansicht:has(.tabs :is([href^="#A12/"],[href^="#A13/"])) .task {display:block;padding:0;margin:0 0 1mm}
+  #modulansicht:has(.tabs :is([href^="#A12/"],[href^="#A13/"])) nachweis-labor :is(.pep-row,.nw-fault,.dn-choice,details,.feedback){display:none!important}
+  #modulansicht:has(.tabs :is([href^="#A12/"],[href^="#A13/"])) nachweis-labor :is(figure,figure *){print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  #modulansicht:has(.tabs :is([href^="#A12/"],[href^="#A13/"])) nachweis-labor figure{background:#102533!important;color:white!important;break-inside:avoid}
+  #modulansicht:has(.tabs :is([href^="#A12/"],[href^="#A13/"])) nachweis-labor figure :is(text,strong,b,span,figcaption){fill:white!important;color:white!important}
+  #modulansicht:has(.tabs :is([href^="#A12/"],[href^="#A13/"])) nachweis-labor .pep-plate svg{max-width:76mm}
+  #modulansicht:has(.tabs :is([href^="#A12/"],[href^="#A13/"])) nachweis-labor .nw-rack{grid-template-columns:repeat(4,1fr);break-inside:avoid}
+}

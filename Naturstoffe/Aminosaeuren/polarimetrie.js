@@ -1,37 +1,193 @@
 'use strict';
 
-const polarBedingungen = 'Alle Zahlen gehören zu einem fiktiven Enantiomerenpaar P und Q. Für beide gilt im Modell ein achiraler wässriger Puffer bei pH 7,0, eine Temperatur von 20 °C und gelbes Licht der Natrium-D-Linie (λ ≈ 589 nm). Für P beträgt die spezifische Drehung +200, für Q −200 °·mL·g⁻¹·dm⁻¹. Diese Modellwerte bleiben im untersuchten Konzentrationsbereich konstant.';
+const polarBedingungen = 'Alle Zahlen gehören zu einem fiktiven Enantiomerenpaar P und Q. Für beide gilt im Modell ein achiraler wässriger Puffer bei pH 7,0, eine Temperatur von 20 °C und gelbes Licht der Natrium-D-Linie (λ ≈ 589 nm). Vergleiche bei gleicher Konzentration und Rohrlänge. Im gewählten Bereich wächst der Betrag bei reinen Lösungen proportional mit jeder dieser Größen, wenn die andere gleich bleibt.';
 
 const polarAufgaben = [
-  {id:'A04-01',titel:'Eine verschobene Nullmarke',frage:'Ein Polarimeter zeigt in Dunkelstellung mit Puffer +3°, mit Probe +11°. Beide Ablesungen erfolgen vom Okular aus.',
-   teile:[
-     {frage:'Beschreibe, wie die beiden Ablesungen gewonnen werden.',hinweis:'Welche Stellung des Analysators kannst du wiederfinden?',loesung:'Mit Puffer im Rohr den Analysator auf minimale Helligkeit drehen und +3° protokollieren. Die Lösung in demselben Rohr unter denselben Bedingungen messen. Erneut auf das benachbarte Minimum einstellen und +11° ablesen.'},
-     {frage:'Bestimme den korrigierten Winkel mit Richtung.',hinweis:'Welche Winkeländerung war ab der ersten Dunkelstellung nötig?',loesung:'α = 11° − 3° = +8°. Vom Okular zur Quelle blickend musste der Analysator um 8° im Uhrzeigersinn weitergedreht werden.'}],
-   felder:[{id:'winkel',titel:'Korrigierter Winkel in ° (nur Zahl)',soll:8}]},
-  {id:'A04-02',titel:'Von der Einwaage zum Winkel',frage:'Eine Probe enthält 3,0 g Q in 75 mL fertiger Lösung. Das Rohr ist 15 cm lang. Verwende die Modelldaten.',
-   teile:[
-     {frage:'Berechne die Massenkonzentration in g/mL und die Schichtlänge in dm.',hinweis:'Teile die Masse durch das Endvolumen. Ein Dezimeter umfasst zehn Zentimeter.',loesung:'β = 3,0 g / 75 mL = 0,040 g/mL. Die Schichtlänge beträgt 15 cm / (10 cm/dm) = 1,5 dm.'},
-     {frage:'Berechne den Winkel. Bestimme ihn anschließend unabhängig mit der Betriebsart „Selbst messen“ und vergleiche die Vorzeichen.',hinweis:'Welche Probenmasse in 100 mL entspricht deiner Lösung?',loesung:'α = (−200 °·mL·g⁻¹·dm⁻¹) · 1,5 dm · 0,040 g/mL = −12°. Mit Puffer das Minimum suchen und die Nullstellung speichern. Anschließend Q, 4 g pro 100 mL und 15 cm wählen und den Analysator drehen. Bei −12° verschwindet das Licht.'}],
-   felder:[{id:'winkel',titel:'Beobachteter Winkel in ° (vorzeichenrichtig, nur Zahl)',soll:-12}]},
-  {id:'A04-03',titel:'Eine Messreihe auf Plausibilität prüfen',frage:'Die Klasse misst P. Die Nullmessung ist bereits abgezogen.',
-   material:['Messung 1 · 2 g/100 mL · 10 cm · +4°','Messung 2 · 4 g/100 mL · 10 cm · +8°','Messung 3 · 4 g/100 mL · 20 cm · +8°'],
-   teile:[
-     {frage:'Nutze je ein Messpaar, um die Wirkung von Konzentration und Rohrlänge getrennt zu prüfen.',hinweis:'Vergleiche immer zwei Zeilen, in denen eine Größe gleich bleibt.',loesung:'Von 1 zu 2 bleibt ℓ gleich. Die doppelte Konzentration liefert den doppelten Winkel, +8°. Von 2 zu 3 bleibt β gleich. Mit doppelter Rohrlänge wären +16° zu erwarten. Der eingetragene dritte Wert weicht um 8° ab.'},
-     {frage:'Plane eine Kontrollmessung, die eine vertauschte Rohrlänge erkennen lässt. Stelle die beiden erwarteten Messungen im Polarimeter nach.',hinweis:'Wie hältst du die Probe gleich und prüfst zugleich die tatsächliche Schichtlänge?',loesung:'Dieselbe Lösung aus Messung 2 in zwei Rohre mit überprüfter innerer Messstrecke von 10 und 20 cm füllen. Für jedes Rohr mit Puffer nullen und dann unter denselben Bedingungen messen. +8° und +16° stützen die Längenabhängigkeit. Ein tatsächlich nur 10 cm langes drittes Rohr würde den protokollierten Wert erklären. Der einzelne Ausreißer beweist die Ursache noch nicht.'}]},
-  {id:'A04-04',titel:'Eine Referenzprobe identifizieren',frage:'Eine reine Probe ist entweder P oder Q. Bei 20 °C, D-Linie und Modellpuffer ergeben 6,0 g in 100 mL Lösung bei 5,0 cm Schichtlänge einen Drehwinkel von −6,0°.',
-   teile:[
-     {frage:'Bestimme die spezifische Drehung und ordne die Referenzprobe zu.',hinweis:'Teile den Winkel durch das Produkt aus Schichtlänge und Massenkonzentration.',loesung:'β = 0,060 g/mL und ℓ = 0,50 dm. [α] = −6,0° / (0,50 dm · 0,060 g/mL) = −200 °·mL·g⁻¹·dm⁻¹. Unter den beiden gegebenen Möglichkeiten passt Q.'},
-     {frage:'Beurteile die Aussage „Damit ist die Probe D-konfiguriert“.',hinweis:'Welche Information liefert ein Drehwinkel über die Stellung der Gruppen im Molekül?',loesung:'Die Zuordnung Q beruht auf einer Referenzmessung. Das Minuszeichen kennzeichnet die gemessene Linksdrehung. D/L beschreibt die relative Konfiguration, R/S ergibt sich aus der räumlichen Anordnung und den CIP-Prioritäten. Für die Konfigurationszuordnung braucht man eine Struktur oder eine entsprechend zugeordnete Referenz.'}],
-   felder:[{id:'wert',titel:'Spezifische Drehung in °·mL·g⁻¹·dm⁻¹ (nur Zahl)',soll:-200}]},
-  {id:'A04-05',titel:'Ein dunkles Gesichtsfeld deuten',frage:'Drei korrekt genullte Proben zeigen bei der Nullmarke Dunkelheit. Zur Auswahl stehen Puffer, eine Glycinlösung und eine äquimolare Mischung von P und Q.',
-   teile:[
-     {frage:'Erkläre die drei Nullbefunde auf Teilchenebene.',hinweis:'Überlege, ob ein drehender Stoff fehlt oder ob sich zwei Beiträge aufheben.',loesung:'Der achirale Puffer liefert den Referenzwert. Glycin besitzt zwei H-Atome am selben Kohlenstoffatom und ist achiral. Die Glycinlösung dreht unter diesen Bedingungen ebenfalls nicht. Im Racemat sind die Moleküle chiral. Gleich viele P- und Q-Moleküle liefern bei gleicher molarer Masse gleich große entgegengesetzte Beiträge, die sich aufheben.'},
-     {frage:'Beurteile, ob eine Verdopplung der Schichtlänge die drei Proben unterscheidet. Nenne eine Untersuchung, die das Racemat erkennen könnte.',hinweis:'Welche Folge hat die Verdopplung für jeden einzelnen Drehbeitrag?',loesung:'In den ersten beiden Proben bleibt der Drehwinkel null. Im Racemat verdoppeln sich beide Beiträge und heben sich erneut auf. Eine geeignete chirale Chromatografie mit P- und Q-Referenzen kann die beiden Enantiomere getrennt nachweisen.'}]},
-  {id:'A04-06',titel:'Das Mischungsverhältnis rekonstruieren',frage:'Eine Probe enthält ausschließlich P und Q. Insgesamt liegen 8,0 g pro 100 mL vor. Bei 10 cm Rohrlänge beträgt der korrigierte Winkel +8°. Alle Modellbedingungen gelten.',
-   teile:[
-     {frage:'Berechne den Winkel einer gleich konzentrierten reinen P-Probe und erkläre, was der Vergleich über die Mischung verrät.',hinweis:'Bestimme zuerst den maximal möglichen positiven Winkel.',loesung:'Für reines P ergibt α = 200 · 1,0 · 0,080 ° = +16°. Der beobachtete Winkel ist halb so groß und positiv. P überwiegt. Der Überschuss von P über Q beträgt die Hälfte der Gesamtmenge.'},
-     {frage:'Leite beide Massenanteile her und prüfe sie anhand der Einzelbeiträge.',hinweis:'Die Anteile ergeben zusammen 100 %. Ihre Differenz ist durch den Winkelvergleich bekannt.',loesung:'xP + xQ = 1 und xP − xQ = 8/16 = 0,50. Addition liefert 2xP = 1,50, also 75 % P und 25 % Q. Damit liegen 0,060 g/mL P und 0,020 g/mL Q vor. Bei 1,0 dm liefern sie +12° und −4°, zusammen +8°. Die Auswertung setzt genau dieses Paar und additive Drehbeiträge voraus.'}],
-   felder:[{id:'anteil',titel:'Massenanteil von P in % (nur Zahl)',soll:75}]}
+  {
+    "id": "A04-01",
+    "titel": "Eine verschobene Nullmarke",
+    "frage": "Du bestimmst einen Drehwinkel auch bei verschobener Nullmarke.",
+    "teile": [
+      {
+        "frage": "Beschreibe, wie die beiden Ablesungen gewonnen werden.",
+        "hinweis": "Welche Stellung des Analysators kannst du wiederfinden?",
+        "loesung": "Mit Puffer im Rohr den Analysator auf minimale Helligkeit drehen und +3° protokollieren. Die Lösung in demselben Rohr unter denselben Bedingungen messen. Erneut auf das benachbarte Minimum einstellen und +11° ablesen."
+      },
+      {
+        "frage": "Bestimme den korrigierten Winkel mit Richtung.",
+        "hinweis": "Welche Winkeländerung war ab der ersten Dunkelstellung nötig?",
+        "loesung": "α = 11° − 3° = +8°. Vom Okular zur Quelle blickend musste der Analysator um 8° im Uhrzeigersinn weitergedreht werden."
+      }
+    ],
+    "felder": [
+      {
+        "id": "winkel",
+        "titel": "Korrigierter Winkel in ° (nur Zahl)",
+        "soll": 8
+      }
+    ],
+    "material": [
+      "Ein Polarimeter zeigt in Dunkelstellung mit Puffer +3°, mit Probe +11°. Beide Ablesungen erfolgen vom Okular aus."
+    ]
+  },
+  {
+    "id": "A04-02",
+    "titel": "Eine Messung für Q vorhersagen",
+    "frage": "Du vergleichst eine Vorhersage aus Modelldaten mit deiner eigenen Messung.",
+    "teile": [
+      {
+        "frage": "Berechne die Massenkonzentration in g/mL. Gib die passende Einstellung in g pro 100 mL an.",
+        "hinweis": "Teile die Masse durch das Endvolumen. Welche Masse steckt dann in 100 mL?",
+        "loesung": "β = 3,0 g / 75 mL = 0,040 g/mL. In 100 mL sind damit 0,040 g/mL · 100 mL = 4,0 g enthalten. Stelle 4 g/100 mL und 15 cm ein."
+      },
+      {
+        "frage": "Berechne den Winkel. Bestimme ihn anschließend unabhängig mit der Betriebsart „Selbst messen“ und vergleiche die Vorzeichen.",
+        "hinweis": "Die Länge in dm ist gegeben. Notiere deine Vorhersage, bevor du mit dem Puffer die Nullstellung bestimmst.",
+        "loesung": "α = (−200 °·mL·g⁻¹·dm⁻¹) · 1,5 dm · 0,040 g/mL = −12°. Mit Puffer das Minimum suchen und die Nullstellung speichern. Anschließend Q, 4 g pro 100 mL und 15 cm wählen und den Analysator drehen. Bei −12° verschwindet das Licht. Beide Vorzeichen sind negativ. Bei Blick zur Lichtquelle liegt das Minimum gegen den Uhrzeigersinn."
+      }
+    ],
+    "felder": [
+      {
+        "id": "winkel",
+        "titel": "Beobachteter Winkel in ° (vorzeichenrichtig, nur Zahl)",
+        "soll": -12
+      }
+    ],
+    "material": [
+      "3,0 g Q in 75 mL fertiger Lösung. Rohrlänge 15 cm = 1,5 dm.",
+      "Rechenhilfe für diese Aufgabe · β = m/V in g/mL. Für Q gilt hier α = (−200 °·mL·g⁻¹·dm⁻¹) · ℓ · β mit ℓ in dm."
+    ]
+  },
+  {
+    "id": "A04-03",
+    "titel": "Eine Messreihe auf Plausibilität prüfen",
+    "frage": "Du prüfst eine Messreihe, indem du jeweils nur eine Größe veränderst.",
+    "material": [
+      "Die Klasse misst P. Die Nullmessung ist bereits abgezogen.",
+      "Messung 1 · 2 g/100 mL · 10 cm · +4°",
+      "Messung 2 · 4 g/100 mL · 10 cm · +8°",
+      "Messung 3 · 4 g/100 mL · 20 cm · +8°"
+    ],
+    "teile": [
+      {
+        "frage": "Nutze je ein Messpaar, um die Wirkung von Konzentration und Rohrlänge getrennt zu prüfen.",
+        "hinweis": "Vergleiche immer zwei Zeilen, in denen eine Größe gleich bleibt.",
+        "loesung": "Von 1 zu 2 bleibt ℓ gleich. Die doppelte Konzentration liefert den doppelten Winkel, +8°. Von 2 zu 3 bleibt β gleich. Mit doppelter Rohrlänge wären +16° zu erwarten. Der eingetragene dritte Wert weicht um 8° ab."
+      },
+      {
+        "frage": "Plane eine Kontrollmessung, die eine vertauschte Rohrlänge erkennen lässt. Stelle die beiden erwarteten Messungen im Polarimeter nach.",
+        "hinweis": "Wie hältst du die Probe gleich und prüfst zugleich die tatsächliche Schichtlänge?",
+        "loesung": "Dieselbe Lösung aus Messung 2 in zwei Rohre mit überprüfter innerer Messstrecke von 10 und 20 cm füllen. Für jedes Rohr mit Puffer nullen und dann unter denselben Bedingungen messen. +8° und +16° stützen die Längenabhängigkeit. Ein tatsächlich nur 10 cm langes drittes Rohr würde den protokollierten Wert erklären. Der einzelne Ausreißer beweist die Ursache noch nicht."
+      }
+    ]
+  },
+  {
+    "id": "A04-04-referenz",
+    "titel": "Die passende Referenz finden",
+    "frage": "Du entscheidest mithilfe einer Referenz, welche Zuordnung die Messung erlaubt.",
+    "teile": [
+      {
+        "frage": "Bestimme den korrigierten Winkel. Ordne die Probe anhand der Referenzen zu.",
+        "hinweis": "Die beiden Referenzwerte sind schon korrigiert. Von welcher Stellung aus drehst du bei der Probe?",
+        "loesung": "α = −4° − (+2°) = −6°. Beim Blick zur Quelle wurde der Analysator um 6° gegen den Uhrzeigersinn gedreht. Unter den beiden Möglichkeiten passt Q."
+      },
+      {
+        "frage": "Beurteile die Aussage „Jetzt kennen wir auch die D/L-Zuordnung“. Nenne einen dafür geeigneten zusätzlichen Beleg.",
+        "hinweis": "Welche Information fehlt auf den Etiketten P und Q?",
+        "loesung": "Die Aussage ist unbegründet. Q ist unter diesen Bedingungen linksdrehend. Der Messwert verrät die räumliche Anordnung der Gruppen nicht. Eine gesicherte Fischer-Projektion von Q oder eine Referenz mit bekannter Konfiguration würde die Zuordnung erlauben."
+      }
+    ],
+    "felder": [
+      {
+        "id": "probe",
+        "titel": "Passende Referenz",
+        "optionen": [
+          [
+            "P",
+            "P"
+          ],
+          [
+            "Q",
+            "Q"
+          ]
+        ],
+        "soll": "Q"
+      }
+    ],
+    "material": [
+      "Die reine Probe ist P oder Q. Alle Lösungen enthalten 6,0 g pro 100 mL. Rohrlänge 5,0 cm.",
+      "Ablesungen am Minimum · Puffer +2°, Probe −4°.",
+      "Korrigierte Referenzwerte · P +6°, Q −6°. Die Bedingungen sind identisch."
+    ]
+  },
+  {
+    "id": "A04-05",
+    "titel": "Ein dunkles Gesichtsfeld deuten",
+    "frage": "Du erklärst, wie verschiedene Proben dasselbe Nullsignal erzeugen.",
+    "teile": [
+      {
+        "frage": "Erkläre die drei Nullbefunde auf Teilchenebene. Würde Dunkelheit bei einer beliebigen Analysatorstellung für diese Deutung ausreichen?",
+        "hinweis": "Überlege, ob ein drehender Stoff fehlt oder ob sich zwei Beiträge aufheben.",
+        "loesung": "Der achirale Puffer liefert den Referenzwert. Glycin besitzt zwei H-Atome am selben Kohlenstoffatom und ist achiral. Die Glycinlösung dreht unter diesen Bedingungen ebenfalls nicht. Im Racemat sind die Moleküle chiral. Gleich viele P- und Q-Moleküle liefern bei gleicher molarer Masse gleich große entgegengesetzte Beiträge, die sich aufheben. Dunkelheit allein genügt nicht. Auch eine drehende Probe zeigt ein Minimum, aber an einer anderen Stelle als der Puffer."
+      },
+      {
+        "frage": "Beurteile, ob eine Verdopplung der Schichtlänge die drei Proben unterscheidet. Beschreibe einen eindeutigen Befund für das Racemat im gegebenen Trennversuch.",
+        "hinweis": "Welche Folge hat die Verdopplung für jeden einzelnen Drehbeitrag?",
+        "loesung": "Der Puffer und die Glycinlösung bleiben bei 0°. Im Racemat verdoppeln sich beide Beiträge und heben sich erneut auf. Die Rohrlänge trennt die Fälle also nicht. Nur das Racemat unter diesen drei Proben liefert beim Trennen zwei Signale an den Positionen von P und Q. Ohne die vorgegebene Auswahl müsste man zusätzlich das Mengenverhältnis prüfen."
+      }
+    ],
+    "material": [
+      "Drei korrekt genullte Proben zeigen bei der Nullmarke Dunkelheit. Zur Auswahl stehen Puffer, eine Glycinlösung und eine äquimolare Mischung von P und Q.",
+      "Für eine Zusatzuntersuchung steht ein Trennverfahren zur Verfügung, das P und Q getrennt neben Vergleichsproben sichtbar macht."
+    ]
+  },
+  {
+    "id": "A04-06-kontrolle",
+    "titel": "Ein fragwürdiges Nullsignal",
+    "frage": "Du entwirfst eine Kontrolle, mit der sich zwei Erklärungen für ein Nullsignal unterscheiden lassen.",
+    "teile": [
+      {
+        "frage": "Plane eine Messfolge, die beide Vermutungen prüft. Begründe die Rolle jeder Kontrolle.",
+        "hinweis": "Was prüft der Puffer? Wozu brauchst du zusätzlich eine Probe mit bekannter Drehung?",
+        "loesung": "Zuerst mit dem Puffer am Minimum nullen. Dann bei 10 cm die bekannte P-Lösung messen. Sie muss +8° ergeben und prüft, ob das Gerät eine Drehung anzeigt. Das Rohr jeweils spülen und mit der nächsten Lösung vorbenetzen. Unbekannte unter gleichen Bedingungen messen, zum Schluss P erneut prüfen. So fällt auch eine zwischenzeitliche Änderung auf."
+      },
+      {
+        "frage": "Werte zwei Versuchsfolgen aus. In I ergeben beide P-Kontrollen +8°, in II beide 0°. Die unbekannte Probe liefert jeweils 0°. Entscheide, wann eine Zuordnung möglich ist.",
+        "hinweis": "Prüfe zuerst, ob du der Messung vertrauen kannst. Nutze dann die eingeschränkte Stoffauswahl.",
+        "loesung": "In I reagiert das Gerät richtig auf P. Bei den zwei vorgegebenen Möglichkeiten passt das Nullsignal zum Racemat, weil sich die Drehbeiträge aufheben. In II versagt die positive Kontrolle. Ein Geräte- oder Bedienfehler ist möglich. Prüfe Aufbau und Referenz und wiederhole die Messung. Die Probe bleibt bis dahin unbestimmt."
+      }
+    ],
+    "felder": [
+      {
+        "id": "reihe",
+        "titel": "Welche Folge erlaubt die Zuordnung?",
+        "optionen": [
+          [
+            "I",
+            "I"
+          ],
+          [
+            "II",
+            "II"
+          ],
+          [
+            "beide",
+            "beide"
+          ],
+          [
+            "keine",
+            "keine"
+          ]
+        ],
+        "soll": "I"
+      }
+    ],
+    "material": [
+      "Eine unbekannte Probe ist entweder reines P in Lösung (4 g/100 mL) oder ein Racemat aus P und Q derselben Gesamtkonzentration. Bei 10 cm wird 0° protokolliert.",
+      "Zwei Vermutungen · Das Gemisch hebt die Drehung auf. Oder das Gerät zeigt bei jeder Probe 0° an.",
+      "Eine sicher beschriftete P-Lösung gleicher Konzentration ergibt am intakten Gerät unter diesen Bedingungen +8°."
+    ]
+  }
 ];
 
 const polarimetrie = [
@@ -41,15 +197,19 @@ const polarimetrie = [
     ${polarAufbau}<ol><li><strong>Nullmessung.</strong> Fülle das Rohr mit demselben Lösungsmittel oder Puffer wie bei der Probe. Drehe den zweiten Polarisationsfilter, den Analysator, bis das Gesichtsfeld am dunkelsten ist. Seine Durchlassrichtung steht jetzt senkrecht zur eintreffenden Schwingungsrichtung. Notiere die Skalenstellung.</li>
     <li><strong>Probe einsetzen.</strong> Nach dem Austausch kann wieder Licht durch den Analysator fallen. Drehe ihn bis zum benachbarten Helligkeitsminimum. Die Änderung der Analysatorstellung zwischen beiden Minima ist der beobachtete Drehwinkel.</li>
     <li><strong>Vorzeichen ablesen.</strong> Blicke vom Analysator durch die Probe zur Lichtquelle. Eine Drehung im Uhrzeigersinn zählt positiv (+), eine gegen den Uhrzeigersinn negativ (−). Von der anderen Seite betrachtet erscheint der Drehsinn umgekehrt.</li></ol></article>
-    <article class="sheet revision"><h2>Vom Messwinkel zur spezifischen Drehung</h2><p>Verdoppelt man bei unveränderter Lösung die durchstrahlte Länge ℓ, verdoppelt sich α. Verdoppelt man bei gleicher Länge die Masse des gelösten Stoffs je Endvolumen, verdoppelt sich α ebenfalls, solange der Zusammenhang linear bleibt. Dividiert man α durch beide Größen, erhält man einen unter diesen Bedingungen vergleichbaren Stoffwert.</p>
-    <p class="eq">[α]<sup>20</sup><sub>D</sub> = α / (ℓ · β)<br>α = [α]<sup>20</sup><sub>D</sub> · ℓ · β</p>
-    <p>β = m/V ist die <strong>Massenkonzentration</strong> in g/mL fertiger Lösung. Mit ℓ in dm und α in Grad hat die spezifische Drehung die Einheit °·mL·g⁻¹·dm⁻¹. Die Hochzahl nennt die Temperatur in °C, der Index D die Natrium-D-Linie. Dieses D bezeichnet die Lichtquelle für die Messung.</p>
-    <p>Bei einer Angabe in g je 100 mL teile den Zahlenwert durch 100, bei g/L durch 1000. So werden 4 g je 100 mL zu 0,040 g/mL. Ein in Tabellen als „c“ bezeichneter Wert kann Masse je 100 mL meinen. Kontrolliere die angegebene Einheit. Die Stoffmengenkonzentration in mol/L verlangt zusätzlich eine Umrechnung über die molare Masse.</p></article>
-    <article class="sheet"><h2>Warum ein Racemat den Winkel null ergibt</h2><details><summary>Die Spiegelbilder von Alanin vergleichen</summary><div class="stereo-paar">${['alanin','spiegel'].map(id=>{const b=stereoBild(id);return `<figure>${b.svg}<figcaption>${b.legende}</figcaption></figure>`;}).join('')}</div><p>Beide Strukturen zeigen Alanin in der ungeladenen Schreibweise aus A02. Jeder reinen Form entspricht unter gleichen Messbedingungen die entgegengesetzte Drehung ihrer Spiegelform. Aus den Keilen allein lässt sich der Drehsinn nicht ablesen.</p></details><p>Reine Enantiomere drehen bei gleicher Konzentration, Weglänge und gleichen Bedingungen in achiraler Umgebung gleich stark in entgegengesetzte Richtungen. In einem äquimolaren Gemisch sind wegen gleicher molarer Massen auch die Massenkonzentrationen gleich. Ihre Drehbeiträge addieren sich zu null. Ein Nullbefund allein lässt auch achirale Stoffe oder einen Effekt unterhalb der Messauflösung zu.</p><p>Wie in <a href="#A03">A03</a> beschreiben D/L und R/S die Struktur. Das Vorzeichen ergibt sich aus einer Messung unter angegebenen Bedingungen. Bei Aminosäuren kann auch der pH-Wert über die Protonierungszustände die gemessene Drehung beeinflussen.</p></article>`},
-  {id:'beispiele',titel:'Beispiele',text:`<article class="sample"><div class="over">Durchgearbeitetes Beispiel</div><h2>Welche Analysatorstellung stellt die Dunkelheit wieder her?</h2><p>${polarBedingungen}</p><p>4,0 g P werden mit Puffer auf 100 mL aufgefüllt. Das 10 cm lange Rohr wurde mit Puffer bei 0° genullt.</p>
-    <ol><li>β = 4,0 g / 100 mL = 0,040 g/mL. Die Schichtlänge beträgt 1,0 dm.</li><li>α = (+200 °·mL·g⁻¹·dm⁻¹) · 1,0 dm · 0,040 g/mL = +8°. Die Einheiten mL, g und dm kürzen sich.</li><li>Blicke zur Quelle. Stelle den Analysator um 8° im Uhrzeigersinn weiter. Jetzt liegt seine Durchlassrichtung wieder senkrecht zur gedrehten Polarisation.</li></ol></article>
-    <article class="sample"><div class="over">Angeleitetes Beispiel</div><h2>Q im längeren Rohr</h2><p>Ersetze P durch dieselbe Masse Q bei gleichem Endvolumen. Das neue Rohr misst 20 cm. Sage zuerst den Drehsinn voraus. Welcher Faktor ändert den Betrag? Überprüfe deine Vorhersage im <a href="#A04/modell">Polarimeter</a>.</p><details><summary>Hinweis</summary><p>Die Konzentration bleibt gleich. Vergleiche die beiden spezifischen Drehungen und rechne die neue Länge in dm um.</p></details><details class="loesungsweg"><summary>Musterlösung</summary><p>Q liefert das umgekehrte Vorzeichen und die doppelte Rohrlänge verdoppelt den Betrag. α = (−200 °·mL·g⁻¹·dm⁻¹) · 2,0 dm · 0,040 g/mL = −16°. Das Minimum liegt 16° gegen den Uhrzeigersinn von der Nullstellung entfernt.</p></details></article>`},
-  {id:'modell',titel:'Polarimeter',text:`<article class="sheet"><h2>Das optische Polarimeter</h2><polarimeter-labor></polarimeter-labor></article>
-    <article class="sheet"><h2>Messbedingungen und Modellgrenzen</h2><p>${polarBedingungen}</p><p>Bei der Mischung gibt die Einwaage die Gesamtmasse beider Enantiomere an. Die Pufferprobe enthält keinen gelösten Modellstoff. Das Gerät simuliert ideale Filter, eine klare Lösung und additive Drehbeiträge. Streulicht, Resthelligkeit und Messunsicherheit sind ausgeblendet. Für ideale Filter folgt die relative Lichtintensität dem Gesetz von Malus. Der Analysator steht beim Nullpunkt gekreuzt zum Polarisator. Für seine Verstellung θ und den Drehwinkel α gilt daher I/Iₘₐₓ = sin²(θ − α). Bei θ = α ist das Okular dunkel. Iₘₐₓ bezeichnet die Intensität bei paralleler Ausrichtung zum einfallenden polarisierten Licht.</p><p>Der Analysator bewegt sich von −45° bis +45°. Alle einstellbaren Proben ergeben Winkel von höchstens ±40°. Dadurch liegt genau ein Minimum im Messbereich. Außerhalb dieses Modells wiederholen sich Dunkelstellungen nach jeweils 180°.</p></article>`},
-  ...[['ueben','Üben',polarAufgaben.slice(0,4)],['vertiefung','Vertiefung',polarAufgaben.slice(4)]].map(([id,titel,aufgaben])=>({id,titel,aufgaben,text:`<article class="sheet"><h2>Messbedingungen für die Aufgaben</h2><p>${polarBedingungen}</p><p><a href="#A04/modell">Zum Polarimeter für die Kontrollmessung →</a></p></article>`}))
+    <article class="sheet revision"><h2>Vom Minimum zum Messwert</h2><p>Die Skala kann schon beim Puffer einen Wert ungleich null anzeigen. Dieser <strong>Blindwert</strong> gehört zur Messanordnung. Vergleiche deshalb zwei Stellungen desselben Analysators.</p>
+    <p class="eq">α = Stellung mit Probe − Stellung mit Puffer</p>
+    <p>Auch bei einer stark drehenden Probe kannst du das Gesichtsfeld durch Nachstellen verdunkeln. Entscheidend ist, <em>wo</em> das Minimum liegt. Nur wenn beide Minima im betrachteten Bereich zusammenfallen, misst du 0°.</p>
+    <h3>Wovon hängt die Drehung ab?</h3><p>Ein längerer Lichtweg führt durch mehr Lösung. Eine höhere Konzentration bedeutet mehr gelöste Teilchen im gleichen Volumen. Bei einer reinen Modellsubstanz nimmt in beiden Fällen der Betrag der Drehung zu. Der Drehsinn bleibt gleich. Halte beim Vergleichen jeweils die andere Größe sowie Temperatur, Lichtfarbe, Lösungsmittel und pH konstant.</p></article>
+    <article class="sheet"><h2>Warum ein Racemat den Winkel null ergibt</h2><details><summary>Die Spiegelbilder von Alanin vergleichen</summary><div class="stereo-paar">${['alanin','spiegel'].map(id=>{const b=stereoBild(id);return `<figure>${b.svg}<figcaption>${b.legende}</figcaption></figure>`;}).join('')}</div><p>Beide Strukturen zeigen Alanin in der ungeladenen Schreibweise aus A02. Jeder reinen Form entspricht unter gleichen Messbedingungen die entgegengesetzte Drehung ihrer Spiegelform. Aus den Keilen allein lässt sich der Drehsinn nicht ablesen.</p></details><p>Reine Enantiomere drehen bei gleicher Konzentration, Weglänge und gleichen Bedingungen in achiraler Umgebung gleich stark in entgegengesetzte Richtungen. In einem äquimolaren Gemisch sind wegen gleicher molarer Massen auch die Massenkonzentrationen gleich. Ihre Drehbeiträge addieren sich zu null. Ein Nullbefund allein lässt auch achirale Stoffe oder einen Effekt unterhalb der Messauflösung zu.</p><p>Die Zuordnung D oder L aus <a href="#A03">A03</a> beschreibt die Konfiguration. Das Vorzeichen ergibt sich aus einer Messung unter angegebenen Bedingungen. Bei Aminosäuren kann auch der pH-Wert über die Protonierungszustände die gemessene Drehung beeinflussen.</p></article>`},
+  {id:'beispiele',titel:'Beispiele',text:`<article class="sample"><div class="over">Durchgearbeitetes Beispiel</div><h2>Was bedeutet ein Minimum bei −6°?</h2><p>Du blickst vom Okular zur Quelle. Mit Puffer ist das Feld bei +2° am dunkelsten. Mit der Probe liegt das benachbarte Minimum bei −6°.</p>
+    <ol><li>Ausgangspunkt ist die Stellung mit Puffer. Von +2° bis 0° drehst du 2° zurück, danach noch 6° in derselben Richtung.</li><li>α = −6° − (+2°) = −8°. Der Analysator wurde gegen den Uhrzeigersinn gedreht.</li><li>Eine bekannte Q-Lösung liefert unter denselben Bedingungen −8°, P dagegen +8°. Wenn nur diese beiden Lösungen infrage kommen, passt die Probe zu Q. Der Messwert allein liefert keine D/L-Zuordnung.</li></ol></article>
+    <article class="sample"><div class="over">Angeleitetes Beispiel</div><h2>Was ändert das längere Rohr?</h2><p>Q liefert im Modell bei 4 g/100 mL und 10 cm den Winkel −8°. Du wechselst auf 20 cm. Sage voraus, auf welcher Seite der Nullstellung du suchen musst. Prüfe dann, was passiert, wenn du zusätzlich die Konzentration halbierst.</p>
+    <details><summary>Hinweis</summary><p>Halte zuerst die Konzentration fest. Ändere danach nur die Konzentration. Welche Änderung betrifft das Vorzeichen?</p></details>
+    <details class="loesungsweg"><summary>Musterlösung</summary><p>Die doppelte Länge verdoppelt den Betrag auf 16°. Q dreht weiter gegen den Uhrzeigersinn, also misst du −16°. Bei 2 g/100 mL halbiert sich der Betrag auf 8°. Der Winkel ist wieder −8°. Derselbe Winkel kann somit zu unterschiedlichen Messbedingungen gehören.</p></details><p><a href="#A04/modell">Vorhersage am Polarimeter prüfen →</a></p></article>`},
+  {id:'modell',titel:'Polarimeter',text:`<article class="sheet"><h2>Das optische Polarimeter</h2><p><b>Erkunden</b> · Beginne mit P. Verdopple nur die Rohrlänge und setze sie wieder zurück. Verdopple dann nur die Konzentration. Vergleiche anschließend mit Q und dem Gemisch aus gleichen Anteilen.</p>
+    <p><b>Selbst messen</b> · Suche beim Puffer die dunkelste Stellung. Übernimm sie und wähle erst jetzt die Probe. Prüfe mit den Feintasten beide Nachbarstellungen. Ist es auf beiden Seiten heller? Notiere Winkel und Richtung, bevor du im Modus „Erkunden“ vergleichst.</p>
+    <polarimeter-labor></polarimeter-labor></article>
+    <article class="sheet"><h2>Messbedingungen und Grenzen</h2><p>${polarBedingungen}</p><p>Das Modell zeigt ideale Filter und klare Lösungen. Bei einem Gemisch wird die Gesamtmasse auf P und Q verteilt. Im Bereich von −45° bis +45° gibt es für die einstellbaren Proben genau ein Minimum. In Wirklichkeit begrenzen Resthelligkeit und Ablesegenauigkeit die Messung. Sehr kleine Drehungen können unbemerkt bleiben.</p></article>`},
+  ...[['ueben','Üben',polarAufgaben.slice(0,4)],['vertiefung','Vertiefung',polarAufgaben.slice(4)]].map(([id,titel,aufgaben])=>({id,titel,aufgaben,text:`<fruehere-antworten gruppe="A04/${id}"></fruehere-antworten><article class="sheet"><h2>Messbedingungen für die Aufgaben</h2><p>${polarBedingungen}</p><p><a href="#A04/modell">Zum Polarimeter für die Kontrollmessung →</a></p></article>`}))
 ];

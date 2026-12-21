@@ -26,7 +26,7 @@ const abiturTraining = (() => {
       <p>Plane je Komplex etwa 90 Minuten ein. Lies zuerst die drei Materialien. Bearbeite die Aufträge ohne Hilfen und vergleiche danach jeden Lösungsweg mit dem zugehörigen Erwartungshorizont.</p>
       ${stand(lesen, false)}
       <details><summary>Prüfungsformat und Hilfsmittel</summary>
-      <p>In der schriftlichen Prüfung wählst du drei von vier Aufgaben. Die 300 Minuten schließen die Auswahl ein. Hier übst du einzelne selbst erstellte Aufgaben mit je 40 Bewertungseinheiten (BE). Die Zeit pro Komplex ist ein Richtwert für dein Training.</p>
+      <p>In der schriftlichen Prüfung wählst du drei von vier Aufgaben. Die 300 Minuten schließen die Auswahl ein. Hier übst du einzelne selbst erstellte Aufgaben mit je 40 Bewertungseinheiten (BE). Die Zeit pro Komplex ist ein Richtwert für dein Training. Wir verteilen die 40 BE hier auf die Anforderungsbereiche I, II und III mit 12, 19 und 9 BE. Diese Aufteilung ist eine eigene Übungsvorgabe.</p>
       <p>Für die Prüfung sind Nachschlagewerke zur deutschen Rechtschreibung, die IQB-Formelsammlung und der im Kurs eingeführte, zugelassene wissenschaftliche Taschenrechner mit gelöschtem Speicher ohne Handbuch oder Faltblatt vorgesehen. Für diese Fälle reichen die Materialien und ein solcher Rechner. Zeichnungen kannst du auf Papier anfertigen.</p>
       <p>Grundlage für das Prüfungsformat ist der Facherlass BW 2028, Abschnitt 27.1.3. Die BE orientieren sich an der IQB-Aufgabenstruktur, Abschnitt 1.1.</p></details>
     </section>
@@ -148,8 +148,8 @@ const abiturTraining = (() => {
   function teil(t, i, feld) {
     const nr = String.fromCharCode(97+i);
     return `<article class="task a14" tabindex="-1" id="${t.id}" aria-labelledby="${t.id}-titel" data-aufgabe="${t.id}">
-      <div class="over">${t.id} · AFB ${t.afb} · ${t.be} BE</div>
-      <h2 id="${t.id}-titel">${nr}) ${t.titel}</h2><p>${t.frage}</p>
+      <div class="over">${t.id} · AFB ${t.afb} · ${t.be} BE · ca. ${t.minuten} min</div>
+      <h2 id="${t.id}-titel">${nr}) ${t.titel}</h2><p><strong>Lernziel</strong> · ${t.ziel}</p><p>${t.frage}</p>
       <div class="a14-wege">${[...t.bezug].map(n=>ziel('M'+n,'Material M'+n+' ↑')).join('')}</div>
       <label for="${t.id}-notiz">Deine Antwort und Notizen zu ${nr})</label>
       <textarea data-notiz id="${t.id}-notiz" maxlength="16000"></textarea>
@@ -158,7 +158,7 @@ const abiturTraining = (() => {
          <p class="feedback" data-feedback role="status"></p></div>` : ''}
       <details><summary>Hinweis zu ${nr})</summary><p>${t.hinweis}</p></details>
       <details class="loesungsweg"><summary>Musterlösung zu ${nr})</summary>
-        ${t.id==='A14-K06-a' ? fischer('L-Serin',false,'CH₂OH') : ''}<p>${t.loesung}</p></details>
+        ${t.id==='A14-K06-a' ? fischer('L-Serin',false,'CH₂OH') : ''}<p>${t.loesung.split('\n\n').join('</p><p>')}</p></details>
       <details class="a14-raster"><summary>Erwartungshorizont · ${t.be} BE</summary>
         <ul>${t.raster.map(([be,w])=>`<li><strong>${be} BE</strong> ${w}</li>`).join('')}</ul>
         <p>${t.alternative}</p>
@@ -173,8 +173,8 @@ const abiturTraining = (() => {
     const k=inhalt.fall;
     return `<section class="sheet a14" id="fall" tabindex="-1">
       <div class="over">A14-${k.id} · ${k.kapitel} · ${summe(k)} BE · ca. ${k.zeit || 90} min</div>
-      <h2>${k.titel}</h2><p><strong>${k.frage}</strong></p><p>${k.situation}</p>
-      <p class="a14-legende">${k.gruppe ? 'Eigene Themenaufgabe' : 'Eigener Trainingsfall'} mit Modelldaten. Literaturwerte sind gekennzeichnet. Ein wissenschaftlicher Taschenrechner genügt. Runde erst am Ende.</p>
+      <h2>${k.titel}</h2><p><strong>Dein Ziel</strong> · ${k.ziel}</p><p><strong>${k.frage}</strong></p><p>${k.situation}</p>
+      <p class="a14-legende">${k.gruppe ? 'Eigene Themenaufgabe' : 'Eigener Trainingsfall'} mit Modelldaten. Literaturwerte sind gekennzeichnet. Ein wissenschaftlicher Taschenrechner genügt. Runde erst am Ende. Die Teilzeiten schließen das Lesen ein und dienen der Orientierung.</p>
       <div class="a14-wege">${k.material.map((m,i)=>ziel('M'+(i+1),'M'+(i+1))).join('')}${ziel('auftraege','Aufträge ↓')}</div>
     </section>
     ${k.material.map(material).join('')}

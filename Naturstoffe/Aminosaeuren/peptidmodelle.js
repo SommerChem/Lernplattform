@@ -40,12 +40,12 @@
   const base=(ph,pk)=>1/(1+10**(pk-ph));
   const sign=z=>z>0?'+'+z:String(z).replace('-','−');
   const dec=(x,n=2)=>x.toFixed(n).replace('.',',').replace('-','−');
-  // Jede Stelle wird einzeln bilanziert. Bei Gleichstand ist die protonierte Form gezeichnet.
-  function build(seq,ph){
+  // Jede Stelle wird einzeln bilanziert. Bei Gleichstand beginnt die Ansicht mit der protonierten Form.
+  function build(seq,ph,removed=0){
     const groups=[];
     function group(name,pk,basic,acid,anion){
-      const frac=base(ph,pk),proton=ph<=pk;
-      const item={name,pk,form:proton?acid:anion,z:Number(basic)-Number(!proton),mean:Number(basic)-frac,other:ph===pk?anion:''};
+      const frac=base(ph,pk),proton=ph<pk||(ph===pk&&!(removed&(1<<groups.length)));
+      const item={name,pk,form:proton?acid:anion,z:Number(basic)-Number(!proton),mean:Number(basic)-frac,other:ph===pk?(proton?anion:acid):''};
       groups.push(item);return item;
     }
     const n=group('N-Ende',8,true,'NH₃⁺','NH₂');
@@ -85,6 +85,11 @@
           this.querySelector('[role=status]').textContent=!v?'Wähle zuerst eine Antwort.':v===this.answer?'Richtig. '+this.why:'Prüfe noch einmal. '+this.tip;
           return;
         }
+        if(k==='toggle'){
+          this.removed^=1<<Number(b.dataset.group);
+          this.draw('[data-group="'+b.dataset.group+'"]');return;
+        }
+        this.removed=0;
         if(k==='next'||k==='prev')this.step+=k==='next'?1:-1;
         else if(k==='reverse')this.seq.reverse();
         else if(k==='length')this.seq.length===2?this.seq.push('Gly'):this.seq.pop();
@@ -97,18 +102,20 @@
         if(f.id==='pep-ph')this.ph=Number(f.value);
         else if(f.hasAttribute('data-pos'))this.seq[Number(f.dataset.pos)]=f.value;
         else return;
-        this.draw('#'+f.id);
+        this.removed=0;this.draw('#'+f.id);
       };
     }
-    reset(){this.mode='make';this.step=0;this.arrows=true;this.seq=['Gly','Ala'];this.ph=6;this.draw();}
+    reset(){this.removed=0;this.mode='make';this.step=0;this.arrows=true;this.seq=['Gly','Ala'];this.ph=6;this.draw();}
     test(question,choices,correct,tip,why){
       this.answer=String(correct);this.tip=tip;this.why=why;
       return `<div class="pep-test"><label for="pep-answer">${question}</label><select id="pep-answer"><option value="">Bitte wählen</option>${opts(choices)}</select>${key('check','Antwort prüfen')}<div role="status"></div></div><details><summary>Hilfe</summary><p>${tip}</p></details>`;
     }
     draw(focus){
       const help=this.querySelector('details')?.open;
+      const showMean=this.querySelector('details:last-child')?.open;
       this.innerHTML=this.builder?this.chain():this.reaction();
       if(help&&focus)this.querySelector('details').open=true;
+      if(showMean&&focus&&this.builder)this.querySelector('details:last-child').open=true;
       if(focus){
         const b=this.querySelector(focus);
         (b.disabled?this.querySelector('[data-do=prev]:enabled,[data-do=next]:enabled'):b).focus({preventScroll:true});
@@ -130,7 +137,7 @@
         'Die dicke Linie markiert die zu trennende Bindung. Ordne dem Carbonyl-C formal OH aus dem Wasser zu, dem N das zweite H.',
         'Gly trägt wieder COOH und Ala wieder NH₂. Ein Wasser wurde verbraucht. Die beiden ursprünglichen äußeren Enden bleiben erhalten.'
       ]:[
-        'Glycin liefert das Carboxyl-C, Alanin das Amino-N. Verfolge beide von oben nach unten.',
+        'Glycin liefert das Carboxyl-C, Alanin das Amino-N. Sage voraus, welche Gruppen an den Enden frei bleiben.',
         'Gold markiert OH vom Glycin und ein H vom Alanin. Diese Atome ergeben zusammen H₂O. Die grün markierten Atome werden verknüpft.',
         'Die dicke C–N-Linie ist neu. Der Rahmen umfasst die Peptidgruppe. Das Carbonyl-O bleibt beim Gly-Rest. Ein Wasser entsteht formal.'
       ])[s];
@@ -142,7 +149,7 @@
         </div></div><p>Unverändert bleiben das N-Ende von Gly und das C-Ende von Ala. Gezeigt sind ungeladene Bilanzformeln ohne räumliche Konfiguration. Schritt 2 markiert Atome im Ausgangszustand. Er steht für keine isolierbare Zwischenstufe.</p>`;
     }
     chain(){
-      const x=build(this.seq,this.ph),tie=x.groups.find(g=>g.other);
+      const x=build(this.seq,this.ph,this.removed),tie=x.groups.find(g=>g.other);
       const positions=this.seq.map((r,i)=>`<label>Platz ${i+1}<select data-pos="${i}" id="pep-${i}">${opts(Object.entries(names).map(([k,v])=>[k,k+' · '+v]),r)}</select></label>`).join('');
       const effects=this.seq.map((r,i)=>`${i+1} · ${r} ${({Gly:'trägt H',Ala:'trägt eine unpolare Methylgruppe',Glu:'bringt eine zusätzliche Säuregruppe ein',Lys:'bringt eine zusätzliche basische Gruppe ein'})[r]}`).join('. ');
       return `<div class="pep-row">${positions}<label>pH<select id="pep-ph">${opts([2,3.67,4.25,6,8,10.4,12].map(v=>[v,dec(v)]),this.ph)}</select></label></div>
@@ -152,10 +159,10 @@
         <p>${effects}.</p></div>
         <div><div aria-live="polite"><h3>${this.seq.length} Reste · pH ${dec(this.ph)}</h3>
         <p>Aus ${this.seq.length} freien Aminosäuren entstehen formal ${x.water} H₂O. Vollständige Hydrolyse verbraucht ${x.water} H₂O. Die ${x.water===1?'Amidgruppe bleibt neutral':'beiden Amidgruppen bleiben neutral'}.</p>
-        <div class="pep-sum">${x.groups.map(g=>`<div><b>${g.name} · ${g.form}</b> · z = ${sign(g.z)}<br>pKₛ ${dec(g.pk)}${g.other?' · '+g.other+' gleich häufig':''}</div>`).join('')}</div>
-        ${tie?'<p><b>Gleichstand.</b> Am pKₛ zeichnet das Modell an jeder betroffenen Stelle die protonierte Form. Beide Möglichkeiten sind dort gleich häufig.</p>':''}</div>
+        <div class="pep-sum">${x.groups.map((g,i)=>`<div><b>${g.name} · ${g.form}</b> · z = ${sign(g.z)}<br>pKₛ ${dec(g.pk)}${g.other?`<br>Ebenso häufig · ${g.other}<br>${key('toggle',g.name+' wechseln','data-group="'+i+'"')}`:''}</div>`).join('')}</div>
+        ${tie?'<p><b>Gleichstand.</b> Bei pH = pKₛ sind beide Formen der jeweiligen Gruppe gleich häufig. Wechsle die Form und vergleiche die Ladung des gezeichneten Teilchens.</p>':''}</div>
         ${this.test('Welche Ladungszahl hat das gezeichnete Teilchen?',Array.from({length:9},(_,i)=>[String(i-4),sign(i-4)]),x.z,'Addiere nur die Ladungen der gezeichneten Enden und Seitenketten.','Die Einzelbeiträge '+x.groups.map(g=>sign(g.z)).join(', ')+' ergeben z = '+sign(x.z)+'.')}
-        <details><summary>Mittlere Ladung der Probe</summary><p>z̄ ≈ ${dec(x.mean,4)}. Mittlere Beiträge in der Reihenfolge oben · ${x.groups.map(g=>dec(g.mean,4)).join(' / ')}. Erst die Summe der ungerundeten Werte wird gerundet. Ein kleiner Rest kann in der Anzeige verschwinden.</p></details></div></div>`;
+        <details><summary>Modellwert der Probe zum Vergleich</summary><p>Mittlere Ladungszahl z̄ ≈ ${dec(x.mean,4)}. Das Modell berücksichtigt die Anteile aller Formen. Ein Wechsel der Zeichnung bei gleichem pH ändert die Mischung nicht.</p></details></div></div>`;
     }
   }
   customElements.define('peptid-labor',PeptidLabor);

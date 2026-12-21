@@ -4,10 +4,10 @@ const stereoAufgaben = [
   {
     "id": "A02-01",
     "titel": "Vier Bindungen abzählen",
-    "frage": "Vergleiche H₂N–CH₂–COOH mit H₂N–CH(CH₃)–COOH.",
+    "frage": "Du prüfst, ob vier Bindungen auch zu vier verschiedenen Gruppen führen.",
     "teile": [
       {
-        "frage": "Benenne bei beiden Molekülen die vier Substituenten am zentralen Kohlenstoffatom.",
+        "frage": "Nenne für Glycin (links) und Alanin (rechts) alle vier Gruppen am C-Atom neben der Carboxygruppe. Führe jedes H an diesem C einzeln auf.",
         "hinweis": "Schreibe auch das zweite H in CH₂ einzeln auf.",
         "loesung": "Glycin trägt NH₂, COOH, H und H. Alanin trägt NH₂, COOH, H und CH₃. Die beiden C-haltigen Gruppen unterscheiden sich in ihren weiteren Bindungspartnern."
       },
@@ -37,12 +37,15 @@ const stereoAufgaben = [
         ],
         "soll": "Alanin"
       }
+    ],
+    "material": [
+      "Vergleiche H₂N–CH₂–COOH mit H₂N–CH(CH₃)–COOH."
     ]
   },
   {
     "id": "A02-02",
     "titel": "Wann ändert sich die Verknüpfung?",
-    "frage": "Probe P ist Alanin. Q ist sein räumliches Spiegelbild. Probe T hat die Formel H₂N–CH₂–CH₂–COOH.",
+    "frage": "Du unterscheidest eine andere Verknüpfung von einer anderen räumlichen Anordnung.",
     "teile": [
       {
         "frage": "Vergleiche P/Q und P/T nach Summenformel und Bindungsnachbarschaft.",
@@ -54,12 +57,15 @@ const stereoAufgaben = [
         "hinweis": "Prüfe zuerst die Konstitution und erst dann die räumliche Anordnung.",
         "loesung": "P und Q sind Enantiomere und damit Stereoisomere. Sie haben dieselbe Konstitution und sind nicht deckungsgleiche Spiegelbilder. P und T sind Konstitutionsisomere. Eine Drehung oder Spiegelung kann die Aminogruppe nicht an ein anderes C-Atom binden."
       }
+    ],
+    "material": [
+      "Probe P ist Alanin. Q ist sein räumliches Spiegelbild. Probe T hat die Formel H₂N–CH₂–CH₂–COOH."
     ]
   },
   {
     "id": "A02-03",
     "titel": "Ein Modell von der Rückseite ansehen",
-    "frage": "Ein Alaninmodell trägt links vorn NH₂ und rechts vorn H. COOH liegt oben hinten, CH₃ unten hinten. Drehe das Modell um 180° um die senkrechte Bildachse.",
+    "frage": "Du verfolgst beim Drehen und Spiegeln auch die Tiefe der Gruppen.",
     "teile": [
       {
         "frage": "Gib für NH₂ und COOH die neue Lage samt Tiefe an.",
@@ -71,12 +77,15 @@ const stereoAufgaben = [
         "hinweis": "Welche Koordinate bleibt beim Spiegeln zusätzlich erhalten?",
         "loesung": "Diese Spiegelung vertauscht nur links und rechts. NH₂ läge rechts vorn und COOH oben hinten. Die Drehung liefert eine andere Ansicht desselben Alanins, die Spiegelung das andere Enantiomer."
       }
+    ],
+    "material": [
+      "Ein Alaninmodell trägt links vorn NH₂ und rechts vorn H. COOH liegt oben hinten, CH₃ unten hinten. Drehe das Modell um 180° um die senkrechte Bildachse."
     ]
   },
   {
     "id": "A02-04",
     "titel": "Zwei benachbarte C-Atome in Serin",
-    "frage": "Serin ist HO–CH₂–CH(NH₂)–COOH.",
+    "frage": "Du prüfst jedes C-Atom einzeln, um ein stereogenes Zentrum zu finden.",
     "teile": [
       {
         "frage": "Prüfe das CH₂ und das CH jeweils auf ein stereogenes Zentrum.",
@@ -109,12 +118,15 @@ const stereoAufgaben = [
         ],
         "soll": "2"
       }
+    ],
+    "material": [
+      "Serin ist HO–CH₂–CH(NH₂)–COOH."
     ]
   },
   {
     "id": "A02-05",
     "titel": "Eine gedrehte Kopie erkennen",
-    "frage": "Öffne im Modellvergleich „Alanin und seine gedrehte Kopie“. Die Gruppen stehen anfangs an unterschiedlichen Stellen im Bild.",
+    "frage": "Du zeigst durch Ausrichten, wann zwei Bilder dasselbe Molekül darstellen.",
     "teile": [
       {
         "frage": "Beschreibe einen überprüfbaren Befund, der zeigt, dass beide Ansichten dieselbe Konfiguration haben.",
@@ -126,12 +138,15 @@ const stereoAufgaben = [
         "hinweis": "Welche Veränderung am Modell genügte für das zweite Foto?",
         "loesung": "Schon eine starre Drehung verändert das Foto. Die gedrehte Kopie liefert ein Gegenbeispiel zur Aussage. Erst eine räumliche Zuordnung aller Gruppen und Bindungen erlaubt hier die Unterscheidung."
       }
+    ],
+    "material": [
+      "Öffne im Modellvergleich „Alanin und seine gedrehte Kopie“. Die Gruppen stehen anfangs an unterschiedlichen Stellen im Bild."
     ]
   },
   {
     "id": "A02-06",
     "titel": "Zwei Gruppen reichen zum Ausrichten",
-    "frage": "Wähle im Modellvergleich Alanin und sein Spiegelbild. Richte beide an NH₂ und COOH aus.",
+    "frage": "Du begründest am Modell, warum zwei übereinstimmende Gruppen noch keine Deckung beweisen.",
     "teile": [
       {
         "frage": "Protokolliere, welche Gruppen an den beiden anderen Plätzen stehen.",
@@ -143,12 +158,15 @@ const stereoAufgaben = [
         "hinweis": "Welche Drehfreiheit bleibt, wenn zwei verschiedene, nicht parallele Bindungsrichtungen festliegen?",
         "loesung": "Liegen die beiden zentralen Kohlenstoffatome aufeinander, so legen die zwei nicht parallelen Richtungen zu NH₂ und COOH die Ausrichtung fest. Jede weitere wirksame Drehung würde mindestens eine dieser Richtungen ändern. Da H und CH₃ verschieden sind, bleibt vollständige Deckung unmöglich."
       }
+    ],
+    "material": [
+      "Wähle im Modellvergleich Alanin und sein Spiegelbild. Richte beide an NH₂ und COOH aus."
     ]
   },
   {
     "id": "A02-07",
     "titel": "Eine Markierung am Glycin",
-    "frage": "Zwei Modelle von Glycin tragen am zentralen Kohlenstoffatom je zwei H-Atome. Im ersten Versuch wird nur eine der H-Kugeln mit einem Filzstift markiert. Im zweiten Gedankenversuch ersetzt Deuterium (²H) eines der gewöhnlichen ¹H-Atome des Moleküls.",
+    "frage": "Du unterscheidest die Kennzeichnung am Modell von einer Änderung am Teilchen.",
     "teile": [
       {
         "frage": "Erläutere, was die Filzstiftmarkierung für die Chiralität des dargestellten Glycins bedeutet.",
@@ -160,12 +178,16 @@ const stereoAufgaben = [
         "hinweis": "Unterschiedliche Isotope lassen sich physikalisch unterscheiden.",
         "loesung": "Nach dem Austausch trägt das zentrale Kohlenstoffatom NH₂, COOH, ¹H und ²H. Die zwei Wasserstoffisotope sind unterscheidbar. Dadurch entstehen für das einfach deuterierte Molekül zwei spiegelbildliche Konfigurationen, obwohl die Elementfolge der Bindungspartner gleich ist."
       }
+    ],
+    "material": [
+      "Zwei Modelle von Glycin tragen am zentralen Kohlenstoffatom je zwei H-Atome. Im ersten Versuch wird nur eine der H-Kugeln mit einem Filzstift markiert. Im zweiten Gedankenversuch ersetzt Deuterium (²H) eines der gewöhnlichen ¹H-Atome des Moleküls.",
+      "Modellannahme · ¹H und ²H sind Isotope mit unterschiedlicher Masse. Sie zählen hier als verschiedene Substituenten."
     ]
   },
   {
     "id": "A02-08",
     "titel": "Zwei Zentren im selben Molekül",
-    "frage": "Bei Threonin, HOOC–CH(NH₂)–CH(OH)–CH₃, sind C2 und C3 stereogen. Von einer festgelegten Form X aus wird bei Y nur C3 umgekehrt. Bei Z werden C2 und C3 umgekehrt.",
+    "frage": "Du prüfst an zwei vorgegebenen Zentren, ob ein vollständiges Spiegelbild vorliegt.",
     "teile": [
       {
         "frage": "Bestimme, welche Form das vollständige Spiegelbild von X ist.",
@@ -177,12 +199,16 @@ const stereoAufgaben = [
         "hinweis": "Vergleiche die Konfiguration an jedem einzelnen Zentrum.",
         "loesung": "X und Y haben die gleiche Konstitution und unterscheiden sich an C3, sind also Stereoisomere. C2 ist in beiden gleich. Y ist deshalb nicht das vollständige Spiegelbild von X. Solche Stereoisomere heißen Diastereomere."
       }
+    ],
+    "material": [
+      "Bei Threonin, HOOC–CH(NH₂)–CH(OH)–CH₃, sind C2 und C3 stereogen. Von einer festgelegten Form X aus wird bei Y nur C3 umgekehrt. Bei Z werden C2 und C3 umgekehrt.",
+      "Für diesen Vergleich gilt eine einfache Prüfhilfe. Im Spiegel kehrt sich die Anordnung an jedem Zentrum um. Die Kettenenden bleiben unterscheidbar."
     ]
   },
   {
     "id": "A02-09",
     "titel": "Drei Kontaktstellen in einer Bindetasche",
-    "frage": "Ein starres, chirales Taschenmodell fixiert das zentrale Kohlenstoffatom und verlangt die Richtungen der L-Alanin-Referenz für NH₂, COOH und CH₃. Das Modell bewertet nur geometrische Passung.",
+    "frage": "Du untersuchst, was die räumliche Passung in einem vereinfachten Modell aussagt.",
     "teile": [
       {
         "frage": "Sage die Passung für L-Alanin und sein Spiegelbild voraus. Begründe mit den drei Kontaktstellen.",
@@ -190,16 +216,19 @@ const stereoAufgaben = [
         "loesung": "L-Alanin kann alle drei Stellen gleichzeitig besetzen. Beim Spiegelbild legen NH₂ und COOH die Orientierung fest. Am verlangten CH₃-Platz liegt dann H, die dritte Bedingung scheitert."
       },
       {
-        "frage": "Bewerte die Folgerung, dass man damit die Bindungsstärke in einem realen Protein vorhersagen könne.",
+        "frage": "Beurteile, ob sich aus der Passung allein die Bindungsstärke in einem Protein vorhersagen lässt.",
         "hinweis": "Welche Eigenschaften von Molekül und Umgebung fehlen im Taschenmodell?",
         "loesung": "Das Modell erklärt, wie eine chirale Umgebung zwischen Enantiomeren unterscheiden kann. Für eine Bindungsstärke fehlen unter anderem die Stärke der Wechselwirkungen, Beweglichkeit und Einflüsse des Lösungsmittels. Aus drei geometrischen Kontakten folgt kein Zahlenwert für die Bindung."
       }
+    ],
+    "material": [
+      "Ein starres, chirales Taschenmodell fixiert das zentrale Kohlenstoffatom und verlangt die Richtungen der L-Alanin-Referenz für NH₂, COOH und CH₃. Das Modell bewertet nur geometrische Passung."
     ]
   },
   {
     "id": "A03-01",
     "titel": "Ein Kreuz räumlich lesen",
-    "frage": "Die Zeichnung zeigt Alanin als Fischer-Projektion.",
+    "frage": "Du liest aus einem Kreuz die räumliche Anordnung und die Konfiguration ab.",
     "teile": [
       {
         "frage": "Nenne die beiden Bindungen, die zur betrachtenden Person zeigen.",
@@ -229,12 +258,15 @@ const stereoAufgaben = [
         "soll": "L"
       }
     ],
-    "grafik": "L"
+    "grafik": "L",
+    "material": [
+      "Die Zeichnung zeigt Alanin als Fischer-Projektion."
+    ]
   },
   {
     "id": "A03-02",
     "titel": "Ein umgedrehtes Blatt",
-    "frage": "Das Fischer-Kreuz für Alanin hat CH₃ oben, COOH unten, H links und NH₂ rechts.",
+    "frage": "Du richtest ein gedrehtes Kreuz vor der Zuordnung aus.",
     "teile": [
       {
         "frage": "Bringe das Kreuz durch eine zulässige Drehung des Blatts in die Ableselage.",
@@ -264,29 +296,35 @@ const stereoAufgaben = [
         "soll": "L"
       }
     ],
-    "grafik": "halb"
+    "grafik": "halb",
+    "material": [
+      "Das Fischer-Kreuz für Alanin hat CH₃ oben, COOH unten, H links und NH₂ rechts."
+    ]
   },
   {
     "id": "A03-03",
     "titel": "Die Vierteldrehung überprüfen",
-    "frage": "Eine Schülerin dreht ein Standard-Fischer-Kreuz von L-Alanin auf dem Blatt um 90° im Uhrzeigersinn und liest die neue Zeichnung erneut als Fischer-Kreuz.",
+    "frage": "Du erklärst, warum eine Vierteldrehung beim erneuten Lesen die Aussage verändert.",
     "teile": [
       {
         "frage": "Gib die neuen Plätze für COOH und NH₂ an und vergleiche ihre Tiefen vor und nach dem erneuten Lesen.",
-        "hinweis": "Der obere Platz wandert nach rechts, der linke nach oben.",
+        "hinweis": "Markiere COOH und NH₂ mit zwei verschiedenen Farben. Drehe das Blatt und lies erst dann die Tiefe ab.",
         "loesung": "COOH wandert von oben nach rechts, NH₂ von links nach oben. Als neues Fischer-Kreuz gelesen, läge COOH jetzt vorn statt hinten, NH₂ hinten statt vorn."
       },
       {
         "frage": "Erkläre, warum eine echte räumliche Drehung des Modells um die Blickachse eine andere Bedeutung hat.",
         "hinweis": "Behalte bei der echten Drehung die Tiefe jedes einzelnen Atoms bei.",
-        "loesung": "Bei der räumlichen Drehung bleibt COOH hinten und NH₂ vorn. Die neue Tiefenzuordnung entsteht erst beim erneuten Lesen als Fischer-Kreuz. Die Vierteldrehung entspricht auf den vier festen Fischer-Plätzen einer ungeraden Permutation und kehrt beim erneuten Lesen die Konfiguration um."
+        "loesung": "Beim Drehen des Modells um die Blickachse bleibt COOH hinten und NH₂ vorn. Beim erneuten Lesen als Kreuz wechseln alle vier Bindungen ihre Tiefe. Das entspricht einer Spiegelung an der Zeichenebene. So entsteht die entgegengesetzte Konfiguration."
       }
+    ],
+    "material": [
+      "Eine Schülerin dreht ein Standard-Fischer-Kreuz von L-Alanin auf dem Blatt um 90° im Uhrzeigersinn und liest die neue Zeichnung erneut als Fischer-Kreuz."
     ]
   },
   {
     "id": "A03-04",
     "titel": "Vom Namen zur Zeichnung",
-    "frage": "Zeichne D-Serin als Fischer-Projektion. Verwende die ungeladene Form HO–CH₂–CH(NH₂)–COOH.",
+    "frage": "Du zeichnest zu einer D-Form die Projektion und das räumliche Bild.",
     "teile": [
       {
         "frage": "Ordne alle vier Substituenten eindeutig auf dem Kreuz an.",
@@ -298,12 +336,15 @@ const stereoAufgaben = [
         "hinweis": "Behalte dieselbe Blickrichtung bei und übersetze die Achsen in Tiefenrichtungen.",
         "loesung": "Zeichne vom Schnittpunkt aus zwei nach außen breiter werdende volle Keile zu H links und NH₂ rechts. Gestrichelte Keile führen zu COOH oben und CH₂OH unten. Damit bleibt die Konfiguration beim Wechsel der Zeichensprache erhalten."
       }
+    ],
+    "material": [
+      "Zeichne D-Serin als Fischer-Projektion. Verwende die ungeladene Form HO–CH₂–CH(NH₂)–COOH."
     ]
   },
   {
     "id": "A03-05",
     "titel": "Eine schräge Keilstrichansicht ausrichten",
-    "frage": "Die Keilstrichzeichnung zeigt Alanin. Verfolge beim Ausrichten die Bindung zur Aminogruppe.",
+    "frage": "Du richtest eine schräge Ansicht aus, ohne Gruppen zu vertauschen.",
     "teile": [
       {
         "frage": "Beschreibe eine räumliche Drehung, die zur Fischer-Ableselage führt.",
@@ -333,12 +374,15 @@ const stereoAufgaben = [
         "soll": "D"
       }
     ],
-    "grafik": "schraeg"
+    "grafik": "schraeg",
+    "material": [
+      "Die Keilstrichzeichnung zeigt Alanin. Verfolge beim Ausrichten die Bindung zur Aminogruppe."
+    ]
   },
   {
     "id": "A03-06",
     "titel": "Zwei Vertauschungen verfolgen",
-    "frage": "Starte bei L-Alanin in Standardprojektion. Vertausche zunächst NH₂ und H. Vertausche anschließend COOH und CH₃. Lies jede Zeichnung als Fischer-Projektion.",
+    "frage": "Du prüfst, wie sich zwei aufeinanderfolgende Vertauschungen auswirken.",
     "teile": [
       {
         "frage": "Benenne die Konfiguration nach der ersten Vertauschung.",
@@ -350,12 +394,15 @@ const stereoAufgaben = [
         "hinweis": "Bringe COOH wieder nach oben.",
         "loesung": "Nach dem zweiten Tausch liegt COOH unten und NH₂ rechts. Eine 180°-Drehung bringt COOH nach oben und NH₂ nach links. Die Endzeichnung zeigt wieder L-Alanin. Zwei Platzvertauschungen erhalten insgesamt die Konfiguration."
       }
+    ],
+    "material": [
+      "Starte bei L-Alanin in Standardprojektion. Vertausche zunächst NH₂ und H. Vertausche anschließend COOH und CH₃. Lies jede Zeichnung als Fischer-Projektion."
     ]
   },
   {
     "id": "A03-07",
     "titel": "Kann Glycin ein D-Präfix tragen?",
-    "frage": "Ein Arbeitsblatt zeigt ein Kreuz mit COOH oben, H unten, NH₂ rechts und H links. Daneben steht „D-Glycin“.",
+    "frage": "Du erkennst, wann die Zuordnung zu D oder L entfällt.",
     "teile": [
       {
         "frage": "Prüfe zuerst die stereochemische Voraussetzung für die Beschriftung.",
@@ -388,81 +435,96 @@ const stereoAufgaben = [
         ],
         "soll": "Glycin"
       }
+    ],
+    "material": [
+      "Ein Arbeitsblatt zeigt ein Kreuz mit COOH oben, H unten, NH₂ rechts und H links. Daneben steht „D-Glycin“."
     ]
   },
   {
-    "id": "A03-08",
-    "titel": "L-Alanin nach Prioritäten lesen",
-    "frage": "Die Standardprojektion zeigt L-Alanin. Für CIP gilt die Rangfolge NH₂ (1), COOH (2), CH₃ (3), H (4).",
+    "id": "A03-08-projektion",
+    "titel": "Vom Modell zum vollständigen Namen",
+    "frage": "Du leitest aus einem räumlichen Modell eine Fischer-Projektion und einen Stoffnamen ab.",
     "teile": [
       {
-        "frage": "Verfolge 1 → 2 → 3 auf dem Blatt und ermittle R oder S.",
-        "hinweis": "Liegt Gruppe 4 vorn oder hinten? Nur bei Blick mit 4 nach hinten darfst du den Drehsinn direkt lesen.",
-        "loesung": "Links → oben → unten verläuft im Uhrzeigersinn. H liegt auf der Waagerechten und zeigt nach vorn. Daher muss der abgelesene Drehsinn umgekehrt werden. Das Zentrum hat S-Konfiguration."
+        "frage": "Zeichne die Fischer-Projektion in Ableselage. Beschreibe, wie du die Ansicht ausrichtest.",
+        "hinweis": "Verfolge die gestrichelten Keile. Drehe das räumliche Modell um die Blickachse, bis COOH oben liegt.",
+        "loesung": "COOH liegt links hinten und Et rechts hinten. Drehe die räumliche Ansicht um 90° im Uhrzeigersinn. NH₂ bewegt sich von unten nach links und bleibt vorn. Im Kreuz stehen COOH oben, CH₂–CH₃ unten, NH₂ links und H rechts."
       },
       {
-        "frage": "Erkläre, welche Information du für L und welche du für S verwendet hast.",
-        "hinweis": "Vergleiche die Rolle der Aminogruppe mit der Rolle der Rangfolge.",
-        "loesung": "L folgt aus NH₂ links bei COOH oben und CH₃ unten. S folgt aus der CIP-Rangfolge aller vier Gruppen und dem räumlichen Verlauf von 1 über 2 zu 3 mit 4 nach hinten. Die Bezeichnungen beruhen auf verschiedenen Regeln."
+        "frage": "Benenne die Aminosäure systematisch mit D/L-Zuordnung. Erkläre, warum die Drehung hier erlaubt ist.",
+        "hinweis": "Zähle das C der Carboxygruppe und beide C von Et mit. Was zeigt in der Ausgangszeichnung die Tiefe an?",
+        "loesung": "COOH liefert C1, das CH mit NH₂ ist C2. Die Ethylgruppe liefert C3 und C4. NH₂ links ergibt L-2-Aminobutansäure. Die Tiefe wird beim Drehen der Keilzeichnung durch die Keile bewahrt. Erst nach dem Ausrichten übernimmt die Lage der Kreuzachsen diese Aufgabe."
       }
     ],
     "felder": [
       {
-        "id": "ergebnis",
-        "titel": "CIP-Zeichen",
+        "id": "form",
+        "titel": "Konfiguration der gezeichneten Aminosäure",
         "optionen": [
           [
-            "R",
-            "R"
+            "D",
+            "D"
           ],
           [
-            "S",
-            "S"
+            "L",
+            "L"
           ]
         ],
-        "soll": "S"
+        "soll": "L"
       }
     ],
-    "grafik": "L"
+    "material": [
+      "Das Modell zeigt eine unverzweigte Aminosäure. Et steht für –CH₂–CH₃. Die Keile geben die räumliche Lage an."
+    ],
+    "grafik": "ethyl"
   },
   {
-    "id": "A03-09",
-    "titel": "Warum L-Cystein ein anderes CIP-Zeichen trägt",
-    "frage": "In der Standardprojektion von L-Cystein liegt NH₂ links, H rechts, COOH oben und CH₂SH unten. Beim Vergleich zweier C-Substituenten werden die nächsten Atome nach Ordnungszahl verglichen. Eine Doppelbindung wird mit einem Duplikatatom berücksichtigt.",
+    "id": "A03-09-probe",
+    "titel": "Zwei Zeichnungen für Cystein",
+    "frage": "Du prüfst eine Zeichnung, indem du sie in ein räumliches Modell zurückübersetzt.",
     "teile": [
       {
-        "frage": "Vergleiche CH₂SH mit COOH und ordne alle vier Gruppen nach CIP.",
-        "hinweis": "Vergleiche [S,H,H] mit [O,O,O]. Die erste unterschiedliche Ordnungszahl entscheidet.",
-        "loesung": "Direkt gebunden sind N, C, C und H. N steht zuerst, H zuletzt. Am Seitenketten-C steht S (Z = 16) vor O (Z = 8) am Carboxy-C. Die Reihenfolge ist NH₂ > CH₂SH > COOH > H."
+        "frage": "Überführe beide Kreuze in Keilstrichansichten mit COOH oben. Gib jeweils auch die Tiefe an.",
+        "hinweis": "Drehe beide Blätter zuerst um eine halbe Umdrehung. Welche Bindungen werden zu vollen Keilen?",
+        "loesung": "Nach 180° liegen in beiden Ansichten COOH oben und CH₂SH unten an gestrichelten Keilen nach hinten. An den vorderen vollen Keilen stehen in I links NH₂ und rechts H, in II links H und rechts NH₂."
       },
       {
-        "frage": "Weise die Konfiguration zu und beurteile damit die Regel „L bedeutet S“.",
-        "hinweis": "Gehe links → unten → oben. Berücksichtige die Lage von H.",
-        "loesung": "1 → 2 → 3 verläuft auf dem Blatt gegen den Uhrzeigersinn. H weist nach vorn, also kehrt sich die Ablesung um und ergibt R. L-Cystein ist ein Gegenbeispiel. Die Fischer-Ablesung bleibt L, während die CIP-Prioritäten gegenüber Alanin wechseln."
+        "frage": "Beurteile die Behauptung, beide Zeichnungen zeigten nur verschiedene Ansichten des Modells. Belege die Zuordnung mit einer Gegenprobe.",
+        "hinweis": "Richte COOH und CH₂SH gleichzeitig aus. Was bleibt an den beiden anderen Plätzen?",
+        "loesung": "Nur I passt zum Modell und zeigt L-Cystein. Bei gleicher Lage der beiden hinteren Bindungen bleiben in II die vorderen Gruppen vertauscht. Es ist D-Cystein. Als Gegenprobe ergibt die Spiegelung von I an der senkrechten Achse genau II. Eine starre Drehung allein genügt nicht."
       }
     ],
     "felder": [
       {
-        "id": "ergebnis",
-        "titel": "CIP-Zeichen",
+        "id": "kreuz",
+        "titel": "Welche Zeichnung passt zum Modell?",
         "optionen": [
           [
-            "R",
-            "R"
+            "I",
+            "I"
           ],
           [
-            "S",
-            "S"
+            "II",
+            "II"
+          ],
+          [
+            "beide",
+            "beide"
           ]
         ],
-        "soll": "R"
+        "soll": "I"
       }
+    ],
+    "material": [
+      "Ein Modell zeigt bei COOH oben hinten und CH₂SH unten hinten die Aminogruppe links vorn.",
+      "Kreuz I · oben CH₂SH, unten COOH, links H, rechts NH₂.",
+      "Kreuz II · oben CH₂SH, unten COOH, links NH₂, rechts H."
     ]
   },
   {
     "id": "A03-10",
     "titel": "Was steht auf dem Probenetikett?",
-    "frage": "Zwei reine Alanin-Enantiomere werden unter identischen Bedingungen gemessen. Die eine Probe dreht die Polarisationsebene nach rechts, die andere nach links. Die Strukturzuordnung der beiden Proben ist zunächst unbekannt.",
+    "frage": "Du trennst Messdaten von einer Aussage über die Struktur.",
     "teile": [
       {
         "frage": "Entscheide, welche Kennzeichen du allein aus den Angaben an die Proben schreiben kannst.",
@@ -474,12 +536,15 @@ const stereoAufgaben = [
         "hinweis": "Nutze den neuen Strukturbeleg zusammen mit der Angabe, dass ein reines Enantiomerenpaar vorliegt.",
         "loesung": "Unter den angegebenen Bedingungen gehört das positive Vorzeichen zur nun als L identifizierten Probe. Die andere Probe ist ihr Spiegelbild D und trägt hier (−). Die Zuordnung verknüpft zwei unabhängige Befunde in diesem Fall und begründet keine allgemeine Vorzeichenregel."
       }
+    ],
+    "material": [
+      "Zwei reine Alanin-Enantiomere werden unter identischen Bedingungen gemessen. Die eine Probe dreht die Polarisationsebene nach rechts, die andere nach links. Die Strukturzuordnung der beiden Proben ist zunächst unbekannt."
     ]
   },
   {
     "id": "A03-11",
     "titel": "Ein Übertragungsprotokoll prüfen",
-    "frage": "Im Laborheft steht für dieselbe Probe: I. „COOH oben und CH₃ unten zeigen nach hinten. NH₂ rechts und H links zeigen nach vorn.“ II. „Fischer-Kreuz: COOH oben, CH₃ unten, NH₂ links, H rechts.“ III. „Ergebnis L.“",
+    "frage": "Du findest in einem Protokoll den ersten Fehler und prüfst deine Korrektur.",
     "teile": [
       {
         "frage": "Ermittle die erste fehlerhafte Übertragung und korrigiere die Folgeschritte.",
@@ -491,6 +556,9 @@ const stereoAufgaben = [
         "hinweis": "Überlege, wie eine zweite Person allein mit der Endzeichnung die Ausgangsstruktur wiederherstellen kann.",
         "loesung": "Eine zweite Person baut das Kreuz zurück in ein Tetraeder: Senkrechte Bindungen zeigen nach hinten, waagerechte nach vorn. Sie richtet an COOH und CH₃ aus und prüft dann zusätzlich, ob NH₂ und H auf der jeweils richtigen Seite und vorn liegen. Mit der korrigierten Zeichnung stimmen alle vier Plätze mit I überein."
       }
+    ],
+    "material": [
+      "Im Laborheft steht für dieselbe Probe: I. „COOH oben und CH₃ unten zeigen nach hinten. NH₂ rechts und H links zeigen nach vorn.“ II. „Fischer-Kreuz: COOH oben, CH₃ unten, NH₂ links, H rechts.“ III. „Ergebnis L.“"
     ]
   }
 ];

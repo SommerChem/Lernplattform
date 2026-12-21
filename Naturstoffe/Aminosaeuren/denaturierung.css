@@ -20,3 +20,10 @@ faltungs-vergleich :focus-visible{outline:3px solid var(--accent);outline-offset
 @media(max-width:680px){.dn-pair,.dn-choice{grid-template-columns:minmax(0,1fr);gap:.6rem}.dn-frame{padding:.6rem}.dn-frame svg{max-width:16rem}.dn-choice fieldset{margin:.35rem 0}}
 .dn-choice fieldset:last-child{grid-column:1/-1}
 faltungs-vergleich [hidden]{display:none}
+
+.dn-verlauf{width:100%;border-collapse:collapse;table-layout:fixed;font-variant-numeric:tabular-nums;margin:1rem 0}
+.dn-verlauf caption{text-align:left;font-weight:650;padding-bottom:.5rem}
+.dn-verlauf :is(td,th){border-bottom:1px solid var(--line);padding:.55rem .35rem;overflow-wrap:anywhere;white-space:normal;text-align:right}
+.dn-verlauf th:first-child{width:39%;text-align:left}
+.dn-verlauf thead,.dn-verlauf tbody tr:nth-child(even){background:var(--pale)}
+@media(max-width:420px){.dn-verlauf :is(td,th){font-size:.875rem;padding:.45rem .12rem}}

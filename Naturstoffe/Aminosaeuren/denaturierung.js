@@ -5,7 +5,7 @@ const denaturierung = (() => {
   <article class="sheet revision">
     <div class="over">Vom Befund zur Struktur</div>
     <h2>Die Lösung bleibt klar. Arbeitet das Enzym noch?</h2>
-    <p>Zwei Portionen einer klaren Enzymlösung sehen gleich aus. Eine wurde vorübergehend angesäuert. Zurück bei pH 7 setzt sie pro Minute nur noch ein Drittel der Substratmenge der Kontrollprobe um. Was könnte sich verändert haben, ohne dass wir es sehen?</p>
+    <p>Zwei Portionen derselben Enzymlösung sehen klar aus. Beide hatten anfangs dieselbe Aktivität. Eine wurde vorübergehend angesäuert, die andere blieb bei pH 7. Zurück bei pH 7 setzt sie pro Minute nur noch ein Drittel der Substratmenge der Kontrollprobe um. Was könnte sich verändert haben, ohne dass wir es sehen?</p>
     <p>Erinnere dich an <a href="#A10/modell">A10</a>. Die Faltung bringt auch weit voneinander entfernte Abschnitte einer Kette zusammen. In einem Enzym bilden solche Abschnitte häufig das <b>aktive Zentrum</b>. Dort muss ein Substrat passend gebunden und für die Reaktion ausgerichtet werden. Auch die Ladungen der beteiligten Gruppen müssen stimmen. Schon eine lokale Änderung kann den Umsatz senken.</p>
     <p>Ein Transportprotein wiederum muss seinen Partner aufnehmen und wieder abgeben können. So beeinflusst beim Hämoglobin die Anordnung der Untereinheiten, wie leicht Sauerstoff gebunden wird. Eine geordnete Bewegung zwischen funktionsfähigen Formen gehört hier zur Funktion.</p>
     <p class="dn-note"><b>Denaturierung</b> bedeutet, dass ein Protein seine native, funktionsgerechte räumliche Struktur teilweise oder weitgehend verliert. Dabei können sich die Tertiärstruktur, die Sekundärstruktur und bei mehreren Untereinheiten die Quartärstruktur ändern. Die Abfolge der Reste bleibt bei reiner Denaturierung erhalten.</p>
@@ -15,8 +15,8 @@ const denaturierung = (() => {
     <h2>Was kann die Faltung verschieben?</h2>
     <p><b>pH-Wert.</b> Im Sauren kann eine Seitenkette ein Proton aufnehmen. Die Gleichung zeigt das für ein Carboxylat im Modell aus <a href="#A05">A05</a>.</p>
     <p class="dn-note">R–COO⁻ + H₃O⁺ ⇌ R–COOH + H₂O</p>
-    <p>Die neutrale Gruppe verliert die ionische Anziehung zu –NH₃⁺ als entgegengesetzt geladenem Partner. Andere Wechselwirkungen wie Wasserstoffbrücken bleiben möglich. In basischer Umgebung kann umgekehrt eine Ammoniumgruppe ein Proton abgeben. Die lokale Umgebung entscheidet mit, bei welchem pH das geschieht. Ändert sich nur der Ladungszustand im aktiven Zentrum, kann die Aktivität auch ohne Denaturierung sinken.</p>
-    <p><b>Wärme.</b> Kettenabschnitte bewegen sich stärker. Ein geordnetes Muster aus Wasserstoffbrücken kann sich lösen, andere Wasserstoffbrücken können etwa mit Wasser entstehen. Die größere Zahl möglicher Anordnungen der weniger gefalteten Kette kann bei hoher Temperatur den Verlust der ursprünglichen Kontakte begünstigen. Wird ein unpolarer Bereich zugänglich, kann er sich mit unpolaren Bereichen anderer Moleküle zusammenlagern. Temperatur, Dauer, Konzentration und Proteinart spielen zusammen.</p>
+    <p>Damit fällt die ionische Anziehung zwischen –COO⁻ und –NH₃⁺ weg. Andere Wechselwirkungen wie Wasserstoffbrücken bleiben möglich. In basischer Umgebung kann umgekehrt eine Ammoniumgruppe ein Proton abgeben. Die lokale Umgebung entscheidet mit, bei welchem pH das geschieht. Ändert sich nur der Ladungszustand im aktiven Zentrum, kann die Aktivität auch ohne Denaturierung sinken.</p>
+    <p><b>Wärme.</b> Kettenabschnitte bewegen sich stärker. Ein geordnetes Muster aus Wasserstoffbrücken kann sich lösen, andere Wasserstoffbrücken können etwa mit Wasser entstehen. Wird ein unpolarer Bereich zugänglich, kann er sich mit unpolaren Bereichen anderer Moleküle zusammenlagern. Temperatur, Dauer, Konzentration und Proteinart spielen zusammen.</p>
     <p><b>Umgebung.</b> Ethanol verändert das Lösungsmittel und damit die Konkurrenz um Wasserstoffbrücken und die Solvatation unpolarer Gruppen. Bei hoher Konzentration bestimmter Salze kann die Löslichkeit sinken, selbst wenn die Faltung weitgehend erhalten bleibt.</p>
     <p><b>Kovalente Bindungen.</b> Eine Disulfidbrücke verknüpft zwei Cys-Seitenketten. Eine Reduktion kann daraus zwei Thiolgruppen bilden. Erwärmen allein belegt diesen Redoxvorgang nicht. Auch eine geöffnete S–S-Brücke lässt die Peptidkette durchgehend. Bei einer <a href="#A08/modell">Hydrolyse</a> einer Peptidbindung entstehen dagegen ein neues Amino- und ein neues Carboxyende. Damit ist die durchgehende Primärstruktur verändert.</p>
   </article>
@@ -29,7 +29,7 @@ const denaturierung = (() => {
     <p>Sind die ursprünglichen Bedingungen wiederhergestellt, kann sich eine intakte Kette erneut nativ falten (<b>Renaturierung</b>). Das erfordert Zeit und geeignete Wechselwirkungen. Falsche Querverknüpfungen, chemische Veränderungen oder stabile Aggregate können den Rückweg blockieren. Bleibt die Aktivität nach 30 Minuten niedrig, gilt der Befund zunächst nur für dieses Zeitfenster. Steigt sie wieder, können auch eine Hemmung oder eine ungünstige Protonierung abgeklungen sein.</p>
   </article>
   <article class="sheet revision">
-    <div class="over">Vor dem Schulversuch</div>
+    <div class="over">Schulversuch · Vergleich und Kontrolle</div>
     <h2>Wie trennst du Beobachtung und Erklärung?</h2>
     <ol>
       <li><b>Lege eine Frage fest.</b> Zum Beispiel „Ändert eine höhere Vorbehandlungstemperatur die Klarheit einer Eiklarlösung nach dem Abkühlen?“ Notiere deine Vorhersage vor der Beobachtung.</li>
@@ -37,7 +37,8 @@ const denaturierung = (() => {
       <li><b>Protokolliere jede Wiederholung.</b> Erfasse Probe, Temperatur in °C, Dauer in min, pH, Zeitpunkt nach Rückkehr und den Blick auf eine schwarze Linie durch dieselbe Schichtdicke. Nutze feste Klassen wie „scharf“, „verschwommen“ und „verdeckt“. Notiere Flocken oder Bodensatz getrennt. Vergleiche mehrere unabhängige Ansätze und benenne Streuung.</li>
       <li><b>Werte aus.</b> „Die Linie ist nur bei der erwärmten Probe verdeckt“ ist eine Beobachtung. „Die Vorbehandlung verringert die Lichtdurchlässigkeit“ ist der Schluss aus dem kontrollierten Vergleich. „Freigelegte unpolare Bereiche begünstigen Aggregate“ ist eine mögliche Erklärung. Prüfe auch Blasen und Verunreinigungen.</li>
     </ol>
-    <p>Für eine Funktionsaussage brauchst du zusätzlich eine zum Protein passende Messung. Vergleiche zum Beispiel die anfängliche Produktbildung eines Enzyms unter identischen Testbedingungen. Die digitale Übung ersetzt weder die Durchführung im Unterricht noch eine Strukturmessung.</p>
+    <p><b>Zur Eingangsfrage.</b> Beide Lösungen sind klar, aber nur die angesäuerte Probe hat deutlich an Aktivität verloren. Das passt zu einer veränderten Form des aktiven Zentrums. Ob der Verlust anhält, zeigt erst ein weiterer Vergleich nach derselben Wartezeit.</p>
+    <p>Bei Eiklar erfasst du zunächst die Trübung. Für eine Funktionsaussage brauchst du eine zum Protein passende Messung. Vergleiche zum Beispiel die anfängliche Produktbildung eines Enzyms unter identischen Testbedingungen. Die digitale Übung ersetzt weder die Durchführung im Unterricht noch eine Strukturmessung.</p>
     <a href="#A11/beispiele">Zwei Messreihen auswerten →</a>
   </article>`;
 
@@ -55,15 +56,17 @@ const denaturierung = (() => {
   <article class="sample">
     <div class="over">Angeleitetes Beispiel · eigene Modellwerte</div>
     <h2>Erholt sich die Probe?</h2>
-    <p>Nach einem pH-Wechsel zurück auf pH 7 werden getrennte Portionen sofort und nach 20 min getestet. Blindwertbereinigte Anfangsraten in µmol/min bei 25 °C, sonst wie oben. Probe P liefert 3,0 und 6,0, die zeitgleich mitgeführte Kontrolle K liefert 10,0 und 8,0.</p>
-    <p>Entscheide, welche Kontrolle zum zweiten Zeitpunkt gehört. Berechne beide relativen Aktivitäten und die Änderung in Prozentpunkten. Welche Aussage zur Struktur bleibt offen?</p>
+    <p>Vor dem Ansäuern haben beide Portionen dieselbe Aktivität. Die Tabelle zeigt die um Blindwerte korrigierten Anfangsraten in µmol/min. Verwende für jeden Messzeitpunkt frische Parallelproben. Alle Tests erfolgen bei 25 °C und pH 7.</p>
+    <table class="dn-verlauf"><caption>Anfangsrate in µmol/min</caption><thead><tr><th scope="col">Zeitpunkt</th><th scope="col">Probe P</th><th scope="col">Kontrolle K</th></tr></thead>
+    <tbody><tr><th scope="row">Vorher</th><td>10,0</td><td>10,0</td></tr><tr><th scope="row">Zurück bei pH 7</th><td>3,0</td><td>10,0</td></tr><tr><th scope="row">20 min später</th><td>6,0</td><td>8,0</td></tr></tbody></table>
+    <p>Wähle zu jedem Test nach der Rückkehr die passende Kontrolle. Berechne die beiden relativen Aktivitäten und ihre Änderung in Prozentpunkten. Welche Aussage zur Struktur bleibt offen?</p>
     <details><summary>Hinweis</summary><p>Auch die Kontrolle altert. Schreibe für jeden Zeitpunkt einen eigenen Bruch. Vergleiche zusätzlich die absoluten Raten von P.</p></details>
-    <details class="loesungsweg"><summary>Musterlösung</summary><p>Sofort ergeben 3,0 / 10,0 · 100 % = 30 %, nach 20 min ergeben 6,0 / 8,0 · 100 % = 75 %. Das sind 45 Prozentpunkte mehr. Mit der ersten Kontrolle ergäben sich nur 60 %. Die absolute Rate von P verdoppelt sich, die sinkende Kontrolle verstärkt die relative Zunahme. Die Funktion erholt sich teilweise. Ob sich das Protein zurückfaltet oder eine Hemmung wegfällt, entscheidet der Vergleich nicht.</p></details>
+    <details class="loesungsweg"><summary>Musterlösung</summary><p>Vorher gilt 10,0 / 10,0 · 100 % = 100 %. Sofort nach der Rückkehr ergeben 3,0 / 10,0 · 100 % = 30 %, nach 20 min ergeben 6,0 / 8,0 · 100 % = 75 %. Das sind 45 Prozentpunkte mehr. Mit der ersten Kontrolle ergäben sich nur 60 %. Die absolute Rate von P verdoppelt sich, die sinkende Kontrolle verstärkt die relative Zunahme. Die Funktion erholt sich teilweise. Ob sich das Protein zurückfaltet oder eine Hemmung wegfällt, entscheidet der Vergleich nicht.</p></details>
   </article>`;
 
   const modell = `<article class="sheet"><div class="over">Vorher und nachher · eigene Modellwerte</div>
     <h2>Gleiche Klarheit, gleiche Aktivität?</h2>
-    <p>Vergleiche das fiktive Enzym E vor und nach zehn Minuten Vorbehandlung. Alle Funktionstests erfolgen bei 25 °C und pH 7. Wechsle zwischen der ersten Messung nach der Rückkehr und einer zweiten nach 30 min.</p>
+    <p>Vergleiche das fiktive Enzym E vor und nach zehn Minuten Vorbehandlung. Alle Funktionstests erfolgen bei 25 °C und pH 7. Vergleiche Säure und Wärme zuerst mit der Kontrolle K. Wechsle dann zu „Nach 30 min“. Bei welcher Probe erholt sich die Aktivität, obwohl sich die Klarheit nicht ändert?</p>
     <faltungs-vergleich></faltungs-vergleich>
     <details class="dn-data" open><summary>Datentafel und Ersatzansicht</summary>
       <p>Jedes Paar nennt zuerst die Anfangsrate v in µmol/min und dann die Transmission T in %. Die Ausgangsprobe liefert 12 und 96. Links steht der erste Test nach der Rückkehr, rechts der Test nach 30 min.</p>
@@ -75,7 +78,7 @@ const denaturierung = (() => {
     <details class="dn-method"><summary>Messprinzip und Modellgrenzen</summary>
       <p>Gleiche Ausgangsmenge E, gleiche Endvolumina, Salzgehalte und Substratkonzentrationen. Die Kontrollportion durchläuft dieselben Überführungsschritte. Frische Parallelportionen für jeden Zeitpunkt. v ist die um die jeweilige enzymfreie Blindprobe korrigierte anfängliche Produktbildung, unabhängig von der Trübung bestimmt.</p>
       <p>T = durchgelassene Lichtintensität / Intensität hinter der passenden Blindprobe · 100 %. Vergleich bei 600 nm und 1 cm Schichtdicke vor Substratzugabe. Farblose Proben, keine Blasen, keine zusätzliche Absorption angenommen. Daher deutet ein Rückgang hier auf stärkere Streuung. T misst weder die Größe noch die Zahl der Aggregate direkt.</p>
-      <p>Alle Zahlen sind didaktisch gesetzt. Die Bänder symbolisieren mögliche Faltungen, keine Atompositionen oder gemessenen Strukturen. Die Zahl der gezeichneten Ketten ist willkürlich. Die Messwerte bestimmen weder die beteiligten Gruppen noch den Faltungsgrad. Keine Daten zu 1UBQ oder 2DN2.</p>
+      <p>Alle Zahlen sind didaktisch gesetzt. Die Bänder symbolisieren mögliche Faltungen, keine Atompositionen oder gemessenen Strukturen. Die Zahl der gezeichneten Ketten ist willkürlich. Die Messwerte bestimmen weder die beteiligten Gruppen noch den Faltungsgrad. Die Messwerte gehören zum erfundenen Enzym E.</p>
     </details></article>`;
   const guide = `<article class="sheet"><h2>Vom Vergleich zum Urteil</h2><p>Halte Beobachtung, Schluss und Modell getrennt fest. Gib Zahlen ohne Einheit in der verlangten Rundung ein. Das Feld prüft nur ein Teilergebnis. Vergleiche die übrigen Antworten und deine Begründung anschließend mit der Musterlösung.</p></article>`;
   return [

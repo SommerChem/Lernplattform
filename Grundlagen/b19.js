@@ -183,7 +183,7 @@ const lektion = {
   ]
 };
 lektion.modell=(box,{menu})=>{
- box.innerHTML=`<h2>Welches Ende zählt?</h2><p>Lege die Doppelbindung fest. Wechsle dann das Startende, ohne das Molekül zu drehen.</p><div class="bar">${menu('stelle','Doppelbindung von links',['1','2','3'])}${menu('start','Zähle von',['links','rechts'])}</div><div aria-live="polite"></div><small>Nur die unverzweigte Viererkette mit einer Doppelbindung. Räumliche Varianten bleiben offen.</small>`;
+ box.innerHTML=`<h2>Welches Ende zählt?</h2><p>Lege die Doppelbindung fest. Wechsle dann das Startende, ohne das Molekül zu drehen.</p><div class="bar">${menu('stelle','Doppelbindung von links',['1','2','3'])}${menu('zaehlrichtung','Zähle von',['links','rechts'])}</div><div aria-live="polite"></div><small>Nur die unverzweigte Viererkette mit einer Doppelbindung. Räumliche Varianten bleiben offen.</small>`;
  const [a,b]=box.querySelectorAll('select');
  function draw(){
  const i=a.selectedIndex,j=b.selectedIndex?2-i:i,k=Math.min(i,2-i)+1;

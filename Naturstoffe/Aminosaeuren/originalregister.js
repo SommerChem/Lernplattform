@@ -18,7 +18,8 @@ const originalRegister = (() => {
         "A09"
       ],
       "material": "Abb. 2 auf Blatt 2 (PDF-S. 5).",
-      "kompetenz": "Zwischen der Formeldarstellung eines Tripeptids und den Strukturen seiner Einzelbausteine wechseln."
+      "kompetenz": "Zwischen der Formeldarstellung eines Tripeptids und den Strukturen seiner Einzelbausteine wechseln.",
+      "passung": "Direkt · Untersuche auch, über welche Carboxygruppe die Bausteine verbunden sind."
     },
     {
       "id": "2020-nt-2-3-2",
@@ -34,7 +35,8 @@ const originalRegister = (() => {
       ],
       "material": "Abb. 2 und Reaktionskontext in 3.2 auf Blatt 2 (PDF-S. 5).",
       "vorwissen": "Redoxreaktionen und Oxidationszahlen",
-      "kompetenz": "Eine Reaktion an einer Peptidseitenkette chemisch einordnen und ihre Bedeutung im gegebenen Kontext erklären."
+      "kompetenz": "Eine Reaktion an einer Peptidseitenkette chemisch einordnen und ihre Bedeutung im gegebenen Kontext erklären.",
+      "passung": "Methodischer Bezug · Hier steht die Redoxreaktion im Vordergrund. A10 hilft beim Erkennen der Bindung."
     },
     {
       "id": "2020-nt-2-3-3",
@@ -50,7 +52,8 @@ const originalRegister = (() => {
         "A06"
       ],
       "material": "Methodenangaben zu 3.3 auf Blatt 2 (PDF-S. 5).",
-      "kompetenz": "Den Ladungszustand einer Aminosäure mit dem pH-Wert und ihrem Verhalten im elektrischen Feld verknüpfen."
+      "kompetenz": "Den Ladungszustand einer Aminosäure mit dem pH-Wert und ihrem Verhalten im elektrischen Feld verknüpfen.",
+      "passung": "Direkt · Entscheide über die Wanderung aus der Ladung. Eine pI-Rechnung ist hier entbehrlich."
     },
     {
       "id": "2021-ht-ii-3",
@@ -65,7 +68,8 @@ const originalRegister = (() => {
         "A10"
       ],
       "material": "Liste A–G zu Teil 3 auf Blatt 3 (PDF-S. 6).",
-      "kompetenz": "Aus einer Liste von Seitenketten ableiten, welche Kontakte auf unterschiedlichen Strukturebenen möglich sind."
+      "kompetenz": "Die Stabilisierung der Sekundärstruktur erklären und passende Seitenkettenpaare für höhere Strukturebenen auswählen.",
+      "passung": "Direkt · Unterscheide Kontakte des Rückgrats von Kontakten zwischen Seitenketten."
     },
     {
       "id": "2021-nt-ii-2",
@@ -83,7 +87,8 @@ const originalRegister = (() => {
       "material": "Abb. 1 und 2 auf Blatt 1 (PDF-S. 4), Reaktionsbeschreibung in Teil 2 auf Blatt 2 (PDF-S. 5).",
       "auswahl": "1. und 2. Arbeitsauftrag nur zum Aminosäurefragment, 3. Arbeitsauftrag vollständig.",
       "vorwissen": "Lesen von Esterstrukturen",
-      "kompetenz": "Aus einer größeren Molekülstruktur einen Aminosäurebaustein erschließen und stereochemisch beschreiben."
+      "kompetenz": "Aus einer größeren Molekülstruktur einen Aminosäurebaustein erschließen und stereochemisch beschreiben.",
+      "passung": "Teilbezug · Beschränke dich auf das Aminosäurefragment. Zum Lesen der Ausgangsstruktur brauchst du zusätzlich Esterchemie."
     },
     {
       "id": "2022-ht-ii-1-1",
@@ -100,7 +105,8 @@ const originalRegister = (() => {
         "A09"
       ],
       "material": "Sequenz und Bausteinangaben zu 1.1 auf Blatt 1 (PDF-S. 4).",
-      "kompetenz": "Die räumliche Anordnung an einer Aminosäure erklären und eine Sequenz als Strukturformel darstellen."
+      "kompetenz": "Die räumliche Anordnung an einer Aminosäure erklären und eine Sequenz als Strukturformel darstellen.",
+      "passung": "Direkt · Prüfe erst das Stereozentrum, dann die Verknüpfung im Kettenausschnitt."
     },
     {
       "id": "2022-ht-ii-1-2",
@@ -115,7 +121,8 @@ const originalRegister = (() => {
         "A10"
       ],
       "material": "Abb. 1 auf Blatt 1 (PDF-S. 4).",
-      "kompetenz": "Wiederkehrende Strukturelemente in einem Proteinmodell erkennen und ihre Stabilisierung erklären."
+      "kompetenz": "Wiederkehrende Strukturelemente in einem Proteinmodell erkennen und ihre Stabilisierung erklären.",
+      "passung": "Direkt · Verbinde die Form des Modells mit den Wechselwirkungen im Rückgrat."
     },
     {
       "id": "2022-ht-ii-1-3",
@@ -131,7 +138,8 @@ const originalRegister = (() => {
         "A11"
       ],
       "material": "Abb. 2 und Angaben zu 1.3 auf Blatt 2 (PDF-S. 5).",
-      "kompetenz": "Die Wirkung von Wärme auf zwei Proteinstrukturen anhand von Strukturinformationen vergleichen."
+      "kompetenz": "Die Wirkung von Wärme auf zwei Proteinstrukturen anhand von Strukturinformationen vergleichen.",
+      "passung": "Direkt · Vergleiche, welche Kontakte bei Erwärmung erhalten bleiben können."
     },
     {
       "id": "2022-nt-ii-2",
@@ -149,7 +157,8 @@ const originalRegister = (() => {
         "A09"
       ],
       "material": "Endsequenz und Bausteinangaben zu Teil 2 auf Blatt 2 (PDF-S. 5).",
-      "kompetenz": "Eine einzelne Aminosäure und einen Kettenabschluss in geeigneten Strukturformeln darstellen."
+      "kompetenz": "Eine einzelne Aminosäure und einen Kettenabschluss in geeigneten Strukturformeln darstellen.",
+      "passung": "Direkt · Beachte den Unterschied zwischen einem Kettenende und einem inneren Rest."
     },
     {
       "id": "2024-ht-ii-1-1",
@@ -166,7 +175,8 @@ const originalRegister = (() => {
         "A13"
       ],
       "material": "Versuchskontext und Angaben zu 1.1 auf Blatt 1 (PDF-S. 4).",
-      "kompetenz": "Einen Proteinnachweis beschreiben und Änderungen der Proteinstruktur bei einer pH-Änderung erklären."
+      "kompetenz": "Einen Proteinnachweis beschreiben und Änderungen der Proteinstruktur bei einer pH-Änderung erklären.",
+      "passung": "Direkt · Trenne die Beobachtung beim Nachweis von der Erklärung der Denaturierung. A05 hilft bei der Protonierung."
     },
     {
       "id": "2024-ht-ii-1-2",
@@ -184,7 +194,8 @@ const originalRegister = (() => {
         "A09"
       ],
       "material": "Abb. 1 auf Blatt 1 (PDF-S. 4).",
-      "kompetenz": "Aus einem Proteinausschnitt einen Baustein erschließen und in verschiedenen chemischen Darstellungen wiedergeben."
+      "kompetenz": "Aus einem Proteinausschnitt einen Baustein erschließen und in verschiedenen chemischen Darstellungen wiedergeben.",
+      "passung": "Direkt · Unterscheide zwischen gebundenem Rest und freiem Baustein."
     },
     {
       "id": "2024-nt-ii-2-1",
@@ -201,7 +212,8 @@ const originalRegister = (() => {
       ],
       "material": "Verfahrensübersicht zu 2.1 auf Blatt 1 (PDF-S. 4).",
       "vorwissen": "Dünnschichtchromatografie",
-      "kompetenz": "Die Funktion der Schritte eines Verfahrens zur Untersuchung eines Proteins erklären."
+      "kompetenz": "Die Funktion der Schritte eines Verfahrens zur Untersuchung eines Proteins erklären.",
+      "passung": "Direkt in A08, methodisch in A13 · Unterscheide Spaltung, chromatografische Trennung und Sichtbarmachung."
     },
     {
       "id": "2024-nt-ii-2-2",
@@ -217,7 +229,8 @@ const originalRegister = (() => {
         "A09"
       ],
       "material": "Sequenz und Bausteinangaben zu 2.2 auf Blatt 2 (PDF-S. 5).",
-      "kompetenz": "Zwischen einer angegebenen Sequenz und der Strukturformel des Peptidausschnitts wechseln."
+      "kompetenz": "Zwischen einer angegebenen Sequenz und der Strukturformel des Peptidausschnitts wechseln.",
+      "passung": "Direkt · Prüfe die Leserichtung und kennzeichne die verbindende Gruppe."
     },
     {
       "id": "2024-nt-ii-2-3",
@@ -233,7 +246,8 @@ const originalRegister = (() => {
         "A11"
       ],
       "material": "Abb. 2 und Strukturangaben zu 2.3 auf Blatt 2 (PDF-S. 5).",
-      "kompetenz": "Informationen aus einem Proteinmodell nutzen, um Stoffeigenschaften und Wärmebeständigkeit zu erklären."
+      "kompetenz": "Informationen aus einem Proteinmodell nutzen, um Stoffeigenschaften und Wärmebeständigkeit zu erklären.",
+      "passung": "Direkt · Begründe Wasserlöslichkeit und Wärmebeständigkeit jeweils mit passenden Strukturmerkmalen."
     }
   ];
   const termine = { HT: 'Haupttermin', NT: 'Nachtermin' };
@@ -285,7 +299,7 @@ const originalRegister = (() => {
           <div class="chapter-list">
             ${eintraege.map(e => `
               <a class="chapter-row" href="#A15/${e.id}" data-a15-id="${e.id}" data-jahr="${e.jahr}" data-termin="${e.termin}" data-kapitel="${e.kapitel.join(' ')}">
-                <span><strong>${e.titel}</strong><small>${kennung(e)}</small><small>${e.kapitel.join(' · ')}</small></span>
+                <span><strong>${e.titel}</strong><small>${kennung(e)}</small><small>${e.kapitel.join(' · ')} · ${e.passung.split(' · ')[0]}</small></span>
                 <b aria-hidden="true">→</b>
               </a>`).join('')}
           </div>
@@ -300,7 +314,7 @@ const originalRegister = (() => {
       <article class="sheet a15">
         <p class="a15-kennung">${kennung(e)}</p>
         <h2>${e.titel}</h2>
-        <p>${e.kompetenz}</p>
+        <p>${e.kompetenz}</p><p><strong>Zum Üben</strong> · ${e.passung}</p>
         <dl class="a15-fundstelle">
           <dt>Fundstelle im Aufgabenheft</dt>
           <dd>Chemie-Abitur Baden-Württemberg · Blatt ${e.blatt}, PDF-Seite ${e.pdf}. Die PDF-Zählung beginnt beim Deckblatt.</dd>

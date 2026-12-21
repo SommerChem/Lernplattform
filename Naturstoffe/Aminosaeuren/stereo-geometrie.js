@@ -30,7 +30,10 @@ const stereoGeometrie = (() => {
       }).join('');
     }).join('');
     const texte = gruppen.map(({x,y,name}) => {
-      const label = name==='NH₂' && x<130 ? 'H₂N' : name;
+      const label = name==='NH₂' && x<130 ? 'H₂N' : name==='COOH' && x<90 ? 'HOOC' : name;
+      // Mehr Abstand zwischen waagerechtem Keil und längerer Gruppenangabe.
+      if (Math.abs(y-100)<5 && Math.abs(x-134)>58 && label.length>2)
+        x += Math.sign(x-134) * (label.includes('/') ? 19 : 10);
       return '<text x="'+x+'" y="'+(y+5)+'">'+label+'</text>';
     }).join('');
     return '<svg class="stereo-zeichnung" viewBox="0 0 268 200" role="img" aria-label="'+titel+'"><title>'+titel+'</title>'+linien+texte+'</svg>';

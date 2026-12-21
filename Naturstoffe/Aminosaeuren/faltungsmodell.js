@@ -67,6 +67,7 @@
           <strong data-dn-info></strong>
         </div>
         <div class="dn-pair" aria-live="polite" aria-atomic="true"></div>
+        <p class="dn-note" data-dn-control aria-live="polite"></p>
         <p class="dn-caption">Schema · Bänder zeigen mögliche Kettenformen. Gelb zeigt den Lichtweg. v ist die Anfangsrate (Skala 0–12 µmol/min), T die Lichtdurchlässigkeit (0–100 %).</p>
 
         <details><summary>Hilfe zur Entscheidung</summary><p>Starte mit K und vergleiche dann P und H zur gleichen Zeit. Lies die beiden Balken getrennt. Bei welcher Probe sinkt nur die Rate? Prüfe nach 30 min, ob sie den Ausgangswert erreicht. Tab wechselt die Bedienelemente, Leertaste aktiviert sie, Pfeiltasten wechseln die Auswahl innerhalb einer Gruppe von Antworten.</p></details>
@@ -99,6 +100,8 @@
         }
         find('[data-dn-info]').textContent = 'Vorbehandlung '+probe+' · '+p.bedingung;
         find('.dn-pair').innerHTML = bild(start,'Vorher')+bild(werte,zeit?'Nach 30 min':'Nach Rückkehr');
+        const [vK,tK]=proben.K.werte[zeit];
+        find('[data-dn-control]').textContent='Zeitgleiche Kontrolle K · '+vK+' µmol/min bei '+tK+' % Transmission. Vergleiche zuerst die Raten, dann die Lichtdurchlässigkeit.';
         idee.innerHTML = '<b>Modellannahme</b> · '+p.deutung;
         this.querySelectorAll('input').forEach(e=>e.checked=false);
         status.textContent=''; idee.hidden=true;
@@ -115,7 +118,7 @@
             +g.value!==p.grund ? 'Prüfe deine Begründung. Vergleiche v mit 12 µmol/min und T mit 96 %.' :
             +u.value!==p.urteil ? 'Prüfe deine Aussage. Der Datenvergleich stimmt. Welche Größe beschreibt die Klarheit?' :
             +r.value!==p.ursache ? 'Prüfe deine Modellannahme. Was wurde bei der Vorbehandlung verändert?' :
-            'Richtig. '+v+' µmol/min bei '+t+' % Transmission. '+(probe==='K'?'Kein messbarer Unterschied in diesen Größen.':probe==='H'?'Streuung passt zu Verbänden, beweist aber keine vollständige Entfaltung.':zeit?'Die Rate hat sich weitgehend erholt. Rückfaltung bleibt eine mögliche Erklärung.':'Die Rate sinkt trotz gleicher Transmission. Auch eine vorübergehende Hemmung ist denkbar.');
+            'Richtig. '+v+' µmol/min bei '+t+' % Transmission. Relativ zu K sind das '+v+' / '+proben.K.werte[zeit][0]+' · 100 % ≈ '+(100*v/proben.K.werte[zeit][0]).toFixed(1).replace('.',',')+' % Aktivität. '+(probe==='K'?'Kein messbarer Unterschied in diesen Größen.':probe==='H'?'Streuung passt zu Verbänden, beweist aber keine vollständige Entfaltung.':zeit?'Die Rate hat sich weitgehend erholt. Rückfaltung bleibt eine mögliche Erklärung.':'Die Rate sinkt trotz gleicher Transmission. Auch eine vorübergehende Hemmung ist denkbar.');
           return;
         }
         if(b.dataset.probe) probe=b.dataset.probe;

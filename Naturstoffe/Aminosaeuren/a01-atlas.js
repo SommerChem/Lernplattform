@@ -132,6 +132,8 @@ const aminosaeureAtlas = (() => {
       <div class="sheet atlas-filter">
         <h2>Seitenketten vergleichen</h2>
         <p>Die Strukturformeln zeigen die Verknüpfungen in <strong>ungeladener Schreibweise</strong>. Die Linien geben die Bindungspartner an. Die räumliche Konfiguration liest du im 3D-Modell ab. Der Rahmen kennzeichnet das Grundgerüst. Die Seitenkette beginnt an der Bindung unter dem zentralen C. Bei Prolin schließt sie sich zum N-Atom im Rahmen.</p>
+        <p>Blende die Markierung aus. Grenze bei Serin das Grundgerüst selbst ab und prüfe dann mit dem Rahmen, welches OH zum Rest gehört.</p>
+        <label><input type="checkbox" data-geruest checked> Grundgerüst und Rest hervorheben</label>
         <form aria-label="Aminosäuren filtern">
           <label for="atlas-suche">Name oder Kürzel</label>
           <input id="atlas-suche" type="search" placeholder="z. B. Ser oder S" autocomplete="off">
@@ -160,6 +162,11 @@ const aminosaeureAtlas = (() => {
   customElements.define('aminosaeure-atlas', class extends HTMLElement {
     connectedCallback() {
       const form = this.querySelector('form');
+      const markierung = this.querySelector('[data-geruest]');
+      markierung.onchange = () => {
+        for (const rahmen of this.querySelectorAll('.formel-rahmen')) rahmen.style.visibility = markierung.checked ? '' : 'hidden';
+        for (const rest of this.querySelectorAll('.formel-rest')) rest.style.color = markierung.checked ? '' : 'inherit';
+      };
       const suche = this.querySelector('#atlas-suche');
       const klasse = this.querySelector('#atlas-klasse');
       const status = this.querySelector('[data-atlas-treffer]');

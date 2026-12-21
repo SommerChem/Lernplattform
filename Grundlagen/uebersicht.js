@@ -1,7 +1,7 @@
 (async () => {
   'use strict';
   const kapitel = new Map([
-    ["B01", ["Atombau und Ionen", "Ich lese aus dem PSE ab, wie viele Elektronen ein Atom abgeben oder aufnehmen kann. Damit kann ich einfache Ionenladungen begründen."]],
+    ["B01", ["Atombau und Ionen", "Ich nutze das PSE, um Protonen und Elektronen zu zählen. Damit begründe ich typische Ionenladungen wie bei Na⁺ und Mg²⁺."]],
     ["B02", ["Ionen und Salzformeln", "Ich bilde aus zwei Ionen eine neutrale Verhältnisformel und kann sie wieder benennen. Das hilft mir beim Lesen von Salzlösungen."]],
     ["B03", ["Formeln lesen und schreiben", "Ich erkenne, welche Zahl sich auf welches Teilchen bezieht. So kann ich Atome vor und nach einer Reaktion vergleichen."]],
     ["B04", ["Vom Wort zur Bilanz", "Ich kann eine Reaktionsgleichung selbst aufstellen und prüfen. Erst dann verwende ich ihre Zahlen zum Rechnen."]],

@@ -76,10 +76,11 @@ const ladungen = (() => {
         <div><label class="ion-values" for="ion-ph">pH der Lösung <output aria-hidden="true"></output></label>
         <div class="ion-fine"><button type="button" data-step="-1" aria-label="pH um 0,01 senken">−</button><div><input type="range" id="ion-ph" min="1" max="13" step="0.01" value="5.97">
         <div class="ion-values"><small>1,00</small><small>7,00</small><small>13,00</small></div></div><button type="button" data-step="1" aria-label="pH um 0,01 erhöhen">+</button></div></div></div>
-        <div class="ion-actions">${(feld?[[1,'sauer'],[7,'neutral'],[12,'basisch'],['pi','Zum pI']]:[[1.34,'1,34'],[2.34,'2,34'],[5.97,'5,97'],[9.6,'9,60'],[12,'12,00']]).map(([v,l])=>`<button type="button" data-ph="${v}">${l}</button>`).join('')}
+        <div class="ion-actions">${(feld?[[1,'sauer'],[7,'neutral'],[12,'basisch'],['pi','Zum pI']]:[[1.34,'1,34'],[2.34,'2,34'],[3.34,'3,34'],[5.97,'5,97'],[7,'7,00'],[9.6,'9,60'],[12,'12,00']]).map(([v,l])=>`<button type="button" data-ph="${v}">${l}</button>`).join('')}
         ${feld?'<button type="button" data-flip aria-pressed="false">Pole tauschen</button>':''}
         <button type="button" data-reset>Zurücksetzen</button></div>
         <div data-bild></div><div class="ion-read" role="status"></div>
+        <details class="ion-numbers"><summary>Mittlere Ladungszahl anzeigen</summary><p></p></details>
         <details><summary>Hilfe zur Bedienung</summary><p>Verschiebe den Regler oder verwende die Tasten − und + neben dem Regler oder die Pfeiltasten für Schritte von 0,01. ${feld?'Wähle die Probe für die Ladungsfolge. Der pH gilt für alle drei Spuren. „Zum pI“ setzt ihn auf den pI der gewählten Probe. Tausche die Pole und vergleiche die Pfeile. Orange steht für eine positive mittlere Ladung, Türkis für eine negative, Weiß für null.':'Die Zahlen stellen feste pH-Werte ein. Ordne die Symbole den Formeln zu. Eine seltene Form kann im Hunderterbild fehlen. Lies kleine Anteile rechts bzw. darunter ab.'} Zurücksetzen stellt pH 5,97${feld?', Glycin und die Kathode links':''} wieder her.</p></details>`;
       const $=s=>this.querySelector(s), slider=$('input'), select=$('select'), flip=$('[data-flip]');
       const draw=()=>{
@@ -97,7 +98,8 @@ const ladungen = (() => {
         const mittel=r.richtung===0?'0':(r.z>0?'+':'−')+(Math.abs(r.z)<.0001?n(Math.abs(r.z),7):n(Math.abs(r.z),4));
         const ziel=r.richtung===0?'am pI · keine gerichtete Nettowanderung':r.richtung>0?'über dem pI · zur Anode (+)':'unter dem pI · zur Kathode (−)';
         const haupt=r.f.map((x,i)=>Math.abs(x-Math.max(...r.f))<1e-12?namen[i]:'').filter(Boolean);
-        $('.ion-read').textContent=r.name+' bei pH '+n(ph)+' · '+(feld?ziel:haupt.length===2?haupt.join(' und ')+' gleich häufig':haupt[0]+' am häufigsten')+' · mittlere Ladungszahl z̄ ≈ '+mittel;
+        $('.ion-read').textContent=r.name+' bei pH '+n(ph)+' · '+(feld?ziel:haupt.length===2?haupt.join(' und ')+' gleich häufig':haupt[0]+' am häufigsten')+' · '+(r.richtung===0?'im Mittel neutral':r.richtung>0?'im Mittel negativ':'im Mittel positiv');
+        $('.ion-numbers p').textContent='z̄ ≈ '+mittel+' · Mittelwert über alle Teilchen dieser Aminosäure. Ein einzelnes Teilchen hat eine ganzzahlige Ladungszahl.';
       };
       slider.oninput=draw;
       if(feld)select.onchange=draw;

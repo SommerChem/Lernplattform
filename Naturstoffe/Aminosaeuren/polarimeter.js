@@ -82,9 +82,9 @@ customElements.define('polarimeter-labor', class extends HTMLElement {
         <div data-erkunden><div class="pol-resultat"><div><span>Optischer Drehwinkel α</span><strong data-alpha></strong></div><p data-rechnung></p></div></div>
         <div data-messung hidden><div class="pol-messplatz"><div><h3>Analysatorskala</h3>${messSkala()}<label>Analysator drehen <output data-winkel></output><input name="winkel" type="range" min="-45" max="45" step=".1" value="0"></label>
           <div class="pol-fein"><button type="button" data-schritt="-0.1">−0,1°</button><button type="button" data-schritt="0.1">+0,1°</button></div></div>
-          <div class="pol-okular"><h3>Blick ins Okular</h3><span data-okular></span><output data-licht></output><small>Relative Lichtintensität</small></div></div>
+          <div class="pol-okular"><h3>Blick ins Okular</h3><span data-okular></span><output data-intensitaet></output><small>Relative Lichtintensität</small></div></div>
           <button type="button" class="btn" data-nullen>Nullstellung übernehmen</button><p role="status" data-messstatus></p></div>
-        <div class="pol-achsen" aria-label="Blick entlang der optischen Achse"><div><span data-vor></span>Vor der Probe</div><div><span data-nach></span>Nach der Probe</div><div><span data-filter></span>Durchlassachse</div></div>
+        <div class="pol-achsen" aria-label="Blick entlang der optischen Achse"><div><span data-vor></span>Vor der Probe</div><div><span data-nach></span>Nach der Probe</div><div><span data-filter></span>Durchlass&shy;achse</div></div>
         <details><summary>Die Ansichten lesen</summary><p>Vor dem ersten Filter ist das Licht unpolarisiert. Die kleinen Striche an der Quelle stehen für wechselnde Schwingungsrichtungen. In den drei runden Ansichten blickst du vom Okular zur Quelle. Die Doppelpfeile geben die Schwingungsrichtung oder die Durchlassachse quer zum Strahl an. Vor der Probe steht die Richtung senkrecht. Positiv bedeutet eine Drehung im Uhrzeigersinn. Im Messbetrieb bleibt die Richtung nach der Probe verborgen. Bei der Dunkelstellung steht die Durchlassachse senkrecht zur eintreffenden Schwingungsrichtung. Die Skala zählt ab dieser gekreuzten Referenzstellung.</p></details>
         <button type="reset">Versuch zurücksetzen</button></form>`;
     const el=s=>this.querySelector(s), form=el('form'), f=form.elements;
@@ -94,6 +94,7 @@ customElements.define('polarimeter-labor', class extends HTMLElement {
       const anteil=mix?Number(f.anteil.value)/100:probe==='p'?1:0;
       const masse=blank?0:Number(f.masse.value), cm=Number(f.weg.value);
       const spezifisch=blank?0:Math.round(200*(2*anteil-1));
+      // Intern nach IQB, Druck S. 14. Bei 20 °C und der D-Linie sind ±200 fiktive Modellwerte in °·mL·g⁻¹·dm⁻¹.
       const beta=masse/100, dm=cm/10;
       const alpha=Math.round(spezifisch*beta*dm*100)/100;
       const theta=messen?Number(f.winkel.value):0;
@@ -101,17 +102,20 @@ customElements.define('polarimeter-labor', class extends HTMLElement {
       for(const b of this.querySelectorAll('[data-modus]')) b.setAttribute('aria-pressed',String((b.dataset.modus==='messen')===messen));
       f.masse.disabled=blank; el('[data-mischfeld]').hidden=!mix;
       el('[data-erkunden]').hidden=messen; el('[data-messung]').hidden=!messen;
-      el('[data-auftrag]').textContent=messen?(genullt?'Setze eine Probe ein. Suche die dunkelste Stellung, lies den Winkel ab und deute sein Vorzeichen.':'Drehe bei eingesetztem Puffer den Analysator bis zur dunkelsten Stellung. Übernimm sie als Nullstellung.'):'Verändere die Probe, ihre Konzentration oder die Rohrlänge. Verfolge, wie sich die Schwingungsrichtung entlang des Lichtwegs ändert.';
+      el('[data-auftrag]').textContent=messen?(genullt?'Setze eine Probe ein. Suche die dunkelste Stellung, lies den Winkel ab und deute sein Vorzeichen.':'Drehe bei eingesetztem Puffer den Analysator bis zur dunkelsten Stellung. Übernimm sie als Nullstellung.'):'Ändere jeweils nur eine Einstellung. Beobachte Betrag und Richtung der Drehung.';
       el('[data-bank]').innerHTML=polarBank('pol-labor',cm,alpha,theta,licht,messen);
       el('[data-masse]').textContent=masse+' g/100 mL'; el('[data-weg]').textContent=cm+' cm';
       el('[data-mischung]').textContent=polarZahl(100*anteil)+' % P · '+polarZahl(100*(1-anteil))+' % Q';
       el('[data-alpha]').textContent=messen?'':polarWinkel(alpha);
       el('[data-rechnung]').textContent=messen?'':blank?'Der Puffer enthält keinen Modellstoff. Er liefert die Referenz.':
-        (mix?'Gewichtetes Mittel für das Gemisch':'Spezifische Drehung')+' [α] = '+(spezifisch>0?'+':'')+polarZahl(spezifisch)+' °·mL·g⁻¹·dm⁻¹. '+(mix?'Die Einzelbeiträge von P und Q addieren sich. ':'')+'α = [α] · ℓ · β. Mit ℓ = '+polarZahl(dm)+' dm und β = '+polarZahl(beta,2)+' g/mL ergibt sich '+polarZahl(spezifisch)+' × '+polarZahl(dm)+' × '+polarZahl(beta,2)+'° = '+polarWinkel(alpha)+'.';
+        masse===0?'Ohne gelösten Modellstoff erhältst du den Blindwert.':
+        alpha===0?'Gleiche Anteile von P und Q heben ihre Drehwirkungen auf.':
+        (mix && anteil>0 && anteil<1?'Die Beiträge wirken gegeneinander. '+(anteil>.5?'P':'Q')+' überwiegt. ':'')+
+        'Vom Okular zur Quelle betrachtet dreht sich die Schwingungsrichtung '+(alpha>0?'im':'gegen den')+' Uhrzeigersinn.';
       el('[data-winkel]').textContent=polarWinkel(theta);el('[data-zeiger]').setAttribute('transform',`rotate(${theta} 115 131)`);
       el('[data-okular]').style.backgroundColor='rgb('+okularFarbe(licht)+')';
       const prozent=100*licht;
-      el('[data-licht]').textContent=(prozent>0 && prozent<.01?'< 0,01':polarZahl(prozent,2))+' %';
+      el('[data-intensitaet]').textContent=(prozent>0 && prozent<.01?'< 0,01':polarZahl(prozent,2))+' %';
       el('[data-vor]').innerHTML=achsenbild(0);el('[data-nach]').innerHTML=achsenbild(alpha,messen);el('[data-filter]').innerHTML=achsenbild(90+theta);
       el('[data-nullen]').hidden=genullt;el('[data-nullen]').disabled=!blank || Math.abs(theta)>.001;
       el('[data-messstatus]').textContent=genullt?'Referenz gespeichert · 0°. Lies die Verstellung am Zeiger ab.':'Die Referenz lässt sich im Minimum übernehmen.';

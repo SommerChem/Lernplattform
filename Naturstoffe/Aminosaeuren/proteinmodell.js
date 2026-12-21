@@ -198,14 +198,14 @@
 
   const lessons=[
     ['Welcher Befund beschreibt die Primärstruktur?',['Die Windung einer Helix','Die Reihenfolge der Reste','Die Lage zweier Ketten'],1,'Lies die Sequenz vom N-Ende zum C-Ende.'],
-    ['Welches N gehört zum Helixmuster 23/27?',['Amid-N von Lys 27','Seitenketten-N von Lys 27','Amid-N von Ile 23'],0,'Das Carbonyl-O von 23 trifft auf die Rückgratgruppe von 27.'],
+    ['Welches N von Lys 27 kann mit dem Carbonyl-O von Ile 23 eine Wasserstoffbrücke in der Helix bilden?',['Amid-N von Lys 27','Seitenketten-N von Lys 27','Amid-N von Ile 23'],0,'Das Carbonyl-O von 23 trifft auf die Rückgratgruppe von 27.'],
     ['Wie laufen die Stränge 1–7 und 10–17?',['Parallel','Antiparallel','Als zwei Ketten'],1,'Mit steigender Restnummer geht es auf dem Nachbarstrang in die Gegenrichtung.'],
     ['Was verbindet die Abschnitte 1–7 und 64–72 im Blatt?',['Eine neue Peptidbindung','Eine S–S-Brücke','Wechselwirkungen am Rückgrat'],2,'Parallel verlaufende Stränge können über Wasserstoffbrücken zusammenhalten.'],
     ['Welche Deutung passt zu Asp 52 und Lys 27 bei –COO⁻ und –NH₃⁺?',['Kovalente Brücke','Ionische Wechselwirkung','Zwei Untereinheiten'],1,'Gegensätzliche Ladungen können sich innerhalb einer Kette anziehen.'],
-    ['Welche Quartärstruktur hat die gezeigte Einheit von 1UBQ?',['Keine','Zwei Untereinheiten','Fünf Untereinheiten'],0,'Alle fünf β-Stränge liegen in Kette A.'],
+    ['Welche Quartärstruktur hat die gezeigte Einheit von Ubiquitin?',['Keine','Zwei Untereinheiten','Fünf Untereinheiten'],0,'Alle fünf β-Stränge liegen in Kette A.'],
     ['Was bedeutet β bei Kette B?',['Nur β-Faltblätter','Eine eigene Hämart','Typ der Globinkette'],2,'Auch die β-Kette enthält α-Helices.'],
     ['Welche Ebene zeigt die Gesamtfaltung der gewählten Einzelkette?',['Primärstruktur','Quartärstruktur','Tertiärstruktur'],2,'Betrachte die räumliche Anordnung aller Abschnitte dieser einen Kette.'],
-    ['Wie viele Proteinuntereinheiten erkennst du in 2DN2?',['Zwei','Vier','Acht'],1,'A und C sind α-Ketten, B und D β-Ketten. Die vier Hämgruppen werden separat gezählt.']
+    ['Wie viele Proteinuntereinheiten erkennst du im Hämoglobinmodell?',['Zwei','Vier','Acht'],1,'A und C sind α-Ketten, B und D β-Ketten. Die vier Hämgruppen werden separat gezählt.']
   ];
   const pairs=[[[23,'O'],[27,'N']],[[3,'O'],[15,'N']],[[4,'O'],[67,'N']],[[52,'OD2'],[27,'NZ']]];
   const ranges=[[[23,34]],[[1,7],[10,17]],[[1,7],[64,72]]];
@@ -230,7 +230,7 @@
     setup(fail){
       this.innerHTML=`
       <div class="pep-row">
-      <label>Protein<select id="pr-m"><option value="u">Ubiquitin · 1UBQ</option><option value="h">Hämoglobin · 2DN2</option></select></label>
+      <label>Protein<select id="pr-m"><option value="u">Ubiquitin</option><option value="h">Hämoglobin</option></select></label>
       <label>Strukturebene<select id="pr-l"><option value="1">1 · Primärstruktur</option><option value="2">2 · Sekundärstruktur</option><option value="3">3 · Tertiärstruktur</option><option value="4">4 · Quartärstruktur</option></select></label>
       <label id="pr-pattern">Ausschnitt<select id="pr-p"><option value="0">α-Helix</option><option value="1">β · antiparallel</option><option value="2">β · parallel</option></select></label>
       <label>Darstellung<select id="pr-mode"><option value="band">Band</option><option value="trace">Spur</option><option value="detail">Atompaar</option></select></label></div>
@@ -289,13 +289,14 @@
         let label=group?'Vier Ketten · α₂β₂':'Kette '+c.value+' · '+back.length+' Reste';
         let description=level===1?'Verfolge die Folge der Reste. Die Lage im Raum dient hier nur der Orientierung.':
           level===2?(hb?'Die erste α-Helix reicht von '+chain.secondary[0][1]+' bis '+chain.secondary[0][2]+'. Die Bezeichnung der Kette gibt keinen Helix- oder Blatttyp vor.':
-          ['Ile 23 bis Glu 34 · Vergleiche die Nummern der beiden Rückgratgruppen.','Die Stränge 1–7 und 10–17 laufen gegenläufig.','Die Stränge 1–7 und 64–72 laufen gleichgerichtet.'][pat]):
+          ['Ile 23 bis Glu 34 · Prüfe, wie sich die Kette um die Helixachse windet.','Die Stränge 1–7 und 10–17 laufen gegenläufig.','Die Stränge 1–7 und 64–72 laufen gleichgerichtet.'][pat]):
           level===3?(hb?'Du siehst die Faltung einer einzelnen Globinkette. Vergleiche mit der Quartärstruktur.':'Bei protoniertem Lys und deprotoniertem Asp ist eine Salzbrücke möglich.'):
           group?'Zwei α- und zwei β-Ketten bilden die biologische Einheit. Die vier Hämgruppen sind Cofaktoren.':'Eine Kette bildet die biologische Einheit. Wechsle oben zu Hämoglobin und vergleiche.';
         if(pair){
           const [a,b]=pair,dist=Math.hypot(...sub(points(a),points(b))).toFixed(2).replace('.',',');
-          label=title(a)+' · O ⋯ N · '+title(b)+' · '+dist+' Å';
-          description+=' '+(idx===3?'Gemessen zwischen Seitenketten-O und Seitenketten-N.':'Rückgrat-O und Rückgrat-N liegen nahe beieinander. Die H-Lage fehlt.')+(detail?' Weiß gestrichelt ist der Abstand. Stäbe geben die Verknüpfung ohne Bindungsordnung an.':' Wähle die Atomansicht für die Messstrecke.');
+          label=detail?title(a)+' · O ⋯ N · '+title(b)+' · '+dist+' Å':
+            ['α-Helix · eine Kette','β-Faltblatt · gegenläufig','β-Faltblatt · gleichgerichtet','Faltung einer Kette'][idx];
+          description+=' '+(idx===3?'Betrachte das Carboxylat und die Ammoniumgruppe der Seitenketten.':'Rückgrat-O und Rückgrat-N liegen nahe beieinander. Die H-Lage fehlt.')+(detail?' Weiß gestrichelt ist der O···N-Abstand (1 Å = 100 pm). Stäbe geben die Verknüpfung ohne Bindungsordnung an.':' Wähle „Atompaar“ für die Messstrecke.');
         }
         const tags=detail?['C','N','O']:group?['A','B','C','D']:level===1?['pin','beta']:level===2&&!hb?[pat?'beta':'alpha']:['alpha',...(!hb?['beta']:[]),'310','coil'];
         if(level===2&&!hb&&!detail)tags.push('other');

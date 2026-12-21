@@ -26,7 +26,7 @@ const glycinLabor = (() => {
       this.innerHTML=`
         <div class="ion-controls tit-wahl">
           <label>Glycin · 20,00 mL · 0,100 mol/L
-            <select id="tit-probe"><option value="s">Mit 2,00 mmol HCl</option><option value="f">Frei, ohne HCl</option></select>
+            <select id="tit-probe"><option value="s">S · Mit 2,00 mmol HCl</option><option value="f">F · Frei, ohne HCl</option></select>
           </label>
           <label>Natronlauge · mol/L
             <select id="tit-base"><option value="0.1">0,100</option><option value="0.2">0,200</option></select>
@@ -44,11 +44,11 @@ const glycinLabor = (() => {
               <div class="ion-fine"><button data-dv="-1" aria-label="0,01 mL weniger">−</button><input id="tit-v" type="range" min="0" max="50" step="0.01" value="0"><button data-dv="1" aria-label="0,01 mL mehr">+</button></div>
             </div></div>
             <div class="ion-actions tit-spruenge"></div>
-            <div class="tit-bilanz"></div>
+            <details><summary>Stoffmengen im Modell</summary><div class="tit-bilanz"></div></details>
             <b>Gleiche Anteile · nächster Messpunkt</b>
             <div class="ion-actions tit-gleich"></div>
             <label class="tit-band"><input type="checkbox" checked> Pufferbereiche schattieren</label>
-            <p class="tit-zone"></p>
+            <p class="tit-zone"></p><p class="tit-phase" role="status"></p>
             <div class="ion-actions"><button data-reset>Zurücksetzen</button></div>
           </div>
         </div>
@@ -92,6 +92,10 @@ const glycinLabor = (() => {
            [y(r.p),...r.f.map(u)].map((h,i)=>`<circle cx="${a}" cy="${h}" r="4.3" stroke="#0f2432" stroke-width="1.5" fill="${i?farben[i-1]:'#86f3ce'}"/>`).join('');
           this.querySelectorAll('.tit-anteile output').forEach((el,i)=>el.innerHTML=prozent(r.f[i]));
           q('.tit-bilanz').innerHTML=`<b>Bilanz · ${fmt(r.V)} mL gesamt</b><br>Na⁺ · ${fmt(r.na,3)} mmol<br>Cl⁻ · ${fmt(r.cl)} mmol<br>NaOH je Glycin · ${fmt(r.na/2,4)} Äq.<br>H₃O⁺ · ${menge(r.V*10**(-r.p))} mmol<br>OH⁻ · ${menge(r.V*10**(r.p-14))} mmol`;
+          const marke=punkte.find(([,f])=>Math.abs(r.v-2*f/b)<.005);
+          const phase=marke ? marke[0] : r.v===0 ? 'Start' : r.na>(sauer?4:2) ? 'Laugenüberschuss' : sauer && r.na<2 ? 'Erste Stufe' : sauer ? 'Zweite Stufe' : 'Stufe von HG zu G⁻';
+          const form=['H₂G⁺','HG','G⁻'][r.f.indexOf(Math.max(...r.f))];
+          q('.tit-phase').textContent=phase+' · '+(Math.max(...r.f)>.51 ? form+' überwiegt' : 'beide Pufferpartner ähnlich häufig');
           const stufe=pk.findIndex(p=>Math.abs(p-r.p)<=1);
           q('.tit-zone').textContent=stufe<0?'Außerhalb beider Pufferbereiche.':
            'Pufferpaar '+(stufe?'HG / G⁻':'H₂G⁺ / HG')+' · pKₛ '+fmt(pk[stufe])+' · Verhältnis Base zu Säure ≈ '+fmt(10**(r.p-pk[stufe]),3);
@@ -142,7 +146,7 @@ const glycinLabor = (() => {
         }
         if('reset' in d){
           probe.selectedIndex=base.selectedIndex=0;
-          slider.value=0; band.checked=true;band.onchange();q('details').open=false;einstellen();
+          slider.value=0; band.checked=true;band.onchange();this.querySelectorAll('details').forEach(el=>el.open=false);einstellen();
         }
       };
       einstellen();

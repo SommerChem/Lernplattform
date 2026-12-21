@@ -4,7 +4,7 @@ const lernzettel03 = (() => {
   // Jede Doppelsektion bleibt auch bei einem Direkteinstieg vollständig druckbar.
   const teile = [
     {
-      id:'aufbau', titel:'Seitenketten und Chiralität', fach:[1,2,3], training:['T02'], original:'2024-ht-ii-1-2',
+      id:'aufbau', titel:'Seitenketten und Chiralität', fach:[1,2,3], training:['T01','T02'], original:'2024-ht-ii-1-2',
       standard:'Bildungsplan · 3.4.4 (1), (2), (14)',
       text:`
       <p>Bei einer primären α-Aminosäure in der ungeladenen Schreibweise <strong>H₂N–CH(R)–COOH</strong> sitzt die Aminogruppe am α-C-Atom, direkt neben der Carboxygruppe. Beim Benennen zählt deren C als C1. Alanin ist 2-Aminopropansäure. In Wasser hängt die Protonierung vom pH ab.</p>
@@ -19,24 +19,24 @@ const lernzettel03 = (() => {
         <text x="75" y="119" font-weight="bold">L-Alanin</text><text x="235" y="119" font-weight="bold">D-Alanin</text></g>
       </svg><figcaption>Fischer-Projektion mit COOH oben und CH₃ unten. Waagerechte Bindungen zeigen nach vorn, senkrechte nach hinten. NH₂ links ergibt L, rechts D.</figcaption></figure>
       <p>Vier verschiedene Gruppen am tetraedrischen C machen Alanin chiral. Die Spiegelbilder sind nicht deckungsgleich (Enantiomere). Glycin trägt dort zweimal H und hat keine D/L-Zuordnung.</p>
-      <p><b>Denkfehler</b> Eine Vierteldrehung der Fischer-Formel vertauscht vorn und hinten. Eine Drehung um 180° in der Papierebene erhält die Konfiguration.</p>`
+      <p><b>Denkfehler</b> Nach 90° wechseln beim erneuten Lesen als Fischer-Kreuz vorn und hinten. Eine Drehung um 180° in der Papierebene erhält die Konfiguration.</p>`
     },
     {
       id:'drehung', titel:'Optische Aktivität', fach:[4], training:['T03','K01'],
       standard:'Kursvertiefung · Polarimetrie mit Messdaten',
       text:`
       <p>Ein Polarimeter misst, um welchen Winkel sich die Schwingungsebene linear polarisierten Lichts dreht. Bestimme den Nullpunkt mit dem Lösungsmittel und vergleiche nur bei gleicher Temperatur, Wellenlänge und gleichem Medium einschließlich pH.</p>
-      <div class="lz-weg"><h3>Drehwinkel aus einer Einwaage</h3>
-      <p>Modell P aus A04 im achiralen wässrigen Puffer bei pH 7,0 und 20 °C, Natrium-D-Linie (≈ 589 nm). Die spezifische Drehung gilt im betrachteten Konzentrationsbereich als konstant.</p>
-      <p><b>α = [α]<sup>20</sup><sub>D</sub> · ℓ · β</b><br>β = m/V = 3,0 g / 75 mL = 0,040 g/mL fertige Lösung<br>ℓ = 15 cm = 1,5 dm<br>α = (+200 °·mL·g⁻¹·dm⁻¹) · 1,5 dm · 0,040 g/mL = <b>+12°</b></p>
-      <p>Es bleibt die Einheit Grad. Bei halber Schichtlänge wären es +6°. Das Enantiomer Q liefert unter gleichen Bedingungen −12° bei voller Länge.</p></div>
+      <div class="lz-weg"><h3>Zwei Minima vergleichen</h3>
+      <p>Analysator jeweils bis zum dunkelsten Punkt drehen. Blindwert mit Puffer +2°, Probe −6°.</p>
+      <p><b>α = −6° − (+2°) = −8°</b><br>Vom Okular zur Quelle gesehen gegen den Uhrzeigersinn. Im Uhrzeigersinn zählt positiv.</p>
+      <p>Im linearen Bereich verdoppelt die doppelte Rohrlänge bei gleicher Konzentration den Betrag. Dasselbe gilt für doppelte Konzentration bei gleicher Länge. Vergleiche eine Referenz unter identischen Bedingungen.</p></div>
       <p><b>Denkfehler</b> L gibt die Konfiguration an. Das Drehvorzeichen musst du messen oder nachschlagen. Ein Racemat enthält gleiche Mengen beider Enantiomere. Ihre Beiträge heben sich auf. Auch eine achirale Probe kann 0° liefern.</p>`
     },
     {
-      id:'ladung', titel:'Zwitterion, pI und Elektrophorese', fach:[5,6], training:['T05','K03'], original:'2020-nt-2-3-3',
+      id:'ladung', titel:'Zwitterion, pI und Elektrophorese', fach:[5,6], training:['T04','T05','T06','K03'], original:'2020-nt-2-3-3',
       standard:'Säure-Base-Anwendung · 3.4.3 · pI und Elektrophorese als Kursvertiefung',
       text:`
-      <p>Glycin ist ein Ampholyt. Das Zwitterion kann am –COO⁻ ein Proton aufnehmen und an –NH₃⁺ eines abgeben. Entgegengesetzte Ladungen ermöglichen starke elektrostatische Wechselwirkungen im Kristall und erklären hohe Schmelz- bzw. Zersetzungstemperaturen.</p>
+      <p>Glycin als Ampholyt nimmt an COO⁻ ein H⁺ auf oder gibt an NH₃⁺ eines ab. Gegensätzliche Ladungen stabilisieren den Kristall. Beim Lösen richtet Wasser seine O-Seite zu NH₃⁺ und seine H-Seite zu COO⁻.</p>
       <figure><svg viewBox="0 0 308 142" role="img" aria-label="Glycin gibt stufenweise je ein Proton ab. Vom Kation über das Zwitterion zum Anion sinkt die Ladung von plus eins auf null und minus eins.">
         <g fill="currentColor" font-size="16">
         <text x="6" y="19">H₃N⁺–CH₂–COOH</text><text x="189" y="19">+1 · Kation</text>
@@ -44,38 +44,45 @@ const lernzettel03 = (() => {
         <text x="6" y="135">H₂N–CH₂–COO⁻</text><text x="189" y="135">−1 · Anion</text>
         <text x="50" y="47">− H⁺  ·  pKₛ₁ = 2,34</text><text x="50" y="105">− H⁺  ·  pKₛ₂ = 9,60</text></g>
         <path d="M26 27v28m-6-6 6 6 6-6 M26 85v28m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/>
-      </svg><figcaption>Mit steigendem pH überwiegen nacheinander <span>H₃N⁺–CH₂–COOH</span>, <span>H₃N⁺–CH₂–COO⁻</span> und <span>H₂N–CH₂–COO⁻</span>. Je ein Proton geht an eine Base über. Alle Stufen sind umkehrbar.</figcaption></figure>
-      <p><b>Isoelektrischer Punkt.</b> Bei mittlerer Nettoladung null sind beim freien Glycin Kation und Anion gleich häufig. Im Konzentrationsmodell bei 25 °C gilt pI = (2,34 + 9,60)/2 = <b>5,97</b>. Der Wert liegt zwischen beiden pKₛ-Werten. pI und pH sind dimensionslos.</p>
-      <p><b>Welche Werte?</b> Wähle die beiden Stufen um die Nettoladung null. Lysin durchläuft +2 → +1 → 0 → −1. Mit den Daten aus A06 folgt näherungsweise (8,95 + 10,53)/2 = <b>9,74</b>. Die Stufe bei 2,18 liegt weit entfernt.</p>
-      <p><b>Im elektrischen Feld</b> wandert Glycin bei pH 7 (über pI) im Mittel zur Anode (+), unterhalb des pI zur Kathode (−). Am pI entfällt die gerichtete elektrophoretische Wanderung im ruhenden Medium. Diffusion bleibt möglich.</p>`
+      </svg><figcaption>Von oben nach unten steigt der pH. Jede Abgabe von H⁺ senkt z um eins.</figcaption></figure>
+      <p><b>Isoelektrischer Punkt.</b> Am pI ist die mittlere Ladung null. Bei Glycin sind dann Kation und Anion gleich häufig. Im Kursmodell für freies Glycin bei 25 °C gilt pI = (2,34 + 9,60)/2 = <b>5,97</b>. </p>
+      <p><b>Nachbarregel.</b> Wähle die beiden Übergänge um z = 0. Bei Lysin (+2 → +1 → 0 → −1) folgt pI ≈ (8,95 + 10,53)/2 = <b>9,74</b>.</p>
+      <p><b>Elektrophorese.</b> Unterhalb des pI zur Kathode (−), oberhalb zur Anode (+). Am pI entfällt die elektrische Eigenwanderung. Strömung kann die Bande dennoch verschieben. Ziehe dann den Weg eines neutralen Markers ab. Bei pH 7 überwiegt das Glycin-Zwitterion, die mittlere Ladung ist dennoch leicht negativ.</p>`
     },
     {
-      id:'puffer', titel:'Titration und Puffer', fach:[7], training:['T08','K02'],
+      id:'puffer', titel:'Titration und Puffer', fach:[7], training:['T07','T08','K02'],
       standard:'Bildungsplan · 3.4.3 · mehrstufiges Glycinmodell als Kursvertiefung',
       text:`
-      <p>Markiere zuerst die Stoffmengenumsätze auf der Volumenachse. In einem Pufferbereich fängt die Säure zugesetztes OH⁻ ab, die konjugierte Base zugesetztes H₃O⁺. Bei gleichen Konzentrationen beider Partner gilt näherungsweise pH = pKₛ.</p>
+      <p>H₂G⁺/HG puffert um 2,34 und HG/G⁻ um 9,60. Die Säure fängt OH⁻ ab, die Base H₃O⁺. Bei gleichen Gleichgewichtskonzentrationen gilt pH = pKₛ.</p>
       <div class="lz-weg"><h3>Ansatz S aus A07 · 25 °C</h3>
-      <p>2,00 mmol Glycin und 2,00 mmol HCl in zusammen 20,00 mL. Natronlauge mit 0,100 mol/L liefert 0,100 mmol je mL. Die Äquivalenzpunkte liegen bei 20,00 und 40,00 mL, die halben Stufen bei 10,00 und 30,00 mL.</p>
-      <p><b>Nach 25,00 mL</b> wurden 0,100 mmol/mL · 25,00 mL = 2,500 mmol OH⁻ zugegeben. Nach formalem Ausgleich der HCl setzen noch 0,500 mmol das Zwitterion HG um.</p>
-      <p>HG + OH⁻ → G⁻ + H₂O<br>n(HG) ≈ 1,500 mmol und n(G⁻) ≈ 0,500 mmol.</p>
-      <p><b>Henderson-Hasselbalch</b> mit gleichem Gesamtvolumen für beide Partner<br>pH ≈ pKₛ₂ + lg[c(G⁻)/c(HG)]<br>≈ 9,60 + lg(0,500 / 1,500) ≈ <b>9,12</b>.</p></div>
-      <p><b>Kontrolle</b> Mehr HG als G⁻ ergibt pH unter 9,60. In 45,00 mL entsprechen die freien OH⁻ bei pH 9,12 nur etwa 0,00059 mmol (pK<sub>W</sub> ≈ 14). H₂G⁺ ist weit oberhalb von 2,34 vernachlässigbar. Das stützt die Stoffmengennäherung.</p>
-      <p><b>Grenze</b> Am Äquivalenzpunkt keine formale Nullmenge in den Logarithmus einsetzen. Der pH am ersten Äquivalenzpunkt liegt hier nahe dem pI. Sie definiert ihn nicht.</p>`
+      <p>Je 2,00 mmol Glycin und HCl in zusammen 20,00 mL. Mit 0,100 mol/L NaOH überwiegt am Start H₂G⁺, am ersten ÄP HG, am zweiten G⁻.</p>
+      <svg viewBox="0 0 310 120" role="img" aria-label="Ansatz S. Halbe Stufen bei 10 und 30 mL, Äquivalenzpunkte bei 20 und 40 mL. Kurve aus dem Glycinmodell.">
+      <g fill="currentColor" font-size="13" text-anchor="middle">
+      <path d="M30 7V88H290M26 47.4H30M26 6.8H30" fill="none" stroke="currentColor"/>
+      <text x="12" y="12">14</text><text x="12" y="30">pH</text><text x="12" y="52">7</text><text x="12" y="92">0</text>
+      <path d="M30.00 78.05L32.60 77.83L35.20 77.61L37.80 77.40L40.40 77.19L43.00 76.98L45.60 76.77L48.20 76.56L50.80 76.35L53.40 76.15L56.00 75.94L58.60 75.74L61.20 75.53L63.80 75.33L66.40 75.12L69.00 74.92L71.60 74.71L74.20 74.51L76.80 74.30L79.40 74.09L82.00 73.87L84.60 73.65L87.20 73.43L89.80 73.20L92.40 72.97L95.00 72.73L97.60 72.47L100.20 72.21L102.80 71.94L105.40 71.65L108.00 71.34L110.60 71.00L113.20 70.64L115.80 70.24L118.40 69.78L121.00 69.26L123.60 68.64L126.20 67.85L128.80 66.78L131.40 64.97L131.92 64.40L132.96 62.63L133.48 60.88L133.74 59.15L133.90 56.95L133.95 55.52L134.00 53.26L134.05 51.01L134.10 49.58L134.26 47.38L134.52 45.65L135.04 43.90L136.08 42.12L136.60 41.55L139.20 39.74L141.80 38.65L144.40 37.86L147.00 37.22L149.60 36.69L152.20 36.23L154.80 35.82L157.40 35.44L160.00 35.09L162.60 34.77L165.20 34.46L167.80 34.17L170.40 33.88L173.00 33.61L175.60 33.35L178.20 33.09L180.80 32.83L183.40 32.58L186.00 32.33L188.60 32.08L191.20 31.83L193.80 31.57L196.40 31.31L199.00 31.05L201.60 30.78L204.20 30.50L206.80 30.22L209.40 29.91L212.00 29.60L214.60 29.26L217.20 28.90L219.80 28.50L222.40 28.07L225.00 27.59L227.60 27.04L230.20 26.40L232.80 25.67L235.40 24.81L238.00 23.89L240.60 22.99L243.20 22.19L245.80 21.53L248.40 20.99L251.00 20.53L253.60 20.14L256.20 19.80L258.80 19.51L261.40 19.25L264.00 19.01L266.60 18.80L269.20 18.60L271.80 18.43L274.40 18.26L277.00 18.11L279.60 17.97L282.20 17.84L284.80 17.71L287.40 17.60L290.00 17.49" fill="none" stroke="currentColor" stroke-width="2"/><path d="M82.00 73.87V88" stroke="currentColor" stroke-dasharray="3 2"/><circle cx="82.00" cy="73.87" r="3" fill="currentColor"/><text x="82.00" y="102">10</text><path d="M134.00 53.26V88" stroke="currentColor" stroke-dasharray="3 2"/><circle cx="134.00" cy="53.26" r="3" fill="currentColor"/><text x="134.00" y="102">20</text><path d="M186.00 32.33V88" stroke="currentColor" stroke-dasharray="3 2"/><circle cx="186.00" cy="32.33" r="3" fill="currentColor"/><text x="186.00" y="102">30</text><path d="M238.00 23.89V88" stroke="currentColor" stroke-dasharray="3 2"/><circle cx="238.00" cy="23.89" r="3" fill="currentColor"/><text x="238.00" y="102">40</text>
+      <text x="30" y="102">0</text><text x="290" y="102">50</text><text x="160" y="117">Zugabe NaOH-Lösung in mL</text>
+      <text x="80" y="62">HÄP 1</text><text x="107" y="49">ÄP 1</text><text x="186" y="21">HÄP 2</text><text x="264" y="38">ÄP 2</text></g></svg>
+      <p><b>Bei 25,00 mL</b> liefert die Lauge 0,100 mmol/mL · 25,00 mL = 2,500 mmol OH⁻. Nach Ausgleich der HCl bleiben 0,500 mmol für HG + OH⁻ → G⁻ + H₂O.</p>
+      <p>Formal bleiben 1,500 mmol HG und es entstehen 0,500 mmol G⁻. Das Volumen kürzt sich im Verhältnis.</p>
+      <p>pH ≈ pKₛ₂ + lg[n(G⁻)/n(HG)]<br>≈ 9,60 + lg(0,500/1,500) ≈ <b>9,12</b>.</p></div>
+      <p><b>Kontrolle.</b> Freies OH⁻ (rund 0,0006 mmol in 45 mL) und H₂G⁺ sind vernachlässigbar. Am ÄP keine formale Nullmenge in den Logarithmus einsetzen.</p>
+      <p><b>Ablesen.</b> H₂G⁺ und HG sind bei 8,69 mL etwa gleich häufig. Am ersten HÄP ist pH ≈ 2,44, am ersten ÄP liegt er mit 5,99 nahe dem pI (5,97).</p>`
     },
     {
-      id:'peptide', titel:'Peptidbindung und Sequenz', fach:[8,9], training:['T09','K06'], original:'2020-nt-2-3-1',
+      id:'peptide', titel:'Peptidbindung und Sequenz', fach:[8,9], training:['T09','T10','T11','T12','K06'], original:'2020-nt-2-3-1',
       standard:'Bildungsplan · 3.4.4 (14), (15) · Ladung als Anwendung',
       text:`
-      <p>Lies die Hauptkette vom freien Aminoende (N) zum freien Carboxyende (C). Im Beispiel erkennst du jeden Rest am Abschnitt <span>–NH–CH(R)–C(=O)–</span>. Verfolge dabei das Rückgrat, auch wenn eine Seitenkette eine weitere Aminogruppe trägt.</p>
+      <p>Lies vom freien N- zum freien C-Ende. Gly–Ala beginnt mit H₂N–CH₂–, Ala–Gly mit H₂N–CH(CH₃)–. Die vollständige Hydrolyse liefert bei beiden Gly und Ala im Verhältnis 1 ∶ 1.</p>
       <div class="lz-weg"><h3>Gly–Ala · formale Kondensation</h3>
       <p>H₂N–CH₂–COOH + H₂N–CH(CH₃)–COOH<br>→ H₂N–CH₂–<strong>C(=O)–NH</strong>–CH(CH₃)–COOH + H₂O</p>
       <p>Das Carbonyl-C des Glycins bindet an das N des Alanins. Bilanziell bilden OH der Carboxygruppe und H der Aminogruppe Wasser. Die neutralen Formeln zeigen die Verknüpfung. Bloßes Mischen in Wasser genügt für die Synthese nicht.</p>
       <p>Das freie Elektronenpaar am Amid-N ist über die Peptidgruppe delokalisiert. Dadurch hat die C–N-Bindung partiellen Doppelbindungscharakter. Die Gruppe ist weitgehend planar, die Drehung um diese Bindung eingeschränkt.</p></div>
-      <p><b>Hydrolyse</b> ergänzt am Carbonyl-C formal OH und am N ein H. Pro Spaltung wird ein H₂O verbraucht. Eine lineare Kette aus n Resten hat n − 1 Peptidbindungen. 0,75 mmol Ala–Gly–Ala benötigen bei vollständiger Hydrolyse 2 · 0,75 mmol = <b>1,50 mmol H₂O</b>. Bilanz ergibt 1,50 mmol Ala und 0,75 mmol Gly.</p>
-      <p><b>Denkfehler</b> Gly–Ala und Ala–Gly ergeben dieselben Hydrolyseprodukte. Die vollständige Hydrolyse verrät die Sequenz nicht. Für die Ladung bei pH 7 zählen hier vor allem –NH₃⁺ und –COO⁻ an den Enden (Summe etwa null). Innere Amidgruppen zählen nicht als freie Aminogruppen.</p>`
+      <p><b>Hydrolyse</b> ergänzt am Carbonyl-C formal OH und am N ein H. Pro Spaltung wird ein H₂O verbraucht. Eine lineare Kette aus n Resten hat n − 1 Peptidbindungen, ein über die Enden geschlossener Ring hat n. 0,75 mmol Ala–Gly–Ala benötigen bei vollständiger Hydrolyse 2 · 0,75 mmol = <b>1,50 mmol H₂O</b>. Bilanz ergibt 1,50 mmol Ala und 0,75 mmol Gly.</p>
+      <p><b>Ladung</b> Bei pH 6 überwiegen im Modell –NH₃⁺ und –COO⁻ an den Enden. Gly–Ala hat dann z = 0, Gly–Ala–Lys mit zusätzlichem –NH₃⁺ hat z = +1. Amidgruppen bleiben neutral. Bei pH = pKₛ beide Gruppenformen berücksichtigen.</p>`
     },
     {
-      id:'faltung', titel:'Proteinstruktur und Denaturierung', fach:[10,11], training:['T14','K04'], original:'2022-ht-ii-1-3',
+      id:'faltung', titel:'Proteinstruktur und Denaturierung', fach:[10,11], training:['T13','T14','T15','K04'], original:'2022-ht-ii-1-3',
       standard:'Bildungsplan · 3.4.4 (18), (19)',
       text:`
       <ol>
@@ -85,17 +92,17 @@ const lernzettel03 = (() => {
       <li><b>Quartärstruktur</b> beschreibt die Anordnung mehrerer Ketten, etwa zweier α- und zweier β-Ketten im adulten Hämoglobin A. Eine einzelne gefaltete Ubiquitinkette hat bereits eine Tertiärstruktur.</li>
       </ol>
       <h3>Wie belegt man einen Funktionsverlust?</h3>
-      <p>Vergleiche eine erwärmte und eine unbehandelte Enzymprobe nach dem Abkühlen bei gleichem pH, gleicher Temperatur und gleicher Substratkonzentration. Eine geringere Reaktionsgeschwindigkeit spricht für Aktivitätsverlust. Hitze kann die Faltung und damit die Form des aktiven Zentrums verändern. Ein pH-Wechsel kann zusätzlich Ladungen und damit Wechselwirkungen verändern.</p>
-      <p><b>Grenze</b> Bei Denaturierung bleibt die Sequenz meist erhalten. Trübung kann Aggregation anzeigen, belegt aber weder Peptidspaltung noch dauerhaften Funktionsverlust. Prüfe nach Rückkehr zu den Ausgangsbedingungen erneut auf Aktivität.</p>`
+      <p>Miss bei gleichem pH, gleicher Temperatur, Enzym- und Substratmenge. Ziehe die Blindwerte ab. Vergleiche jeweils mit der zeitgleichen Kontrolle. Beispiel in µmol/min vor Ansäuern 10/10 = 100 %, zurück bei pH 7 sofort 3/10 = 30 %, nach 20 min 6/8 = 75 %. Die Funktion erholt sich teilweise.</p>
+      <p><b>Grenze</b> Protonierung kann ionische Kontakte stören. Hitze kann die Faltung verändern. Bei reiner Denaturierung bleibt die Sequenz erhalten. Trübung allein belegt weder Hydrolyse noch bleibenden Funktionsverlust.</p>`
     },
     {
       id:'komplex', titel:'Koordinative Bindung', fach:[12], training:['T16','K05'],
       standard:'Bildungsplan · 3.4.4 (17) · Biuret als Beispiel',
       text:`
-      <p>Ein Ligand stellt über ein Donoratom ein freies Elektronenpaar zur Verfügung. Das Metall-Kation wirkt als Elektronenpaarakzeptor. Beide Bindungselektronen stammen formal vom Liganden. Im Komplex gehört das Paar zur gemeinsamen Bindung.</p>
-      <div class="lz-weg"><h3>So liest du den Donorpfeil</h3>
-      <p><b>H₃N: → Cu²⁺</b> zeigt einen einzelnen Kontakt. Der Doppelpunkt steht für das freie Paar am N. Der Pfeil beginnt am N und endet am Kupferzentrum. Weitere Liganden der Lösung sind ausgeblendet.</p>
-      <p>Beim Austausch neutraler Wasserliganden gegen neutrales NH₃ bleibt die Komplexladung +2. Die Oxidationszahl des Kupfers bleibt +II. Zähle für die Koordinationszahl direkt gebundene Donoratome. Ein mehrzähniger Ligand kann mehrere davon beitragen.</p></div>
+      <p>Beim Biuret-Test wird die blaue Lösung mit passenden Peptidketten violett. Donoratome der Kette binden an Cu(II). Dadurch verändert sich die Lichtabsorption.</p>
+      <div class="lz-weg"><h3>Ein Ligand, zwei Kontakte</h3>
+      <p><b>N₁ → Cu(II) ← N₂</b> zeigt zwei geeignete N-Atome derselben Kette. Jedes stellt ein Elektronenpaar zur gemeinsamen Bindung bereit. Ein Strich zeigt denselben Kontakt ohne Angabe der Herkunft des Paars.</p>
+      <p>Die Kette zählt einmal als Ligand. Aus einem Mengenverhältnis allein folgt keine Zahl von Donorstellen. Kupfer bleibt in der Oxidationsstufe +II. Für die Gesamtladung brauchst du alle Liganden mit ihren Ladungen. Aus dem Ausschnitt folgen weder die Gesamtzahl der Kontakte noch die Raumform.</p></div>
       <h3>Übertragung auf die Peptidgruppe</h3>
       <p>Beim neutralen Amid ist das Elektronenpaar am N an der Delokalisierung beteiligt. In alkalischer Lösung kann die Koordination an Cu(II) die Protonenabgabe erleichtern. Eine Base nimmt das Proton auf.</p>
       <p><b>Formale Teilbilanz</b><br>–C(=O)–NH– + OH⁻ ⇌ –C(=O)–N⁻– + H₂O</p>
@@ -105,14 +112,14 @@ const lernzettel03 = (() => {
       id:'nachweise', titel:'Ninhydrin und Biuret', fach:[13], training:['T17','T18'], original:'2024-ht-ii-1-1',
       standard:'Bildungsplan · 3.4.4 (16), (17)',
       text:`
-      <p>Verwende getrennte Ansätze mit gleichem Probenvolumen. Notiere vor Zugabe der Reagenzien Eigenfarbe und Trübung. Vergleiche innerhalb jeder Reihe nach gleicher Zeit bei gleicher Temperatur mit einer Wasserblindprobe samt Reagenzien sowie einer Positiv- und einer Negativkontrolle.</p>
+      <p>Im Unterricht nach Versuchsanweisung mit Schutzbrille arbeiten. Für jede Probe zwei getrennte Ansätze mit gleichem Probenvolumen verwenden. Notiere vor Zugabe der Reagenzien Eigenfarbe und Trübung. Vergleiche innerhalb jeder Reihe nach gleicher Zeit bei gleicher Temperatur mit einer Wasserblindprobe samt Reagenzien sowie einer Positiv- und einer Negativkontrolle.</p>
       <h3>Ninhydrin · zugängliche Aminogruppen</h3>
       <p>Beim Erwärmen mit Ninhydrin bildet Glycin einen blauvioletten Farbstoff (Ruhemanns Purpur). Geprüfte Kochsalzlösung bleibt wie die Blindprobe nahezu farblos. Viele freie α-Aminosäuren mit primärer Aminogruppe reagieren so. Auch freie Aminogruppen von Peptiden können reagieren.</p>
       <h3>Biuret · geeignete Peptidgruppen</h3>
       <p>Das blaue alkalische Cu(II)-Reagenz wird mit Albumin violett. Wasser und die geprüfte Glycinlösung bleiben blau. Geeignete Peptidgruppen bilden farbige Komplexe. Als Faustregel genügen oft zwei Peptidbindungen in einer Kette, also ab einem Tripeptid. Sequenz und Konzentration beeinflussen die Farbe.</p>
       <div class="lz-weg"><h3>Zwei Beobachtungen zusammen auswerten</h3>
       <p>Ninhydrin blauviolett, Biuret blau. Das passt etwa zu Glycin, aber auch zu einem Dipeptid mit freiem N-Ende. Bei vollständiger Hydrolyse eines Proteins verschwinden die Peptidbindungen und neue freie Aminogruppen entstehen. Bei bloßer Denaturierung kann der Biuret-Test positiv bleiben.</p></div>
-      <p><b>Grenze</b> Bleibt die Albuminprobe blau, ist die Reihe nicht auswertbar. Auch bei gültigen Kontrollen kann eine zu geringe Konzentration ein Signal verdecken.</p>`
+      <p><b>Grenze</b> Zeigt die Blindprobe die Zielfarbe oder bleibt die Positivreaktion aus, wiederhole die betroffene Reihe. Bei Eigenfarbe hilft ein Probenvergleich ohne farbbildende Komponente unter sonst gleichen Bedingungen. Auch bei gültigen Kontrollen kann eine zu geringe Konzentration ein Signal verdecken.</p>`
     }
   ];
 

@@ -1,7 +1,7 @@
 const lektion = {
   "id": "B01",
   "title": "Atombau und Ionen",
-  "goal": "Ich lese aus dem PSE ab, wie viele Elektronen ein Atom abgeben oder aufnehmen kann. Damit kann ich einfache Ionenladungen begründen.",
+  "goal": "Ich nutze das PSE, um Protonen und Elektronen zu zählen. Damit begründe ich typische Ionenladungen wie bei Na⁺ und Mg²⁺.",
   "tasks": [
     [
       "I",

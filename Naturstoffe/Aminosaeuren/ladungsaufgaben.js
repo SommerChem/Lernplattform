@@ -5,7 +5,7 @@ const ladungsAufgaben = {
     {
       "id": "A05-01",
       "titel": "Zwei Formeln für denselben Stoff",
-      "frage": "Zwei ungeordnete Karten zeigen Glycin. Eine gehört zum Atlas, die andere zum Strukturmodell eines Kristalls.",
+      "frage": "Du unterscheidest die Schreibweise im Atlas von der Form im Kristall. Zwei ungeordnete Karten zeigen Glycin. Eine gehört zum Atlas, die andere zum Strukturmodell eines Kristalls.",
       "material": [
         "I   H₂N–CH₂–COOH",
         "II   H₃N⁺–CH₂–COO⁻"
@@ -17,9 +17,9 @@ const ladungsAufgaben = {
           "loesung": "Beide ergeben C₂H₅NO₂. In I tragen alle Atome die Formalladung null. In II trägt N die Ladung +1, das Carboxylat insgesamt −1. Damit ist z in beiden Fällen 0."
         },
         {
-          "frage": "Ordne die Karten zu, erkläre die Umzeichnung und beurteile, welche Information der Atlas für den Kristall offenlässt.",
+          "frage": "Ordne die Karten zu. Erkläre anhand der Protonenverteilung, warum die Atlasformel allein den Zusammenhalt im Kristall nicht erklärt.",
           "hinweis": "An welcher Gruppe fehlt in II ein Proton und wo erscheint es?",
-          "loesung": "Formal geht H⁺ von COOH auf NH₂ über. Die Bindungen zwischen den schweren Atomen bleiben erhalten. I erleichtert den Strukturvergleich, sagt aber nichts über die bevorzugte Protonenverteilung im Kristall aus. Dort liegen Zwitterionen wie II vor."
+          "loesung": "I ist die Atlasformel, II zeigt das Zwitterion im Kristall. Formal wechselt ein Proton von COOH zu NH₂. Erst II zeigt, wo sich NH₃⁺ und COO⁻ benachbarter Teilchen elektrostatisch anziehen können. Die Bindungsfolge der schweren Atome bleibt gleich."
         }
       ],
       "felder": [
@@ -47,12 +47,12 @@ const ladungsAufgaben = {
     {
       "id": "A05-02",
       "titel": "Welche Ladung trägt das Carboxylat?",
-      "frage": "Ein Ausschnitt einer Grenzformel lautet –C(=O)–O⁻. Das einfach gebundene O hat drei freie Elektronenpaare.",
+      "frage": "Du zählst die Ladung einer Gruppe auch bei zwei Grenzformeln nur einmal. Ein Ausschnitt einer Grenzformel lautet –C(=O)–O⁻. Das einfach gebundene O hat drei freie Elektronenpaare.",
       "material": [],
       "teile": [
         {
-          "frage": "Bestimme die Formalladung dieses O und zeichne die zweite gleichwertige Grenzformel.",
-          "hinweis": "Ordne O alle freien Elektronen und die Hälfte der Bindungselektronen zu.",
+          "frage": "Bestimme die Formalladung des einfach gebundenen O-Atoms. Zeichne die zweite Grenzformel, indem du die Rollen der beiden O-Atome vertauschst.",
+          "hinweis": "Ein freies O-Atom hat sechs Valenzelektronen. Ordne dem gebundenen O alle freien und die Hälfte der bindenden Elektronen zu.",
           "loesung": "O werden 6 freie Elektronen und 1 Bindungselektron zugeordnet. 6 − 7 = −1. Beim zweiten Grenzbild –C(–O⁻)=O wechseln Doppelbindung und negative Formalladung die O-Position, die Atome bleiben am Platz."
         },
         {
@@ -72,11 +72,11 @@ const ladungsAufgaben = {
     {
       "id": "A05-03",
       "titel": "Ein Proton aus der Lösung",
-      "frage": "Gib zu einer wässrigen Lösung mit vorwiegend H₃N⁺–CH(CH₃)–COO⁻ einen Überschuss an Oxonium-Ionen.",
+      "frage": "Du findest die Stelle der Protonenaufnahme beim Ansäuern. Eine Alaninlösung enthält vorwiegend H₃N⁺–CH(CH₃)–COO⁻. Sie wird stark angesäuert.",
       "material": [],
       "teile": [
         {
-          "frage": "Formuliere die Protonenübertragung und prüfe die Ladungsbilanz.",
+          "frage": "Zeichne die entstehende Hauptform in der Reaktionsgleichung mit H₃O⁺ und überprüfe die Ladungsbilanz.",
           "hinweis": "Welche Gruppe kann mit einem Proton wieder COOH bilden?",
           "loesung": "H₃N⁺–CH(CH₃)–COO⁻ + H₃O⁺ ⇌ H₃N⁺–CH(CH₃)–COOH + H₂O. Die Ladungssumme ist links 0 + 1 und rechts 1 + 0."
         },
@@ -107,11 +107,11 @@ const ladungsAufgaben = {
     {
       "id": "A05-04",
       "titel": "Ein Proton an Hydroxid abgeben",
-      "frage": "Ausgangsteilchen ist H₃N⁺–CH₂–COO⁻. Der pH-Wert wird mit Natronlauge stark erhöht.",
+      "frage": "Du zeigst mit zwei Reaktionen, wie der Partner die Rolle von Glycin bestimmt. Ausgangsteilchen ist H₃N⁺–CH₂–COO⁻. Der pH-Wert wird mit Natronlauge stark erhöht.",
       "material": [],
       "teile": [
         {
-          "frage": "Formuliere die Reaktion mit OH⁻ und ordne beide Säure-Base-Paare zu.",
+          "frage": "Formuliere die Reaktion mit OH⁻ in Strukturformeln. Gib beide Säure-Base-Paare an.",
           "hinweis": "Betrachte die positiv geladene Gruppe.",
           "loesung": "H₃N⁺–CH₂–COO⁻ + OH⁻ ⇌ H₂N–CH₂–COO⁻ + H₂O. Vom N geht ein Proton auf OH⁻ über. Säure/Base sind Glycin-Zwitterion/Glycin-Anion und H₂O/OH⁻. Beide Seiten tragen insgesamt −1."
         },
@@ -124,8 +124,8 @@ const ladungsAufgaben = {
     },
     {
       "id": "A05-05",
-      "titel": "Warum bleibt der Kristall so lange fest?",
-      "frage": "Ein weißer Glycinkristall zeigt beim starken Erhitzen Zersetzung. Eine Vergleichsprobe aus kleinen unpolaren Molekülen verdampft bereits bei deutlich niedrigerer Temperatur.",
+      "titel": "Warum lässt sich Glycin nicht einfach verdampfen?",
+      "frage": "Du erklärst eine Stoffeigenschaft mit den Kräften im Gitter. Ein weißer Glycinkristall zeigt beim starken Erhitzen Zersetzung. Eine Vergleichsprobe aus kleinen unpolaren Molekülen verdampft bereits bei deutlich niedrigerer Temperatur.",
       "material": [],
       "teile": [
         {
@@ -134,7 +134,7 @@ const ladungsAufgaben = {
           "loesung": "Im Glycingitter ziehen sich NH₃⁺ und COO⁻ benachbarter Zwitterionen elektrostatisch an. Hinzu kommen Wasserstoffbrücken-Wechselwirkungen. Die Trennung erfordert viel Energie. Zwischen kleinen unpolaren Molekülen wirken vor allem schwächere London-Kräfte."
         },
         {
-          "frage": "Bewerte die Folgerung „Die Zersetzungstemperatur ist der Siedepunkt von Glycin“.",
+          "frage": "Beurteile die Aussage „Die Zersetzungstemperatur ist der Siedepunkt von Glycin“.",
           "hinweis": "Was müsste nach Kondensation des Dampfes vorliegen?",
           "loesung": "Beim Sieden wechseln intakte Teilchen in die Gasphase. Bei der Zersetzung entstehen andere Stoffe, da Bindungen innerhalb der Teilchen umgebaut werden. Der Befund liefert daher keinen Siedepunkt des intakten Glycins."
         }
@@ -143,7 +143,7 @@ const ladungsAufgaben = {
     {
       "id": "A05-06",
       "titel": "Die erste Wasserhülle",
-      "frage": "Zwei Skizzen zeigen Wasser neben einem Zwitterion.",
+      "frage": "Du verknüpfst die Orientierung von Wasser mit der Löslichkeit. Zwei Skizzen zeigen Wasser neben einem Zwitterion.",
       "material": [
         "P   N–H···O(H)₂ und COO⁻···H–OH",
         "Q   N–H···H–OH und COO⁻···O(H)₂",
@@ -151,7 +151,7 @@ const ladungsAufgaben = {
       ],
       "teile": [
         {
-          "frage": "Wähle die plausiblere Orientierung und begründe beide Kontakte mit Partialladungen.",
+          "frage": "Ordne dem Zwitterion die günstigere Wasserhülle zu und begründe beide Kontakte mit Partialladungen.",
           "hinweis": "Markiere am Wasser das elektronegativere Atom.",
           "loesung": "P passt. Das O-Atom des Wassers ist partiell negativ und zeigt zur positiven Ammoniumgruppe. Ein partiell positives H-Atom zeigt zum negativen Carboxylat. So entstehen günstige Ion-Dipol- und Wasserstoffbrücken-Wechselwirkungen."
         },
@@ -182,18 +182,18 @@ const ladungsAufgaben = {
     {
       "id": "A05-07",
       "titel": "Eine Stufe im Teilchenmodell",
-      "frage": "Stelle im Teilchenmodell nacheinander pH 1,34 und 3,34 ein. Für Glycin gilt pKₛ₁ = 2,34. Vernachlässige für die Überschlagsrechnung das Anion.",
+      "frage": "Du unterscheidest die häufigste Form vom Vorzeichen der mittleren Ladung. Vergleiche Glycin im Teilchenmodell bei pH 1,34 und 3,34. Der erste pKₛ beträgt 2,34, der zweite 9,60.",
       "material": [],
       "teile": [
         {
-          "frage": "Berechne jeweils das Verhältnis Zwitterion zu Kation und daraus den Kationenanteil in Prozent. Runde auf eine Nachkommastelle.",
-          "hinweis": "Bei einem Verhältnis 2 zu 1 wären insgesamt drei Teile vorhanden.",
-          "loesung": "Für r = c(Zwitterion)/c(Kation) gilt r = 10^(pH − 2,34). Bei 1,34 ergibt sich 0,1 und damit 100 % / 1,1 ≈ 90,9 %. Bei 3,34 ergibt sich 10 und damit 100 % / 11 ≈ 9,1 %."
+          "frage": "Zeichne für jeden pH-Wert die jeweils häufigste Form. Lies den Kationenanteil bei 3,34 auf eine Nachkommastelle ab.",
+          "hinweis": "Vergleiche jeden pH mit 2,34. Nutze für den Anteil die Zahlen neben den Symbolen.",
+          "loesung": "Bei 1,34 überwiegt H₃N⁺–CH₂–COOH. Bei 3,34 überwiegt H₃N⁺–CH₂–COO⁻, denn oberhalb von 2,34 ist die Abgabe am Carboxyl begünstigt. Angezeigt werden 9,09 % Kationen, also rund 9,1 %."
         },
         {
-          "frage": "Prüfe die Näherung am Modell und erläutere, warum selbst bei pH 3,34 ein positiver Mittelwert möglich ist.",
-          "hinweis": "Vergleiche die kleinen Anteile beider geladenen Formen.",
-          "loesung": "Das Anion bleibt an beiden Punkten unter 0,01 %. Die Modellanteile runden sich wie berechnet. Bei 3,34 tragen etwa 9,1 % der Teilchen +1, fast alle übrigen 0. Der winzige Anionenanteil kompensiert die Kationen nicht."
+          "frage": "Begründe, warum bei pH 3,34 trotz saurer Lösung das Zwitterion überwiegt und die mittlere Ladung positiv bleibt.",
+          "hinweis": "Welche Form kommt außer dem Zwitterion häufiger vor, das Kation oder das Anion?",
+          "loesung": "3,34 liegt zwischen beiden pKₛ-Werten. Die Carboxygruppe ist meist deprotoniert, die Ammoniumgruppe noch protoniert. Die Zwitterionen tragen in der Summe null bei. Den rund 9,1 % Kationen stehen weniger als 0,01 % Anionen gegenüber. Der positive Beitrag überwiegt."
         }
       ],
       "felder": [
@@ -207,7 +207,7 @@ const ladungsAufgaben = {
     {
       "id": "A05-08",
       "titel": "Was misst die Leitfähigkeit?",
-      "frage": "Fiktive Messreihe bei 25 °C, gleiche Messzelle und gleiche Glycinkonzentration in G und GS.",
+      "frage": "Du prüfst mit einer Blindprobe, welchen Einfluss das zugesetzte Salz auf die Leitfähigkeit hat. Fiktive Messreihe bei 25 °C, gleiche Messzelle und gleiche Glycinkonzentration in G und GS.",
       "material": [
         "Wasser 2 µS/cm · G mit Glycin 8 µS/cm",
         "S mit NaCl 122 µS/cm · GS mit Glycin und derselben NaCl-Konzentration 129 µS/cm"
@@ -219,7 +219,7 @@ const ladungsAufgaben = {
           "loesung": "129 − 8 = 121 µS/cm und 122 − 2 = 120 µS/cm. Beide Anstiege sind ähnlich. Die beweglichen Na⁺- und Cl⁻-Ionen tragen den zusätzlichen Strom in beiden Proben."
         },
         {
-          "frage": "Bewerte die Aussage „In GS ist praktisch jedes Glycin-Teilchen ein Kation“. Schlage eine Kontrolle der Protonierung vor.",
+          "frage": "Beurteile die Aussage „In GS ist praktisch jedes Glycin-Teilchen ein Kation“. Schlage eine Kontrolle der Protonierung vor.",
           "hinweis": "Welche anderen Ladungsträger sind vorhanden?",
           "loesung": "Schon die salzhaltige Blindprobe S leitet fast so gut wie GS. Die Messung summiert Beiträge aller beweglichen Ionen und verrät kein Vorzeichen für Glycin. Bestimme den pH von GS und vergleiche ihn mit den für das Medium passenden pKₛ-Werten."
         }
@@ -235,7 +235,7 @@ const ladungsAufgaben = {
     {
       "id": "A05-09",
       "titel": "Ein zusätzliches Säurezentrum",
-      "frage": "Bei einem Modellteilchen der Glutaminsäure liegt H₃N⁺–CH(CH₂–CH₂–COOH)–COO⁻ vor. Als Nächstes wird ein Proton der Seitenkette auf Wasser übertragen.",
+      "frage": "Du beziehst die Seitenkette in deine Ladungsbilanz ein. Bei einem Modellteilchen der Glutaminsäure liegt H₃N⁺–CH(CH₂–CH₂–COOH)–COO⁻ vor. Als Nächstes wird ein Proton der Seitenkette auf Wasser übertragen.",
       "material": [],
       "teile": [
         {
@@ -244,7 +244,7 @@ const ladungsAufgaben = {
           "loesung": "H₃N⁺–CH(CH₂–CH₂–COOH)–COO⁻ + H₂O ⇌ H₃N⁺–CH(CH₂–CH₂–COO⁻)–COO⁻ + H₃O⁺. Aus +1 − 1 = 0 wird +1 − 1 − 1 = −1. H₃O⁺ gleicht das Minus aus."
         },
         {
-          "frage": "Widerlege die Regel „Sobald Plus und Minus vorkommen, ist das Teilchen insgesamt neutral“. Gib ein tragfähiges Kriterium an.",
+          "frage": "Beurteile die Regel „Sobald Plus und Minus vorkommen, ist das Teilchen insgesamt neutral“. Gib ein tragfähiges Kriterium an.",
           "hinweis": "Zähle die Beträge und Häufigkeiten aller Formalladungen.",
           "loesung": "Das Produkt enthält beide Vorzeichen und ist dennoch ein Anion. Nur wenn die Summe aller positiven Ladungen den Betrag aller negativen Ladungen erreicht, ist z = 0. Für ein Zwitterion müssen zusätzlich beide Vorzeichen im selben Teilchen vorkommen."
         }
@@ -262,11 +262,11 @@ const ladungsAufgaben = {
     {
       "id": "A06-01",
       "titel": "Die neutrale Stufe finden",
-      "frage": "Für freies Serin bleibt die OH-Gruppe im betrachteten Bereich unverändert. pKₛ₁ = 2,21 und pKₛ₂ = 9,15.",
+      "frage": "Du bestimmst aus der Ladungsfolge die Nachbarn der neutralen Stufe. Für freies Serin bleibt die OH-Gruppe im betrachteten Bereich unverändert. pKₛ₁ = 2,21 und pKₛ₂ = 9,15.",
       "material": [],
       "teile": [
         {
-          "frage": "Notiere die drei Formen bei schrittweiser Protonenabgabe mit ihren Ladungszahlen.",
+          "frage": "Zeichne die drei nacheinander entstehenden Ladungsformen einschließlich der vollständig protonierten Ausgangsform und gib jeweils z an.",
           "hinweis": "Setze für R die Gruppe –CH₂OH ein.",
           "loesung": "H₃N⁺–CH(CH₂OH)–COOH trägt +1. Nach Abgabe am Carboxyl liegt H₃N⁺–CH(CH₂OH)–COO⁻ mit z = 0 vor. Nach Abgabe am N folgt H₂N–CH(CH₂OH)–COO⁻ mit −1."
         },
@@ -287,7 +287,7 @@ const ladungsAufgaben = {
     {
       "id": "A06-02",
       "titel": "Werte aus einer Tabelle sortieren",
-      "frage": "Für Asparaginsäure mit R = –CH₂–COOH sind die pKₛ-Werte nach Gruppen angegeben. Nutze für den pI die Näherung mit den beiden Nachbarstufen und runde erst am Ende kaufmännisch.",
+      "frage": "Du wählst bei zwei Carboxygruppen das passende Wertepaar. Für Asparaginsäure mit R = –CH₂–COOH sind die pKₛ-Werte nach Gruppen angegeben. Nutze für den pI die Näherung mit den beiden Nachbarstufen und runde erst am Ende kaufmännisch.",
       "material": [
         "Ammoniumgruppe 9,60 · Carboxygruppe der Seitenkette 3,65 · übrige Carboxygruppe 1,88"
       ],
@@ -298,9 +298,9 @@ const ladungsAufgaben = {
           "loesung": "Die stärker saure COOH-Gruppe gibt zuerst ab (1,88), dann die der Seitenkette (3,65), zuletzt NH₃⁺ (9,60). Aus +1 wird 0, dann −1 und schließlich −2. Die neutrale Stufe ist H₃N⁺–CH(CH₂–COOH)–COO⁻."
         },
         {
-          "frage": "Berechne den pI. Prüfe, ob die letzte Ladungsstufe in diesem Bereich wesentlich beiträgt.",
-          "hinweis": "Welches Verhältnis ergibt sich für die zweifach und die einfach negative Form aus der letzten Stufe?",
-          "loesung": "Die ersten beiden Übergänge schließen die neutrale Form ein. pI ≈ (1,88 + 3,65)/2 = 2,765 ≈ 2,77. Bei pH 2,765 ist c(z = −2)/c(z = −1) = 10^(2,765 − 9,60) ≈ 1,46 · 10⁻⁷. Der Beitrag der zweifach negativen Form ist sehr klein. 2,77 ist der gerundete Näherungswert, kein exakter Messwert."
+          "frage": "Berechne den pI näherungsweise. Begründe anhand der Abstände, ob du die letzte Stufe vernachlässigen darfst.",
+          "hinweis": "Suche die Null in der Ladungsfolge. Wie weit liegt 9,60 vom berechneten pI entfernt?",
+          "loesung": "Der erste Übergang führt zu z = 0, der zweite davon weg. pI ≈ (1,88 + 3,65)/2 = 2,765 ≈ 2,77. Die letzte Abgabe bei 9,60 liegt fast sieben pH-Einheiten höher. In der Nähe von 2,77 spielt die zweifach negative Form daher kaum eine Rolle."
         }
       ],
       "felder": [
@@ -314,13 +314,13 @@ const ladungsAufgaben = {
     {
       "id": "A06-03",
       "titel": "Ein fehlerhaftes Lysin-Protokoll",
-      "frage": "Im Protokoll steht „Bei Lysin nehme ich wie bei Glutaminsäure die ersten zwei Werte.“",
+      "frage": "Du erkennst, warum eine zweite Aminogruppe die Auswahl verändert. Im Protokoll steht „Bei Lysin nehme ich wie bei Glutaminsäure die ersten zwei Werte.“",
       "material": [
         "Lysin hat zwei protonierbare Aminogruppen. Die pKₛ-Werte sind 2,18, 8,95 und 10,53."
       ],
       "teile": [
         {
-          "frage": "Berechne das Protokollergebnis auf zwei Nachkommastellen und bestimme die dort dominierende Ladungsstufe.",
+          "frage": "Berechne das Protokollergebnis kaufmännisch auf zwei Nachkommastellen und bestimme die dort dominierende Ladungsstufe.",
           "hinweis": "Berücksichtige die zweite Ammoniumgruppe schon zu Beginn.",
           "loesung": "(2,18 + 8,95)/2 = 5,565 ≈ 5,57. Voll protoniert ist z = +2. Nach der ersten Abgabe am Carboxyl bleibt z = +1. Diese Form überwiegt zwischen den ersten beiden Stufen deutlich bei 5,57."
         },
@@ -339,42 +339,57 @@ const ladungsAufgaben = {
       ]
     },
     {
-      "id": "A06-04",
-      "titel": "Ein Schnappschuss aus der Lösung",
-      "frage": "Gezählt werden 500 Teilchen eines Ampholyten. Die Stichprobe ist ein eigenes Rechenbeispiel.",
+      "id": "A06-04-spur",
+      "titel": "Viele Zwitterionen und trotzdem eine Drift?",
+      "frage": "Du leitest die Wanderungsrichtung aus der mittleren Ladung der Aminosäure ab. Ein vereinfachtes Teilchenbild zeigt drei Gruppen einer Aminosäure im selben Puffer. Der Träger ruht.",
       "material": [
-        "40 Teilchen mit z = +1 · 450 mit z = 0 · 10 mit z = −1"
+        "40 Kationen (je +1) · 450 Zwitterionen (je 0) · 10 Anionen (je −1)",
+        "Ladungsbeiträge der drei Gruppen in Elementarladungen  +40, 0 und −10. Links liegt der Pluspol."
       ],
       "teile": [
         {
-          "frage": "Berechne die mittlere Ladungszahl und ordne den pH relativ zum pI ein.",
-          "hinweis": "Bilde erst die Summe der Ladungszahlen und teile durch die Gesamtzahl.",
-          "loesung": "z̄ = (40 · 1 + 450 · 0 − 10 · 1)/500 = 30/500 = +0,06. Bei repräsentativer Verteilung liegt der pH unterhalb des pI, weil der positive Beitrag überwiegt."
+          "frage": "Gib die häufigste Form an. Vergleiche die Ladungsbeiträge und ordne den pH relativ zum pI ein.",
+          "hinweis": "Welche beiden Gruppen bestimmen das Vorzeichen?",
+          "loesung": "450 der 500 Teilchen sind Zwitterionen. Sie tragen zur mittleren Ladung der Aminosäure nichts bei. +40 überwiegt gegenüber −10. Die Aminosäure ist im Mittel positiv geladen, also ist pH < pI."
         },
         {
-          "frage": "Bewerte die Aussage „Das häufigste Teilchen trägt +0,06 Elementarladungen“.",
-          "hinweis": "Vergleiche Häufigkeit und Mittelwert.",
-          "loesung": "450 von 500, also 90 %, haben z = 0. Alle Teilchen haben hier ganzzahlige Ladungszahlen. +0,06 beschreibt den gewichteten Mittelwert der Population. Kein einzelnes Teilchen hat diese Ladung."
+          "frage": "Beurteile die Vorhersage „Der Fleck bleibt am Start“. Gib Pol und Seite für den Schwerpunkt an.",
+          "hinweis": "Verwechsle die Ladung der Hauptform nicht mit dem Vorzeichen für die ganze Aminosäureprobe.",
+          "loesung": "Die Vorhersage ist falsch. Bei schnellem Protonenaustausch bestimmt das positive mittlere Vorzeichen die Richtung. Der Schwerpunkt wandert zum Minuspol, also zur Kathode rechts. Die Strecke folgt daraus nicht."
         }
       ],
       "felder": [
         {
-          "id": "wert",
-          "titel": "Mittlere Ladungszahl (nur Zahl)",
-          "soll": 0.06
+          "id": "pol",
+          "titel": "Ziel des Schwerpunkts",
+          "soll": "Kathode",
+          "optionen": [
+            [
+              "Anode",
+              "Anode"
+            ],
+            [
+              "Kathode",
+              "Kathode"
+            ],
+            [
+              "Startlinie",
+              "Startlinie"
+            ]
+          ]
         }
       ]
     },
     {
       "id": "A06-05",
       "titel": "Drei Spuren bei einem pH-Wert",
-      "frage": "Ein gepufferter Träger hat pH 5,97. Links liegt die Kathode, rechts die Anode. Nutze das Datenblatt und gleiche die Vorhersage im Modell ab.",
+      "frage": "Du sagst drei Spuren voraus und erklärst die Breite eines Flecks. Ein gepufferter Träger hat pH 5,97. Links liegt die Kathode, rechts die Anode. Berechne die drei pI-Werte mit dem Datenblatt und gleiche die Vorhersage im Modell ab.",
       "material": [],
       "teile": [
         {
           "frage": "Ordne Glycin, Glutaminsäure und Lysin je eine Spurposition zu. Begründe aus dem Vergleich mit dem pI.",
           "hinweis": "Trage die drei pI-Werte auf einer pH-Achse ein.",
-          "loesung": "Glutaminsäure hat pI ≈ 3,22. Bei 5,97 ist ihre mittlere Ladung negativ, sie wandert nach rechts zur Anode (+). Lysin mit pI ≈ 9,74 ist im Mittel positiv und wandert nach links zur Kathode (−). Glycin mit pI = 5,97 bleibt im Mittel am Start."
+          "loesung": "Glycin (+1, 0, −1) ergibt (2,34 + 9,60)/2 = 5,97. Glutaminsäure (+1, 0, −1, −2) ergibt näherungsweise (2,19 + 4,25)/2 = 3,22. Für Lysin (+2, +1, 0, −1) gilt pI ≈ (8,95 + 10,53)/2 = 9,74. Glutaminsäure hat pI ≈ 3,22. Bei 5,97 ist ihre mittlere Ladung negativ, sie wandert nach rechts zur Anode (+). Lysin mit pI ≈ 9,74 ist im Mittel positiv und wandert nach links zur Kathode (−). Glycin mit pI = 5,97 bleibt im Mittel am Start."
         },
         {
           "frage": "Erkläre, weshalb der Glycinfleck trotz unveränderter Mitte breiter werden kann.",
@@ -406,8 +421,8 @@ const ladungsAufgaben = {
     },
     {
       "id": "A06-06",
-      "titel": "Das Kabel wurde vertauscht",
-      "frage": "Eine Lysinprobe wandert bei pH 7,00 nach rechts. Die Zeichnung trägt links ein Minus und rechts ein Plus. Es gibt keine Strömung.",
+      "titel": "Stimmt die Polung?",
+      "frage": "Du prüfst die Polung mit einer zweiten Probe. Eine Lysinprobe wandert bei pH 7,00 nach rechts. Die Zeichnung trägt links ein Minus und rechts ein Plus. Es gibt keine Strömung. Für den Vergleich gelten pI(Lysin) ≈ 9,74 und pI(Glutaminsäure) ≈ 3,22.",
       "material": [],
       "teile": [
         {
@@ -425,8 +440,10 @@ const ladungsAufgaben = {
     {
       "id": "A06-07",
       "titel": "Ist die Trennung eindeutig?",
-      "frage": "Eine unbekannte Probe U stammt aus genau einem der drei Vorratsgefäße Glycin, Glutaminsäure oder Lysin. Bei pH 4,00 wandert U zur Kathode. Es liegen nur Richtungsdaten vor.",
-      "material": [],
+      "frage": "Du planst einen zweiten Lauf, um zwei Kandidaten zu unterscheiden. Eine unbekannte Probe U stammt aus genau einem der drei Vorratsgefäße Glycin, Glutaminsäure oder Lysin. Bei pH 4,00 wandert U zur Kathode. Es liegen nur Richtungsdaten vor.",
+      "material": [
+        "Modell-pI · Glycin 5,97 · Glutaminsäure 3,22 · Lysin 9,74."
+      ],
       "teile": [
         {
           "frage": "Grenze die Identität ein und begründe den Ausschluss.",
@@ -450,7 +467,7 @@ const ladungsAufgaben = {
     {
       "id": "A06-08",
       "titel": "Abstand von der Startlinie",
-      "frage": "Fiktive Messwerte bei pH 7,00 nach 20 min. Positive Ortswerte weisen zur Anode. Ein neutraler Marker zeigt die gemeinsame Strömung an.",
+      "frage": "Du trennst die elektrische Wanderung von der Strömung. Fiktive Messwerte bei pH 7,00 nach 20 min. Positive Ortswerte weisen zur Anode. Ein neutraler Marker zeigt die gemeinsame Strömung an.",
       "material": [
         "Marker +4 mm · Probe X +1 mm · Probe Y +9 mm"
       ],
@@ -477,7 +494,7 @@ const ladungsAufgaben = {
     {
       "id": "A06-09",
       "titel": "Kann man den pI ablesen?",
-      "frage": "Für eine unbekannte Aminosäure wurden gleich lange Läufe bei identischer Polung durchgeführt. Strömung ist ausgeschlossen. Unter 0,5 mm ist keine Richtung auflösbar.",
+      "frage": "Du grenzt den pI trotz begrenzter Messgenauigkeit ein. Für eine unbekannte Aminosäure wurden gleich lange Läufe bei identischer Polung durchgeführt. Strömung ist ausgeschlossen. Unter 0,5 mm ist keine Richtung auflösbar.",
       "material": [
         "pH 5,60 · 1,2 mm zur Kathode",
         "pH 5,80 · kein auflösbarer Weg",
@@ -497,20 +514,23 @@ const ladungsAufgaben = {
       ]
     },
     {
-      "id": "A06-10",
-      "titel": "Warum funktioniert der Mittelwert?",
-      "frage": "Für die drei Formen K⁺, Z und A⁻ gelte im verdünnten Modell r₁ = c(Z)/c(K⁺) und r₂ = c(A⁻)/c(Z). Für jeden Schritt gilt lg rᵢ = pH − pKₛᵢ.",
-      "material": [],
+      "id": "A06-10-trennung",
+      "titel": "Ein Lauf für drei Proben",
+      "frage": "Du wählst einen Puffer für drei Positionen und prüfst die Grenzen des Modells. Auf drei parallelen Spuren sollen Glycin, Glutaminsäure und Lysin drei verschiedene Positionen einnehmen. Es zählt nur die Richtung relativ zur Startlinie.",
+      "material": [
+        "Puffer A · pH 4,00   |   B · pH 5,97   |   C · pH 7,00",
+        "pI · Glutaminsäure 3,22 · Glycin 5,97 · Lysin 9,74. Links liegt die Kathode (−). Strömung ist ausgeschlossen."
+      ],
       "teile": [
         {
-          "frage": "Leite aus der Bedingung für die mittlere Ladung null die pI-Gleichung für diese drei Formen her.",
-          "hinweis": "Multipliziere beide Verhältnisse, bevor du logarithmierst.",
-          "loesung": "Am pI ist c(K⁺) = c(A⁻), weil die Beiträge +1 und −1 einander ausgleichen. Daher r₁r₂ = c(A⁻)/c(K⁺) = 1. Logarithmieren ergibt 0 = 2 pI − pKₛ₁ − pKₛ₂ und damit pI = (pKₛ₁ + pKₛ₂)/2."
+          "frage": "Vergleiche die drei Puffer. Begründe, welcher im Richtungsmodell alle drei Positionen unterscheidbar macht.",
+          "hinweis": "Prüfe für jede Probe, ob der Puffer-pH unter, auf oder über ihrem pI liegt.",
+          "loesung": "In der Reihenfolge Glutaminsäure, Glycin, Lysin ergibt sich für A rechts, links, links. Für B folgt rechts, Start, links. Für C folgt rechts, rechts, links. Oberhalb des pI geht es zur Anode, unterhalb zur Kathode. Nur B liefert drei verschiedene Positionen."
         },
         {
-          "frage": "Erweitere die Ladungsbilanz für Lysin um die zweifach positive Form D²⁺. Begründe, warum die Näherung trotzdem gut ist.",
-          "hinweis": "Gewichte die neue Konzentration mit der Ladungszahl. Vergleiche 2,18 mit 9,74.",
-          "loesung": "Am pI gilt 2c(D²⁺) + c(K⁺) = c(A⁻). Die einfach geladenen Beiträge sind also nicht exakt gleich. Bei pH 9,74 ist c(D²⁺)/c(K⁺) = 10^(2,18 − 9,74) ≈ 2,75 · 10⁻⁸. Die zusätzliche positive Ladung verändert das auf zwei Dezimalstellen gerundete Ergebnis 9,74 nicht."
+          "frage": "Beurteile, ob damit auch im Versuch drei getrennte Flecken einer Mischung garantiert sind. Plane eine Kontrolle.",
+          "hinweis": "Welche Informationen über Weg und Breite fehlen im Modell?",
+          "loesung": "Eine Richtung garantiert keine messbare Strecke. Langsame Wanderung und Diffusion können zu überlappenden Flecken führen. Trage unter denselben Bedingungen die drei Reinstoffe neben der Mischung auf. Prüfe, ob die Abstände im Verhältnis zu den Fleckbreiten groß genug sind und die Lagen mit den Referenzen übereinstimmen."
         }
       ]
     }

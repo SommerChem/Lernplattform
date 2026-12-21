@@ -5,7 +5,7 @@ const nachweisAufgaben = {
     {
       "id": "A12-01",
       "titel": "Wer bindet an wen?",
-      "frage": "Entschlüssle eine Skizze aus dem Biuret-Versuch.",
+      "frage": "Du unterscheidest den Liganden von seinem Donoratom. Entschlüssle eine Skizze aus dem Biuret-Versuch.",
       "material": [
         "Ein Ausschnitt zeigt …–C(=O)–N⁻–CH₂–… mit einem Pfeil vom N zu Cu(II). Die Punkte am Rand stehen für die fortlaufende Kette. Die Ladung am N gehört zur formalen Zerlegung vor der Bindung."
       ],
@@ -51,9 +51,10 @@ const nachweisAufgaben = {
     {
       "id": "A12-02",
       "titel": "Zwei Stickstoffatome im selben Molekül",
-      "frage": "Untersuche das N-Ende und die erste Peptidgruppe getrennt.",
+      "frage": "Du erkennst, wann am N ein Elektronenpaar verfügbar ist. Untersuche das N-Ende und die erste Peptidgruppe getrennt.",
       "material": [
-        "Formen des Endes E · –NH₃⁺ oder –NH₂. Innere Gruppe P · –C(=O)–NH–. Die übrigen Gruppen bleiben zunächst gleich."
+        "Formen des Endes E · –NH₃⁺ oder –NH₂. Innere Gruppe P · –C(=O)–NH–. Die übrigen Gruppen bleiben zunächst gleich.",
+        "Vergleichshilfe für P · Das Elektronenpaar des neutralen Amid-N ist über die Peptidgruppe delokalisiert."
       ],
       "felder": [
         {
@@ -82,8 +83,8 @@ const nachweisAufgaben = {
     },
     {
       "id": "A12-03",
-      "titel": "Ladungsbuchhaltung ohne Strukturbehauptung",
-      "frage": "Prüfe eine formale Bilanz für einen fiktiven, vollständig aufgelisteten Teilchensatz.",
+      "titel": "Vier Liganden oder fünf Kontakte?",
+      "frage": "Du zählst Liganden und Kontakte getrennt und prüfst die Ladung. Prüfe eine formale Bilanz für einen fiktiven, vollständig aufgelisteten Teilchensatz.",
       "material": [
         "Ein Zentrum Cu²⁺, ein Ligand L²⁻, ein weiterer Ligand X⁻ und zwei neutrale Wassermoleküle bilden im Rechenmodell eine Einheit. Keine weiteren Bestandteile. L bindet an zwei Stellen, die übrigen Liganden je an einer. Keine Strukturangabe zu einer realen Probe."
       ],
@@ -115,9 +116,10 @@ const nachweisAufgaben = {
     {
       "id": "A12-04",
       "titel": "Ein Proton weniger",
-      "frage": "Verknüpfe eine Protonenbilanz mit der Frage nach einer Kettenspaltung.",
+      "frage": "Du unterscheidest Protonenabgabe und Hydrolyse. Verknüpfe eine Protonenbilanz mit der Frage nach einer Kettenspaltung.",
       "material": [
-        "Lokales Modell einer inneren Peptidgruppe. Vorn und hinten gehen die Ketten weiter. Vergleiche –C(=O)–NH– und –C(=O)–N⁻–. Im zweiten Fragment ist die negative Ladung formal am N lokalisiert."
+        "Lokales Modell einer inneren Peptidgruppe. Vorn und hinten gehen die Ketten weiter. Vergleiche –C(=O)–NH– und –C(=O)–N⁻–. Im zweiten Fragment ist die negative Ladung formal am N lokalisiert.",
+        "Cu(II) kann die deprotonierte Form stabilisieren. Wie stark, hängt unter anderem von benachbarten Gruppen ab. Gleichgewichtsdaten fehlen."
       ],
       "felder": [
         {
@@ -147,9 +149,10 @@ const nachweisAufgaben = {
     {
       "id": "A12-05",
       "titel": "Der fehlende Vergleich",
-      "frage": "Werte vier gleich verdünnte Modellansätze nach derselben Zeit aus.",
+      "frage": "Du prüfst, ob die Lauge allein die Farbe erklärt. Werte vier gleich verdünnte Modellansätze nach derselben Zeit aus.",
       "material": [
-        "Eigene Beobachtungsdaten · Jeweils dieselbe Cu(II)-Menge in einer klaren, stabilisierten Lösung. Bei pH 7 mit Wasser blau und mit Protein blau. Bei pH 11 mit Wasser blau und mit Protein violett. Das Protein ist zunächst farblos."
+        "Eigene Beobachtungsdaten · Jeweils dieselbe Cu(II)-Menge in einer klaren, stabilisierten Lösung. Bei pH 7 mit Wasser blau und mit Protein blau. Bei pH 11 mit Wasser blau und mit Protein violett. Das Protein ist zunächst farblos.",
+        "Bei geeigneter Anordnung erleichtert die Nähe zu Cu(II) die Abgabe eines Protons am Amid-N. Auch die räumliche Struktur kann sich mit dem pH ändern."
       ],
       "felder": [
         {
@@ -177,41 +180,42 @@ const nachweisAufgaben = {
       ]
     },
     {
-      "id": "A12-06",
-      "titel": "Wie viele Zentren sind besetzt?",
-      "frage": "Vergleiche zwei konkurrierende Bindungsmodelle.",
+      "id": "A12-06-donor",
+      "titel": "Zwei Stellen an derselben Kette",
+      "frage": "Du erklärst, wie eine Kette zweimal an dasselbe Kupferzentrum binden kann. Vergleiche die Ausschnitte I und II aus einem Modell der violetten Lösung.",
       "material": [
-        "Eigene Modelldaten · Von 0,90 mmol eingesetztem Cu(II) liegen 0,24 mmol außerhalb der Peptidkomplexe. Insgesamt sind 0,40 mmol Peptidketten vorhanden. Modell I erlaubt höchstens ein Cu-Zentrum je Kette, Modell II höchstens zwei. Jedes gebundene Zentrum gehört genau einer Kette. Keine Verluste."
+        "Eine Kette enthält zwei benachbarte Peptidgruppen. I zeigt …–C(=O)–N⁻–CH₂–C(=O)–NH–… . In II trägt auch das zweite Amid-N nach Protonenabgabe formal die Ladung −1. Beide C–N-Bindungen bleiben erhalten.",
+        "Modellregel für diesen Ausschnitt mit Cu(II) im alkalischen Milieu. Nur deprotonierte Amid-N dienen hier als Donoren. In II erreichen beide dasselbe Kupferzentrum. Weitere Gruppen sind ausgeblendet."
       ],
       "felder": [
         {
           "id": "wert",
-          "titel": "a) Gebundenes Cu(II) in mmol mit zwei Nachkommastellen",
-          "soll": 0.66
+          "titel": "a) Zahl möglicher N-Kontakte in II",
+          "soll": 2
         }
       ],
       "teile": [
         {
-          "frage": "Berechne die gebundene Stoffmenge und die mittlere Zahl gebundener Zentren je Kette.",
-          "hinweis": "Bilde die Differenz, dann den Quotienten mit der gesamten Kettenstoffmenge.",
-          "loesung": "n(gebunden) = 0,90 mmol − 0,24 mmol = 0,66 mmol. Im Mittel ergeben sich 0,66 mmol / 0,40 mmol = 1,65 Zentren pro Kette. Der Mittelwert ist dimensionslos."
+          "frage": "Bestimme für I und II die Zahl möglicher N-Kontakte und die Zahl der dargestellten Peptidliganden.",
+          "hinweis": "Verfolge erst das Rückgrat. Prüfe dann jedes N mit der Modellregel.",
+          "loesung": "In I erfüllt nur das erste N die Regel, in II erfüllen sie beide. Damit sind ein bzw. zwei N-Kontakte möglich. Die beiden Stellen gehören weiterhin zu einem einzigen Peptidliganden."
         },
         {
-          "frage": "Beurteile beide Modelle und gib eine mögliche Verteilung ausschließlich einfach und doppelt besetzter Ketten an.",
-          "hinweis": "Belege zuerst jede Kette einfach.",
-          "loesung": "I fasst höchstens 0,40 mmol und scheidet aus. II fasst bis 0,80 mmol. Nach einfacher Besetzung bleiben 0,26 mmol Cu(II). Also können 0,26 mmol Ketten doppelt und 0,14 mmol einfach besetzt sein. Probe ergibt 2 · 0,26 + 0,14 = 0,66 in mmol."
+          "frage": "Skizziere beide Kontakte in II mit Bindungspfeilen und erkläre, was sich bei der Darstellung mit Strichen ändert.",
+          "hinweis": "Setze das eine Cu-Zentrum zwischen die beiden Donoratome. Woher kommen die beiden Paare?",
+          "loesung": "N₁ → Cu(II) ← N₂. Jedes N stellt ein Elektronenpaar für eine gemeinsame Bindung bereit. N₁–Cu(II)–N₂ zeigt dieselben Kontakte, lässt aber die Herkunft der Paare offen. Die Indizes nummerieren nur die Stellen. Die Skizze gibt keinen Bindungswinkel vor."
         },
         {
-          "frage": "Prüfe die Eindeutigkeit mit einem Gegenbeispiel, das auch unbesetzte Ketten enthält.",
-          "hinweis": "Halte sowohl die Zahl der Ketten als auch die Zahl der Zentren fest.",
-          "loesung": "Auch 0,30 mmol doppelt, 0,06 mmol einfach und 0,04 mmol gar nicht besetzte Ketten ergeben 0,40 mmol Ketten und 0,66 mmol gebundenes Cu(II). Die Bilanz bestimmt weder die Verteilung noch die Donoratome oder eine allgemeine Biuret-Formel."
+          "frage": "Beurteile die Aussage „In II ist der ganze Komplex neutral und die Kette gespalten“.",
+          "hinweis": "Bilanziere nur die angegebenen Ladungen. Welche Bindung müsste bei einer Hydrolyse fehlen?",
+          "loesung": "Für das Zentrum und die beiden angegebenen Stellen ergibt sich +2 − 1 − 1 = 0. Die Ladungen weiterer Gruppen und Liganden fehlen. Die Gesamtladung bleibt offen. Beide Peptidbindungen bestehen noch. Eine Protonenabgabe am N ist keine Hydrolyse der C–N-Bindung."
         }
       ]
     },
     {
       "id": "A12-07",
       "titel": "Vier Striche im Heft",
-      "frage": "Untersuche den Geltungsbereich einer Zeichnung.",
+      "frage": "Du erkennst, welche Angaben in einer Komplexskizze fehlen. Untersuche den Geltungsbereich einer Zeichnung.",
       "material": [
         "Skizze S zeigt vier N–Cu-Kontakte auf dem Papier im rechten Winkel. Enden und weitere Gruppen fehlen. Literaturbefund zu Ovalbumin (Aust. J. Chem., 1963, S. 989 ff.) · Die gemessene Absorption und Reaktivität ließen sich nicht durch eine einzige Chelatstruktur erklären. Verschiedene N- und O-Beteiligungen wurden vorgeschlagen."
       ],
@@ -245,7 +249,7 @@ const nachweisAufgaben = {
     {
       "id": "A13-01",
       "titel": "Zwei violette Lösungen",
-      "frage": "Ordne die Beobachtungen zweier getrennter Reihen zu.",
+      "frage": "Du erklärst ähnliche Farben mit zwei verschiedenen Reaktionen. Ordne die Beobachtungen zweier getrennter Reihen zu.",
       "material": [
         "Eigene Modellreihe · Farblose Proben, Ninhydrin nach Erwärmen (N), alkalisches Cu(II)-Reagenz (B). Wasser bleibt bei N fast farblos, bei B blau. Glycin liefert blauviolett und blau, Albumin blauviolett und violett. Alle Vergleichsproben reagieren wie erwartet."
       ],
@@ -291,7 +295,7 @@ const nachweisAufgaben = {
     {
       "id": "A13-02",
       "titel": "Was gehört ins Gestell?",
-      "frage": "Plane einen Biuret-Vergleich für eine farblose unbekannte Probe U.",
+      "frage": "Du sicherst einen Nachweis mit passenden Kontrollen ab. Plane einen Biuret-Vergleich für eine farblose unbekannte Probe U.",
       "material": [
         "Verfügbar sind Wasser als Lösungsmittel, eine im Vorversuch violett reagierende Albuminlösung, eine unter gleichen Bedingungen blau bleibende Glycinlösung und U. Zwei unabhängige Ansätze je Flüssigkeit, jeweils 1,50 mL Probenvolumen. Reagenz kommt zusätzlich hinzu."
       ],
@@ -304,7 +308,7 @@ const nachweisAufgaben = {
       ],
       "teile": [
         {
-          "frage": "Ordne die drei bekannten Flüssigkeiten zu und erläutere ihre unterschiedlichen Funktionen.",
+          "frage": "Ordne den drei bekannten Flüssigkeiten jeweils Kontrollfunktion und erwartete Farbe zu. Erläutere den Zweck jedes Vergleichs.",
           "hinweis": "Unterscheide den Hintergrund vom Vergleich mit einem anderen gelösten Stoff.",
           "loesung": "Wasser ist die Reagenzblindprobe und zeigt den blauen Hintergrund. Albumin ist die Positivkontrolle für die Violettreaktion. Glycin dient hier als Negativkontrolle für genau diesen Farbvergleich trotz gelöster Aminosäure. Ein blaues Ergebnis schließt andere Cu-Kontakte nicht aus."
         },
@@ -323,9 +327,10 @@ const nachweisAufgaben = {
     {
       "id": "A13-03",
       "titel": "Gelb statt Blauviolett",
-      "frage": "Vergleiche drei Ninhydrinbefunde mit zwei Referenzen.",
+      "frage": "Du nutzt eine Referenz, ohne daraus vorschnell auf einen Reinstoff zu schließen. Vergleiche drei Ninhydrinbefunde mit zwei Referenzen.",
       "material": [
-        "Modellversuch bei einheitlicher Erwärmung · Blindprobe fast farblos, Alanin blauviolett, Prolin gelb. Die vorher farblosen Unbekannten X, Y, Z erscheinen danach gelb, blauviolett bzw. fast farblos. Gemische sind möglich."
+        "Modellversuch bei einheitlicher Erwärmung · Blindprobe fast farblos, Alanin blauviolett, Prolin gelb. Die vorher farblosen Unbekannten X, Y, Z erscheinen danach gelb, blauviolett bzw. fast farblos. Gemische sind möglich.",
+        "Strukturhilfe · In der neutral gezeichneten Aminoform ist das N von Prolin mit zwei C-Atomen des Rings und einem H verbunden. Bei Alanin sitzt die Gruppe –NH₂ an einem C-Atom."
       ],
       "felder": [
         {
@@ -369,7 +374,7 @@ const nachweisAufgaben = {
     {
       "id": "A13-04",
       "titel": "Nach einem einzigen Schnitt",
-      "frage": "Verfolge eine hydrolytische Spaltung ohne Nebenreaktionen.",
+      "frage": "Du leitest aus den verbleibenden Bindungen ab, welcher Test noch anschlägt. Verfolge eine hydrolytische Spaltung ohne Nebenreaktionen.",
       "material": [
         "Lineares Gly–Lys–Ala–Gly mit freiem N-Ende und freier Lys-Seitenkette. Nur die Bindung zwischen Lys und Ala wird vollständig hydrolysiert. Zähle primäre Aminofunktionen unabhängig von ihrer Protonierung, alle seien zugänglich."
       ],
@@ -401,9 +406,10 @@ const nachweisAufgaben = {
     {
       "id": "A13-05",
       "titel": "Das Kontrollsignal fehlt",
-      "frage": "Untersuche ein zweifelhaftes Doppelprotokoll für U.",
+      "frage": "Du erkennst, welche Reihe trotz einer Panne auswertbar bleibt. Untersuche ein zweifelhaftes Doppelprotokoll für U.",
       "material": [
-        "Eigene Endfarben · Ninhydrin nach dem Wasserbad ergibt mit Wasser, Glycin und U jeweils fast farblose Lösungen. Biuret ergibt mit Wasser blau, mit Albumin violett, mit Glycin blau und mit U violett. Die Proben waren farblos. Es wurden getrennte Portionen verwendet."
+        "Eigene Endfarben · Ninhydrin nach dem Wasserbad ergibt mit Wasser, Glycin und U jeweils fast farblose Lösungen. Biuret ergibt mit Wasser blau, mit Albumin violett, mit Glycin blau und mit U violett. Die Proben waren farblos. Es wurden getrennte Portionen verwendet.",
+        "Die vorgeprüfte Glycinlösung muss unter den Sollbedingungen mit Ninhydrin blauviolett werden. Für die Fehlersuche stehen eine frische Reagenzcharge und ein kontrolliertes Wasserbad zur Verfügung."
       ],
       "felder": [
         {
@@ -447,9 +453,10 @@ const nachweisAufgaben = {
     {
       "id": "A13-06",
       "titel": "Blick durch eine farbige Probe",
-      "frage": "Prüfe, ob ein Farbstoff den Biuret-Vergleich verfälscht.",
+      "frage": "Du trennst Eigenfarbe und Nachweissignal. Prüfe, ob ein Farbstoff den Biuret-Vergleich verfälscht.",
       "material": [
-        "Eigene Modellwerte für eine dimensionslose Absorbanz bei fester Wellenlänge und Schichtdicke. Alle Werte bereits gegen die jeweilige Reagenzblindprobe korrigiert. U mit Cu(II) 0,48 und ohne Cu(II) 0,42 bei gleichem pH und Volumen. Beiträge hier additiv. Erst eine Differenz über 0,08 gilt als aufgelöst. Albumin ergibt 0,31 und der negative Vergleich 0,01 als Differenz."
+        "Eigene Modellwerte für eine dimensionslose Absorbanz bei fester Wellenlänge und Schichtdicke. Alle Werte bereits gegen die jeweilige Reagenzblindprobe korrigiert. U mit Cu(II) 0,48 und ohne Cu(II) 0,42 bei gleichem pH und Volumen. Beiträge hier additiv. Erst eine Differenz über 0,08 gilt als aufgelöst. Albumin ergibt 0,31 und der negative Vergleich 0,01 als Differenz.",
+        "Zur Prüfung der Modellannahme stehen Albuminlösung, Wasser und weitere Portionen von U bereit."
       ],
       "felder": [
         {
@@ -479,7 +486,7 @@ const nachweisAufgaben = {
     {
       "id": "A13-07",
       "titel": "Reicht die Faltung für ein Urteil?",
-      "frage": "Trenne Funktion, Faltung und Kettenabbau.",
+      "frage": "Du unterscheidest Aktivitätsverlust und Kettenspaltung. Trenne Funktion, Faltung und Kettenabbau.",
       "material": [
         "Eigene Modelldaten · Je gleiche Ausgangsmenge eines löslichen Enzyms. Bei gleichen Testbedingungen setzen unbehandelte und zuvor erwärmte Portionen 15,0 bzw. 1,5 µmol pro Minute um. Separate Portionen beider Proben zeigen Biuret-Violett. Ein vollständig in freie Aminosäuren gespaltenes Vergleichsmaterial zeigt nur Blau. Kontrollen gültig."
       ],
@@ -504,16 +511,17 @@ const nachweisAufgaben = {
         {
           "frage": "Beurteile, ob eine teilweise Hydrolyse ausgeschlossen ist. Entwickle ein zusätzliches Unterscheidungskriterium.",
           "hinweis": "Auch längere Fragmente können violett reagieren.",
-          "loesung": "Längere Spaltstücke können das Farbsignal behalten. Vergleiche vor und nach der Wärmebehandlung die Massen der einzelnen Ketten unter identischen Bedingungen, die die Ketten entfalten und Disulfidbrücken reduzieren. Neue kürzere Fragmente stützen Spaltung. Unveränderte Kettenmassen bei Aktivitätsverlust passen eher zu einer Faltungsänderung, beweisen sie aber nicht."
+          "loesung": "Auch längere Bruchstücke können noch violett reagieren. Vergleiche die Zahl freier Kettenenden vor und nach dem Erwärmen bei gleicher Ausgangsmenge und gleicher Zugänglichkeit. Jeder hydrolytische Schnitt erzeugt ein neues Amino- und ein neues Carboxyende. Eine reine Entfaltung tut das nicht. Alternativ stützen neu auftretende kürzere Ketten eine Spaltung. Kleine Anteile können unentdeckt bleiben."
         }
       ]
     },
     {
       "id": "A13-08",
       "titel": "Wo endet die sichtbare Reihe?",
-      "frage": "Bestimme eine Grenze für genau diese Ablesebedingungen.",
+      "frage": "Du prüfst, ab welcher Konzentration eine Farbe zuverlässig sichtbar ist. Bestimme eine Grenze für genau diese Ablesebedingungen.",
       "material": [
-        "Eigene Albuminreihe mit gültigen Kontrollen. Bei 4,0 und 2,0 g/L dreimal violett, bei 1,0 g/L zweimal violett und einmal blau, bei 0,5 g/L dreimal blau. Als zuverlässig sichtbar gilt hier nur dreimal violett. Konzentrationen jeweils vor Reagenzzugabe."
+        "Eigene Albuminreihe mit gültigen Kontrollen. Bei 4,0 und 2,0 g/L dreimal violett, bei 1,0 g/L zweimal violett und einmal blau, bei 0,5 g/L dreimal blau. Als zuverlässig sichtbar gilt hier nur dreimal violett. Konzentrationen jeweils vor Reagenzzugabe.",
+        "Für die Verdünnung bleibt die Albuminmasse erhalten. Verwende β₁ · V₁ = β₂ · V₂ mit der Massenkonzentration β."
       ],
       "felder": [
         {
@@ -543,7 +551,7 @@ const nachweisAufgaben = {
     {
       "id": "A13-09",
       "titel": "Zwei Kandidaten, dasselbe Muster",
-      "frage": "Entscheide, welche Zusatzmessung wirklich trennt.",
+      "frage": "Du nutzt eine Hydrolyse, um zwei gleich aussehende Befunde zu unterscheiden. Werte die Zusatzmessung aus.",
       "material": [
         "Eine farblose Probe enthält entweder nur Glycin (G) oder nur Gly–Gly (D). Für die gewählten Konzentrationen liefern beide Referenzen Ninhydrin-Blauviolett und im Biuret-Vergleich Blau. Gleiche Teilchenstoffmenge vor Behandlung. Nach vollständiger Hydrolyse und Angleichung von pH und Volumen beträgt das korrigierte Ninhydrinsignal der Probe das 1,96-Fache. Modellannahme nach Kalibrierung an beiden Referenzen · gleiches lineares Signal je freier primärer Aminofunktion, Abweichung bis 0,10 vom Sollquotienten zulässig."
       ],

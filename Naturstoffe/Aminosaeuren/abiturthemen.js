@@ -61,14 +61,16 @@ const abiturThemen = [
         "be": 3,
         "afb": "I",
         "bezug": "1",
-        "felder": []
+        "felder": [],
+        "ziel": "Atomzahlen und Gruppen erfassen",
+        "minuten": 5
       },
       {
         "id": "A14-T01-b",
         "titel": "Suche",
-        "frage": "Ordne die Karten nach Stellung der Aminogruppe und Chiralität. Begründe die Auswahl des Archivs.",
+        "frage": "Ordne die Karten nach Stellung der Aminogruppe und Chiralität. Begründe die Auswahl des Archivs. Nenne für jede Karte die entscheidenden Bindungspartner.",
         "hinweis": "Welche beiden Wege führen vom verzweigten C aus zu gleichen Gruppen?",
-        "loesung": "P und R tragen die Aminogruppe an C2, Q an C3 und damit in β-Stellung. In P sind H, NH₂, COOH und Ethyl verschieden. In Q stehen H, NH₂, CH₃ und CH₂COOH am selben C. Beide sind chiral. R besitzt dort zwei gleiche Methylgruppen und sonst kein Stereozentrum. Nur P erfüllt beide Kriterien.",
+        "loesung": "P und R tragen die Aminogruppe an C2, Q an C3 und damit in β-Stellung. In P sind H, NH₂, COOH und Ethyl verschieden. In Q stehen H, NH₂, CH₃ und CH₂COOH am selben C. Beide sind chiral. R besitzt dort zwei gleiche Methylgruppen und sonst kein Stereozentrum. Nur P erfüllt beide Kriterien. Vergleiche dazu bei P und Q jeweils das C mit der Aminogruppe. Seine Position und seine vier Bindungspartner beantworten zwei verschiedene Fragen.",
         "raster": [
           [
             1,
@@ -95,7 +97,9 @@ const abiturThemen = [
         "be": 5,
         "afb": "II",
         "bezug": "1",
-        "felder": []
+        "felder": [],
+        "ziel": "Position und Chiralität getrennt prüfen",
+        "minuten": 10
       },
       {
         "id": "A14-T01-c",
@@ -117,9 +121,12 @@ const abiturThemen = [
         "be": 2,
         "afb": "III",
         "bezug": "1",
-        "felder": []
+        "felder": [],
+        "ziel": "Eindeutigkeit beurteilen",
+        "minuten": 5
       }
-    ]
+    ],
+    "ziel": "Wähle anhand von Verknüpfung und räumlichem Bau die passende Struktur aus."
   },
   {
     "id": "T02",
@@ -132,7 +139,7 @@ const abiturThemen = [
     "material": [
       {
         "titel": "Zwei Fischer-Projektionen",
-        "text": "Oben steht jeweils COOH, unten CH₃. An C2 steht NH₂ links und H rechts. An C3 steht bei X links H und rechts OH, bei Y links OH und rechts H. Die D/L-Zuordnung dieser Aminosäure bezieht sich auf C2.",
+        "text": "Oben steht jeweils COOH, unten CH₃. An C2 steht NH₂ links und H rechts. An C3 steht bei X links H und rechts OH, bei Y links OH und rechts H. Die D/L-Zuordnung dieser Aminosäure bezieht sich auf C2. Bei diesen verschiedenen Kettenenden entsteht das Spiegelbild durch Seitenwechsel an beiden Kreuzen. Ein Wechsel an nur einem Zentrum erzeugt ein anderes Stereoisomer, das kein Spiegelbild ist.",
         "quelle": "Eigene Modelldaten · Fischer-Konvention, Strukturen der 2-Amino-3-hydroxybutansäure.",
         "bild": "kreuze",
         "tabelle": null
@@ -163,14 +170,16 @@ const abiturThemen = [
         "be": 3,
         "afb": "I",
         "bezug": "1",
-        "felder": []
+        "felder": [],
+        "ziel": "Fischer-Projektion räumlich deuten",
+        "minuten": 5
       },
       {
         "id": "A14-T02-b",
         "titel": "Vier Möglichkeiten",
         "frage": "Stelle die beiden fehlenden Stereoisomere als Fischer-Projektionen dar und ordne alle vier zu Spiegelbildpaaren. Erkläre das Verhältnis von X zu Y.",
         "hinweis": "Spiegle beide Kreuze gleichzeitig. Notiere jeweils zuerst die linke Gruppe.",
-        "loesung": "Bei gleichen Enden wie in M1 steht in X′ an C2 H links und NH₂ rechts, an C3 OH links und H rechts. Y′ hat an C2 H links und NH₂ rechts, an C3 H links und OH rechts. X/X′ und Y/Y′ sind Enantiomerenpaare. X und Y unterscheiden sich nur an C3 und sind Diastereomere. Verschiedene Kettenenden schließen eine Vertauschung der Enden durch innere Symmetrie aus.",
+        "loesung": "Bei gleichen Enden wie in M1 steht in X′ an C2 H links und NH₂ rechts, an C3 OH links und H rechts. Y′ hat an C2 H links und NH₂ rechts, an C3 H links und OH rechts. X/X′ und Y/Y′ sind Enantiomerenpaare. X und Y unterscheiden sich nur an C3 und sind Diastereomere. Verschiedene Kettenenden schließen eine Vertauschung der Enden durch innere Symmetrie aus. Bei X und Y bleibt die obere Zeile gleich, während die untere Zeile wechselt.",
         "raster": [
           [
             1,
@@ -190,14 +199,16 @@ const abiturThemen = [
           ],
           [
             1,
-            "Diastereomere"
+            "kein Spiegelbild mit Begründung oder richtige Einordnung als Diastereomere"
           ]
         ],
         "alternative": "Eine beschriftete Links-rechts-Tabelle in Fischer-Orientierung ist gleichwertig. Vertauschte Namen bei richtigen Paaren sind unschädlich.",
         "be": 5,
         "afb": "II",
         "bezug": "1",
-        "felder": []
+        "felder": [],
+        "ziel": "Beide Zentren vergleichen",
+        "minuten": 10
       },
       {
         "id": "A14-T02-c",
@@ -219,9 +230,12 @@ const abiturThemen = [
         "be": 2,
         "afb": "III",
         "bezug": "1",
-        "felder": []
+        "felder": [],
+        "ziel": "Eine eindeutige Vorgabe formulieren",
+        "minuten": 5
       }
-    ]
+    ],
+    "ziel": "Prüfe, wie genau eine L-Angabe ein Molekül mit zwei Stereozentren festlegt."
   },
   {
     "id": "T03",
@@ -234,7 +248,7 @@ const abiturThemen = [
     "material": [
       {
         "titel": "Drehwinkel nach Nullabgleich",
-        "text": "Bei 20 °C, 1,00 dm und gleichem Lösungsmittel werden je 1,00 g/L U oder V separat gemessen. Beiträge addieren sich proportional zur Massenkonzentration. Alle Winkel in Grad. Die letzte Spalte zeigt das Filtrat.",
+        "text": "Bei 20 °C, 1,00 dm und gleichem Lösungsmittel werden je 1,00 g/L U oder V separat gemessen. Beiträge addieren sich proportional zur Massenkonzentration. Alle Winkel in Grad. Die letzte Spalte zeigt das Filtrat. Multipliziere in jeder Zeile die beiden Einzelwerte mit den Zahlenwerten der jeweiligen Konzentrationen in g/L und addiere die Beiträge.",
         "quelle": "Eigene Modelldaten · Fiktive Kalibrierung für 0 bis 5 g/L je Stoff. Lichtfarben durch Wellenlängen in nm festgelegt.",
         "bild": "",
         "tabelle": [
@@ -284,14 +298,16 @@ const abiturThemen = [
         "be": 3,
         "afb": "I",
         "bezug": "1",
-        "felder": []
+        "felder": [],
+        "ziel": "Messbedingungen kontrollieren",
+        "minuten": 5
       },
       {
         "id": "A14-T03-b",
         "titel": "Zwei Unbekannte",
-        "frage": "Berechne die Massenkonzentrationen von U und V auf eine Nachkommastelle und prüfe sie an beiden Anzeigen.",
-        "hinweis": "Verdopple die Gleichung für 480 nm. Was fällt beim Subtrahieren weg?",
-        "loesung": "Seien u und v die Zahlenwerte der Massenkonzentrationen in g/L. Für die Winkel in Grad gilt 0,40u − 0,20v = 0,60 und 0,60u − 0,10v = 1,30. Zweimal die zweite Gleichung minus die erste ergibt 0,80u = 2,00, also u = 2,5. Aus 1,00 − 0,20v = 0,60 folgt v = 2,0. Damit β(U) = 2,5 g/L und β(V) = 2,0 g/L. Probe in Grad ergibt 1,00 − 0,40 = 0,60 und 1,50 − 0,20 = 1,30.",
+        "frage": "Berechne die Massenkonzentrationen von U und V auf eine Nachkommastelle und prüfe sie an beiden Anzeigen. Halte für jede Wellenlänge eine eigene Rechnung fest.",
+        "hinweis": "Falls du keine Gleichungen lösen möchtest, prüfe die Paare (U, V) in g/L (2,0 und 1,0) sowie (2,5 und 2,0) an beiden Messungen. Die beiden Zeilen gewichten U und V unterschiedlich.",
+        "loesung": "Seien u und v die Zahlenwerte der Massenkonzentrationen in g/L. Für die Winkel in Grad gilt 0,40u − 0,20v = 0,60 und 0,60u − 0,10v = 1,30. Zweimal die zweite Gleichung minus die erste ergibt 0,80u = 2,00, also u = 2,5. Aus 1,00 − 0,20v = 0,60 folgt v = 2,0. Damit β(U) = 2,5 g/L und β(V) = 2,0 g/L. Probe in Grad ergibt 1,00 − 0,40 = 0,60 und 1,50 − 0,20 = 1,30. Die Beiträge von V müssen in beiden Zeilen negativ sein. Ein Pluszeichen würde bereits bei 590 nm zu viel Drehung liefern.",
         "raster": [
           [
             1,
@@ -303,7 +319,7 @@ const abiturThemen = [
           ],
           [
             1,
-            "Elimination"
+            "Elimination oder begründeter Ausschluss des zweiten Kandidaten"
           ],
           [
             1,
@@ -318,7 +334,7 @@ const abiturThemen = [
             "beide Rückproben"
           ]
         ],
-        "alternative": "Einsetzen oder ein hinreichend genauer grafischer Schnittpunkt mit Rückprobe zählt. Einen Vorzeichenfehler beim Aufstellen nur dort abziehen.",
+        "alternative": "Einsetzen oder ein hinreichend genauer grafischer Schnittpunkt mit Rückprobe zählt. Einen Vorzeichenfehler beim Aufstellen nur dort abziehen. Auch die Prüfung der beiden Kandidaten mit beiden Lichtfarben ist zulässig.",
         "be": 6,
         "afb": "II",
         "bezug": "1",
@@ -328,7 +344,9 @@ const abiturThemen = [
             "titel": "β(U) in g/L · eine Nachkommastelle",
             "soll": 2.5
           }
-        ]
+        ],
+        "ziel": "Zwei Messwerte gemeinsam nutzen",
+        "minuten": 13
       },
       {
         "id": "A14-T03-c",
@@ -354,9 +372,12 @@ const abiturThemen = [
         "be": 3,
         "afb": "III",
         "bezug": "1",
-        "felder": []
+        "felder": [],
+        "ziel": "Eine Gegenprobe konstruieren",
+        "minuten": 7
       }
-    ]
+    ],
+    "ziel": "Finde heraus, welche zweite Messung die Anteile im Gemisch unterscheidbar macht."
   },
   {
     "id": "T04",
@@ -413,7 +434,9 @@ const abiturThemen = [
         "be": 3,
         "afb": "I",
         "bezug": "1",
-        "felder": []
+        "felder": [],
+        "ziel": "Innere Ladungen erkennen",
+        "minuten": 5
       },
       {
         "id": "A14-T04-b",
@@ -453,14 +476,16 @@ const abiturThemen = [
             "titel": "D von Q · zwei signifikante Stellen",
             "soll": 1.5
           }
-        ]
+        ],
+        "ziel": "Verteilung und Hydratation verknüpfen",
+        "minuten": 10
       },
       {
         "id": "A14-T04-c",
         "titel": "Ursache",
-        "frage": "Beurteile die Behauptung, die Messung beweise den alleinigen Einfluss formaler Ladungen. Schlage einen gezielteren Vergleich vor.",
+        "frage": "Beurteile die Behauptung, die Messung beweise den alleinigen Einfluss formaler Ladungen. Schlage einen gezielteren Vergleich vor. Halte dabei das Kohlenstoffgerüst konstant.",
         "hinweis": "Was ändert die Derivatisierung noch?",
-        "loesung": "Auch Größe und unpolare Oberfläche ändern sich. Man könnte denselben Stoff in zwei definierten Protonierungszuständen bei kontrollierter Ionenstärke vergleichen und die Verteilung mit Blindproben prüfen. Das hält das Kohlenstoffgerüst konstant.",
+        "loesung": "Auch Größe und unpolare Oberfläche ändern sich. Man könnte denselben Stoff in zwei definierten Protonierungszuständen bei kontrollierter Ionenstärke vergleichen und die Verteilung mit Blindproben prüfen. Das hält das Kohlenstoffgerüst konstant. Prüfe zum Beispiel dieselbe Aminosäure bei zwei pH-Werten mit gleicher Temperatur, denselben Lösungsmitteln und gleichen Phasenvolumina. Auch dann kann der Puffer die Verteilung mitbeeinflussen.",
         "raster": [
           [
             1,
@@ -475,9 +500,12 @@ const abiturThemen = [
         "be": 2,
         "afb": "III",
         "bezug": "1",
-        "felder": []
+        "felder": [],
+        "ziel": "Störgrößen erkennen",
+        "minuten": 5
       }
-    ]
+    ],
+    "ziel": "Prüfe, wie sich Ladungsorte auf die Verteilung zwischen zwei Flüssigkeiten auswirken."
   },
   {
     "id": "T05",
@@ -490,7 +518,7 @@ const abiturThemen = [
     "material": [
       {
         "titel": "Statistisches Modell",
-        "text": "Die relativen Häufigkeiten entsprechen 100 Teilchen bei festem pH-Wert. Bei wachsendem pH fällt die mittlere Ladungszahl im betrachteten Bereich streng monoton. Die Häufigkeiten sind zunächst exakt.",
+        "text": "Die relativen Häufigkeiten entsprechen 100 Teilchen bei festem pH-Wert. Bei wachsendem pH fällt die mittlere Ladungszahl im betrachteten Bereich streng monoton. Die Häufigkeiten sind zunächst exakt. Für die mittlere Ladungszahl wird jede Ladungszahl mit der zugehörigen Anzahl multipliziert. Teile die Summe der Beiträge durch die Gesamtzahl.",
         "quelle": "Eigene Modelldaten · Didaktisch eng benachbarte Protolysebereiche, keine Zuordnung zu einer natürlichen Aminosäure.",
         "bild": "",
         "tabelle": [
@@ -542,14 +570,16 @@ const abiturThemen = [
         "be": 3,
         "afb": "I",
         "bezug": "1",
-        "felder": []
+        "felder": [],
+        "ziel": "Ladungswechsel zählen",
+        "minuten": 5
       },
       {
         "id": "A14-T05-b",
         "titel": "Mittelwert",
         "frage": "Berechne die mittlere Ladungszahl auf zwei Nachkommastellen und leite die Lage des pH-Werts relativ zum pI ab. Erkläre den Fehler beim bloßen Zählen geladener Teilchen.",
         "hinweis": "Bilde getrennt die Summe der positiven und negativen Beiträge.",
-        "loesung": "4 · 2 + 16 · 1 = 24 positive Einheiten stehen 20 negativen gegenüber. Der Mittelwert ist (24 − 20)/100 = +0,04. Je 20 positive und negative Teilchen täuschen einen Ausgleich vor, denn vier tragen je zwei Einheiten. Zum Nullpunkt muss der pH steigen. Es gilt pH < pI.",
+        "loesung": "4 · 2 + 16 · 1 = 24 positive Einheiten stehen 20 negativen gegenüber. Der Mittelwert ist (24 − 20)/100 = +0,04. Je 20 positive und negative Teilchen täuschen einen Ausgleich vor, denn vier tragen je zwei Einheiten. Zum Nullpunkt muss der pH steigen. Es gilt pH &lt; pI. Der Wert +0,04 beschreibt das Gemisch. Kein einzelnes Teilchen muss diese Ladungszahl tragen.",
         "raster": [
           [
             1,
@@ -582,7 +612,9 @@ const abiturThemen = [
             "titel": "Mittlere Ladungszahl · zwei Nachkommastellen",
             "soll": 0.04
           }
-        ]
+        ],
+        "ziel": "Ladungen gewichten",
+        "minuten": 10
       },
       {
         "id": "A14-T05-c",
@@ -604,9 +636,12 @@ const abiturThemen = [
         "be": 2,
         "afb": "III",
         "bezug": "1",
-        "felder": []
+        "felder": [],
+        "ziel": "Fehlzählungen prüfen",
+        "minuten": 5
       }
-    ]
+    ],
+    "ziel": "Entscheide aus der Verteilung der Ladungsstufen, auf welcher Seite des pI die Probe liegt."
   },
   {
     "id": "T06",
@@ -675,7 +710,9 @@ const abiturThemen = [
         "be": 3,
         "afb": "I",
         "bezug": "1",
-        "felder": []
+        "felder": [],
+        "ziel": "Ladung und Pol verbinden",
+        "minuten": 5
       },
       {
         "id": "A14-T06-b",
@@ -715,14 +752,16 @@ const abiturThemen = [
             "titel": "Ruhelage in cm · eine Nachkommastelle",
             "soll": 5.0
           }
-        ]
+        ],
+        "ziel": "Rückkehr zur Ruhelage prüfen",
+        "minuten": 10
       },
       {
         "id": "A14-T06-c",
         "titel": "Feldumkehr",
-        "frage": "Beurteile die Stabilität bei vertauschten Elektroden und unverändert fixiertem Gradienten.",
+        "frage": "Beurteile die Stabilität bei vertauschten Elektroden und unverändert fixiertem Gradienten. Beschreibe für beide Seiten die Richtung relativ zur Ruhelage.",
         "hinweis": "Wo ändert sich die Ladung, wo nur die Kraft?",
-        "loesung": "Bei 5,0 cm bleibt die mittlere Ladung null. Links werden positive Teilchen jetzt nach links gezogen, rechts negative nach rechts. Die Lage ist instabil, die Bande fokussiert nicht mehr.",
+        "loesung": "Bei 5,0 cm bleibt die mittlere Ladung null. Links werden positive Teilchen jetzt nach links gezogen, rechts negative nach rechts. Die Lage ist instabil, die Bande fokussiert nicht mehr. Beim Vertauschen der Pole bleibt der pH-Verlauf laut Vorgabe fest. Die Ladung am jeweiligen Ort bleibt deshalb gleich.",
         "raster": [
           [
             1,
@@ -737,9 +776,12 @@ const abiturThemen = [
         "be": 2,
         "afb": "III",
         "bezug": "1",
-        "felder": []
+        "felder": [],
+        "ziel": "Polung als Einflussgröße untersuchen",
+        "minuten": 5
       }
-    ]
+    ],
+    "ziel": "Erkläre die Lage einer Bande aus pH-Verlauf und Polung."
   },
   {
     "id": "T07",
@@ -752,7 +794,7 @@ const abiturThemen = [
     "material": [
       {
         "titel": "Zwei Ansätze",
-        "text": "Z = ⁺H₃N–CH₂–COO⁻ und A⁻ = H₂N–CH₂–COO⁻. Je Ansatz gleiche eingesetzte Konzentrationen von Z und NaA. Ideales Modell eines Säure-Base-Paares ohne weitere Ionen außer Na⁺, H₃O⁺ und OH⁻. Bei 25 °C gelten pH = pKₛ + lg(c(A⁻)/c(Z)) mit Gleichgewichtswerten und pH + pOH = 14,00. Nutze als Modellwert pKₛ = 9,60.",
+        "text": "Z = ⁺H₃N–CH₂–COO⁻ und A⁻ = H₂N–CH₂–COO⁻. Je Ansatz gleiche eingesetzte Konzentrationen von Z und NaA. Ideales Modell eines Säure-Base-Paares ohne weitere Ionen außer Na⁺, H₃O⁺ und OH⁻. Bei 25 °C gelten pH = pKₛ + lg(c(A⁻)/c(Z)) mit Gleichgewichtswerten und pH + pOH = 14,00. Nutze als Modellwert pKₛ = 9,60. Für einfach geladene Ionen gilt hier, dass die Summe der Konzentrationen aller Kationen der Summe für alle Anionen entspricht. NaA liefert je Formeleinheit ein Na⁺.",
         "quelle": "Eigene Modelldaten · Gerundetes Rechenmodell, keine gemessenen pKₛ. Wasserprodukt und Pufferformel nach IQB-Formelsammlung, PDF S. 10–12 und 52.",
         "bild": "",
         "tabelle": [
@@ -796,7 +838,9 @@ const abiturThemen = [
         "be": 3,
         "afb": "I",
         "bezug": "1",
-        "felder": []
+        "felder": [],
+        "ziel": "Protonenübertragung darstellen",
+        "minuten": 5
       },
       {
         "id": "A14-T07-b",
@@ -840,14 +884,16 @@ const abiturThemen = [
             "titel": "Faktor für Q · zwei Nachkommastellen",
             "soll": 7.96
           }
-        ]
+        ],
+        "ziel": "Einsatz und Bedarf vergleichen",
+        "minuten": 13
       },
       {
         "id": "A14-T07-c",
         "titel": "Ladungsprobe",
-        "frage": "Widerlege den Rezeptwert für Q mit der Elektroneutralität und erkläre, welcher Schritt der Pufferrechnung versagt.",
+        "frage": "Widerlege den Rezeptwert für Q mit der Elektroneutralität und erkläre, welcher Schritt der Pufferrechnung versagt. Setze dafür alle Ionen in eine Ladungsbilanz ein. Ein genauer neuer pH-Wert ist nicht verlangt.",
         "hinweis": "Wie groß kann die Summe positiver Ladungsträger bei pH 9,60 sein?",
-        "loesung": "Es gilt c(Na⁺) + c(H₃O⁺) = c(A⁻) + c(OH⁻). Bei pH 9,60 wären links nur 5,0 · 10⁻⁶ + 2,51 · 10⁻¹⁰ mol/L verfügbar. Schon OH⁻ allein verlangte 3,98 · 10⁻⁵ mol/L. Der Ansatz verletzt die Ladungsbilanz. Die Gleichung für Gleichgewichtswerte bleibt gültig, das eingesetzte Verhältnis 1 ist kein zulässiger Ersatz.",
+        "loesung": "Es gilt c(Na⁺) + c(H₃O⁺) = c(A⁻) + c(OH⁻). Bei pH 9,60 wären links nur 5,0 · 10⁻⁶ + 2,51 · 10⁻¹⁰ mol/L verfügbar. Schon OH⁻ allein verlangte 3,98 · 10⁻⁵ mol/L. Der Ansatz verletzt die Ladungsbilanz. Die Gleichung für Gleichgewichtswerte bleibt gültig, das eingesetzte Verhältnis 1 ist kein zulässiger Ersatz. Das ungeladene Z trägt zur Bilanz keine Nettoladung bei. Das Na⁺ aus dem Salz bleibt beim Verdünnen als Gegenion zu berücksichtigen.",
         "raster": [
           [
             1,
@@ -866,9 +912,12 @@ const abiturThemen = [
         "be": 3,
         "afb": "III",
         "bezug": "1",
-        "felder": []
+        "felder": [],
+        "ziel": "Eine Näherung widerlegen",
+        "minuten": 7
       }
-    ]
+    ],
+    "ziel": "Teste mit einer Ladungsbilanz, wie weit eine Pufferrechnung bei Verdünnung trägt."
   },
   {
     "id": "T08",
@@ -929,7 +978,9 @@ const abiturThemen = [
         "be": 3,
         "afb": "I",
         "bezug": "1",
-        "felder": []
+        "felder": [],
+        "ziel": "Volumenänderungen beschreiben",
+        "minuten": 5
       },
       {
         "id": "A14-T08-b",
@@ -973,14 +1024,16 @@ const abiturThemen = [
             "titel": "Konzentration in mol/L · vier Nachkommastellen",
             "soll": 0.08
           }
-        ]
+        ],
+        "ziel": "Konstanten Zusatz herausrechnen",
+        "minuten": 13
       },
       {
         "id": "A14-T08-c",
         "titel": "Verfahrenswechsel",
-        "frage": "Beurteile die Auswertbarkeit derselben Versuchsreihe, wenn die Zusatzsäure bereits in der Vorratslösung unbekannter Konzentration enthalten wäre. Entwickle eine Zusatzmessung.",
+        "frage": "Beurteile die Auswertbarkeit derselben Versuchsreihe, wenn die Zusatzsäure bereits in der Vorratslösung unbekannter Konzentration enthalten wäre. Entwickle eine Zusatzmessung. Prüfe auch, ob die Tabelle mit dieser geänderten Annahme vereinbar wäre.",
         "hinweis": "Wie skaliert jetzt der Säureanteil mit dem Probenvolumen?",
-        "loesung": "Beide Beiträge wüchsen proportional zum entnommenen Volumen. Die Steigung erfasst dann nur die Summe der beiden Konzentrationen, ein konstanter Verbrauch entfällt. Die vorhandenen Werte mit positivem Achsenabschnitt passen dazu nicht. Eine unabhängige selektive Messung der Aminosäure etwa nach Trennung und Kalibrierung liefert einen Summanden und damit den anderen.",
+        "loesung": "Beide Beiträge wüchsen proportional zum entnommenen Volumen. Die Steigung erfasst dann nur die Summe der beiden Konzentrationen, ein konstanter Verbrauch entfällt. Die vorhandenen Werte mit positivem Achsenabschnitt passen dazu nicht. Eine unabhängige selektive Messung der Aminosäure etwa nach Trennung und Kalibrierung liefert einen Summanden und damit den anderen. Die Gerade der Tabelle schneidet die Volumenachse für den Verbrauch bei 2,00 mL. Ohne festen Zusatz müsste sie durch den Ursprung gehen.",
         "raster": [
           [
             1,
@@ -999,9 +1052,12 @@ const abiturThemen = [
         "be": 3,
         "afb": "III",
         "bezug": "1",
-        "felder": []
+        "felder": [],
+        "ziel": "Messplan auf Eindeutigkeit prüfen",
+        "minuten": 7
       }
-    ]
+    ],
+    "ziel": "Trenne den Verbrauch für die Aminosäure vom Verbrauch für eine zugesetzte Säure."
   },
   {
     "id": "T09",
@@ -1045,14 +1101,16 @@ const abiturThemen = [
         "be": 3,
         "afb": "I",
         "bezug": "1",
-        "felder": []
+        "felder": [],
+        "ziel": "Bindungsbildung beschreiben",
+        "minuten": 5
       },
       {
         "id": "A14-T09-b",
         "titel": "Bindungsort",
-        "frage": "Stelle beide Produkte vor der Markierung als Halbstrukturformeln dar und leite die Struktur der Probe aus dem Befund ab.",
+        "frage": "Stelle beide Produkte vor der Markierung als Halbstrukturformeln dar und leite die Struktur der Probe aus dem Befund ab. Markiere in beiden Entwürfen die freie Aminogruppe des Lysinrests.",
         "hinweis": "Das markierte N war vor dem Spalten frei.",
-        "loesung": "Verknüpfung am α-C-Atom des Lysins über dessen Aminogruppe ergibt H₂N–CH₂–C(=O)–NH–CH[(CH₂)₄–NH₂]–COOH. Bei Verknüpfung über die Seitenkette entsteht H₂N–CH₂–C(=O)–NH–(CH₂)₄–CH(NH₂)–COOH. Nur im zweiten Produkt ist die Aminogruppe am α-C-Atom des Lysins frei und damit markierbar. Der unbekannte Stoff trägt die Amidbindung in der Seitenkette.",
+        "loesung": "Verknüpfung am α-C-Atom des Lysins über dessen Aminogruppe ergibt H₂N–CH₂–C(=O)–NH–CH[(CH₂)₄–NH₂]–COOH. Bei Verknüpfung über die Seitenkette entsteht H₂N–CH₂–C(=O)–NH–(CH₂)₄–CH(NH₂)–COOH. Nur im zweiten Produkt ist die Aminogruppe am α-C-Atom des Lysins frei und damit markierbar. Der unbekannte Stoff trägt die Amidbindung in der Seitenkette. Am Glycinrest bleibt in beiden Varianten ebenfalls eine Aminogruppe frei. Entscheidend ist deshalb der Ort des Markers am isolierten Lysin.",
         "raster": [
           [
             2,
@@ -1071,7 +1129,9 @@ const abiturThemen = [
         "be": 5,
         "afb": "II",
         "bezug": "1",
-        "felder": []
+        "felder": [],
+        "ziel": "Markierung auswerten",
+        "minuten": 10
       },
       {
         "id": "A14-T09-c",
@@ -1093,9 +1153,12 @@ const abiturThemen = [
         "be": 2,
         "afb": "III",
         "bezug": "1",
-        "felder": []
+        "felder": [],
+        "ziel": "Informationsverlust begründen",
+        "minuten": 5
       }
-    ]
+    ],
+    "ziel": "Lokalisiere eine Amidbindung mithilfe einer Markierung vor der Spaltung."
   },
   {
     "id": "T10",
@@ -1139,7 +1202,9 @@ const abiturThemen = [
         "be": 3,
         "afb": "I",
         "bezug": "1",
-        "felder": []
+        "felder": [],
+        "ziel": "Enden und Bindungen zählen",
+        "minuten": 5
       },
       {
         "id": "A14-T10-b",
@@ -1183,14 +1248,16 @@ const abiturThemen = [
             "titel": "Gespaltene Bindungen in % · eine Nachkommastelle",
             "soll": 30.0
           }
-        ]
+        ],
+        "ziel": "Spaltung bilanzieren",
+        "minuten": 13
       },
       {
         "id": "A14-T10-c",
         "titel": "Gegenprobe",
-        "frage": "Entwickle eine Mischung zweier Kettenlängen ohne Hexapeptid, die beide Grenzwerte liefert. Beurteile, ob der Teilansatz die Mischung ausschließt.",
+        "frage": "Entwickle eine Mischung zweier Kettenlängen ohne Hexapeptid, die beide Grenzwerte liefert. Beurteile, ob der Teilansatz die Mischung ausschließt. Belege deine Entscheidung mit einer möglichen Zahl von Schnitten je Kette.",
         "hinweis": "Wähle Längen symmetrisch zum Mittel und prüfe die Schnittzahl.",
-        "loesung": "Je 0,150 mmol Vierer- und Achterketten ergeben 0,300 mmol Ketten und 0,150 · (4 + 8) mmol = 1,80 mmol Reste. Beispielsweise ein Schnitt je Vierer- und zwei je Achterkette liefern 0,450 mmol zusätzliche Enden. Auch der Zwischenwert passt, ein einheitliches Hexapeptid ist nicht belegt.",
+        "loesung": "Je 0,150 mmol Vierer- und Achterketten ergeben 0,300 mmol Ketten und 0,150 · (4 + 8) mmol = 1,80 mmol Reste. Beispielsweise ein Schnitt je Vierer- und zwei je Achterkette liefern 0,450 mmol zusätzliche Enden. Auch der Zwischenwert passt, ein einheitliches Hexapeptid ist nicht belegt. Die Probe ergibt dann 0,300 + 0,450 = 0,750 mmol freie Aminogruppen, genau wie beobachtet.",
         "raster": [
           [
             1,
@@ -1209,9 +1276,12 @@ const abiturThemen = [
         "be": 3,
         "afb": "III",
         "bezug": "1",
-        "felder": []
+        "felder": [],
+        "ziel": "Einen Mittelwert hinterfragen",
+        "minuten": 7
       }
-    ]
+    ],
+    "ziel": "Schließe aus freien Kettenenden auf Kettenlängen und Spaltungsgrad."
   },
   {
     "id": "T11",
@@ -1224,7 +1294,7 @@ const abiturThemen = [
     "material": [
       {
         "titel": "Modifikationskarten",
-        "text": "Bei pH 7 tragen das freie N-Ende +1, das freie C-Ende und die Glu-Seitenkette je −1. Eine Acetylierung am N-Ende bildet ein neutrales Amid, eine Amidierung am C-Ende ersetzt –COO⁻ durch –CONH₂. N-Test und C-Test reagieren jeweils ausschließlich auf das entsprechende freie Kettenende.",
+        "text": "Bei pH 7 tragen das freie N-Ende +1, das freie C-Ende und die Glu-Seitenkette je −1. Eine Acetylierung am N-Ende bildet ein neutrales Amid, eine Amidierung am C-Ende ersetzt –COO⁻ durch –CONH₂. N-Test und C-Test reagieren jeweils ausschließlich auf das entsprechende freie Kettenende. Betrachte jeweils eine reine Variante in ruhender Flüssigkeit. Nur die Wanderungsrichtung wird erfasst.",
         "quelle": "Eigene Modelldaten · Ganzzahlige Hauptformen, keine Strömung. Die Seitenkette bleibt unverändert.",
         "bild": "",
         "tabelle": [
@@ -1276,14 +1346,16 @@ const abiturThemen = [
         "be": 3,
         "afb": "I",
         "bezug": "1",
-        "felder": []
+        "felder": [],
+        "ziel": "Geladene Gruppen lokalisieren",
+        "minuten": 5
       },
       {
         "id": "A14-T11-b",
         "titel": "Varianten",
         "frage": "Ermittle die vier Gesamtladungszahlen und ordne jeder Variante die Wanderungsrichtung im elektrischen Feld zu.",
         "hinweis": "Streiche jeweils den Beitrag des veränderten Endes.",
-        "loesung": "U ergibt +1 − 1 − 1 = −1. N ergibt 0 − 1 − 1 = −2. C ergibt +1 + 0 − 1 = 0. D ergibt 0 + 0 − 1 = −1. U, N und D wandern zur positiven Anode, C zeigt im Modell keine gerichtete Drift.",
+        "loesung": "U ergibt +1 − 1 − 1 = −1. N ergibt 0 − 1 − 1 = −2. C ergibt +1 + 0 − 1 = 0. D ergibt 0 + 0 − 1 = −1. U, N und D wandern zur positiven Anode, C zeigt im Modell keine gerichtete Drift. Auch C trägt geladene Gruppen. Die Beiträge von N-Ende und Seitenkette heben sich dort auf.",
         "raster": [
           [
             1,
@@ -1316,7 +1388,9 @@ const abiturThemen = [
             "titel": "Ladungszahl von N",
             "soll": -2.0
           }
-        ]
+        ],
+        "ziel": "Wanderungsrichtungen zuordnen",
+        "minuten": 10
       },
       {
         "id": "A14-T11-c",
@@ -1338,9 +1412,12 @@ const abiturThemen = [
         "be": 2,
         "afb": "III",
         "bezug": "1",
-        "felder": []
+        "felder": [],
+        "ziel": "Unterscheidende Tests auswählen",
+        "minuten": 5
       }
-    ]
+    ],
+    "ziel": "Kombiniere Wanderungsrichtung und Gruppenproben zur Zuordnung veränderter Peptidenden."
   },
   {
     "id": "T12",
@@ -1353,7 +1430,7 @@ const abiturThemen = [
     "material": [
       {
         "titel": "Winkel entlang der Amidbindung",
-        "text": "Der Winkel ω beschreibt die Verdrehung der beiden benachbarten α-C-Atome um die Bindung C(=O)–N. Bei 0° liegen sie auf derselben Seite (cis), bei ±180° gegenüber (trans). Eine Form gilt hier bis 10° Abstand von einer dieser Lagen als annähernd planar. Gezeigt sind ausgewählte Bilder eines erzwungenen Übergangs.",
+        "text": "Der Winkel ω beschreibt die Verdrehung der beiden benachbarten α-C-Atome um die Bindung C(=O)–N. Bei 0° liegen sie auf derselben Seite (cis), bei ±180° gegenüber (trans). Eine Form gilt hier bis 10° Abstand von einer dieser Lagen als annähernd planar. Gezeigt sind ausgewählte Bilder eines erzwungenen Übergangs. Im Modell stabilisiert die Verteilung des Elektronenpaars die planare Peptidgruppe. Bei starker Verdrehung nimmt diese Stabilisierung ab.",
         "quelle": "Eigene Modelldaten · Geometrische Modellwinkel, keine gemessenen Energien oder Häufigkeiten.",
         "bild": "",
         "tabelle": [
@@ -1401,14 +1478,16 @@ const abiturThemen = [
         "be": 3,
         "afb": "I",
         "bezug": "1",
-        "felder": []
+        "felder": [],
+        "ziel": "Eingeschränkte Drehbarkeit erklären",
+        "minuten": 5
       },
       {
         "id": "A14-T12-b",
         "titel": "Filmsequenz",
-        "frage": "Werte die Winkel anhand der Grenze aus und erkläre, weshalb das mittlere Bild energetisch ungünstig sein dürfte.",
+        "frage": "Werte die Winkel anhand der Grenze aus und erkläre, weshalb das mittlere Bild energetisch ungünstig sein dürfte. Gib jeweils den Abstand zur nächsten planaren Lage an.",
         "hinweis": "Vergleiche jeden Winkel mit der jeweils nächsten planaren Lage.",
-        "loesung": "A liegt 4° von −180° entfernt und ist annähernd trans. C liegt 6° von 0° entfernt und ist annähernd cis. B hat mindestens 88° Abstand und ist stark verdrillt. Die für die Delokalisierung nötige parallele Orbitalausrichtung geht dabei weitgehend verloren. Die geringere Stabilisierung erhöht die Energie.",
+        "loesung": "A liegt 4° von −180° entfernt und ist annähernd trans. C liegt 6° von 0° entfernt und ist annähernd cis. B hat mindestens 88° Abstand und ist stark verdrillt. In dieser Lage kann sich das Elektronenpaar weniger gut über die Peptidgruppe verteilen. Die geringere Stabilisierung erhöht die Energie.",
         "raster": [
           [
             1,
@@ -1424,7 +1503,7 @@ const abiturThemen = [
           ],
           [
             1,
-            "verringerte Überlappung"
+            "geringere Delokalisierung bei Verdrehung"
           ],
           [
             1,
@@ -1435,7 +1514,9 @@ const abiturThemen = [
         "be": 5,
         "afb": "II",
         "bezug": "1",
-        "felder": []
+        "felder": [],
+        "ziel": "Winkel am Modell prüfen",
+        "minuten": 10
       },
       {
         "id": "A14-T12-c",
@@ -1457,9 +1538,12 @@ const abiturThemen = [
         "be": 2,
         "afb": "III",
         "bezug": "1",
-        "felder": []
+        "felder": [],
+        "ziel": "Konfigurationswechsel prüfen",
+        "minuten": 5
       }
-    ]
+    ],
+    "ziel": "Unterscheide die Lage an der Peptidbindung von der Konfiguration eines Restes."
   },
   {
     "id": "T13",
@@ -1484,7 +1568,7 @@ const abiturThemen = [
         "titel": "Reste und Rückgrat",
         "frage": "Ordne die beiden Seitenketten nach ihrer Polarität ein und nenne die Wechselwirkung im Rückgrat, die eine α-Helix stabilisiert.",
         "hinweis": "Trenne die OH-Gruppe der Seitenkette von der Peptidgruppe.",
-        "loesung": "Leu trägt einen unpolaren Kohlenwasserstoffrest, Ser eine polare Hydroxygruppe. Im Rückgrat bilden Carbonyl-O und N–H verschiedener Peptidgruppen Wasserstoffbrücken.",
+        "loesung": "Leu trägt einen unpolaren Kohlenwasserstoffrest, Ser eine polare Hydroxygruppe. Im Rückgrat bilden Carbonyl-O und N–H verschiedener Peptidgruppen Wasserstoffbrücken-Wechselwirkungen.",
         "raster": [
           [
             1,
@@ -1496,21 +1580,23 @@ const abiturThemen = [
           ],
           [
             1,
-            "Wasserstoffbrücken im Rückgrat"
+            "Wasserstoffbrücken-Wechselwirkungen im Rückgrat"
           ]
         ],
         "alternative": "Auch die Zuordnung mit Donor- und Akzeptorstellen ist zulässig.",
         "be": 3,
         "afb": "I",
         "bezug": "1",
-        "felder": []
+        "felder": [],
+        "ziel": "Rückgrat und Seitenketten unterscheiden",
+        "minuten": 5
       },
       {
         "id": "A14-T13-b",
         "titel": "Kontaktfläche",
         "frage": "Ermittle die acht Winkel und erkläre die Eignung der Sequenz für die Grenzfläche.",
         "hinweis": "Ziehe für jede volle Umdrehung 360° ab.",
-        "loesung": "Aus (Position − 1) · 100° folgen nach Abzug voller Umdrehungen 0°, 100°, 200°, 300°, 40°, 140°, 240° und 340°. Somit liegen 1, 4, 5 und 8 mit Leu in der Tasche. Die übrigen Positionen tragen Ser. Unpolare Reste können dicht mit der Tasche in Kontakt treten, die OH-Gruppen können mit Wasser Wasserstoffbrücken bilden.",
+        "loesung": "Aus (Position − 1) · 100° folgen nach Abzug voller Umdrehungen 0°, 100°, 200°, 300°, 40°, 140°, 240° und 340°. Somit liegen 1, 4, 5 und 8 mit Leu in der Tasche. Die übrigen Positionen tragen Ser. Unpolare Reste können dicht mit der Tasche in Kontakt treten, die OH-Gruppen können mit Wasser Wasserstoffbrücken-Wechselwirkungen bilden.",
         "raster": [
           [
             1,
@@ -1537,14 +1623,16 @@ const abiturThemen = [
         "be": 5,
         "afb": "II",
         "bezug": "1",
-        "felder": []
+        "felder": [],
+        "ziel": "Winkel auf die Umgebung beziehen",
+        "minuten": 10
       },
       {
         "id": "A14-T13-c",
         "titel": "Verlängerung",
-        "frage": "Beurteile die Wahl von Ser an Position 9. Gib eine Grenze der Vorhersage an.",
+        "frage": "Beurteile die Wahl von Ser an Position 9. Gib eine Grenze der Vorhersage an. Vergleiche dazu die Lage mit beiden Sektorgrenzen.",
         "hinweis": "Beachte auch den Rand des definierten Sektors.",
-        "loesung": "800° − 720° = 80°. Position 9 liegt gerade noch in der Tasche. Nach dem Modell ist Leu günstiger als Ser. Schon eine kleine Änderung der Helixorientierung könnte die Position ins Wasser verschieben.",
+        "loesung": "800° − 720° = 80°. Position 9 liegt gerade noch in der Tasche. Nach dem Modell ist Leu günstiger als Ser. Schon eine kleine Änderung der Helixorientierung könnte die Position ins Wasser verschieben. Die Lage am Rand ist für die Vorhersage unsicherer als die von Rest 1 mitten im Sektor.",
         "raster": [
           [
             1,
@@ -1559,9 +1647,12 @@ const abiturThemen = [
         "be": 2,
         "afb": "III",
         "bezug": "1",
-        "felder": []
+        "felder": [],
+        "ziel": "Randlage abwägen",
+        "minuten": 5
       }
-    ]
+    ],
+    "ziel": "Beurteile, wie Seitenketten an einer Grenzfläche angeordnet sind."
   },
   {
     "id": "T14",
@@ -1574,7 +1665,7 @@ const abiturThemen = [
     "material": [
       {
         "titel": "Massen aus dem Gel",
-        "text": "N erhält den vollständigen Verband. D löst nur nichtkovalente Kontakte zwischen Ketten. R löst diese Kontakte und öffnet zusätzlich alle Disulfidbrücken. Keine Peptidspaltung. Gleiche Massen fallen zusammen, alle vorhandenen Massen werden erfasst. Jede Probe enthält denselben reinen Ausgangsstoff.",
+        "text": "N erhält den vollständigen Verband. D löst nur nichtkovalente Kontakte zwischen Ketten. R löst diese Kontakte und öffnet zusätzlich alle Disulfidbrücken. Keine Peptidspaltung. Gleiche Massen fallen zusammen, alle vorhandenen Massen werden erfasst. Jede Probe enthält denselben reinen Ausgangsstoff. Die angegebenen Massen sind gerundet und im Modell additiv. Kleine Änderungen durch Wasserstoffaufnahme werden vernachlässigt.",
         "quelle": "Eigene Modelldaten · Additive, ideal aufgelöste Modellmassen in kDa. Kleine Massenänderungen bei Reduktion bleiben unberücksichtigt.",
         "bild": "",
         "tabelle": [
@@ -1622,14 +1713,16 @@ const abiturThemen = [
         "be": 3,
         "afb": "I",
         "bezug": "1",
-        "felder": []
+        "felder": [],
+        "ziel": "Schwefelkontakte einordnen",
+        "minuten": 5
       },
       {
         "id": "A14-T14-b",
         "titel": "Unterbau",
         "frage": "Leite aus allen drei Spuren die Zahl und Masse der Ketten je Ausgangsteilchen sowie die Mindestzahl zwischenkettiger Disulfidbrücken ab.",
         "hinweis": "Zerlege zuerst die 100 und dann jede 50 mit den erlaubten Bausteinen.",
-        "loesung": "100/50 = 2 gleich schwere Einheiten bleiben nach D übrig. Eine 50er-Einheit kann aus 20 und 30 nur als 20 + 30 entstehen. Somit gibt es zwei 20er- und zwei 30er-Ketten, insgesamt vier. Je Paar muss mindestens eine S–S-Brücke die Trennung unter D verhindern. Mindestens zwei solche Brücken sind erforderlich.",
+        "loesung": "100/50 = 2 gleich schwere Einheiten bleiben nach D übrig. Eine 50er-Einheit kann aus 20 und 30 nur als 20 + 30 entstehen. Somit gibt es zwei 20er- und zwei 30er-Ketten, insgesamt vier. Je Paar muss mindestens eine S–S-Brücke die Trennung unter D verhindern. Mindestens zwei solche Brücken sind erforderlich. Eine einzelne Bande bei 50 kDa steht hier für eine Massenklasse. Erst der Vergleich mit den 100 kDa des Ausgangsteilchens liefert die Anzahl.",
         "raster": [
           [
             1,
@@ -1662,7 +1755,9 @@ const abiturThemen = [
             "titel": "Mindestzahl zwischenkettiger Brücken",
             "soll": 2.0
           }
-        ]
+        ],
+        "ziel": "Banden in Ketten übersetzen",
+        "minuten": 10
       },
       {
         "id": "A14-T14-c",
@@ -1684,9 +1779,12 @@ const abiturThemen = [
         "be": 2,
         "afb": "III",
         "bezug": "1",
-        "felder": []
+        "felder": [],
+        "ziel": "Grenzen der Bandenauswertung erkennen",
+        "minuten": 5
       }
-    ]
+    ],
+    "ziel": "Erschließe aus drei Trennungen, wie viele Ketten mindestens durch S–S-Brücken verbunden sind."
   },
   {
     "id": "T15",
@@ -1756,7 +1854,9 @@ const abiturThemen = [
         "be": 3,
         "afb": "I",
         "bezug": "1",
-        "felder": []
+        "felder": [],
+        "ziel": "Verläufe vergleichen",
+        "minuten": 5
       },
       {
         "id": "A14-T15-b",
@@ -1800,18 +1900,20 @@ const abiturThemen = [
             "titel": "Menge bei 55 °C nach 6 min in µmol",
             "soll": 28.0
           }
-        ]
+        ],
+        "ziel": "Aus Raten Produktmengen ermitteln",
+        "minuten": 13
       },
       {
         "id": "A14-T15-c",
         "titel": "Abkühlversuch",
-        "frage": "Entwickle eine Kontrolle zur Prüfung auf bleibenden Aktivitätsverlust und beurteile, ob sich damit die Spaltung von Peptidbindungen beweisen lässt.",
+        "frage": "Entwickle eine Kontrolle zur Prüfung auf bleibenden Aktivitätsverlust und beurteile, ob sich damit die Spaltung von Peptidbindungen beweisen lässt. Benenne eine geeignete Blindprobe.",
         "hinweis": "Gleiche vor der Nachmessung Temperatur und Substratangebot an.",
-        "loesung": "Beide Proben nach 6 min auf 30 °C bringen, nach gleicher Erholungszeit mit gleicher Enzym-Ausgangsmenge in frischem Substrat bei gleichem pH erneut messen. Eine weiter niedrigere Anfangsrate der vorgewärmten Probe spricht für einen über die Wartezeit anhaltenden Verlust. Auch Fehlfaltung oder Aggregation wäre möglich. Für Kettenspaltung wären etwa kleinere Fragmente nachzuweisen.",
+        "loesung": "Beide Proben nach 6 min auf 30 °C bringen, nach gleicher Erholungszeit mit gleicher Enzym-Ausgangsmenge in frischem Substrat bei gleichem pH erneut messen. Eine weiter niedrigere Anfangsrate der vorgewärmten Probe spricht für einen über die Wartezeit anhaltenden Verlust. Auch Fehlfaltung oder Aggregation wäre möglich. Für Kettenspaltung wären etwa kleinere Fragmente nachzuweisen. Ein gleich behandelter Ansatz ohne Enzym zeigt, ob sich auch ohne Enzym ein messbares Signal entwickelt.",
         "raster": [
           [
             1,
-            "vergleichbarer Nachtest"
+            "vergleichbarer Nachtest mit Blindprobe"
           ],
           [
             1,
@@ -1826,9 +1928,12 @@ const abiturThemen = [
         "be": 3,
         "afb": "III",
         "bezug": "1",
-        "felder": []
+        "felder": [],
+        "ziel": "Dauerhafte Wirkung prüfen",
+        "minuten": 7
       }
-    ]
+    ],
+    "ziel": "Entscheide anhand der Produktmenge, welche Temperatur für eine bestimmte Laufzeit sinnvoll ist."
   },
   {
     "id": "T16",
@@ -1841,7 +1946,7 @@ const abiturThemen = [
     "material": [
       {
         "titel": "Mischungsreihe mit Cu²⁺",
-        "text": "Die Summe der eingesetzten Stoffmengen beträgt stets 6,0 µmol, das Endvolumen 10,0 mL. Bei gleichem pH und 20 °C entstehe quantitativ nur eine signalgebende Komplexart. Das korrigierte Signal ist proportional zur Menge dieser Art. Der übrige Partner bleibt frei. Wasser kann weitere Plätze besetzen.",
+        "text": "Die Summe der eingesetzten Stoffmengen beträgt stets 6,0 µmol, das Endvolumen 10,0 mL. Bei gleichem pH und 20 °C entstehe quantitativ nur eine signalgebende Komplexart. Das korrigierte Signal ist proportional zur Menge dieser Art. Der übrige Partner bleibt frei. Wasser kann weitere Plätze besetzen. Nutze als Arbeitshypothese eine Einheit mit einem Cu²⁺ und gleichartigen Liganden. Am Maximum seien beide Partner gerade verbraucht. Vergleiche für die anderen Ansätze, wie viele Einheiten mit jedem Partner möglich wären. Leerwerte der Einzelpartner sind abgezogen.",
         "quelle": "Eigene Modelldaten · Idealisierte Reihe, keine Formel eines Biuret-Komplexes. Signal in relativen Einheiten.",
         "bild": "",
         "tabelle": [
@@ -1913,14 +2018,16 @@ const abiturThemen = [
         "be": 3,
         "afb": "I",
         "bezug": "1",
-        "felder": []
+        "felder": [],
+        "ziel": "Elektronenpaar zuordnen",
+        "minuten": 5
       },
       {
         "id": "A14-T16-b",
         "titel": "Mengenmodell",
         "frage": "Leite das einfachste Verhältnis Cu zu L aus dem Maximum ab. Prüfe die Vorhersage des Signals für 1 und 3 µmol Cu²⁺ mit dem jeweils begrenzenden Partner.",
-        "hinweis": "Kalibriere das Signal am Maximum. Berechne dann, wie viele komplette Einheiten jeder Partner erlaubt.",
-        "loesung": "Am Maximum stehen 2 µmol Cu²⁺ und 4 µmol L bereit, also 1 zu 2. Im einfachsten Modell entstehen 2 µmol Einheiten, je µmol also 6/2 = 3 Signaleinheiten. Bei 1 µmol Cu²⁺ und 5 µmol L begrenzt das Metall auf 1 µmol, Signal 3. Bei je 3 µmol begrenzt L auf 3/2 = 1,5 µmol, Signal 4,5. Beide Werte stimmen.",
+        "hinweis": "Bei 1 µmol Cu²⁺ und 5 µmol L bleibt im Verhältnis 1 zu 2 Ligand übrig. Nutze das Signal am Maximum als Maßstab und prüfe dann die zweite Mischung.",
+        "loesung": "Am Maximum stehen 2 µmol Cu²⁺ und 4 µmol L bereit, also 1 zu 2. Im einfachsten Modell entstehen 2 µmol Einheiten, je µmol also 6/2 = 3 Signaleinheiten. Bei 1 µmol Cu²⁺ und 5 µmol L begrenzt das Metall auf 1 µmol, Signal 3. Bei je 3 µmol begrenzt L auf 3/2 = 1,5 µmol, Signal 4,5. Beide Werte stimmen. Die Messreihe prüft dieses Mengenmodell. Am Rand fehlt jeweils ein Partner, passend zum Signal null. Die Rechnung zählt keine Bindungen.",
         "raster": [
           [
             1,
@@ -1953,7 +2060,9 @@ const abiturThemen = [
             "titel": "Signal bei je 3 µmol · eine Nachkommastelle",
             "soll": 4.5
           }
-        ]
+        ],
+        "ziel": "Begrenzenden Partner bestimmen",
+        "minuten": 10
       },
       {
         "id": "A14-T16-c",
@@ -1975,9 +2084,12 @@ const abiturThemen = [
         "be": 2,
         "afb": "III",
         "bezug": "1",
-        "felder": []
+        "felder": [],
+        "ziel": "Kontakte von Liganden unterscheiden",
+        "minuten": 5
       }
-    ]
+    ],
+    "ziel": "Prüfe, welche Aussage über Liganden und Donorstellen aus einer Messreihe folgt."
   },
   {
     "id": "T17",
@@ -1990,7 +2102,7 @@ const abiturThemen = [
     "material": [
       {
         "titel": "Kalibrierung und Verdünnung",
-        "text": "Gleiche Reaktionszeit, Temperatur und Reagenzmenge. Das blindwertkorrigierte Signal bei 570 nm ist bis einschließlich 0,60 mmol/L Glycin linear, darüber gilt keine quantitative Kalibrierung. Die Anzeige endet bei 0,80. U/4 und U/8 bezeichnen Verdünnungen auf das Vier- bzw. Achtfache des Ausgangsvolumens. Im Modell liefern alle freien primären Aminogruppen denselben additiven Beitrag.",
+        "text": "Gleiche Reaktionszeit, Temperatur und Reagenzmenge. Das blindwertkorrigierte Signal bei 570 nm ist bis einschließlich 0,60 mmol/L Glycin linear, darüber gilt keine quantitative Kalibrierung. Die Anzeige endet bei 0,80. U/4 und U/8 bezeichnen Verdünnungen auf das Vier- bzw. Achtfache des Ausgangsvolumens. Im Modell liefern alle freien primären Aminogruppen denselben additiven Beitrag. Gemessen wird nach Erwärmen mit Ninhydrin. Ein Reagenzienblindwert und die Glycinstandards werden im selben Durchgang geprüft. Konzentrationen der Standards und Verdünnungsfaktoren gelten als exakt.",
         "quelle": "Eigene Modelldaten · Fiktive Signale und idealisierte Gleichantwort. Messprinzip nach Molecules 29 (2024), 3262, Einleitung und Tabelle 1.",
         "bild": "",
         "tabelle": [
@@ -2050,14 +2162,16 @@ const abiturThemen = [
         "be": 3,
         "afb": "I",
         "bezug": "1",
-        "felder": []
+        "felder": [],
+        "ziel": "Messbereich erkennen",
+        "minuten": 5
       },
       {
         "id": "A14-T17-b",
         "titel": "Ergebnisbereich",
-        "frage": "Berechne aus beiden Verdünnungen die Konzentrationen an Glycin-Äquivalenten in U. Prüfe, ob die Ergebnisse bei einem möglichen Signalfehler von jeweils ±0,01 vereinbar sind. Begründe den Ausschluss der Direktmessung.",
-        "hinweis": "Multipliziere auch die Fehlergrenzen mit dem jeweiligen Verdünnungsfaktor.",
-        "loesung": "0,60 mmol/L je 0,60 Signal entspricht 1,00 mmol/L je Signaleinheit. U÷4 ergibt 4 · 0,45 = 1,80 mmol/L, Bereich 1,76 bis 1,84. U÷8 ergibt 8 · 0,22 = 1,76 mmol/L, Bereich 1,68 bis 1,84. Die Bereiche überlappen von 1,76 bis 1,84 mmol/L. Die Direktmessung liegt außerhalb der Kalibrierung und am Anschlag. Aus ihr lässt sich kein genauer Wert ableiten.",
+        "frage": "Berechne aus beiden Verdünnungen die Konzentrationen an Glycin-Äquivalenten in U. Prüfe, ob die Ergebnisse bei einem möglichen Signalfehler von jeweils ±0,01 vereinbar sind. Begründe den Ausschluss der Direktmessung. Gib die gemeinsame Spanne an.",
+        "hinweis": "Prüfe erst den linearen Bereich. Multipliziere Messwert und Fehlergrenzen mit demselben Verdünnungsfaktor. Die beiden Intervalle müssen sich für eine gemeinsame Konzentration überschneiden.",
+        "loesung": "0,60 mmol/L je 0,60 Signal entspricht 1,00 mmol/L je Signaleinheit. U÷4 ergibt 4 · 0,45 = 1,80 mmol/L, Bereich 1,76 bis 1,84. U÷8 ergibt 8 · 0,22 = 1,76 mmol/L, Bereich 1,68 bis 1,84. Die Bereiche überlappen von 1,76 bis 1,84 mmol/L. Die Direktmessung liegt außerhalb der Kalibrierung und am Anschlag. Aus ihr lässt sich kein genauer Wert ableiten. Die Verdünnung bringt die Signale in den geprüften Bereich. Durch das Zurückrechnen ist die Unsicherheit beim Faktor acht doppelt so groß wie beim Faktor vier.",
         "raster": [
           [
             1,
@@ -2094,7 +2208,9 @@ const abiturThemen = [
             "titel": "Glycin-Äquivalente aus U÷4 in mmol/L · zwei Nachkommastellen",
             "soll": 1.8
           }
-        ]
+        ],
+        "ziel": "Messfehler zurückrechnen",
+        "minuten": 13
       },
       {
         "id": "A14-T17-c",
@@ -2120,9 +2236,12 @@ const abiturThemen = [
         "be": 3,
         "afb": "III",
         "bezug": "1",
-        "felder": []
+        "felder": [],
+        "ziel": "Stoffzuordnung hinterfragen",
+        "minuten": 7
       }
-    ]
+    ],
+    "ziel": "Prüfe mit Verdünnungen, welche Mengenangabe der Farbtest zulässt."
   },
   {
     "id": "T18",
@@ -2135,7 +2254,7 @@ const abiturThemen = [
     "material": [
       {
         "titel": "Zwei Farbproben",
-        "text": "Gleiche Testbedingungen und Endvolumina. Bei Ninhydrin gilt Blauviolett als positives Signal für zugängliche primäre Aminogruppen, bei Biuret Violett für geeignete Cu²⁺-Koordination im Alkalischen. Glycin ist die kleine Referenz, ein zurückgehaltenes Peptid mit freiem N-Ende die große. Die Referenzen wurden hier direkt getestet.",
+        "text": "Gleiche Testbedingungen und Endvolumina. Bei Ninhydrin gilt Blauviolett als positives Signal für zugängliche primäre Aminogruppen, bei Biuret Violett für geeignete Cu²⁺-Koordination im Alkalischen. Glycin ist die kleine Referenz, ein zurückgehaltenes Peptid mit freiem N-Ende die große. Die Referenzen wurden hier direkt getestet. Prüfe für die Kontrolle, ob die angenommene Trennung auch praktisch gelingt. Eine sichtbare Farbe kann erst ab einer Mindestmenge erwartet werden. Ninhydrin wird nach Erwärmen abgelesen.",
         "quelle": "Eigene Modelldaten · Eigene Farbprotokolle. Trennverhalten der Referenzen im realen Aufbau noch ungeprüft.",
         "bild": "",
         "tabelle": [
@@ -2197,7 +2316,9 @@ const abiturThemen = [
         "be": 3,
         "afb": "I",
         "bezug": "1",
-        "felder": []
+        "felder": [],
+        "ziel": "Farben vergleichen",
+        "minuten": 5
       },
       {
         "id": "A14-T18-b",
@@ -2231,14 +2352,16 @@ const abiturThemen = [
         "be": 5,
         "afb": "II",
         "bezug": "1",
-        "felder": []
+        "felder": [],
+        "ziel": "Freigaberegel anwenden",
+        "minuten": 10
       },
       {
         "id": "A14-T18-c",
         "titel": "Kontrollplan",
-        "frage": "Entwickle eine Kontrolle, die sowohl unvollständiges Auswaschen als auch Durchtritt großer Peptide erkennen lässt. Gib die jeweiligen Warnsignale an.",
+        "frage": "Entwickle eine Kontrolle, die sowohl unvollständiges Auswaschen als auch Durchtritt großer Peptide erkennen lässt. Gib die jeweiligen Warnsignale an. Grenze ein, was ausbleibende Warnsignale belegen.",
         "hinweis": "Welche Referenz muss wirklich durch den Trennaufbau laufen?",
-        "loesung": "Glycin und Referenzpeptid getrennt unter denselben Bedingungen durch zwei gleichartige Membranen führen. Ninhydrin-Farbe im gewaschenen Glycin-Rückstand warnt vor unvollständigem Austrag. Violette Biuret-Farbe im Peptid-Durchlauf zeigt einen Durchtritt oberhalb der Sichtgrenze. Die direkten Referenzen allein prüfen nur die Farbreaktion.",
+        "loesung": "Glycin und Referenzpeptid getrennt unter denselben Bedingungen durch zwei gleichartige Membranen führen. Ninhydrin-Farbe im gewaschenen Glycin-Rückstand warnt vor unvollständigem Austrag. Violette Biuret-Farbe im Peptid-Durchlauf zeigt einen Durchtritt oberhalb der Sichtgrenze. Die direkten Referenzen allein prüfen nur die Farbreaktion. Lasse auch Wasser den Aufbau durchlaufen. Prüfe an separaten Anteilen mit kleinen Referenzzusätzen, ob die Farben nahe der Sichtgrenze noch erkennbar sind. Ohne Warnsignal bleibt ein Fehler unter dieser Grenze möglich.",
         "raster": [
           [
             1,
@@ -2246,15 +2369,18 @@ const abiturThemen = [
           ],
           [
             1,
-            "Peptid durch Aufbau mit Warnsignal"
+            "Peptid durch Aufbau mit Warnsignal und Sichtgrenze"
           ]
         ],
         "alternative": "Eine Versuchsanordnung mit getrennt identifizierbaren Markern und entsprechenden Positivkontrollen ist ebenfalls möglich.",
         "be": 2,
         "afb": "III",
         "bezug": "1",
-        "felder": []
+        "felder": [],
+        "ziel": "Trennleistung kontrollieren",
+        "minuten": 5
       }
-    ]
+    ],
+    "ziel": "Prüfe mit zwei Farbreaktionen, ob eine Trennung das vorgegebene Ziel erreicht."
   }
 ];

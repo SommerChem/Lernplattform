@@ -4,7 +4,7 @@ const peptidAufgaben = [
   {
     "id": "A08-01",
     "titel": "Wo sitzt die neue Bindung?",
-    "frage": "Verknüpfe Alanin links mit Glycin rechts.",
+    "frage": "Du erkennst die neue Bindung an ihren beiden Atomen. Verknüpfe Alanin links mit Glycin rechts.",
     "material": [
       "H₂N–CH(CH₃)–COOH + H₂N–CH₂–COOH. Die Aminogruppe von Alanin bleibt frei."
     ],
@@ -12,7 +12,7 @@ const peptidAufgaben = [
       {
         "id": "wert",
         "titel": "b) Anzahl der H-Atome im Dipeptid",
-        "soll": 10.0
+        "soll": 10
       }
     ],
     "teile": [
@@ -36,9 +36,10 @@ const peptidAufgaben = [
   {
     "id": "A08-02",
     "titel": "Eine Markierung verfolgen",
-    "frage": "Prüfe, was die formale Atombilanz vorhersagt.",
+    "frage": "Du verfolgst ein markiertes Atom beim Aufbau und beim Abbau. Prüfe, was die formale Atombilanz vorhersagt.",
     "material": [
-      "Gly + Ala → Gly–Ala + Wasser. Nur das OH-Sauerstoffatom von Gly trägt die Marke ¹⁸O. Verwende die feste Zuordnung des Modells ohne Austausch."
+      "Gly + Ala → Gly–Ala + Wasser. Nur das OH-Sauerstoffatom von Gly trägt die Marke ¹⁸O. Verwende die feste Zuordnung des Modells ohne Austausch.",
+      "¹⁸O ist ein unterscheidbares Sauerstoffisotop. Es wird hier wie jedes andere O-Atom gebunden."
     ],
     "felder": [
       {
@@ -78,7 +79,7 @@ const peptidAufgaben = [
   {
     "id": "A08-03",
     "titel": "Ein Schnitt in der Mitte",
-    "frage": "Ein Enzym trennt pro Kette ausschließlich die markierte Stelle.",
+    "frage": "Du findest nach einem Schnitt die neuen Endgruppen. Ein Enzym trennt pro Kette ausschließlich die markierte Stelle.",
     "material": [
       "Gly–Ala ✂ Gly–Gly · Anfangsmenge 0,40 mmol Tetrapeptid. Alle Ketten reagieren einmal."
     ],
@@ -110,7 +111,7 @@ const peptidAufgaben = [
   {
     "id": "A08-04",
     "titel": "Eine Bilanz mit zwei Produkten",
-    "frage": "Werte ein idealisiertes Reaktionsprotokoll ohne Nebenreaktionen aus.",
+    "frage": "Du bestimmst aus der Wassermenge die Anteile zweier Produkte. Werte ein idealisiertes Reaktionsprotokoll ohne Nebenreaktionen aus.",
     "material": [
       "3,00 mmol Glycin werden restlos in lineares Gly–Gly und Gly–Gly–Gly überführt. Formale Wasserabgabe 1,80 mmol."
     ],
@@ -142,7 +143,7 @@ const peptidAufgaben = [
   {
     "id": "A08-05",
     "titel": "Wasser als Reaktionspartner",
-    "frage": "Vergleiche eine Stoffbilanz mit den in saurer Lösung auftretenden Ionen.",
+    "frage": "Du trennst die Spaltung von der Protonierung der Produkte. Vergleiche eine Stoffbilanz mit den in saurer Lösung auftretenden Ionen.",
     "material": [
       "Gly–Gly liegt anfangs als H₃N⁺–CH₂–C(=O)–NH–CH₂–COOH vor. Nach vollständiger Spaltung liegen beide Glycin-Teilchen als Kationen vor. Verwende H₃O⁺."
     ],
@@ -150,7 +151,7 @@ const peptidAufgaben = [
       {
         "id": "wert",
         "titel": "b) Ladungszahl der Produktseite",
-        "soll": 2.0
+        "soll": 2
       }
     ],
     "teile": [
@@ -174,15 +175,16 @@ const peptidAufgaben = [
   {
     "id": "A08-06",
     "titel": "Das fehlende Elektronenpaar",
-    "frage": "Korrigiere ein fehlerhaftes Lewis-Modell. Nutze die Mesomerieansicht.",
+    "frage": "Du prüfst eine gezeichnete Peptidgruppe mit der Oktettregel. Korrigiere ein fehlerhaftes Lewis-Modell. Nutze die Mesomerieansicht.",
     "material": [
-      "Aus –C(=O)–NH– soll durch Verschieben des freien N-Paares allein –C(=O)=N⁺H– entstehen. Beide äußeren Bindungen führen zu Kohlenstoffatomen."
+      "Aus –C(=O)–NH– soll durch Verschieben des freien N-Paares allein –C(=O)=N⁺H– entstehen. Beide äußeren Bindungen führen zu Kohlenstoffatomen.",
+      "Zum Vergleich sind die Grenzformeln –C(=O)–NH– ↔ –C(–O⁻)=N⁺H– gegeben. Ein gebogener Pfeil zeigt vom Elektronenpaar zu seinem neuen Platz."
     ],
     "felder": [
       {
         "id": "wert",
         "titel": "a) Elektronen um das Carbonyl-C im Fehlerbild",
-        "soll": 10.0
+        "soll": 10
       }
     ],
     "teile": [
@@ -192,7 +194,7 @@ const peptidAufgaben = [
         "loesung": "Doppelbindungen zu O und N plus eine Einfachbindung zum Nachbar-C ergeben 4 + 4 + 2 = 10 Elektronen. Das Kohlenstoffatom der zweiten Periode überschreitet sein Oktett."
       },
       {
-        "frage": "Zeichne beide korrekten Grenzformeln mit freien Paaren und Verschiebungspfeilen.",
+        "frage": "Ergänze die freien Elektronenpaare in beiden vorgegebenen Grenzformeln. Zeige mit zwei Pfeilen, wie sich das Oktett erhalten lässt.",
         "hinweis": "Wohin kann das π-Paar der C=O-Bindung ausweichen?",
         "loesung": "–C(=O)–NH– ↔ –C(–O⁻)=N⁺H–. Links O mit zwei freien Paaren, N mit einem. Ein gebogener Vollpfeil führt vom freien N-Paar in die C–N-Bindung, zugleich einer vom π-Paar der C=O-Bindung zum O. Rechts hat O drei freie Paare, N keines. Beide C-Darstellungen erfüllen die Oktettregel."
       },
@@ -204,24 +206,34 @@ const peptidAufgaben = [
     ]
   },
   {
-    "id": "A08-07",
-    "titel": "Was verrät der Bindungsabstand?",
-    "frage": "Prüfe eine Deutung von Strukturdaten.",
+    "id": "A08-07-abstand",
+    "titel": "Was verrät die Bindungslänge?",
+    "frage": "Du leitest aus Bindungslängen ab, wie beweglich die Peptidgruppe ist. Prüfe eine Deutung von Strukturdaten.",
     "material": [
       "Gerundete Vergleichswerte nach Klett, S. 197, B2. C–N im Amin 147 pm, in der Peptidgruppe 132 pm. Ein Team schließt auf eine reine Doppelbindung."
     ],
     "felder": [
       {
-        "id": "wert",
-        "titel": "a) Verkürzung relativ zum Amin in %, eine Nachkommastelle",
-        "soll": 10.2
+        "id": "kuerzer",
+        "titel": "a) Kürzere C–N-Bindung",
+        "soll": "Peptidgruppe",
+        "optionen": [
+          [
+            "Amin",
+            "Amin"
+          ],
+          [
+            "Peptidgruppe",
+            "Peptidgruppe"
+          ]
+        ]
       }
     ],
     "teile": [
       {
-        "frage": "Berechne absolute und relative Verkürzung.",
-        "hinweis": "Lege den Bezugswert vor dem Dividieren fest.",
-        "loesung": "147 pm − 132 pm = 15 pm. Bezogen auf das Amin ergibt sich 15 pm / 147 pm · 100 % = 10,204… % ≈ 10,2 %."
+        "frage": "Vergleiche die beiden Abstände. Gib den Unterschied in pm an.",
+        "hinweis": "Ziehe den kleineren Wert vom größeren ab.",
+        "loesung": "Die C–N-Bindung der Peptidgruppe ist um 147 pm − 132 pm = 15 pm kürzer als die im Amin."
       },
       {
         "frage": "Verknüpfe die Beobachtung mit der Drehbarkeit.",
@@ -238,9 +250,10 @@ const peptidAufgaben = [
   {
     "id": "A08-08",
     "titel": "Drei Achsen im Modell",
-    "frage": "Beurteile die Beweglichkeit von Gly–Ala anhand eines Ausschnitts.",
+    "frage": "Du unterscheidest die starre Stelle von ihren beweglicheren Nachbarn. Beurteile die Beweglichkeit von Gly–Ala anhand eines Ausschnitts.",
     "material": [
-      "CH₂–C(=O)–NH–CH(CH₃). Achse I liegt zwischen CH₂ und Carbonyl-C, II zwischen Carbonyl-C und N, III zwischen N und CH."
+      "CH₂–C(=O)–NH–CH(CH₃). Achse I liegt zwischen CH₂ und Carbonyl-C, II zwischen Carbonyl-C und N, III zwischen N und CH.",
+      "Die Ebene umfasst die vier Atome der Gruppe –C(=O)–NH– und die beiden unmittelbar angrenzenden C-Atome."
     ],
     "felder": [
       {
@@ -284,9 +297,10 @@ const peptidAufgaben = [
   {
     "id": "A08-09",
     "titel": "Bilanz oder Syntheseweg?",
-    "frage": "Entscheide, welche Aussagen ein Modellversuch trägt.",
+    "frage": "Du prüfst, was eine Stoffbilanz über den Reaktionsweg aussagt. Entscheide, welche Aussagen ein Modellversuch trägt.",
     "material": [
-      "Fiktive Proben bei gleicher Auswertungszeit. A enthält nur Gly und Ala in Wasser bei Raumtemperatur, kein Peptid nachweisbar. B enthält einen aktivierten Gly-Ester Gly–OR und Ala mit reaktionsfähiger Aminogruppe, Gly–Ala und ROH nachgewiesen. R steht für einen organischen Rest."
+      "Fiktive Proben bei gleicher Auswertungszeit. A enthält nur Gly und Ala in Wasser bei Raumtemperatur, kein Peptid nachweisbar. B enthält einen aktivierten Gly-Ester Gly–OR und Ala mit reaktionsfähiger Aminogruppe, Gly–Ala und ROH nachgewiesen. R steht für einen organischen Rest.",
+      "Am Ribosom hängt die Kette über eine Esterbindung an einer Träger-RNA. Eine zweite Träger-RNA bringt den nächsten, nach der Sequenz ausgewählten Baustein. Dessen Aminogruppe übernimmt die Kette."
     ],
     "felder": [
       {
@@ -330,7 +344,7 @@ const peptidAufgaben = [
   {
     "id": "A09-01",
     "titel": "Die Formel steht rückwärts",
-    "frage": "Lies die Struktur unabhängig von der Position auf dem Papier.",
+    "frage": "Du liest die Reihenfolge auch bei gedrehter Zeichnung. Lies die Struktur unabhängig von der Position auf dem Papier.",
     "material": [
       "HOOC–CH₂–NH–C(=O)–CH(CH₃)–NH₂ · ungeladene Schreibweise."
     ],
@@ -372,7 +386,7 @@ const peptidAufgaben = [
   {
     "id": "A09-02",
     "titel": "Drei Plätze, zwei gleiche Reste",
-    "frage": "Ein vollständiges Hydrolysat enthält nur Gly und Ala im Stoffmengenverhältnis 2 zu 1.",
+    "frage": "Du grenzt mögliche Sequenzen mit Endgruppenbefunden ein. Ein vollständiges Hydrolysat enthält nur Gly und Ala im Stoffmengenverhältnis 2 zu 1.",
     "material": [
       "Einheitliches lineares Tripeptid mit freien Enden. Ein zweiter Test identifiziert Gly am N-Ende."
     ],
@@ -380,7 +394,7 @@ const peptidAufgaben = [
       {
         "id": "wert",
         "titel": "a) Mögliche Sequenzen vor dem zweiten Test",
-        "soll": 3.0
+        "soll": 3
       }
     ],
     "teile": [
@@ -404,7 +418,7 @@ const peptidAufgaben = [
   {
     "id": "A09-03",
     "titel": "Zwei Arten von Stickstoff",
-    "frage": "Prüfe eine Inventarliste für das Peptid Ala–Lys–Gly.",
+    "frage": "Du erkennst, welche N-Atome zur Ladung beitragen. Prüfe eine Inventarliste für das Peptid Ala–Lys–Gly.",
     "material": [
       "Lys trägt in ungeladener Schreibweise –(CH₂)₄–NH₂. Alle Peptidbindungen verlaufen im Rückgrat. Betrachte anschließend pH 6,00."
     ],
@@ -412,7 +426,7 @@ const peptidAufgaben = [
       {
         "id": "wert",
         "titel": "a) Anzahl aller N-Atome",
-        "soll": 4.0
+        "soll": 4
       }
     ],
     "teile": [
@@ -436,7 +450,7 @@ const peptidAufgaben = [
   {
     "id": "A09-04",
     "titel": "Eine zusätzliche Säuregruppe",
-    "frage": "Verfolge den Wechsel des Puffers für Glu–Ala.",
+    "frage": "Du erklärst den Ladungswechsel einer sauren Seitenkette. Verfolge den Wechsel des Puffers für Glu–Ala.",
     "material": [
       "Vergleiche pH 2,00, 6,00 und 12,00. Betrachte je Zentrum die häufigere Form. Das Peptid bleibt intakt."
     ],
@@ -444,7 +458,7 @@ const peptidAufgaben = [
       {
         "id": "wert",
         "titel": "b) Ladungszahl bei pH 6,00",
-        "soll": -1.0
+        "soll": -1
       }
     ],
     "teile": [
@@ -468,7 +482,7 @@ const peptidAufgaben = [
   {
     "id": "A09-05",
     "titel": "Wasserhülle trotz Ladung null",
-    "frage": "Vergleiche zwei intakte Peptide im selben Puffer bei pH 6,00.",
+    "frage": "Du erklärst die Wasserhülle eines insgesamt neutralen Teilchens. Vergleiche zwei intakte Peptide im selben Puffer bei pH 6,00.",
     "material": [
       "X = Ala–Ala, Y = Lys–Glu. Die Konzentrationen sind gleich. Verwende die Struktur mit der jeweils häufigeren Gruppenform."
     ],
@@ -476,7 +490,7 @@ const peptidAufgaben = [
       {
         "id": "wert",
         "titel": "a) Zahl geladener Gruppen in Y",
-        "soll": 4.0
+        "soll": 4
       }
     ],
     "teile": [
@@ -500,15 +514,16 @@ const peptidAufgaben = [
   {
     "id": "A09-06",
     "titel": "Was kostet ein Ringschluss?",
-    "frage": "Vergleiche die lineare Kette Gly–Ala–Gly mit ihrem hypothetischen Kopf-Schwanz-Ring.",
+    "frage": "Du prüfst, wann die Regel für offene Ketten gilt. Vergleiche die lineare Kette Gly–Ala–Gly mit ihrem hypothetischen Kopf-Schwanz-Ring.",
     "material": [
-      "Summenformeln freier Bausteine Gly C₂H₅NO₂, Ala C₃H₇NO₂. Nur Verknüpfungen zwischen Amino- und Carboxyenden betrachten."
+      "Summenformeln freier Bausteine Gly C₂H₅NO₂, Ala C₃H₇NO₂. Nur Verknüpfungen zwischen Amino- und Carboxyenden betrachten.",
+      "Im Ring ist das letzte Carbonyl-C zusätzlich mit dem N des ersten Gly-Rests verbunden."
     ],
     "felder": [
       {
         "id": "wert",
         "titel": "a) H-Atome im linearen Produkt",
-        "soll": 13.0
+        "soll": 13
       }
     ],
     "teile": [
@@ -532,27 +547,27 @@ const peptidAufgaben = [
   {
     "id": "A09-07",
     "titel": "Eine Spur zu viel?",
-    "frage": "Ordne Proben einem idealisierten Trennbild zu.",
+    "frage": "Du erklärst, warum weniger Spuren als Stoffe sichtbar sind. Ordne Proben einem idealisierten Trennbild zu.",
     "material": [
-      "pH 6,00. P = Gly–Lys, Q = Lys–Gly, R = Gly–Glu. Fiktive Drift nach gleicher Zeit ohne Strömung. Links −8 mm zur Kathode, rechts +6 mm zur Anode. Alle drei Stoffe sind enthalten. Verwende für die Richtung das Vorzeichen der mittleren Ladung."
+      "P = Gly–Lys, Q = Lys–Gly, R = Gly–Glu. Bei pH 6,00 gibt es nach derselben Laufzeit nur zwei sichtbare Spuren. Eine liegt 8 mm links vom Start zur Kathode (−), die andere 6 mm rechts zur Anode (+). Alle drei Peptide sind nachweisbar. Keine Strömung. Bei diesen drei Proben stimmt das mittlere Vorzeichen mit dem der jeweils häufigsten Form überein."
     ],
     "felder": [
       {
         "id": "wert",
         "titel": "b) Zahl der zur Kathode wandernden Stoffe",
-        "soll": 2.0
+        "soll": 2
       }
     ],
     "teile": [
       {
-        "frage": "Bestimme die Vorzeichen der mittleren Ladungen. Schätze dafür die Beiträge der Enden ab.",
-        "hinweis": "Am N-Ende ist das Verhältnis Base zu Säure 0,01.",
-        "loesung": "N liefert 1/1,01 ≈ +0,990, C liefert −1/(1 + 10^(−2,33)) ≈ −0,995. Zusammen etwa −0,005. Die Lys-Seite liefert fast +1, die Glu-Seite etwa −0,983. Damit sind P und Q im Mittel positiv und R negativ."
+        "frage": "Ermittle die Ladungszahlen der drei Hauptformen aus den Gruppen.",
+        "hinweis": "Welche Beiträge haben alle drei Peptide gemeinsam?",
+        "loesung": "Bei 3,67 < 6,00 < 8,00 gleichen sich die beiden Endladungen +1 und −1 aus. Lys trägt bei 6,00 < 10,40 zusätzlich +1, Glu bei 6,00 > 4,25 zusätzlich −1. Daher gilt für P und Q jeweils z = +1, für R gilt z = −1."
       },
       {
         "frage": "Ordne die Stoffe den beiden Signalen zu und erkläre die Richtung.",
-        "hinweis": "Das Vorzeichen des Wegs ist eine Achsenkonvention.",
-        "loesung": "P und Q wandern zur negativen Kathode nach links. Sie liegen im selben aufgelösten Signal bei −8 mm. R wandert als im Mittel negatives Peptid zur positiven Anode nach rechts auf +6 mm. Zwei Stoffe bewegen sich zur Kathode."
+        "hinweis": "Ordne erst die Pole zu. Zwei Stoffe können in derselben Spur liegen.",
+        "loesung": "P und Q haben im Mittel positive Ladung. Beide wandern zur Kathode und erscheinen links in derselben Spur. R hat im Mittel negative Ladung und wandert nach rechts zur Anode. Somit wandern zwei Stoffe zur Kathode."
       },
       {
         "frage": "Prüfe, ob die gemeinsame Spur die Identität von P und Q beweist.",
@@ -562,41 +577,41 @@ const peptidAufgaben = [
     ]
   },
   {
-    "id": "A09-08",
-    "titel": "Halbe Ladung am Ende?",
-    "frage": "Überprüfe eine Bildunterschrift im Baukasten für Gly–Ala bei pH 8,00.",
+    "id": "A09-08-formen",
+    "titel": "Welches Teilchen ist gezeichnet?",
+    "frage": "Du unterscheidest bei gleichem pH zwei gleich häufige Formen. Prüfe die Aussage „Bei pH 8,00 trägt jedes Gly–Ala eine halbe negative Elementarladung.“",
     "material": [
-      "„Jedes Molekül besitzt eine halbe negative Elementarladung.“ Rechne mit unabhängigen Zentren und dem Modellwert des Peptid-N-Endes."
+      "Das C-Ende ist in beiden betrachteten Formen –COO⁻. Das N-Ende hat pKₛ = 8,00. Die seltene Form mit –COOH bleibt hier außer Betracht."
     ],
     "felder": [
       {
-        "id": "wert",
-        "titel": "b) Mittlere Ladungszahl, zwei Nachkommastellen",
-        "soll": -0.5
+        "id": "ohne",
+        "titel": "b) Ladungszahl mit –NH₂ am N-Ende",
+        "soll": -1
       }
     ],
     "teile": [
       {
-        "frage": "Bestimme das Verhältnis der beiden N-Formen und den protonierten Anteil.",
-        "hinweis": "Setze pH − pKₛ als Exponenten ein.",
-        "loesung": "10^(8,00 − 8,00) = 1. NH₂ und NH₃⁺ sind gleich häufig. Der Anteil NH₃⁺ beträgt 1/(1 + 1) = 0,50."
+        "frage": "Vergleiche die Häufigkeit der beiden N-Endgruppen.",
+        "hinweis": "Was gilt bei pH = pKₛ?",
+        "loesung": "–NH₃⁺ und –NH₂ kommen im Verhältnis 1 ∶ 1 vor, da der pH dem Modellwert des N-Endes entspricht."
       },
       {
-        "frage": "Berechne die mittlere Ladungszahl unter Einbezug des C-Endes.",
-        "hinweis": "Ein Carboxylat trägt negativ zum Mittel bei.",
-        "loesung": "Der COO⁻-Anteil beträgt 1/(1 + 10^(3,67 − 8,00)) ≈ 0,999953. Also z̄ = 0,500000 − 0,999953 ≈ −0,499953 ≈ −0,50. Die Seitenketten tragen nichts bei."
+        "frage": "Zeichne beide Formen und bestimme jeweils z.",
+        "hinweis": "Lass das C-Ende stehen und entferne nur ein Proton am N-Ende.",
+        "loesung": "H₃N⁺–CH₂–C(=O)–NH–CH(CH₃)–COO⁻ hat z = +1 − 1 = 0. H₂N–CH₂–C(=O)–NH–CH(CH₃)–COO⁻ hat z = 0 − 1 = −1."
       },
       {
-        "frage": "Korrigiere den Satz und benenne auch eine seltene Ladungsform.",
-        "hinweis": "Betrachte den Fall eines protonierten C-Endes.",
-        "loesung": "Jedes betrachtete Teilchen besitzt eine ganzzahlige Ladungszahl. Mit COO⁻ kommen vor allem z = 0 und −1 vor. Selten ergeben COOH und NH₃⁺ sogar +1. Die gebrochene Zahl beschreibt den Mittelwert über viele Teilchen."
+        "frage": "Beurteile die Aussage anhand der beiden Strukturen.",
+        "hinweis": "Unterscheide ein einzelnes Teilchen vom Durchschnitt der Probe.",
+        "loesung": "Jedes dieser Teilchen hat z = 0 oder z = −1. Eine halbe negative Elementarladung pro Teilchen beschreibt hier den Durchschnitt einer gleich großen Anzahl beider Formen. Sie lässt sich keinem einzelnen Molekül zuordnen."
       }
     ]
   },
   {
     "id": "A09-09",
     "titel": "Eine Sequenz aus Bruchstücken",
-    "frage": "Rekonstruiere eine unbekannte lineare Kette mit freien Enden.",
+    "frage": "Du setzt überlappende Fragmente zu einer Sequenz zusammen. Rekonstruiere eine unbekannte lineare Kette mit freien Enden.",
     "material": [
       "Vollhydrolyse einer reinen Probe ergibt 1,20 mmol Gly, 0,60 mmol Lys und 0,60 mmol Glu. Kettenlänge vier. Verschiedene Teilhydrolysen liefern die zusammenhängenden Abschnitte Lys–Gly–Glu und Gly–Glu–Gly, beide in N→C-Richtung."
     ],
@@ -626,34 +641,44 @@ const peptidAufgaben = [
     ]
   },
   {
-    "id": "A09-10",
-    "titel": "Wie robust ist der Baukasten?",
-    "frage": "Untersuche, wie stark eine Verschiebung des pKₛ die Aussage bei pH 8,00 verändert.",
+    "id": "A09-10-vergleich",
+    "titel": "Gleiche Länge, gleiche Ladung?",
+    "frage": "Du prüfst, was Ladungen über die Zusammensetzung und die Reihenfolge verraten. Ordne zwei unbekannte Tripeptide zu.",
     "material": [
-      "Ala–Gly. Modell A verwendet für das N-Ende 8,00. Modell B setzt versuchsweise 8,50 an. Dies ist ein erfundener Vergleichswert. C-Ende in beiden Fällen 3,67. Im separaten Datensatz für freies Glycin steht 9,60 bei 25 °C."
+      "X = Ala–Gly–Lys und Y = Ala–Gly–Glu. Bei pH 6,00 trägt die Hauptform von Probe I die Ladungszahl −1, die von Probe II die Ladungszahl +1. Alle Enden sind frei."
     ],
     "felder": [
       {
-        "id": "wert",
-        "titel": "b) Mittlere Ladungszahl in B, zwei Nachkommastellen",
-        "soll": -0.24
+        "id": "probe",
+        "titel": "b) Probe mit X",
+        "soll": "II",
+        "optionen": [
+          [
+            "I",
+            "I"
+          ],
+          [
+            "II",
+            "II"
+          ]
+        ]
       }
     ],
     "teile": [
       {
-        "frage": "Begründe, warum 9,60 für das N-Ende hier nicht unmittelbar passt.",
-        "hinweis": "Welcher Rest trägt das freie N? Was ist aus dem Gly-N geworden?",
-        "loesung": "9,60 beschreibt die zweite Protolysestufe von freiem Glycin. Hier ist dessen N ein Amid-N. Das freie N gehört zum Ala-Rest in einer anderen chemischen Umgebung. Auch ein Tabellenwert für freies Alanin wäre keine direkte Messung am Peptid."
+        "frage": "Zeichne für X und Y die letzten Reste mit allen freien Gruppen bei pH 6,00.",
+        "hinweis": "Beginne mit –C(=O)–NH– und ergänze CH mit seiner Seitenkette sowie das C-Ende.",
+        "loesung": "X endet auf –C(=O)–NH–CH[(CH₂)₄–NH₃⁺]–COO⁻. Y endet auf –C(=O)–NH–CH(CH₂–CH₂–COO⁻)–COO⁻. Der pH liegt unter 10,40 und über 4,25 sowie 3,67."
       },
       {
-        "frage": "Berechne beide mittleren Ladungen und vergleiche die Drift bei gleicher Reibung.",
-        "hinweis": "Ein höherer pKₛ erhöht hier den protonierten Anteil.",
-        "loesung": "Für A beträgt der N-Beitrag 0,500. Für B folgt 1/(1 + 10^(8,00 − 8,50)) ≈ 0,760. Der C-Beitrag ist jeweils etwa −0,99995. Damit z̄ ≈ −0,50 bzw. −0,24. Beide driften zur Anode, B im einfachen Modell mit gleicher Reibung langsamer."
+        "frage": "Ordne die Proben anhand der vollständigen Ladungsbilanz zu.",
+        "hinweis": "Welche Gruppe am ersten Ala fehlt noch in deiner Zeichnung?",
+        "loesung": "Beide haben am Ala bei 6,00 < 8,00 ein –NH₃⁺. Das freie C-Ende liefert jeweils −1. X hat mit Lys z = +1 − 1 + 1 = +1 und gehört zu II. Y hat mit Glu z = +1 − 1 − 1 = −1 und gehört zu I."
       },
       {
-        "frage": "Entwirf einen Test, der A und B unterscheidet. Begrenze die Übertragbarkeit.",
-        "hinweis": "Welche Messreihe erfasst gerade den Übergang am N-Ende?",
-        "loesung": "Titriere reines Ala–Gly bei gleicher Temperatur und Ionenstärke wie im Referenzsystem mit Blindwertkontrolle. Bestimme aus der aufgenommenen Pufferkurve nach Korrektur für freie Ionen den Mittelpunkt der N-Deprotonierung. Bei praktisch vollständig deprotoniertem C-Ende erwartet A pH 8,00 und B 8,50. Die Unsicherheit muss deutlich kleiner als 0,50 sein. Das Ergebnis gilt zunächst nur für diese Sequenz und diese Bedingungen."
+        "frage": "Beurteile, ob die Ladungszahl von II auch die Position des Lys-Rests beweist. Gib eine Gegenprobe an.",
+        "hinweis": "Verschiebe Lys an den Anfang. Welche Gruppen bleiben frei?",
+        "loesung": "Nein. Lys–Gly–Ala hat bei pH 6,00 ebenfalls ein positives N-Ende, eine positive Lys-Seite und ein negatives C-Ende. Ein Test auf den N-terminalen Rest unterscheidet Ala bei X von Lys im Gegenbeispiel. Auch ein passendes Teilhydrolysat kann die Reihenfolge belegen."
       }
     ]
   }

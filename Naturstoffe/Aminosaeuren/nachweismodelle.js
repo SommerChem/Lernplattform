@@ -82,11 +82,11 @@
         if(bind){
           antwort=bindung[i].slice(2);
           find('.nw-scene').innerHTML=`<div class="pep-grid">${schema(i,art)}<div><h3>${bindung[i][0]}</h3>
-            <p>${!art?'Die goldenen Punktpaare zeigen die formale Elektronenzuordnung vor einer möglichen Bindung.':!antwort[0]?'Bei dieser Form bleibt der Kontakt über N im Modell aus. Wechsle zur anderen Protonierungsform.':art===1?'Der Pfeil beginnt am N. Das markierte Paar wird zum gemeinsamen Bindungspaar.':'Der Strich stellt dasselbe gemeinsame Paar dar. Seine Herkunft ist nun nicht mehr ablesbar.'}</p>
+            <p>${!art?(i===0?'Vier Bindungen am N lassen kein freies Paar übrig.':'Die Punkte zeigen freie Elektronenpaare am N in der gezeichneten Grenzform.'):!antwort[0]?'Bei dieser Form bleibt der Kontakt über N im Modell aus. Wechsle zur anderen Protonierungsform.':art===1?'Der Pfeil beginnt am N. Der Pfeil steht für das gemeinsame Bindungspaar. Ein noch sichtbares Punktpaar ist daran nicht beteiligt.':'Der Strich stellt dasselbe gemeinsame Paar dar. Seine Herkunft ist nun nicht mehr ablesbar.'}</p>
             <p>Die Vorzeichen am Liganden gelten für die formale Zerlegung. Cu(II) nennt die Oxidationsstufe. Winkel und Gesamtladung sind offen.</p></div></div>`;
         }else{
           const [view,...rest]=reihe(i,art,panne.checked);antwort=rest;
-          find('.nw-scene').innerHTML=`<p><b>${art?'Biuret · blaues Reagenz':'Ninhydrin · fast farbloser Blindansatz'}</b> · Endfarben bei gleicher Ablesezeit</p>${view}`;
+          find('.nw-scene').innerHTML=`<p><b>${art?'Biuret · alkalisches Cu(II)-Reagenz':'Ninhydrin · nach dem Erwärmen'}</b> · Endfarben bei gleicher Ablesezeit</p><p>Prüfe zuerst die Kontrollen. Erwartet werden für Wasser und Negativkontrolle ${art?"● Blau":"○ fast farblos"}, für die Positivkontrolle ${art?"★ Violett":"◆ Blauviolett"}.</p>${view}`;
         }
       };
       this.addEventListener('change',e=>{if(e.target===select||e.target===panne)render();else fb.textContent='';});
@@ -100,11 +100,11 @@
             +g.value!==antwort[1]?'Prüfe deine Begründung. '+(bind?'Unterscheide ein fehlendes von einem delokalisierten Paar.':'Welche Kontrollfarbe und welche Reaktion sind hier entscheidend?'):'Richtig. '+antwort[2];
           return;
         }
-        if(b.hasAttribute('data-nw-reset')){select.value=bind?'3':'0';if(panne)panne.checked=false;art=0;find('details').open=false;}
+        if(b.hasAttribute('data-nw-reset')){select.value='0';if(panne)panne.checked=false;art=0;find('details').open=false;}
         else art=+b.dataset.art;
         render();
       });
-      select.value=bind?'3':'0';render();
+      select.value='0';render();
       const alt=this.parentElement.querySelector('.nw-fallback');
       if(alt&&find('svg'))alt.open=false;
     }

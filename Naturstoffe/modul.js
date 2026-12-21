@@ -1,6 +1,24 @@
 (async () => {
   'use strict';
 
+  // Im Druck würde das Textfeld nur den sichtbaren Ausschnitt wiedergeben.
+  function drucktexteEntfernen() {
+    document.querySelectorAll('[data-drucktext]').forEach(el => el.remove());
+  }
+  window.addEventListener('beforeprint', () => {
+    drucktexteEntfernen();
+    for (const feld of document.querySelectorAll('.task.a14 textarea[data-notiz]')) {
+      if (feld.closest('.task').querySelector('details[open]')) continue;
+      if (!feld.value.trim() || feld.closest('[hidden], details:not([open])')) continue;
+      const absatz = document.createElement('div');
+      absatz.setAttribute('data-drucktext', '');
+      absatz.textContent = feld.value;
+      feld.after(absatz);
+    }
+  });
+  window.addEventListener('afterprint', drucktexteEntfernen);
+
+
   const modul = naturstoffModul;
   const kapitel = modul.gruppen.flatMap(gruppe => gruppe.kapitel);
   const seiten = [...kapitel, modul.lernzettel, modul.beispiel];
@@ -269,7 +287,12 @@
     function bewerten() {
       const eingegeben = felder.map(feld => feld.value.trim().replace('−', '-').replace(',', '.'));
       const gueltig = eingegeben.every((wert, index) => wert && (
-        aufgabenDaten.felder[index].optionen || /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(wert)
+        aufgabenDaten.felder[index].optionen || (
+          /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(wert) &&
+          Number.isFinite(Number(wert)) &&
+          // Ein von null verschiedener Wert darf bei der Umrechnung nicht zu null werden.
+          (Number(wert) !== 0 || !/[1-9]/.test(wert.split(/e/i)[0]))
+        )
       ));
       const richtig = gueltig && aufgabenDaten.felder.every((feld, index) =>
         feld.optionen ? eingegeben[index] === feld.soll : Math.abs(Number(eingegeben[index]) - feld.soll) <= (feld.toleranz ?? 0)

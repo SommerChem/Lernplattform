@@ -36,3 +36,36 @@
 .task.a14 .over { text-transform:none }
 .task.a14 .loesungsweg p { padding:0 .8rem; white-space:pre-line }
 .task.a14 .loesungsweg svg { margin-inline:auto }
+
+@media print {
+  .a14 .a14-wege, .a14:has([data-teilstand]), .a14 label:has([data-bearbeitet]),
+  .a14 details:not([open]), .a14 [data-feedback], .a14:has([data-teilstand]) + .next { display:none!important }
+  .course-stack:has(#fall.a14) { display:block }
+  .course-stack .a14:is(.sheet,.task) {
+    display:block; padding:6pt 0; margin:0 0 7pt; border:0; border-top:1pt solid;
+    color:black; background:white; box-shadow:none; font:10.5pt/1.3 "Helvetica Neue",Arial,sans-serif
+  }
+  .course-stack .a14 :is(p,label,summary,th,td,li,.over,.a14-legende) {
+    font:inherit; line-height:1.3; margin:3pt 0; padding-block:2pt; min-height:0; color:black
+  }
+  .course-stack .a14 :is(h2,h3,summary,.over,label) { break-after:avoid; font-weight:bold }
+  .course-stack .a14 h2 { font-size:14pt; margin:3pt 0 }
+  .a14 :is(table,svg,li,.a14-paar,.a14-daten) { break-inside:avoid }
+  .course-stack .a14 textarea { min-height:40pt; height:40pt }
+  .task.a14:has(details[open]) :is(textarea,label[for$="-notiz"],.taskmat) { display:none }
+  .task.a14:has(details[open]) { break-before:page }
+  .task.a14:not(:has(details[open])) { break-inside:avoid }
+  .task.a14 .loesungsweg svg { max-width:110pt }
+  .a14 .a14-raster li { grid-template-columns:3em 1fr; margin:0; padding:1pt 0 }
+}
+@media print {
+  .course-stack:has(.task.a14 details[open]) #auftraege,
+  .course-stack .a14 [data-status] { display:none!important }
+  .course-stack .task.a14:has(details[open]) details { padding:2pt; margin:4pt 0; line-height:1.21 }
+  .course-stack .task.a14:has(details[open]) details p { padding-block:0; line-height:1.21 }
+}
+@media print {
+  .course-stack .task.a14:has(details[open]) { padding-bottom:0; margin-bottom:0 }
+  .course-stack .task.a14:has(details[open]) .a14-legende { display:none }
+  .course-stack .task.a14:has(details[open]) details { margin:2pt 0; border:0 }
+}

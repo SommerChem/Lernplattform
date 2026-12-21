@@ -30,3 +30,19 @@ polarimeter-labor [hidden] {display:none!important}
 .pol-fein {display:flex;gap:.45rem;justify-content:center}
 polarimeter-labor form>button:last-child {margin-top:.7rem}
 @media(max-width:550px){.pol-messplatz{gap:.65rem;grid-template-columns:1.2fr 1fr;padding:.6rem}.pol-resultat{grid-template-columns:1fr;gap:.25rem}.pol-instrument figcaption{justify-content:flex-start}.pol-fein{flex-wrap:wrap}.pol-parameter{grid-template-columns:1fr}.pol-messplatz h3{font-size:.92rem}}
+
+/* Die tatsächliche Breite im Kapitel entscheidet auch bei starker Vergrößerung. */
+polarimeter-labor { container-type:inline-size }
+.pol-parameter label,.pol-achsen div,.pol-messplatz > div,.pol-resultat > * { min-width:0;overflow-wrap:anywhere }
+.pol-parameter { grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr)) }
+.pol-achsen { grid-template-columns:repeat(3,minmax(0,1fr)) }
+.pol-fein { flex-wrap:wrap }
+@container (max-width: 470px) {
+  .pol-resultat,.pol-messplatz,.pol-parameter {grid-template-columns:minmax(0,1fr);gap:.6rem}
+}
+@container (max-width: 220px) {
+  .pol-parameter select {padding-inline:0;max-width:100%;font-size:.77rem}
+  .pol-achsen {grid-template-columns:1fr}
+  .pol-achsen div+div {border:0}
+  .pol-messplatz {padding:.2rem}
+}

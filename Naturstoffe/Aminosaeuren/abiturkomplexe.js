@@ -50,8 +50,25 @@ const abiturKomplexe = [
       },
       {
         "titel": "Einwaage und Kontrollanalyse",
-        "text": "Für P wurden 5,00 g Pulver auf 100,0 mL aufgefüllt. Außer den beiden Alaninformen ist nur Glycin möglich. Eine zweite, alaninspezifische Methode erfasst beide Isomere zusammen. Ihr Ergebnis begrenzt β(Alanin) in P auf 46,0 bis 50,0 g/L. Für die Freigabe ist außerdem ein Fehler bis ±0,03° im bereits korrigierten Winkel von P einzurechnen. Referenzen und l gelten als exakt. Alle Kombinationen innerhalb der Grenzen sind zunächst zu prüfen. Für R ist die Zusammensetzung unbekannt.",
-        "tabelle": null,
+        "text": "Für P wurden 5,00 g Pulver auf 100,0 mL aufgefüllt. Außer den beiden Alaninformen ist nur Glycin möglich. Eine zweite, alaninspezifische Methode erfasst beide Isomere zusammen. Ihr Ergebnis begrenzt β(Alanin) in P auf 46,0 bis 50,0 g/L. Für die Freigabe ist außerdem ein Fehler bis ±0,03° im bereits korrigierten Winkel von P einzurechnen. Referenzen und l gelten als exakt. Alle Kombinationen innerhalb der Grenzen sind zunächst zu prüfen. Für R ist die Zusammensetzung unbekannt. Die Gesamtmenge Alanin verteilt sich auf zwei Formen. Prüfe, wie ihre Summe und ihre Differenz mit dem Messwert zusammenhängen. Die Zuordnung gilt für den Alaninanteil allein. Zwischenwerte liegen auf einer Geraden.",
+        "tabelle": [
+          [
+            "L-Anteil am Alanin",
+            "Differenz (L − D) in % des Alanins"
+          ],
+          [
+            "50 %",
+            "0 %"
+          ],
+          [
+            "75 %",
+            "50 %"
+          ],
+          [
+            "100 %",
+            "100 %"
+          ]
+        ],
         "bild": null,
         "quelle": "Eigene Modellangaben"
       }
@@ -89,7 +106,9 @@ const abiturKomplexe = [
         "felder": [],
         "id": "A14-K01-a",
         "afb": "I",
-        "be": 6
+        "be": 6,
+        "ziel": "Fischer-Kreuz räumlich lesen",
+        "minuten": 12
       },
       {
         "titel": "Chiralität im Messmedium",
@@ -119,7 +138,9 @@ const abiturKomplexe = [
         "felder": [],
         "id": "A14-K01-b",
         "afb": "I",
-        "be": 6
+        "be": 6,
+        "ziel": "Chiralität trotz Protonierung prüfen",
+        "minuten": 12
       },
       {
         "titel": "Kalibrierung",
@@ -153,18 +174,20 @@ const abiturKomplexe = [
         "felder": [],
         "id": "A14-K01-c",
         "afb": "II",
-        "be": 6
+        "be": 6,
+        "ziel": "Drehung kalibrieren",
+        "minuten": 14
       },
       {
         "titel": "Zusammensetzung von P",
         "bezug": "23",
-        "frage": "Berechne aus M2 und M3 zunächst ohne Fehlergrenzen für eine glycinfreie Probe die Massenkonzentrationen beider Alaninformen und den L-Anteil am Alanin. Prüfe das Freigabekriterium für diesen Fall.",
+        "frage": "Berechne aus M2 und M3 zunächst ohne Fehlergrenzen für eine glycinfreie Probe die Massenkonzentrationen beider Alaninformen und den L-Anteil am Alanin. Prüfe das Freigabekriterium für diesen Fall. Prüfe deine Werte durch Einsetzen.",
         "hinweis": "Stelle eine Gleichung für die Summe und eine für die Differenz der Konzentrationen auf.",
-        "loesung": "Die Summe ist 5,00 g / 0,1000 L = 50,0 g/L. Der Winkel +1,12° entspricht 1,12/1,40 = 0,800 der X-Referenz. Wegen der entgegengesetzten Beiträge gilt β(L) − β(D) = 0,800 · 50,0 g/L = 40,0 g/L. Addition beider Gleichungen ergibt 2 β(L) = 90,0 g/L. Also liegen 45,0 g/L L- und 5,0 g/L D-Alanin vor. 45,0/50,0 = 0,900. Mit 90,0 % wäre die Grenze gerade erreicht.",
+        "loesung": "Die Summe ist 5,00 g / 0,1000 L = 50,0 g/L. Der Winkel +1,12° entspricht 1,12/1,40 = 0,800 der X-Referenz. Wegen der entgegengesetzten Beiträge gilt β(L) − β(D) = 0,800 · 50,0 g/L = 40,0 g/L. Addition beider Gleichungen ergibt 2 β(L) = 90,0 g/L. Also liegen 45,0 g/L L- und 5,0 g/L D-Alanin vor. 45,0/50,0 = 0,900. Mit 90,0 % wäre die Grenze gerade erreicht. Die Rückprobe liefert 45,0 + 5,0 = 50,0 g/L und 0,0140 · 2,00 · (45,0 − 5,0) = 1,12 als Winkel in Grad.",
         "raster": [
           [
             1,
-            "Summe aus Einwaage und Volumen"
+            "Summe aus Einwaage und Volumen mit Rückprobe"
           ],
           [
             1,
@@ -187,7 +210,7 @@ const abiturKomplexe = [
             "Grenzentscheidung"
           ]
         ],
-        "alternative": "Auch über x + (1 − x) = 1 und 2x − 1 = 0,8. Ein konsequent genutzter falscher Faktor aus c kostet keine erneute Ansatz-BE.",
+        "alternative": "Auch über x + (1 − x) = 1 und 2x − 1 = 0,8. Ein konsequent genutzter falscher Faktor aus c kostet keine erneute Ansatz-BE. Interpolation in der Tabelle mit erklärtem Bezug zur Kalibrierung ist gleichwertig.",
         "felder": [
           {
             "id": "wert",
@@ -197,7 +220,9 @@ const abiturKomplexe = [
         ],
         "id": "A14-K01-d",
         "afb": "II",
-        "be": 7
+        "be": 7,
+        "ziel": "Zusammensetzung erschließen",
+        "minuten": 16
       },
       {
         "titel": "Eine Anzeige wie beim Blindwert",
@@ -231,14 +256,16 @@ const abiturKomplexe = [
         "felder": [],
         "id": "A14-K01-e",
         "afb": "II",
-        "be": 6
+        "be": 6,
+        "ziel": "Nullsignal auf Eindeutigkeit prüfen",
+        "minuten": 14
       },
       {
         "titel": "Entscheidung mit Fehlergrenzen",
         "bezug": "23",
-        "frage": "Beurteile die Freigabe von P mit allen Grenzen aus M2 und M3. Leite den kleinsten und größten möglichen L-Anteil her und ermittle, wie groß der angezeigte Zentralwert mindestens sein müsste, damit alle zulässigen Fälle bestehen.",
-        "hinweis": "Unterscheide den Alaningehalt vom Pulvergehalt. Welche Kombination aus Differenz und Summe ist jeweils ungünstig?",
-        "loesung": "Mit S = β(L) + β(D) und Δ = β(L) − β(D) gilt x(L) = ½(1 + Δ/S). Aus der Kalibrierung folgt Δ = α · 50,0 g/L / 1,40°.\n\nFür α zwischen 1,09° und 1,15° erhält man 38,93 bis 41,07 g/L. Beide liegen unter der kleinsten Summe. Die untere Grenze entsteht bei kleinstem Winkel und S = 50,0 g/L, also 88,9 %. Die obere entsteht bei größtem Winkel und S = 46,0 g/L, also 94,6 %. Glycin verringert bei festem Winkel den Nenner.\n\nEine Freigabe ist nicht abgesichert. Im ungünstigsten Fall muss Δ mindestens 0,800 · 50,0 g/L betragen. Das erfordert α ≥ 1,12° auch nach Abzug der Unsicherheit. Die Anzeige muss daher mindestens 1,12° + 0,03° + 0,04° = 1,19° betragen.",
+        "frage": "Beurteile die Freigabe von P mit allen Grenzen aus M2 und M3. Leite den kleinsten und größten möglichen L-Anteil her und ermittle, wie groß der angezeigte Zentralwert mindestens sein müsste, damit alle zulässigen Fälle bestehen. Gib für beide Grenzfälle Winkel und Gesamtgehalt an. Runde Anteile auf eine Nachkommastelle in Prozent.",
+        "hinweis": "Prüfe zuerst 1,09° bei 50,0 g/L, dann 1,15° bei 46,0 g/L. Warum begrenzen genau diese Paare den L-Anteil? Vergleiche den benötigten Nettowinkel mit der Geräteanzeige.",
+        "loesung": "Mit S = β(L) + β(D) und Δ = β(L) − β(D) gilt x(L) = ½(1 + Δ/S). Aus der Kalibrierung folgt Δ = α · 50,0 g/L / 1,40°.\n\nFür α zwischen 1,09° und 1,15° erhält man 38,93 bis 41,07 g/L. Beide liegen unter der kleinsten Summe. Die untere Grenze entsteht bei kleinstem Winkel und S = 50,0 g/L, also 88,9 %. Die obere entsteht bei größtem Winkel und S = 46,0 g/L, also 94,6 %. Glycin verringert bei festem Winkel den Nenner.\n\nEine Freigabe ist nicht abgesichert. Im ungünstigsten Fall muss Δ mindestens 0,800 · 50,0 g/L betragen. Das erfordert α ≥ 1,12° auch nach Abzug der Unsicherheit. Die Anzeige muss daher mindestens 1,12° + 0,03° + 0,04° = 1,19° betragen. Schon der mögliche Fall mit 50,0 g/L Alanin und 1,09° unterschreitet die Vorgabe.",
         "raster": [
           [
             2,
@@ -273,9 +300,12 @@ const abiturKomplexe = [
         "felder": [],
         "id": "A14-K01-f",
         "afb": "III",
-        "be": 9
+        "be": 9,
+        "ziel": "Grenzfälle für die Freigabe prüfen",
+        "minuten": 22
       }
-    ]
+    ],
+    "ziel": "Entscheide anhand von Referenzen und Messunsicherheit, ob die Charge den geforderten L-Anteil sicher erreicht."
   },
   {
     "id": "K02",
@@ -286,7 +316,7 @@ const abiturKomplexe = [
     "material": [
       {
         "titel": "Glycin in Wasser",
-        "text": "Schreibe H₂G⁺, HG und G⁻ für die drei aufeinanderfolgenden Formen des freien Glycins. pKₛ₁ = 2,34 und pKₛ₂ = 9,60 bei 25 °C. Ideal verdünntes Rechenmodell mit pKW = 14,00. Für ein Pufferpaar gilt pH = pKₛ + lg(n(Base)/n(Säure)) bei gemeinsamem Volumen. Nutze das Verhältnis der Stoffmengen nach der Neutralisation, sofern beide Partner in ausreichender Menge verbleiben.",
+        "text": "Schreibe H₂G⁺, HG und G⁻ für die drei aufeinanderfolgenden Formen des freien Glycins. pKₛ₁ = 2,34 und pKₛ₂ = 9,60 bei 25 °C. Ideal verdünntes Rechenmodell mit pK<sub>W</sub> = 14,00. Für ein Pufferpaar gilt pH = pKₛ + lg(n(Base)/n(Säure)) bei gemeinsamem Volumen. Nutze das Verhältnis der Stoffmengen nach der Neutralisation, sofern beide Partner in ausreichender Menge verbleiben.",
         "tabelle": null,
         "bild": null,
         "quelle": "Qing et al., Chem. Rev. 122 (2022), Tab. 1, Glycine, DOI 10.1021/acs.chemrev.1c00757. Wasserprodukt und Puffergleichung nach IQB, PDF S. 10–12 und 52."
@@ -349,7 +379,7 @@ const abiturKomplexe = [
       },
       {
         "titel": "Anforderungen an das Bad",
-        "text": "Jedes Bad enthält insgesamt 5,00 mmol Glycin in 100,0 mL, formal verteilt wie angegeben. Es trifft entweder 0,50 mmol H₃O⁺ oder 1,50 mmol OH⁻ ein, jeweils bei vernachlässigbarer Volumenänderung. Der pH-Wert muss vorher und nach jeder einzelnen Belastung zwischen 9,15 und 10,00 einschließlich liegen. Plane mit der Puffernäherung.",
+        "text": "Jedes Bad enthält insgesamt 5,00 mmol Glycin in 100,0 mL, formal verteilt wie angegeben. Es trifft entweder 0,50 mmol H₃O⁺ oder 1,50 mmol OH⁻ ein, jeweils bei vernachlässigbarer Volumenänderung. Der pH-Wert muss vorher und nach jeder einzelnen Belastung zwischen 9,15 und 10,00 einschließlich liegen. Plane mit der Puffernäherung. Rechenhilfe für die Grenzwerte im Bad mit insgesamt 5,00 mmol. Ist r das Verhältnis n(G⁻)/n(HG) nach einer Belastung, dann liegen danach 5,00 mmol · r/(1 + r) als G⁻ vor.",
         "tabelle": [
           [
             "Bad",
@@ -396,7 +426,9 @@ const abiturKomplexe = [
         "felder": [],
         "id": "A14-K02-a",
         "afb": "I",
-        "be": 6
+        "be": 6,
+        "ziel": "Protonenabgabe lokalisieren",
+        "minuten": 12
       },
       {
         "titel": "Das Titrationsprotokoll",
@@ -430,7 +462,9 @@ const abiturKomplexe = [
         "felder": [],
         "id": "A14-K02-b",
         "afb": "I",
-        "be": 6
+        "be": 6,
+        "ziel": "Kurvenabschnitte beschreiben",
+        "minuten": 12
       },
       {
         "titel": "Vom Verbrauch zur Konzentration",
@@ -474,7 +508,9 @@ const abiturKomplexe = [
         ],
         "id": "A14-K02-c",
         "afb": "II",
-        "be": 6
+        "be": 6,
+        "ziel": "Anfangskonzentration ermitteln",
+        "minuten": 14
       },
       {
         "titel": "Wozu die vollständige Kurve?",
@@ -516,7 +552,9 @@ const abiturKomplexe = [
         "felder": [],
         "id": "A14-K02-d",
         "afb": "II",
-        "be": 7
+        "be": 7,
+        "ziel": "Näherung prüfen",
+        "minuten": 16
       },
       {
         "titel": "Symmetrischer Vorrat",
@@ -546,14 +584,16 @@ const abiturKomplexe = [
         "felder": [],
         "id": "A14-K02-e",
         "afb": "II",
-        "be": 6
+        "be": 6,
+        "ziel": "Lasten getrennt bilanzieren",
+        "minuten": 14
       },
       {
         "titel": "Spielraum für die Dosierung",
         "bezug": "13",
-        "frage": "Beurteile B aus M3. Leite mit M1 für beliebige Mischungen mit 5,00 mmol Gesamtmenge den gesamten zulässigen Bereich der anfänglichen G⁻-Menge her. Prüfe, ob B eine Dosierabweichung von ±0,10 mmol bei gleichbleibender Summe sicher verkraftet.",
+        "frage": "Beurteile B aus M3. Leite mit M1 für beliebige Mischungen mit 5,00 mmol Gesamtmenge den gesamten zulässigen Bereich der anfänglichen G⁻-Menge her. Prüfe, ob B eine Dosierabweichung von ±0,10 mmol bei gleichbleibender Summe sicher verkraftet. Rechne von beiden Grenzwerten nach der Belastung auf den jeweiligen Anfangswert zurück. Vergleiche vor dem Runden.",
         "hinweis": "Setze x für die Basenmenge in mmol. Wandle jede pH-Grenze in einen Grenzwert des Quotienten um. Nutze dessen Monotonie.",
-        "loesung": "Bei B gilt anfangs 9,60 + lg(2/3) ≈ 9,42. Säure führt zu 9,60 + lg(1,50/3,50) ≈ 9,23 und Lauge zu 9,60 + lg(3,50/1,50) ≈ 9,97. B besteht nominell.\n\nFür die anfängliche Basenmenge x in mmol ist der Quotient nach Säure (x − 0,50)/(5,50 − x), nach Lauge (x + 1,50)/(3,50 − x). Beide steigen mit x und der Startwert liegt dazwischen.\n\nDie Quotienten müssen unten mindestens r = 10^(−0,45) und oben höchstens s = 10^(0,40) betragen. Umstellen liefert x ≥ 0,50 + 5r/(1 + r) ≈ 1,809 und x ≤ 5s/(1 + s) − 1,50 ≈ 2,076.\n\nBeide Partner bleiben im ganzen Bereich in Mengen über 1 mmol vorhanden. Selbst bei pH 10 entsprechen freie OH⁻ in 100 mL nur 0,010 mmol. Die Näherung ist für die Planung plausibel. 1,90 mmol passt, 2,10 mmol überschreitet die Obergrenze. B ist bei dieser Toleranz nicht verlässlich.",
+        "loesung": "Bei B gilt anfangs 9,60 + lg(2/3) ≈ 9,42. Säure führt zu 9,60 + lg(1,50/3,50) ≈ 9,23 und Lauge zu 9,60 + lg(3,50/1,50) ≈ 9,97. B besteht nominell.\n\nFür die anfängliche Basenmenge x in mmol ist der Quotient nach Säure (x − 0,50)/(5,50 − x), nach Lauge (x + 1,50)/(3,50 − x). Beide steigen mit x und der Startwert liegt dazwischen.\n\nDie Quotienten müssen unten mindestens r = 10^(−0,45) und oben höchstens s = 10^(0,40) betragen. Umstellen liefert x ≥ 0,50 + 5r/(1 + r) ≈ 1,809 und x ≤ 5s/(1 + s) − 1,50 ≈ 2,076.\n\nBeide Partner bleiben im ganzen Bereich in Mengen über 1 mmol vorhanden. Selbst bei pH 10 entsprechen freie OH⁻ in 100 mL nur 0,010 mmol. Die Näherung ist für die Planung plausibel. 1,90 mmol passt, 2,10 mmol überschreitet die Obergrenze. B ist bei dieser Toleranz nicht verlässlich. Gegenprobe für den größten Ansatz mit 2,10 mmol G⁻ nach Laugenzugabe. 9,60 + lg(3,60/1,40) ≈ 10,010 liegt knapp über 10,00.",
         "raster": [
           [
             2,
@@ -569,7 +609,7 @@ const abiturKomplexe = [
           ],
           [
             2,
-            "Je umgestellte Grenze 1 BE"
+            "Je begründete Rückrechnung einer Grenze 1 BE"
           ],
           [
             1,
@@ -584,9 +624,12 @@ const abiturKomplexe = [
         "felder": [],
         "id": "A14-K02-f",
         "afb": "III",
-        "be": 9
+        "be": 9,
+        "ziel": "Dosiertoleranz bewerten",
+        "minuten": 22
       }
-    ]
+    ],
+    "ziel": "Prüfe, welche Glycinmischung den pH bei Säure- und Laugenzutritt im Sollbereich hält."
   },
   {
     "id": "K03",
@@ -628,8 +671,8 @@ const abiturKomplexe = [
         "quelle": "Freie Aminosäuren bei 25 °C nach Qing et al., Chem. Rev. 122 (2022), Tab. 1, DOI 10.1021/acs.chemrev.1c00757."
       },
       {
-        "titel": "Probelauf bei pH 5,97",
-        "text": "Nach 12 min bei 25 °C sind auf einem Vergleichsstreifen drei Zonen nach Entwicklung mit Ninhydrin blauviolett. Die Positionen bezeichnen Zonenmitten. Links liegt die Kathode (−), rechts die Anode (+). Positive Wege zeigen nach rechts. Ein ungeladener, separat sichtbarer Marker folgt nur der Flüssigkeit. Diese verschiebt alle Zonen gleich. Der Eigenweg im Feld ist die beobachtete Verschiebung abzüglich des Markerwegs. Es gibt keine Adsorption. Bei pH unterhalb des pI ist die mittlere Ladung positiv, oberhalb negativ.",
+        "titel": "Probelauf mit dem Sollwert pH 5,97",
+        "text": "Nach 12 min bei 25 °C sind auf einem Vergleichsstreifen drei Zonen nach Entwicklung mit Ninhydrin blauviolett. Die Positionen bezeichnen Zonenmitten. Links liegt die Kathode (−), rechts die Anode (+). Positive Wege zeigen nach rechts. Ein ungeladener, separat sichtbarer Marker folgt nur der Flüssigkeit. Diese verschiebt alle Zonen gleich. Der Eigenweg im Feld ist die beobachtete Verschiebung abzüglich des Markerwegs. Es gibt keine Adsorption. Bei pH unterhalb des pI ist die mittlere Ladung positiv, oberhalb negativ. Der Sollwert des Puffers ist pH 5,97. Auf einem Kontrollstreifen bleibt der reine Puffer nach Erwärmen mit Ninhydrin farblos. Eine Glycinreferenz wird blauviolett.",
         "tabelle": [
           [
             "Signal",
@@ -688,14 +731,16 @@ const abiturKomplexe = [
         "felder": [],
         "id": "A14-K03-a",
         "afb": "I",
-        "be": 6
+        "be": 6,
+        "ziel": "Gruppenladungen bestimmen",
+        "minuten": 12
       },
       {
         "titel": "Was zeigt das Papier?",
         "bezug": "2",
-        "frage": "Beschreibe M2 als Beobachtungsprotokoll mit Polung, Lage und Farbe. Nenne das Strukturmerkmal, auf das die Färbung hier anspricht, und die Funktion des Markers.",
+        "frage": "Beschreibe M2 als Beobachtungsprotokoll mit Polung, Lage und Farbe. Nenne das Strukturmerkmal, auf das die Färbung hier anspricht, und die Funktion des Markers. Beziehe die beiden Farbkontrollen ein.",
         "hinweis": "Verzichte im Protokoll auf Stoffnamen für I bis III.",
-        "loesung": "Die Kathode liegt links, die Anode rechts. Nach 12 min erscheint links vom Start eine blauviolette Zone bei −19 mm, rechts erscheinen zwei bei +5 und +23 mm. Der Marker liegt ebenfalls bei +5 mm. Ninhydrin spricht hier auf primäre Aminofunktionen an. Der Marker zeigt den Transport der Flüssigkeit an.",
+        "loesung": "Die Kathode liegt links, die Anode rechts. Nach 12 min erscheint links vom Start eine blauviolette Zone bei −19 mm, rechts erscheinen zwei bei +5 und +23 mm. Der Marker liegt ebenfalls bei +5 mm. Ninhydrin spricht hier auf primäre Aminofunktionen an. Der Marker zeigt den Transport der Flüssigkeit an. Der Puffer liefert keine sichtbare Eigenreaktion, die Glycinprobe zeigt, dass der Nachweis anspricht. Die Farbe allein trennt die Stoffe nicht.",
         "raster": [
           [
             1,
@@ -707,7 +752,7 @@ const abiturKomplexe = [
           ],
           [
             1,
-            "Gemeinsame Farbe"
+            "Farbe mit beiden Kontrollbefunden"
           ],
           [
             1,
@@ -722,7 +767,9 @@ const abiturKomplexe = [
         "felder": [],
         "id": "A14-K03-b",
         "afb": "I",
-        "be": 6
+        "be": 6,
+        "ziel": "Beobachtung von Zuordnung trennen",
+        "minuten": 12
       },
       {
         "titel": "Drei Neutralpunkte",
@@ -750,14 +797,16 @@ const abiturKomplexe = [
         ],
         "id": "A14-K03-c",
         "afb": "II",
-        "be": 6
+        "be": 6,
+        "ziel": "Ladungsnull eingrenzen",
+        "minuten": 14
       },
       {
         "titel": "Wanderung im Bezugssystem",
         "bezug": "12",
-        "frage": "Werte M2 mit M1 aus. Ermittle die Eigenwege und ordne alle Zonen begründet zu. Beurteile die Vermutung der Bedienerin.",
-        "hinweis": "Beziehe den Nullpunkt auf den Marker. Ordne dann nach dem Vorzeichen der mittleren Ladung.",
-        "loesung": "I hat den Eigenweg −19 − 5 = −24 mm. Es wandert zur Kathode, passt also zu positivem Lys. II hat +5 − 5 = 0 mm. Das passt zu Gly am pI. III legt +23 − 5 = +18 mm zur Anode zurück, passend zu Glu mit negativer mittlerer Ladung. Die Verschiebung von II ist schon durch den Flüssigkeitstransport erklärbar. Sie belegt keinen pH-Fehler, garantiert aber auch keine exakte Kalibrierung.",
+        "frage": "Werte M2 mit M1 aus. Ermittle die Eigenwege und ordne alle Zonen begründet zu. Beurteile die Vermutung der Bedienerin. Schlage eine unabhängige Prüfung des pH-Werts vor.",
+        "hinweis": "Beispiel mit anderen Werten. Bei +8 mm für die Zone und +3 mm für den Marker bleiben +5 mm Eigenweg. Nutze anschließend die Polung.",
+        "loesung": "I hat den Eigenweg −19 − 5 = −24 mm. Es wandert zur Kathode, passt also zu positivem Lys. II hat +5 − 5 = 0 mm. Das passt zu Gly am pI. III legt +23 − 5 = +18 mm zur Anode zurück, passend zu Glu mit negativer mittlerer Ladung. Die Verschiebung von II ist schon durch den Flüssigkeitstransport erklärbar. Sie belegt keinen pH-Fehler, garantiert aber auch keine exakte Kalibrierung. Prüfe den Laufpuffer mit einem bei 25 °C kalibrierten pH-Meter vor und nach dem Lauf. Der Marker erfasst die Strömung, keine pH-Änderung.",
         "raster": [
           [
             3,
@@ -769,14 +818,16 @@ const abiturKomplexe = [
           ],
           [
             1,
-            "Urteil zur Vermutung"
+            "Urteil mit unabhängiger pH-Kontrolle"
           ]
         ],
         "alternative": "Auch der direkte Vergleich der Lage relativ zum Marker gilt. Verschobene pI-Werte aus c folgerichtig berücksichtigen.",
         "felder": [],
         "id": "A14-K03-d",
         "afb": "II",
-        "be": 7
+        "be": 7,
+        "ziel": "Markerweg abziehen",
+        "minuten": 16
       },
       {
         "titel": "Eine weitere Substanz",
@@ -810,14 +861,16 @@ const abiturKomplexe = [
         "felder": [],
         "id": "A14-K03-e",
         "afb": "II",
-        "be": 6
+        "be": 6,
+        "ziel": "Trennverfahren auswählen",
+        "minuten": 14
       },
       {
         "titel": "Das kürzeste sichere Zeitfenster",
         "bezug": "23",
         "frage": "Leite mit M2 und M3 die kürzeste sichere Laufzeit her. Zeige den Einfluss aller Unsicherheiten und ermittle für diese Laufzeit, um wie viel die gemeinsame Abweichung über 2,0 mm hinaus höchstens anwachsen dürfte.",
         "hinweis": "Erweitere jedes nominelle Zentrum in beide Richtungen um Halbbreite plus maximalen Versatz. Prüfe beide Kanten.",
-        "loesung": "Bei 6 min liegt die Mitte von II bei 2,5 mm. Mit ±(2,0 + 2,0) mm reicht die Zone im Extrem bis −1,5 mm, also zu weit links.\n\nBei 9 min ergeben 0,75-mal die Wege −14,25, 3,75 und 17,25 mm. Mit ±4,5 mm liegen die möglichen Hüllen bei [−18,75, −9,75], [−0,75, 8,25] und [12,75, 21,75] mm. Nur die mittlere liegt im Ausschnitt, und zwar vollständig. Damit genügen 9 min.\n\nDie kleinste Reserve beträgt links an II 0,25 mm. Rechts an II sind es 2,75 mm, bei III 1,75 mm und bei I 8,75 mm. Die gemeinsame Abweichung darf bis ±2,25 mm betragen. Die Zielzone darf die Kante erreichen.",
+        "loesung": "Bei 6 min liegt die Mitte von II bei 2,5 mm. Mit ±(2,0 + 2,0) mm reicht die Zone im Extrem bis −1,5 mm, also zu weit links.\n\nBei 9 min ergeben 0,75-mal die Wege −14,25, 3,75 und 17,25 mm. Mit ±4,5 mm liegen die möglichen Hüllen bei [−18,75, −9,75], [−0,75, 8,25] und [12,75, 21,75] mm. Nur die mittlere liegt im Ausschnitt, und zwar vollständig. Damit genügen 9 min.\n\nDie kleinste Reserve beträgt links an II 0,25 mm. Rechts an II sind es 2,75 mm, bei III 1,75 mm und bei I 8,75 mm. Die gemeinsame Abweichung darf bis ±2,25 mm betragen. Die Zielzone darf die Kante erreichen. Bei 12 min läge II zwischen 0 und 10 mm, I höchstens bei −14 mm und III mindestens bei 18 mm. Auch dieser Lauf wäre sicher, dauert aber länger.",
         "raster": [
           [
             2,
@@ -848,9 +901,12 @@ const abiturKomplexe = [
         "felder": [],
         "id": "A14-K03-f",
         "afb": "III",
-        "be": 9
+        "be": 9,
+        "ziel": "Sammelfenster absichern",
+        "minuten": 22
       }
-    ]
+    ],
+    "ziel": "Unterscheide Flüssigkeitsbewegung und elektrische Wanderung, um Glycin sicher abzutrennen."
   },
   {
     "id": "K04",
@@ -885,7 +941,7 @@ const abiturKomplexe = [
       },
       {
         "titel": "Bilanz nach dem Trennen",
-        "text": "Eine Portion der reinen Enzymlösung K wird 10 min bei 65 °C gehalten und auf 25 °C abgekühlt. Nach Zentrifugieren werden der klare Überstand U und die zweite Fraktion getrennt geprüft. Gleichartige Parallelansätze liefern entweder direkt wieder dispergierten Niederschlag N oder nach langsamer Rücklösung die Fraktion R. N und R sind Alternativen. Alle Zahlen beziehen sich auf vollständige Fraktionen. Die Aktivitätseinheit U bedeutet hier 1 µmol Produkt pro Minute bei 25 °C, pH 7 und Substratüberschuss. Blindwerte sind abgezogen. Aktivitäten sind im Modell additiv, Streuung stört den Test nicht.",
+        "text": "Eine Portion der reinen Enzymlösung K wird 10 min bei 65 °C gehalten und auf 25 °C abgekühlt. Nach Zentrifugieren werden der klare Überstand U und die zweite Fraktion getrennt geprüft. Gleichartige Parallelansätze liefern entweder direkt wieder dispergierten Niederschlag N oder nach langsamer Rücklösung die Fraktion R. N und R sind Alternativen. Alle Zahlen beziehen sich auf vollständige Fraktionen. Die Aktivitätseinheit U bedeutet hier 1 µmol Produkt pro Minute bei 25 °C, pH 7 und Substratüberschuss. Blindwerte sind abgezogen. Aktivitäten sind im Modell additiv, Streuung stört den Test nicht. Der Blindansatz enthält Substrat und Puffer ohne Enzym. Unbehandeltes K dient als aktive Referenz.",
         "tabelle": [
           [
             "Fraktion",
@@ -951,7 +1007,7 @@ const abiturKomplexe = [
         "bezug": "1",
         "frage": "Beschreibe die vier Strukturebenen anhand je eines konkreten Befunds aus M1. Gib die Art der Verknüpfung zwischen benachbarten Resten und die stabilisierende Wechselwirkung in der Helix an.",
         "hinweis": "Verfolge den Weg von der Sequenz über lokale Abschnitte und die ganze Kette zum Verband.",
-        "loesung": "Die Primärstruktur ist die Reihenfolge der Reste, hier beginnend mit Gly–Ser–Leu. Peptidbindungen verbinden benachbarte Reste. Die α-Helix ist eine lokale Sekundärstruktur mit Wasserstoffbrücken zwischen C=O und H–N des Rückgrats, etwa 24 und 28. Die Tertiärstruktur beschreibt die räumliche Faltung einer Kette mit Kern und innerer Disulfidbrücke. Die Quartärstruktur umfasst die Anordnung von A und B zum Dimer.",
+        "loesung": "Die Primärstruktur ist die Reihenfolge der Reste, hier beginnend mit Gly–Ser–Leu. Peptidbindungen verbinden benachbarte Reste. Die α-Helix ist eine lokale Sekundärstruktur mit Wasserstoffbrücken-Wechselwirkungen zwischen C=O und H–N des Rückgrats, etwa 24 und 28. Die Tertiärstruktur beschreibt die räumliche Faltung einer Kette mit Kern und innerer Disulfidbrücke. Die Quartärstruktur umfasst die Anordnung von A und B zum Dimer.",
         "raster": [
           [
             4,
@@ -963,14 +1019,16 @@ const abiturKomplexe = [
           ],
           [
             1,
-            "Wasserstoffbrücken im Rückgrat"
+            "Wasserstoffbrücken-Wechselwirkungen im Rückgrat"
           ]
         ],
         "alternative": "Auch die gemeinsame Tasche kann als konkreter Beleg für die Quartärstruktur dienen.",
         "felder": [],
         "id": "A14-K04-a",
         "afb": "I",
-        "be": 6
+        "be": 6,
+        "ziel": "Strukturebenen belegen",
+        "minuten": 12
       },
       {
         "titel": "Messungen auseinanderhalten",
@@ -1008,14 +1066,16 @@ const abiturKomplexe = [
         "felder": [],
         "id": "A14-K04-b",
         "afb": "I",
-        "be": 6
+        "be": 6,
+        "ziel": "Fraktionen vergleichen",
+        "minuten": 12
       },
       {
         "titel": "Warum kann die Funktion verloren gehen?",
         "bezug": "13",
         "frage": "Erkläre mit zwei unterschiedlichen Kontakten aus M1, wie Wärme die Aktivität verringern kann. Beurteile anhand von M3 die These, alle Ketten seien in kurze Peptide zerlegt worden.",
         "hinweis": "Unterscheide Änderungen der Wechselwirkungen von einer Reaktion am Peptidrückgrat.",
-        "loesung": "Wärme verstärkt die Bewegung. Störungen der Wasserstoffbrücken im Rückgrat können die Helix und dadurch die Faltung verschieben. Auch der Abstand zwischen –NH₃⁺ von Lys und –COO⁻ von Glu kann wachsen. Die elektrostatische Anziehung an der Grenzfläche nimmt dann ab. Die Ketten können sich trennen oder die Tasche verformen. Das mindert die Substratbindung. Für eine vollständige Hydrolyse wären viele Peptidbindungen unter Wasseraufnahme zu spalten. Nur kurze Fragmente passen nicht zur Bande auf Höhe der intakten Kette. Einzelne kleine Veränderungen bleiben möglich.",
+        "loesung": "Wärme verstärkt die Bewegung. Störungen der Wasserstoffbrücken-Wechselwirkungen im Rückgrat können die Helix und dadurch die Faltung verschieben. Auch der Abstand zwischen –NH₃⁺ von Lys und –COO⁻ von Glu kann wachsen. Die elektrostatische Anziehung an der Grenzfläche nimmt dann ab. Die Ketten können sich trennen oder die Tasche verformen. Das mindert die Substratbindung. Für eine vollständige Hydrolyse wären viele Peptidbindungen unter Wasseraufnahme zu spalten. Nur kurze Fragmente passen nicht zur Bande auf Höhe der intakten Kette. Einzelne kleine Veränderungen bleiben möglich.",
         "raster": [
           [
             2,
@@ -1042,7 +1102,9 @@ const abiturKomplexe = [
         "felder": [],
         "id": "A14-K04-c",
         "afb": "II",
-        "be": 6
+        "be": 6,
+        "ziel": "Wärmefolgen erklären",
+        "minuten": 14
       },
       {
         "titel": "Abnahme der beiden Verfahren",
@@ -1082,7 +1144,9 @@ const abiturKomplexe = [
         ],
         "id": "A14-K04-d",
         "afb": "II",
-        "be": 7
+        "be": 7,
+        "ziel": "Zwei Anforderungen prüfen",
+        "minuten": 16
       },
       {
         "titel": "Sind alle Dimere gleich aktiv?",
@@ -1112,14 +1176,16 @@ const abiturKomplexe = [
         "felder": [],
         "id": "A14-K04-e",
         "afb": "II",
-        "be": 6
+        "be": 6,
+        "ziel": "Dimerhypothese widerlegen",
+        "minuten": 14
       },
       {
         "titel": "Ein Störstoff oder ein Strukturproblem?",
         "bezug": "123",
-        "frage": "Ein löslicher Stoff könnte den Umsatz reversibel hemmen, ohne Dimeranteil oder Sondensignal zu verändern. Plane mit M1, M2 und M3 einen Versuch, der diesen Fall von einer verformten Tasche in R trennt. Ein Filter hält das Enzym vollständig zurück und lässt den vermuteten Hemmstoff passieren. Gib Kontrollen, erwartete Muster und eine verbleibende Grenze an.",
+        "frage": "Ein löslicher Stoff könnte den Umsatz reversibel hemmen, ohne Dimeranteil oder Sondensignal zu verändern. Plane mit M1, M2 und M3 einen Versuch, der diesen Fall von einer verformten Tasche in R trennt. Ein Filter hält das Enzym vollständig zurück und lässt den vermuteten Hemmstoff passieren. Gib Kontrollen, erwartete Muster und eine verbleibende Grenze an. Zeige auch, woran du einen Effekt des Waschens selbst erkennen würdest.",
         "hinweis": "Übertrage das Filtrat auf frisches Enzym. Prüfe getrennt, ob die Taschenzahl pro Dimer und der Umsatz zusammenpassen.",
-        "loesung": "R aufteilen. Einen Teil unbehandelt lassen, den anderen durch wiederholten Pufferaustausch am Filter von kleinen Stoffen befreien. K gleich behandeln. Parallel gleiche Mengen frisches K mit R-Filtrat oder Kontrollfiltrat aus K versetzen. Volumen, pH, Temperatur, Substrat und Enzymmasse angleichen. Aktivität sowie Dimeranteil messen, zusätzlich Sondensignal auf die Dimer-Masse beziehen.\n\nBei einem reversiblen freien Hemmstoff verliert frisches K mit R-Filtrat Aktivität, gewaschenes R gewinnt sie pro Dimer zurück, die Taschenzahl pro Dimer bleibt normal.\n\nBei stabil verformten Taschen wirkt das Filtrat nicht, R bleibt auch nach Waschen schwach und zeigt weniger passende Taschen pro Dimer.\n\nEin Mischbefund ist möglich. Der Waschschritt könnte selbst die Faltung verändern, daher auch unbehandelte Ansätze und Dimeranteile vergleichen.",
+        "loesung": "R aufteilen. Einen Teil unbehandelt lassen, den anderen durch wiederholten Pufferaustausch am Filter von kleinen Stoffen befreien. K gleich behandeln. Parallel gleiche Mengen frisches K mit R-Filtrat oder Kontrollfiltrat aus K versetzen. Volumen, pH, Temperatur, Substrat und Enzymmasse angleichen. Aktivität sowie Dimeranteil messen, zusätzlich Sondensignal auf die Dimer-Masse beziehen.\n\nBei einem reversiblen freien Hemmstoff verliert frisches K mit R-Filtrat Aktivität, gewaschenes R gewinnt sie pro Dimer zurück, die Taschenzahl pro Dimer bleibt normal.\n\nBei stabil verformten Taschen wirkt das Filtrat nicht, R bleibt auch nach Waschen schwach und zeigt weniger passende Taschen pro Dimer.\n\nEin Mischbefund ist möglich. Der Waschschritt könnte selbst die Faltung verändern, daher auch unbehandelte Ansätze und Dimeranteile vergleichen. Verliert auch gewaschenes K gegenüber unbehandeltem K Aktivität, verändert bereits die Behandlung den Vergleich. Ein Ansatz ohne Enzym erfasst ein Signal des Filtrats selbst.",
         "raster": [
           [
             2,
@@ -1154,9 +1220,12 @@ const abiturKomplexe = [
         "felder": [],
         "id": "A14-K04-f",
         "afb": "III",
-        "be": 9
+        "be": 9,
+        "ziel": "Ursachen experimentell trennen",
+        "minuten": 22
       }
-    ]
+    ],
+    "ziel": "Verknüpfe Aktivität, Proteinmasse und Strukturmessungen, um eine Rückgewinnung zu beurteilen."
   },
   {
     "id": "K05",
@@ -1167,7 +1236,7 @@ const abiturKomplexe = [
     "material": [
       {
         "titel": "Ein möglicher Bindungsausschnitt",
-        "text": "In einem Rechenmodell besitzt ein Peptid H₂L vor der Metallbindung die Nettoladung null. Zwei innere –C(=O)–NH– Gruppen können unter Mitwirkung von Cu²⁺ je ein Proton abgeben. Beide entstehenden N-Donoren derselben Kette koordinieren an ein Cu²⁺. Alle übrigen Kontakte des Metallions seien durch neutrale Partner besetzt. Die Ladungen der Endgruppen –NH₃⁺ und –COO⁻ gleichen sich im Modell aus. Hier wird nur die Protonenabgabe an den beiden Amidgruppen betrachtet. Wasserliganden und ihr Austausch werden in der formalen Bilanz ausgeblendet.",
+        "text": "In einem Rechenmodell besitzt ein Peptid H₂L vor der Metallbindung die Nettoladung null. Zwei innere –C(=O)–NH– Gruppen können unter Mitwirkung von Cu²⁺ je ein Proton abgeben. Beide entstehenden N-Donoren derselben Kette koordinieren an ein Cu²⁺. Alle übrigen Kontakte des Metallions seien durch neutrale Partner besetzt. Die Ladungen der Endgruppen –NH₃⁺ und –COO⁻ gleichen sich im Modell aus. Hier wird nur die Protonenabgabe an den beiden Amidgruppen betrachtet. Wasserliganden und ihr Austausch werden in der formalen Bilanz ausgeblendet. Für die Bilanz nimmt jedes OH⁻ ein abgegebenes Proton auf. H₂L steht für die ganze Kette. Die Bilanz beschreibt ein vereinfachtes Modell.",
         "tabelle": [
           [
             "Stelle",
@@ -1191,7 +1260,7 @@ const abiturKomplexe = [
       },
       {
         "titel": "Zwei getrennte Probenreihen",
-        "text": "Gleiche Endvolumina, Zeiten und Temperaturen innerhalb jeder Reihe. Ninhydrin nach Erwärmen, Biuret mit stabilisiertem alkalischem Kupfer(II)-Reagenz. Wasser dient als Blindprobe. Die intakte Referenz P besitzt zugängliche primäre Aminogruppen. H ist ihr vollständiges Hydrolysat aus freien primären α-Aminosäuren. E ohne Farbreagenz ist unter beiden Vergleichsbedingungen rot.",
+        "text": "Gleiche Endvolumina, Zeiten und Temperaturen innerhalb jeder Reihe. Ninhydrin nach Erwärmen, Biuret mit stabilisiertem alkalischem Kupfer(II)-Reagenz. Wasser dient als Blindprobe. Die intakte Referenz P besitzt zugängliche primäre Aminogruppen. H ist ihr vollständiges Hydrolysat aus freien primären α-Aminosäuren. E ohne Farbreagenz ist unter beiden Vergleichsbedingungen rot. Eine Färbung gilt nur dann als erkennbar, wenn sie sich im Vergleich mit dem passenden Blindansatz sichtbar abhebt. Die Sichtgrenze kann sich mit der Eigenfarbe ändern.",
         "tabelle": [
           [
             "Ansatz",
@@ -1286,7 +1355,9 @@ const abiturKomplexe = [
         "felder": [],
         "id": "A14-K05-a",
         "afb": "I",
-        "be": 6
+        "be": 6,
+        "ziel": "Nachweisbedingungen zuordnen",
+        "minuten": 12
       },
       {
         "titel": "Woher stammt das Paar?",
@@ -1324,14 +1395,16 @@ const abiturKomplexe = [
         "felder": [],
         "id": "A14-K05-b",
         "afb": "I",
-        "be": 6
+        "be": 6,
+        "ziel": "Teilchen und Kontakte zählen",
+        "minuten": 12
       },
       {
         "titel": "Ein Modell bilanzieren",
         "bezug": "1",
-        "frage": "Formuliere mit M1 die gekoppelte formale Reaktion mit OH⁻. Erläutere die Ladungsbilanz und den Unterschied zwischen neutralem Amid-N und deprotoniertem Amid-N.",
-        "hinweis": "Jedes entfernte Proton wird von einem Hydroxid-Ion aufgenommen. Prüfe auch die Oxidationsstufe des Kupfers.",
-        "loesung": "H₂L + Cu²⁺ + 2 OH⁻ → [CuL] + 2 H₂O im verkürzten Modell. Zwei Protonen weniger ergeben L²⁻. Zusammen mit Cu²⁺ folgt Ladung null, ebenso links mit zwei OH⁻. Cu bleibt in Stufe +II. Im neutralen Amid ist das freie Paar am N über die Gruppe delokalisiert und für einen N-Kontakt weniger verfügbar. Nach Deprotonierung hat N in der gezeichneten Grenzform zwei freie Paare und kann eines zur Koordination beitragen.",
+        "frage": "Formuliere mit M1 die gekoppelte formale Reaktion mit OH⁻. Erläutere die Ladungsbilanz und den Unterschied zwischen neutralem Amid-N und deprotoniertem Amid-N. Kennzeichne, was die Bilanz über den realen Farbkomplex offenlässt.",
+        "hinweis": "Ergänze H₂L + Cu²⁺ + … OH⁻ → [CuL] + … H₂O. Prüfe an den zwei inneren N-Atomen, wo die Protonen fehlen.",
+        "loesung": "H₂L + Cu²⁺ + 2 OH⁻ → [CuL] + 2 H₂O im verkürzten Modell. Zwei Protonen weniger ergeben L²⁻. Zusammen mit Cu²⁺ folgt Ladung null, ebenso links mit zwei OH⁻. Cu bleibt in Stufe +II. Im neutralen Amid ist das freie Paar am N über die Gruppe delokalisiert und für einen N-Kontakt weniger verfügbar. Nach Deprotonierung hat N in der gezeichneten Grenzform zwei freie Paare und kann eines zur Koordination beitragen. Die beiden gezeichneten Kontakte legen weder alle Partner am Metall noch die räumliche Anordnung des realen Komplexes fest.",
         "raster": [
           [
             2,
@@ -1351,14 +1424,16 @@ const abiturKomplexe = [
           ],
           [
             1,
-            "Deprotonierte N-Form mit Donorpaar"
+            "Donorpaar in der deprotonierten Form und Modellgrenze"
           ]
         ],
         "alternative": "Zwei Teilgleichungen mit Deprotonierung und anschließender Bindung sind gleichwertig. Die Bilanz beschreibt allein M1.",
         "felder": [],
         "id": "A14-K05-c",
         "afb": "II",
-        "be": 6
+        "be": 6,
+        "ziel": "Formale Ladungen bilanzieren",
+        "minuten": 14
       },
       {
         "titel": "Was bleibt nach Abzug der Eigenfarbe?",
@@ -1398,7 +1473,9 @@ const abiturKomplexe = [
         ],
         "id": "A14-K05-d",
         "afb": "II",
-        "be": 7
+        "be": 7,
+        "ziel": "Matrixeinfluss prüfen",
+        "minuten": 16
       },
       {
         "titel": "Hydrolyse als Gegenprobe",
@@ -1432,14 +1509,16 @@ const abiturKomplexe = [
         "felder": [],
         "id": "A14-K05-e",
         "afb": "II",
-        "be": 6
+        "be": 6,
+        "ziel": "Hydrolyse mit Farbe verknüpfen",
+        "minuten": 14
       },
       {
         "titel": "Gutachten für die Deklaration",
         "bezug": "123",
-        "frage": "Beurteile die Werbeaussage anhand von M1, M2 und M3. Entwickle eine kontrollierte Prüfstrategie, die freie Aminosäuren, kurze Peptide und funktionsfähiges P unterscheiden kann. Lege fest, welcher Befund die Aussage stützen würde und was offenbliebe.",
+        "frage": "Beurteile die Werbeaussage anhand von M1, M2 und M3. Entwickle eine kontrollierte Prüfstrategie, die freie Aminosäuren, kurze Peptide und funktionsfähiges P unterscheiden kann. Lege fest, welcher Befund die Aussage stützen würde und was offenbliebe. Erkläre, wie du einen unauffälligen Farbtest in einer Fraktion absicherst.",
         "hinweis": "Ordne jeder Behauptung eine eigene Evidenz zu. Ein Farbumschlag hat eine andere Aussagekraft als eine Trennung oder ein Funktionstest.",
-        "loesung": "Die Kontrollen zeigen die erwarteten Farben. E wirkt in beiden Reihen rotviolett, doch die rote Matrix überlagert die Farben. Selbst ein gesichertes Ninhydrinsignal könnte von freien Aminosäuren oder Peptidenden stammen. Das positive Restsignal im Cu-Test bei schlechter Wiederfindung beweist weder P noch genau die Anordnung aus M1. Auch kürzere Peptide können reagieren.\n\nE mit Glycin, einem bekannten kurzen Peptid und nativem P als getrennten Größenstandards auftrennen. Die Auflösung an einem Standardgemisch prüfen. Fraktionen gegen passende Blindwerte und einen P-Zusatz testen. Die kleinen Fraktionen mit Ninhydrin und Biuret vergleichen, bei Überlappung weiter trennen.\n\nIn der P-Fraktion den spezifischen Umsatz mit nativem P und inaktiviertem P vergleichen. Gleiche Größe und reproduzierbare Aktivität oberhalb des Negativwerts stützen aktives P. Koelution oder Veränderungen außerhalb der aktiven Stelle bleiben möglich. Die Werbung geht über die Befunde hinaus.",
+        "loesung": "Die Kontrollen zeigen die erwarteten Farben. E wirkt in beiden Reihen rotviolett, doch die rote Matrix überlagert die Farben. Selbst ein gesichertes Ninhydrinsignal könnte von freien Aminosäuren oder Peptidenden stammen. Das positive Restsignal im Cu-Test bei schlechter Wiederfindung beweist weder P noch genau die Anordnung aus M1. Auch kürzere Peptide können reagieren.\n\nE mit Glycin, einem bekannten kurzen Peptid und nativem P als getrennten Größenstandards auftrennen. Die Auflösung an einem Standardgemisch prüfen. Fraktionen gegen passende Blindwerte und einen P-Zusatz testen. Die kleinen Fraktionen mit Ninhydrin und Biuret vergleichen, bei Überlappung weiter trennen.\n\nIn der P-Fraktion den spezifischen Umsatz mit nativem P und inaktiviertem P vergleichen. Gleiche Größe und reproduzierbare Aktivität oberhalb des Negativwerts stützen aktives P. Koelution oder Veränderungen außerhalb der aktiven Stelle bleiben möglich. Die Werbung geht über die Befunde hinaus. Für jede unauffällige Fraktion einen zweiten Anteil mit wenig passender Referenz nahe der geprüften Sichtgrenze versetzen. Bleibt auch dieser farblich unauffällig, kann die Probe das Signal verdecken. Sonst lautet der Befund höchstens „unter diesen Bedingungen nicht nachgewiesen“. Für kurze Peptide auch einen Vergleich vor und nach Hydrolyse einbeziehen, da etwa ein Dipeptid im Biuret-Test unauffällig bleiben kann.",
         "raster": [
           [
             1,
@@ -1463,7 +1542,7 @@ const abiturKomplexe = [
           ],
           [
             1,
-            "Fraktionsvergleich mit Blindwert oder Zusatz"
+            "Fraktionsvergleich mit Blindwert und kleinem Kontrollzusatz"
           ],
           [
             1,
@@ -1478,9 +1557,12 @@ const abiturKomplexe = [
         "felder": [],
         "id": "A14-K05-f",
         "afb": "III",
-        "be": 9
+        "be": 9,
+        "ziel": "Werbeaussage prüfen",
+        "minuten": 22
       }
-    ]
+    ],
+    "ziel": "Prüfe, ob die Eigenfarbe des Extrakts und seine Wirkung auf die Messung ein Urteil über das Protein erlauben."
   },
   {
     "id": "K06",
@@ -1524,7 +1606,7 @@ const abiturKomplexe = [
       },
       {
         "titel": "Zwei unabhängige Befunde",
-        "text": "Die molare Masse der ungeladenen Probe Z beträgt im Rundungsmodell 314 g/mol. Ein Endgruppentest markiert selektiv freie primäre Aminoenden. Die Reagenzienkontrolle ist negativ, die lineare Vergleichsprobe positiv und Z negativ. Bei vollständiger Hydrolyse einer zweiten Portion werden aus 62,8 mg Z alle Bausteine verlustfrei freigesetzt.",
+        "text": "Die molare Masse der ungeladenen Probe Z beträgt im Rundungsmodell 314 g/mol. Ein Endgruppentest markiert selektiv freie primäre Aminoenden. Die Reagenzienkontrolle ist negativ, die lineare Vergleichsprobe positiv und Z negativ. Bei vollständiger Hydrolyse einer zweiten Portion werden aus 62,8 mg Z alle Bausteine verlustfrei freigesetzt. Die lineare Referenz hat dieselbe Stoffmengenkonzentration wie Z. Ein mit dieser Referenz versetzter Anteil von Z reagiert positiv.",
         "tabelle": [
           [
             "Kandidat",
@@ -1544,7 +1626,7 @@ const abiturKomplexe = [
       },
       {
         "titel": "Gerichtete Fragmente",
-        "text": "Bei Teilhydrolyse bleiben einige benachbarte Reste als Dipeptide verbunden. Ein Verfahren liest diese vom freien Amino- zum freien Carboxyende. Es gibt keine Umlagerung. Ein fehlender Eintrag bedeutet keinen sicheren Ausschluss. Für den Ring wird die Folge ab Gly in Richtung der Peptidbindungen geschrieben. Andere Startpunkte ändern den Ring nicht. Zur Kontrolle kann man nach genau einer Spaltung alle linearen Tetrapeptide getrennt lesen. Jede der vier Bindungen ist grundsätzlich spaltbar.",
+        "text": "Bei Teilhydrolyse bleiben einige benachbarte Reste als Dipeptide verbunden. Ein Verfahren liest diese vom freien Amino- zum freien Carboxyende. Es gibt keine Umlagerung. Ein fehlender Eintrag bedeutet keinen sicheren Ausschluss. Für den Ring wird die Folge ab Gly in Richtung der Peptidbindungen geschrieben. Andere Startpunkte ändern den Ring nicht. Zur Kontrolle kann man nach genau einer Spaltung alle linearen Tetrapeptide getrennt lesen. Jede der vier Bindungen ist grundsätzlich spaltbar. Nur für den Kontrollversuch nach Einfachspaltung gilt folgende Modellgrenze. Ab 5,0 % Stoffmengenanteil eines Rings in der Ausgangsprobe wird seine Viererfolge mit Gly am N-Ende sicher erfasst, sofern die Kontrollen im selben Gemischtyp gelingen.",
         "tabelle": [
           [
             "Nachweis",
@@ -1600,7 +1682,9 @@ const abiturKomplexe = [
         "felder": [],
         "id": "A14-K06-a",
         "afb": "I",
-        "be": 6
+        "be": 6,
+        "ziel": "Stereozentren prüfen",
+        "minuten": 12
       },
       {
         "titel": "Eine Verknüpfung",
@@ -1634,14 +1718,16 @@ const abiturKomplexe = [
         "felder": [],
         "id": "A14-K06-b",
         "afb": "I",
-        "be": 6
+        "be": 6,
+        "ziel": "Dipeptid aufbauen",
+        "minuten": 12
       },
       {
         "titel": "Molekülmasse und Kettenform",
         "bezug": "12",
         "frage": "Berechne aus M1 beide möglichen molaren Massen in M2 und ordne Z zu. Erkläre den unabhängigen Endgruppenbefund und seine Grenze.",
         "hinweis": "Zähle Verknüpfungen, nicht Bausteine. Berücksichtige beim Ringschluss eine weitere Kondensation.",
-        "loesung": "Aus C₂H₅NO₂, C₃H₇NO₂, C₃H₇NO₃ und C₅H₁₁NO₂ folgen 75, 89, 105 und 117 g/mol, zusammen 386 g/mol. L hat drei Bindungen und damit 386 − 3 · 18 = 332 g/mol. R hat vier und damit 386 − 4 · 18 = 314 g/mol. Z passt zum Ring. Dort fehlt ein freies Aminoende. Die Kontrollen stützen das Testergebnis. Außerhalb dieser Auswahl könnte auch ein blockiertes Ende negativ reagieren.",
+        "loesung": "Aus C₂H₅NO₂, C₃H₇NO₂, C₃H₇NO₃ und C₅H₁₁NO₂ folgen 75, 89, 105 und 117 g/mol, zusammen 386 g/mol. L hat drei Bindungen und damit 386 − 3 · 18 = 332 g/mol. R hat vier und damit 386 − 4 · 18 = 314 g/mol. Z passt zum Ring. Dort fehlt ein freies Aminoende. Die Kontrollen stützen das Testergebnis. Außerhalb dieser Auswahl könnte auch ein blockiertes Ende negativ reagieren. Der Zusatz in Z spricht gegen eine vollständige Unterdrückung der Reaktion durch die Probe. Ein sehr kleiner Anteil offener Ketten könnte dennoch unentdeckt bleiben.",
         "raster": [
           [
             1,
@@ -1678,7 +1764,9 @@ const abiturKomplexe = [
         ],
         "id": "A14-K06-c",
         "afb": "II",
-        "be": 6
+        "be": 6,
+        "ziel": "Ring und Kette unterscheiden",
+        "minuten": 14
       },
       {
         "titel": "Wasseraufnahme",
@@ -1720,13 +1808,15 @@ const abiturKomplexe = [
         "felder": [],
         "id": "A14-K06-d",
         "afb": "II",
-        "be": 7
+        "be": 7,
+        "ziel": "Massenbilanz schließen",
+        "minuten": 16
       },
       {
         "titel": "Aus zwei Paaren wird ein Ring",
         "bezug": "23",
         "frage": "Leite aus M3 für den Ring aus M2 die Sequenz ab. Gib alle vier gerichteten Nachbarschaften an. Erkläre, weshalb eine zyklische Verschiebung und eine Umkehr unterschiedliche Folgen für die Identifikation haben.",
-        "hinweis": "Verbinde die beiden gerichteten Blöcke so, dass jeder Rest genau einen Nachfolger hat.",
+        "hinweis": "Zeichne Gly → Ala → … . Setze den zweiten Block so ein, dass am Schluss ein einziger Ring mit genau einem Nachfolger je Rest entsteht.",
         "loesung": "Gly wird von Ala gefolgt und Ser von Val. Die beiden Blöcke müssen in einem einzigen Ring verbunden sein. Ala führt daher zu Ser und Val zurück zu Gly. Die gerichteten Paare sind Gly–Ala, Ala–Ser, Ser–Val und Val–Gly. Das Etikett lautet cyclo(Gly–Ala–Ser–Val). Ein Start bei Ser ergäbe dieselben Kanten. Bei Umkehr folgte auf Gly dagegen Val, im Widerspruch zu Fragment 1.",
         "raster": [
           [
@@ -1754,14 +1844,16 @@ const abiturKomplexe = [
         "felder": [],
         "id": "A14-K06-e",
         "afb": "II",
-        "be": 6
+        "be": 6,
+        "ziel": "Gerichtete Fragmente verbinden",
+        "minuten": 14
       },
       {
         "titel": "Ein möglicher Mischstandard",
         "bezug": "123",
-        "frage": "Das Labor zieht die Annahme einer einheitlichen Probe zurück. Es könnten zwei Ringsequenzen mit der Zusammensetzung aus M1 gemischt sein. Zeige mit zwei konkreten Ringen, wie M2 und beide Positivbefunde in M3 auch ohne den Ring aus e zustande kämen. Plane mit der Einfachspaltung aus M3 einen Unterscheidungstest mit konkreten Prognosen und einer Nachweisgrenze.",
+        "frage": "Das Labor zieht die Annahme einer einheitlichen Probe zurück. Es könnten zwei Ringsequenzen mit der Zusammensetzung aus M1 gemischt sein. Zeige mit zwei konkreten Ringen, wie M2 und beide Positivbefunde in M3 auch ohne den Ring aus e zustande kämen. Plane mit der Einfachspaltung aus M3 einen Unterscheidungstest mit konkreten Prognosen und einer Nachweisgrenze. Vergleiche ein Gemisch aus gleichen Stoffmengen mit einem Zusatz von nur 2,0 % eines zweiten Rings.",
         "hinweis": "Verteile die beiden beobachteten Paare auf zwei verschiedene Moleküle. Nutze anschließend Bruchstücke, die die Reihenfolge aller vier Reste verraten.",
-        "loesung": "Ring U = cyclo(Gly–Ala–Val–Ser) enthält Gly–Ala, Ring V = cyclo(Gly–Ser–Val–Ala) enthält Ser–Val. Beide haben vier Bindungen, 314 g/mol, kein freies Aminoende und das gleiche vollständige Hydrolysat. Die zwei Positivbefunde müssen also nicht aus derselben Kette stammen.\n\nNach genau einer Spaltung die linearen Viererketten trennen und vollständig sequenzieren. Mit bekannten Ringen die Öffnung vor Gly und die Erfassung beider Varianten prüfen.\n\nIn der Teilmenge mit Gly am N-Ende liefert der einheitliche Ring Gly–Ala–Ser–Val, das Gemisch Gly–Ala–Val–Ser und Gly–Ser–Val–Ala. Andere Öffnungen zyklisch auf Gly umschreiben.\n\nZwei verschiedene zyklische Folgen belegen ein Gemisch. Eine einzelne Folge schließt einen Zusatz unter der Nachweisgrenze oder eine seltene Öffnung nicht aus.",
+        "loesung": "Ring U = cyclo(Gly–Ala–Val–Ser) enthält Gly–Ala, Ring V = cyclo(Gly–Ser–Val–Ala) enthält Ser–Val. Beide haben vier Bindungen, 314 g/mol, kein freies Aminoende und das gleiche vollständige Hydrolysat. Die zwei Positivbefunde müssen also nicht aus derselben Kette stammen.\n\nNach genau einer Spaltung die linearen Viererketten trennen und vollständig sequenzieren. Mit bekannten Ringen die Öffnung vor Gly und die Erfassung beider Varianten prüfen.\n\nIn der Teilmenge mit Gly am N-Ende liefert der einheitliche Ring Gly–Ala–Ser–Val, das Gemisch Gly–Ala–Val–Ser und Gly–Ser–Val–Ala. Andere Öffnungen zyklisch auf Gly umschreiben.\n\nZwei verschiedene zyklische Folgen belegen ein Gemisch. Eine einzelne Folge schließt einen Zusatz unter der Nachweisgrenze oder eine seltene Öffnung nicht aus. Prüfe mit einem Leeransatz auf Verschleppung und mit bekannten Mischungen an der 5,0-%-Grenze, ob auch die schwächere Folge erscheint. Bei gleichen Stoffmengen sind beide Folgen sicher zu erwarten. Bei 2,0 % kann die zweite Folge sichtbar sein, ihr Ausbleiben schließt den Zusatz aber nicht aus.",
         "raster": [
           [
             2,
@@ -1789,15 +1881,18 @@ const abiturKomplexe = [
           ],
           [
             1,
-            "Schlussgrenze"
+            "Vergleich von 50 % und 2,0 % mit der Nachweisgrenze"
           ]
         ],
         "alternative": "Auch der vollständige Vergleich aller zyklisch normierten Öffnungsprodukte ist möglich. Andere Anfangsreste sind zulässig. Prognosen zum eigenen Ring aus e folgerichtig werten.",
         "felder": [],
         "id": "A14-K06-f",
         "afb": "III",
-        "be": 9
+        "be": 9,
+        "ziel": "Gemischhypothese testen",
+        "minuten": 22
       }
-    ]
+    ],
+    "ziel": "Bestimme Kettenform und Leserichtung aus mehreren Befunden und prüfe, ob auch ein Gemisch dazu passt."
   }
 ];

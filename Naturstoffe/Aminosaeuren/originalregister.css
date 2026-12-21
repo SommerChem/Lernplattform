@@ -66,3 +66,11 @@
 .a15-kapitel {
   padding-inline-start: 1.25rem;
 }
+
+@media print {
+  a15-register .chapter-list { display:block }
+  a15-register .chapter-row:not([hidden]) { display:block; padding:5pt 0; break-inside:avoid; border:0; border-top:1pt solid }
+  a15-register .chapter-row :is(strong,small) { font:10.5pt/1.26 "Helvetica Neue",Arial,sans-serif; margin:0 }
+  a15-register .chapter-row strong { font-weight:bold }
+  a15-register .chapter-row b[aria-hidden], a15-register form { display:none!important }
+}

@@ -115,3 +115,31 @@ h1,h2,h3,p{margin:0}h1,h2,.serif{font-family:Georgia,"Times New Roman",serif;fon
 .volume-slider input{display:block;width:100%;margin:.5rem 0;accent-color:var(--accent)}
 .titration-reading h4{margin:0;font-size:1.04rem}
 [data-lab=titration] [data-legend] i.other{border-top-style:dashed}
+
+/* S07–S10 · Aufgaben und Kurvenmaterial */
+[data-rechenweg] {scroll-margin-top:1rem}
+[data-rechenweg] .lernziel {border-inline-start:.22rem solid var(--accent);padding-inline-start:.8rem;color:var(--ink);text-align:left}
+[data-rechenweg] .lernziel strong {font-weight:550}
+@media print {
+  [data-rechenweg] > label:has([data-done]) {display:none!important}
+  [data-rechenweg] {break-inside:auto}
+  [data-rechenweg] h2, [data-rechenweg] .lernziel, [data-rechenweg] summary {break-after:avoid}
+  [data-rechenweg] .teilaufgabe, [data-rechenweg] .loesungsweg, #beispiel-phosphorsaeure ~ svg {break-inside:avoid}
+}
+@media print {
+  .altstand:has([data-rechenweg]):not([open]), [data-rechenweg] > details:not([open]),
+  [data-rechenweg] > label:has(+ textarea:placeholder-shown) {display:none!important}
+  [data-rechenweg]:not(:has(details[open])) {break-inside:avoid}
+}
+
+/* Lange eigene Antworten in 02 und im A14-Aufgabendruck umbrechen. */
+[data-drucktext] { display:none }
+@media print {
+  textarea:has(+ [data-drucktext]) { display:none !important }
+  [data-drucktext] {
+    display:block; white-space:pre-wrap; overflow-wrap:anywhere; text-align:left;
+    font:10.5pt/1.35 "Helvetica Neue",Arial,sans-serif; margin:4pt 0 8pt;
+    orphans:2; widows:2;
+  }
+  .task:has([data-drucktext]), .examtask:has([data-drucktext]) { break-inside:auto !important }
+}

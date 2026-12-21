@@ -22,3 +22,36 @@ peptid-labor {display:block;min-width:0;font-variant-numeric:tabular-nums}
 .pep-plate .pep-arrow {font-size:1.55rem;line-height:1.1;color:#ffd488}
 .pep-math {font-size:1.06rem;font-weight:650;overflow-wrap:anywhere;line-height:1.7;color:var(--accent)}
 @media(max-width:850px){.pep-grid{grid-template-columns:minmax(0,1fr);gap:1rem}.pep-plate{padding:.75rem .4rem}.pep-row {gap:.35rem}}
+
+.pep-sum button{font:inherit;max-width:100%;margin:.3rem 0;min-height:44px;white-space:normal;overflow-wrap:anywhere;cursor:pointer}
+
+@media print {
+  #modulansicht:has(.tabs :is([href^="#A08/"],[href^="#A09/"],[href^="#A10/"],[href^="#A11/"])) .course-stack {display:block}
+  #modulansicht:has(.tabs :is([href^="#A08/"],[href^="#A09/"],[href^="#A10/"],[href^="#A11/"])) :is(.status,.lightline,.task > :is(label,textarea,input,select,.control,.feedback),details:not([open]),fruehere-antworten,[data-speicherhinweis]) {display:none!important}
+  #modulansicht:has(.tabs :is([href^="#A08/"],[href^="#A09/"],[href^="#A10/"],[href^="#A11/"])) :is(.task,.sample,.sheet) {margin:0 0 3mm;padding:2mm 0;border:none;box-shadow:none}
+  #modulansicht:has(.tabs :is([href^="#A08/"],[href^="#A09/"],[href^="#A10/"],[href^="#A11/"])) :is(.task,.sample,.sheet) :is(p,li,label,details,summary) {font-size:10.5pt;line-height:1.28;margin-block:1.2mm}
+  #modulansicht:has(.tabs :is([href^="#A08/"],[href^="#A09/"],[href^="#A10/"],[href^="#A11/"])) :is(.task,.sample,.sheet) h2 {font-size:16pt;margin:1mm 0 2mm;break-after:avoid}
+  #modulansicht:has(.tabs :is([href^="#A08/"],[href^="#A09/"],[href^="#A10/"],[href^="#A11/"])) .taskmat {padding:1mm 3mm;margin:1mm 0}
+  #modulansicht:has(.tabs :is([href^="#A08/"],[href^="#A09/"],[href^="#A10/"],[href^="#A11/"])) .task > p:first-of-type {break-after:avoid}
+  #modulansicht:has(.tabs :is([href^="#A08/"],[href^="#A09/"],[href^="#A10/"],[href^="#A11/"])) :is(.task,.sample,.ion-data,.sheet li,.task details) {break-inside:avoid}
+  #modulansicht:has(.tabs :is([href^="#A08/"],[href^="#A09/"],[href^="#A10/"],[href^="#A11/"])) .task {display:block;padding:0;margin:0 0 1mm}
+  #modulansicht:has(.tabs :is([href^="#A08/"],[href^="#A09/"],[href^="#A10/"],[href^="#A11/"])) :is(:is(peptid-labor,protein-blick,faltungs-vergleich) :is(.pep-plate,.pr-view,.dn-frame,.pep-plate *,.pr-view *,.dn-frame *)){-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #modulansicht:has(.tabs :is([href^="#A08/"],[href^="#A09/"],[href^="#A10/"],[href^="#A11/"])) :is(.pep-plate,.pr-view,.dn-frame){background:#102533!important;color:#fff!important;break-inside:avoid}
+  #modulansicht:has(.tabs :is([href^="#A08/"],[href^="#A09/"],[href^="#A10/"],[href^="#A11/"])) :is(.pep-plate text){fill:currentColor!important}
+  #modulansicht:has(.tabs :is([href^="#A08/"],[href^="#A09/"],[href^="#A10/"],[href^="#A11/"])) :is(.pep-plate svg){max-width:79mm}
+  #modulansicht:has(.tabs :is([href^="#A08/"],[href^="#A09/"],[href^="#A10/"],[href^="#A11/"])) :is(.pr-bild,.pr-sinn,.dn-verlauf,.dn-pair,.dn-choice fieldset){break-inside:avoid}
+  #modulansicht:has(.tabs :is([href^="#A08/"],[href^="#A09/"],[href^="#A10/"],[href^="#A11/"])) :is(.pr-bild img){max-width:72mm;margin:auto}
+  #modulansicht:has(.tabs :is([href^="#A08/"],[href^="#A09/"],[href^="#A10/"],[href^="#A11/"])) :is(.pr-view canvas){max-width:95mm;margin:auto}
+  #modulansicht:has(.tabs :is([href^="#A08/"],[href^="#A09/"],[href^="#A10/"],[href^="#A11/"])) :is(.pep-grid){gap:4mm}
+  #modulansicht:has(.tabs :is([href^="#A08/"],[href^="#A09/"],[href^="#A10/"],[href^="#A11/"])) :is(.dn-choice){display:block}
+  #modulansicht:has(.tabs :is([href^="#A08/"],[href^="#A09/"],[href^="#A10/"],[href^="#A11/"])) :is(.dn-choice label){min-height:0;padding:1mm}
+  #modulansicht:has(.tabs :is([href^="#A08/"],[href^="#A09/"],[href^="#A10/"],[href^="#A11/"])) :is(.dn-choice fieldset){margin:2mm 0;padding:1mm}
+  #modulansicht:has(.tabs :is([href^="#A08/"],[href^="#A09/"],[href^="#A10/"],[href^="#A11/"])) :is(.pep-row){margin:1mm 0}
+  #modulansicht:has(.tabs :is([href^="#A08/"],[href^="#A09/"],[href^="#A10/"],[href^="#A11/"])) :is(.pep-row :is(button,select),.pep-test select){min-height:0;padding:1mm}
+  #modulansicht:has(.tabs :is([href^="#A08/"],[href^="#A09/"],[href^="#A10/"],[href^="#A11/"])) :is(.pep-test,.pep-sum){padding:1mm;margin:1mm}
+  #modulansicht:has(.tabs :is([href^="#A08/"],[href^="#A09/"],[href^="#A10/"],[href^="#A11/"])) :is(.dn-note){padding:1mm}
+  #modulansicht:has(.tabs :is([href^="#A08/"],[href^="#A09/"],[href^="#A10/"],[href^="#A11/"])) :is(.pep-grid h3){margin:1mm 0}
+  #modulansicht:has(.tabs :is([href^="#A08/"],[href^="#A09/"],[href^="#A10/"],[href^="#A11/"])) faltungs-vergleich .dn-choice {display:grid;gap:2mm}
+  #modulansicht:has(.tabs :is([href^="#A08/"],[href^="#A09/"],[href^="#A10/"],[href^="#A11/"])) faltungs-vergleich .dn-choice label {min-height:0;margin:0;padding:0.6mm}
+  #modulansicht:has(.tabs :is([href^="#A08/"],[href^="#A09/"],[href^="#A10/"],[href^="#A11/"])) faltungs-vergleich .dn-frame svg{max-width:60mm}
+}
