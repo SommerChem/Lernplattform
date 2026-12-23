@@ -119,6 +119,347 @@
             b.setAttribute('aria-pressed', String(d.paletteOption === palette || d.farbmodus === style || d.licht === root.dataset.theme));
         }
     }
+    // Relative Basis bleibt auch bei historischen Unterpfaden identisch.
+    const site = new URL('../../../', document.currentScript.src);
+    const pending=new Set();
+    let notify;
+    window.addEventListener('lk-design',event=>{
+        for(const id of event.detail||[]) pending.add(id);
+        if(notify) queueMicrotask(notify);
+    });
+    function designs() {
+        const prefix = 'chemie-lk-2028:'+site.pathname+'extras:v1:';
+        const worlds = {
+            W01: ['Sunset Boulevard','W01','gta','Neonpalmen im Abendlicht'],
+            W02: ['Neon Reactor','W02','cyberpunk','Leuchtender Reaktor mit Leiterbahnen'],
+            W03: ['Pixel Chemistry','pixel','minecraft','Kristallhöhle mit leuchtenden Laborgefäßen'],
+            W04: ['Kawaii Chemistry','kawaii','pastell','Zwei Laborkatzen mit Schutzbrillen'],
+            W05: ['Alchemy Academy','W05','petrol','Mondlicht, schwebende Kerzen und ein smaragdgrüner Kolben im Schlosslabor'],
+            W09: ['Chaos Mode','W09','regenbogen','Comic-Katze mit Laseraugen'],
+            W10: ['Barbie Dream Lab','W10','barbie','Pinkes Labor mit Palmen, Pool und einem Kolben mit Schleife'],
+            W12: ['Capybara Chemistry','W12','salbei','Capybara im Pflanzenlabor'],
+        };
+        const badges = {
+            ST01:'Atom-Kompass', ST02:'Mol-Waage', ST03:'Kristall und Molekül',
+            ST04:'Funkenkolben', ST05:'Kohlenstoffkette', ST06:'Gleichgewichtsschaukel',
+            ST07:'Eiskristall-Kolben', ST08:'Protonenpaar', ST09:'pH-Fächer',
+            ST10:'Puffer-Frosch', ST11:'Titrationskolben', ST12:'Spiegelpaar',
+            ST13:'Ladungswaage', ST14:'Protein-Capybara', ST15:'Nachweis-Kolben',
+            ST16:'Magiereule', ST17:'Schleifenkolben', ST18:'Labor-T-Rex',
+            Kat:'Kat · Laborkatze', Capi:'Professor Capi'
+        };
+        const badgeFile=id=>id==='ST10'?'frosch.png':id+'.png';
+        function unlocked(id) {
+            return available.includes(id==='Kat'?'W04':id==='Capi'?'W12':id);
+        }
+        const codeForm=document.createElement('form');
+        codeForm.className='lk-code';
+        codeForm.autocomplete='off';
+        codeForm.innerHTML='<label for="lk-code">Geheimcode</label><input id="lk-code" type="text" maxlength="24" autocomplete="off" spellcheck="false" autocorrect="off" enterkeyhint="go"><button type="submit">Prüfen</button><small role="status"></small>';
+        const input=codeForm.querySelector('input');
+        options.addEventListener('close',()=>{input.value='';codeForm.lastElementChild.textContent='';});
+        codeForm.addEventListener('submit',e=>{
+            e.preventDefault();
+            const code=input.value.trim().toUpperCase();
+            input.value='';
+            const id=code==='SUNSET'?'W01':code==='CHAOS'?'W09':'';
+            const current=saved('erworben');
+            const prior=Array.isArray(current)?current:[];
+            let message='Dieser Code ist unbekannt.';
+            if(id && prior.includes(id)) message='Schon freigeschaltet.';
+            else if(id) {
+                if(write(prefix+'erworben',JSON.stringify([...prior,id]))) {
+                    sync();
+                    announce([id]);
+                    message=worlds[id][0]+' ist jetzt verfügbar.';
+                } else message='Speichern nicht möglich.';
+            }
+            if(!panel.querySelector('.lk-prize')) input.focus({preventScroll:true});
+            codeForm.lastElementChild.textContent=message;
+        });
+        const asset = name => new URL('bilder/'+name,site).href;
+        const list = options.querySelector('.palette-list');
+        const panel = document.createElement('section');
+        panel.className='lk-worlds';
+        list.prepend(panel);
+        const cover=document.querySelector('#themenmodule')?.previousElementSibling;
+        const figure=cover?.querySelector('figure');
+        const saved = key => { try { return JSON.parse(read(prefix+key)); } catch { return null; } };
+        let available,choice;
+        // Großbild und Einzelmotiv bleiben auf der Themenstartseite. Das ursprüngliche Bild
+        // bleibt für Druck, ausgeschaltete Extras und Bildfehler erhalten.
+        const icons={
+            W03:[
+                '<path fill="#174556" d="M8 1h10v4h-2v5h2v3h3v3h2v7H2v-7h2v-3h3v-3h2V5H8z"/><path fill="#b9fff4" d="M11 4h3v7h2v3H9v-3h2z"/><path fill="#12d2bf" d="M6 15h13v3h2v3H4v-3h2z"/><path fill="#ffb143" d="M8 16h3v3H8zM18 7h3v3h-3zM4 5h2v2H4z"/>',
+                '<path stroke="#225669" stroke-width="3" d="M6 5v9h12V6"/><path fill="#f29730" d="M1 1h9v9H1zm13 1h9v9h-9z"/><path fill="#17cabb" d="M7 12h11v11H7z"/><path fill="#fff3ac" d="M2 2h7v3H2zm13 1h7v3h-7z"/><path fill="#a5fff0" d="M8 13h9v4H8z"/><path fill="#168791" d="M15 16h3v7h-3z"/>'
+            ],
+            W04:[
+                '<path fill="#fff5fb" stroke="#743e66" stroke-width="1.6" d="M8 2h8v3h-1v5l6 9q1 3-3 3H6q-4 0-3-3l6-9V5H8z"/><path fill="#fa92ba" d="M9 13h6l4 7H5z"/><circle cx="12" cy="10" r="1.4" fill="#9b70cd"/><circle cx="20" cy="6" r="2" fill="#55cecb"/>',
+                '<g fill="#f7adca" stroke="#793b67" stroke-width="1.35"><ellipse cx="4" cy="10" rx="2.6" ry="3.3"/><ellipse cx="9" cy="5.6" rx="2.6" ry="3.3"/><ellipse cx="15.5" cy="5.6" rx="2.6" ry="3.3"/><ellipse cx="20" cy="10.5" rx="2.6" ry="3.3"/><path d="M5 18Q12 4 19 18Q21 24 12 21Q3 24 5 18Z"/></g>'
+            ]
+        };
+        let generation=0;
+        function paint() {
+            if(choice.on && choice.world) root.dataset.welt=choice.world;
+            else delete root.dataset.welt;
+            if(choice.on && choice.sticker) {
+                root.style.setProperty('--lk-motif','url("'+asset(badgeFile(choice.sticker))+'")');
+                root.setAttribute('data-motiv','');
+            } else {
+                root.style.removeProperty('--lk-motif');
+                root.removeAttribute('data-motiv');
+            }
+            if(!figure) return;
+            const token=++generation;
+            delete cover.dataset.scene;
+            document.querySelectorAll('.lk-art').forEach(e=>e.remove());
+            if(!choice.on) return;
+            const {world,sticker}=choice;
+            function decorate(name,cls,w,h,loaded) {
+                const img=new Image(w,h);
+                img.className='lk-art '+cls;
+                img.alt='';
+                img.setAttribute('aria-hidden','true');
+                img.onload=()=>{
+                    if(token!==generation) return;
+                    figure.append(img);
+                    loaded?.();
+                };
+                img.src=asset(name);
+            }
+            if(world) decorate(worlds[world][1]+'.jpg','lk-scene',1080,720,()=>{
+                cover.dataset.scene=world;
+                if(icons[world]) ['grundlagen','gleichgewichte'].forEach((id,i)=>{
+                    document.getElementById(id)?.insertAdjacentHTML('afterbegin',
+                        '<svg aria-hidden="true" class="lk-art lk-symbol" width="32" height="32" viewBox="0 0 24 24">'+icons[world][i]+'</svg>');
+                });
+                if(world==='W03') figure.insertAdjacentHTML('beforeend',
+                    '<svg aria-hidden="true" class="lk-art lk-crystals" viewBox="0 0 86 86"><path fill="#164962" d="M0 0h12v28h12v12h14v18h12v10h24v10h12v8H0z"/><path fill="#0bceb9" d="M0 28h10v12h10v27h14v19H0z"/><path fill="#a5fff1" d="M0 28h10v12h10v9H8V39H0zm18 39h16v6H18z"/><path fill="#ffb448" d="M34 59h11v11h10v16H34zm21-12h6v6h-6zM19 18h6v6h-6z"/><path fill="#cf6924" d="M45 71h10v15H45z"/></svg>');
+            });
+            if(sticker) decorate(badgeFile(sticker),'lk-sticker',195,195);
+        }
+        function sync() {
+            const earned=saved('erworben'), data=saved('wahl');
+            available=Array.isArray(earned)?earned:[];
+            choice={
+                on:data?.on===true,
+                world:available.includes(data?.world) && Object.hasOwn(worlds,data.world)?data.world:'',
+                sticker:Object.hasOwn(badges,data?.sticker) && unlocked(data.sticker)?data.sticker:''
+            };
+            paint();
+            render();
+        }
+        // Nur neu hinzugekommene IDs melden. Altbestände bleiben ohne Kennzeichnung.
+        function unseen(){
+            const ids=saved('neu');
+            return new Set(Array.isArray(ids)?ids:[]);
+        }
+        let observer;
+        function markNew(){
+            observer?.disconnect();
+            const ids=unseen();
+            if('IntersectionObserver' in window) observer=new IntersectionObserver(entries=>{
+                const rest=unseen();
+                let changed=false;
+                for(const entry of entries){
+                    if(!options.open || !entry.isIntersecting || entry.intersectionRatio<.5) continue;
+                    const b=entry.target;
+                    if(!b.isConnected || b.closest('details:not([open])')) continue;
+                    if(rest.delete(b.dataset.badge||b.dataset.world)) changed=true;
+                    observer.unobserve(b);
+                }
+                if(changed) write(prefix+'neu',JSON.stringify([...rest]));
+            },{threshold:.5});
+            for(const b of panel.querySelectorAll('[data-world],[data-badge]')){
+                if(!ids.has(b.dataset.badge||b.dataset.world)) continue;
+                b.insertAdjacentHTML('beforeend','<strong class="lk-new">NEU</strong>');
+                observer?.observe(b);
+            }
+        }
+        options.addEventListener('close',()=>{
+            panel.querySelector('.lk-prize')?.remove();
+            const ids=unseen();
+            for(const label of panel.querySelectorAll('.lk-new')){
+                const b=label.parentElement;
+                if(!ids.has(b.dataset.badge||b.dataset.world)) label.remove();
+            }
+        });
+        function announce(ids){
+            const fresh=Object.keys(worlds).filter(id=>ids.includes(id)&&available.includes(id));
+            if(fresh.includes('W04')) fresh.push('Kat');
+            if(fresh.includes('W12')) fresh.push('Capi');
+            fresh.push(...Object.keys(badges).filter(id=>ids.includes(id)&&unlocked(id)));
+            if(!fresh.length) return;
+            write(prefix+'neu',JSON.stringify([...new Set([...unseen(),...fresh])]));
+            render();
+            const inline=options.open;
+            const box=document.createElement(inline?'section':'dialog');
+            box.className='lk-prize';
+            box.setAttribute('aria-labelledby','lk-prize-title');
+            box.innerHTML='<header><small>NEU FREIGESCHALTET</small><h2 id="lk-prize-title" tabindex="-1">Deine Belohnung</h2></header><div class="lk-gifts"></div><p class="lk-hint"></p><footer><button type="button" class="lk-use">Jetzt aktivieren</button><button type="button" class="lk-later">Später</button></footer>';
+            const heading=box.querySelector('h2'), use=box.querySelector('.lk-use');
+            if(fresh.length>1) heading.textContent='Deine Belohnungen';
+            const selected={};
+            const cards=box.querySelector('.lk-gifts');
+            function update(){
+                for(const b of cards.children) b.setAttribute('aria-pressed',String(selected[b.dataset.kind]===b.dataset.gift));
+                use.disabled=!selected.world&&!selected.sticker;
+            }
+            for(const id of fresh){
+                const w=worlds[id], kind=w?'world':'sticker';
+                const b=document.createElement('button');
+                b.type='button';
+                b.dataset.kind=kind;
+                b.dataset.gift=id;
+                const image=new Image();
+                image.alt='';
+                image.onerror=()=>image.hidden=true;
+                image.src=asset(w?w[1]+'.jpg':badgeFile(id));
+                const label=document.createElement('span');
+                label.textContent=w?w[0]:badges[id];
+                b.append(image,label);
+                cards.append(b);
+                selected[kind] ||= id;
+                b.onclick=()=>{
+                    selected[kind]=selected[kind]===id?'':id;
+                    update();
+                };
+            }
+            update();
+            const hint=box.querySelector('.lk-hint');
+            hint.textContent=fresh.length>1?'Wähle pro Kategorie ein Motiv. Tippe erneut, um es abzuwählen.':'Du findest dein neues Design auch in der Farbauswahl.';
+            const finish=()=>{
+                if(inline){box.remove();input.focus({preventScroll:true});}
+                else box.close();
+            };
+            box.querySelector('.lk-later').onclick=finish;
+            use.onclick=()=>{
+                const next={...choice,on:true};
+                if(selected.world) next.world=selected.world;
+                if(selected.sticker) next.sticker=selected.sticker;
+                if(!write(prefix+'wahl',JSON.stringify(next))){
+                    hint.textContent='Deine Auswahl konnte nicht gespeichert werden.';
+                    return;
+                }
+                choice=next;
+                if(selected.world) selectPalette(worlds[selected.world][2]);
+                pressed();
+                paint();
+                finish();
+                if(inline) closeOptions();
+            };
+            if(inline) codeForm.after(box);
+            else {
+                document.body.append(box);
+                box.addEventListener('close',()=>{box.remove();notify();},{once:true});
+                box.showModal();
+            }
+            heading.focus({preventScroll:true});
+            if(inline) box.scrollIntoView({block:'nearest'});
+            if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+                const burst=document.createElement('div');
+                burst.className='lk-burst';
+                burst.setAttribute('aria-hidden','true');
+                for(let i=0;i<30;i++){
+                    const bit=document.createElement('i');
+                    bit.style.cssText='left:'+((i*37)%100)+'%;animation-delay:'+((i*67)%310)+'ms;background:'+['#ecaa37','#29b692','#eb6996','#8397fa'][i%4];
+                    burst.append(bit);
+                }
+                box.append(burst);
+                setTimeout(()=>burst.remove(),1450);
+            }
+        }
+        function render() {
+            panel.innerHTML='<h3>Erlebniswelten</h3>';
+            const items=Object.keys(worlds).filter(id=>available.includes(id));
+            panel.append(codeForm);
+            panel.insertAdjacentHTML('beforeend','<p>Mit der Welt wählst du auch ihre Palette. Danach kannst du Farben und Farbmodus frei ändern.</p>');
+            const earnedBadges=Object.keys(badges).filter(unlocked);
+            if(!items.length && !earnedBadges.length){
+                panel.insertAdjacentHTML('beforeend','<p>Schließe einen Lernabschnitt ab, um neue Designs freizuschalten.</p>');
+                return;
+            }
+            const cards=document.createElement('div');
+            panel.append(cards);
+            for(const id of items) {
+                const [name,file,hint,alt]=worlds[id];
+                cards.insertAdjacentHTML('beforeend','<button type="button" data-world="'+id+'"><img width="72" height="48" alt="'+alt+'" data-mini="'+file+'-mini.jpg"><span>'+name+'<small>Palette · '+palettes[hint]+'</small></span></button>');
+            }
+            const bar=document.createElement('div');
+            bar.className='lk-choices';
+            bar.innerHTML='<button type="button" data-world="">Keine Welt</button>'+
+                '<button type="button" data-off>Extras aus</button>';
+            panel.append(bar);
+            if(earnedBadges.length){
+                const tray=document.createElement('details');
+                tray.innerHTML='<summary>Sticker und Maskottchen</summary><p>Wähle ein Motiv für Start- und Fachseiten. Erneut antippen entfernt es.</p>';
+                const slots=document.createElement('div');
+                slots.className='lk-choices';
+                for(const id of earnedBadges) {
+                    slots.insertAdjacentHTML('beforeend','<button type="button" data-badge="'+id+'" '+(id==='ST10'?'data-frog':'')+'><img data-mini="'+badgeFile(id)+'" alt="" width="36" height="36">'+badges[id]+'</button>');
+                }
+                tray.append(slots);
+                tray.addEventListener('toggle',thumbs);
+                panel.append(tray);
+            }
+            panel.insertAdjacentHTML('beforeend','<p role="status"></p>');
+            pressed();
+            markNew();
+            if(options.open) thumbs();
+        }
+        function thumbs(){
+            for(const img of panel.querySelectorAll('[data-mini]:not([src])')){
+                if(img.closest('details:not([open])')) continue;
+                img.onerror=()=>img.hidden=true;
+                img.src=asset(img.dataset.mini);
+            }
+        }
+        function pressed(){
+            for(const b of panel.querySelectorAll('button[type=button]')){
+                const selected=b.hasAttribute('data-off')?!choice.on:choice.on &&
+                    (b.dataset.badge?choice.sticker===b.dataset.badge:b.dataset.world===choice.world);
+                b.setAttribute('aria-pressed',String(selected));
+            }
+        }
+        panel.addEventListener('click',event=>{
+            event.stopPropagation();
+            const btn=event.target.closest('button');
+            if(!btn || btn.type==='submit' || btn.closest('.lk-prize')) return;
+            if(btn.hasAttribute('data-off')) choice={on:false,world:'',sticker:''};
+            else {
+                choice.on=true;
+                if(btn.dataset.badge) choice.sticker=choice.sticker===btn.dataset.badge?'':btn.dataset.badge;
+                else {
+                    choice.world=btn.dataset.world;
+                    if(choice.world) selectPalette(worlds[choice.world][2]);
+                }
+            }
+            panel.querySelector('p[role=status]').textContent=write(prefix+'wahl',JSON.stringify(choice))?
+                'Auswahl gespeichert.':'Speicher eingeschränkt. Auswahl nur auf dieser Seite aktiv.';
+            pressed();
+            paint();
+        });
+        toggle.addEventListener('click',thumbs);
+        notify=()=>{
+            if(!pending.size || document.querySelector('dialog.lk-prize[open]')) return;
+            const ids=[...pending];
+            pending.clear();
+            sync();
+            announce(ids);
+        };
+        queueMicrotask(notify);
+        window.addEventListener('storage',e=>{if(e.key===null||e.key===prefix+'wahl'||e.key===prefix+'erworben') sync();});
+        window.addEventListener('pageshow',e=>{if(e.persisted) sync();});
+        sync();
+    }
+
+    function selectPalette(id) {
+        fixed = id;
+        style = 'standard';
+        write(paletteKey, fixed === 'original' ? null : fixed);
+        write(styleKey, style);
+        apply();
+    }
     function light(value) {
         mode = value;
         write(modeKey, mode);
@@ -212,11 +553,7 @@
                 apply();
                 return;
             }
-            fixed = d.paletteOption || pick(root.dataset.palette);
-            style = 'standard';
-            write(paletteKey, fixed === 'original' ? null : fixed);
-            write(styleKey, style);
-            apply();
+            selectPalette(d.paletteOption || pick(root.dataset.palette));
             closeOptions();
         });
         options.addEventListener('keydown', event => {
@@ -226,7 +563,8 @@
                 return;
             }
             if (!['ArrowDown','ArrowUp','ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return;
-            const buttons = [...options.querySelectorAll('button')];
+            if (event.target.matches('input,summary')) return;
+            const buttons = [...options.querySelectorAll('button')].filter(b=>b.getClientRects().length);
             const index = buttons.indexOf(document.activeElement);
             const back = ['ArrowUp','ArrowLeft'].includes(event.key);
             const next = event.key === 'Home' ? 0 : event.key === 'End' ? buttons.length-1 :
@@ -235,6 +573,7 @@
             buttons[next].focus();
         });
         apply();
+        designs();
     });
     readPreferences();
     apply();

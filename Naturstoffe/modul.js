@@ -276,16 +276,8 @@
       </div>`;
   }
 
-  function bindeAufgabe(aufgabenDaten) {
-    const element = document.getElementById(aufgabenDaten.id);
-    const felder = [...element.querySelectorAll('[data-antwort]')];
-    const notiz = element.querySelector('[data-notiz]');
-    const bearbeitet = element.querySelector('[data-bearbeitet]');
-    const feedback = element.querySelector('[data-feedback]');
-    const key = teil => aufgabenDaten.id + ':' + teil;
-
-    function bewerten() {
-      const eingegeben = felder.map(feld => feld.value.trim().replace('−', '-').replace(',', '.'));
+  function auswerten(aufgabenDaten,werte) {
+      const eingegeben = werte.map(wert => wert.trim().replace('−', '-').replace(',', '.'));
       const gueltig = eingegeben.every((wert, index) => wert && (
         aufgabenDaten.felder[index].optionen || (
           /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(wert) &&
@@ -297,6 +289,25 @@
       const richtig = gueltig && aufgabenDaten.felder.every((feld, index) =>
         feld.optionen ? eingegeben[index] === feld.soll : Math.abs(Number(eingegeben[index]) - feld.soll) <= (feld.toleranz ?? 0)
       );
+      return {gueltig,richtig};
+  }
+  const kern = kapitel.slice(0,13).flatMap(k=>
+    (k.inhalte?.find(p=>p.id==='ueben')?.aufgaben || []).map(task=>({k,task})));
+  function bindeAufgabe(aufgabenDaten) {
+    const element = document.getElementById(aufgabenDaten.id);
+    if(kern.some(e=>e.task.id===aufgabenDaten.id)){
+      const reset=()=>window.lernabschluss?.edit(3,aufgabenDaten.id);
+      element.addEventListener('input',reset);
+      element.addEventListener('change',reset);
+    }
+    const felder = [...element.querySelectorAll('[data-antwort]')];
+    const notiz = element.querySelector('[data-notiz]');
+    const bearbeitet = element.querySelector('[data-bearbeitet]');
+    const feedback = element.querySelector('[data-feedback]');
+    const key = teil => aufgabenDaten.id + ':' + teil;
+
+    function bewerten() {
+      const {gueltig,richtig}=auswerten(aufgabenDaten,felder.map(feld=>feld.value));
       feedback.textContent = aufgabenDaten.id.startsWith('A14-') ? (
         !gueltig ? 'Gib eine Zahl ohne Einheit ein. Komma und Punkt sind möglich.'
           : richtig ? 'Der Zahlenwert stimmt. Prüfe deinen Lösungsweg selbst am Erwartungshorizont.'
@@ -311,8 +322,8 @@
       const feldKey = key('antwort:' + feld.dataset.antwort);
       feld.value = lesen(feldKey) ?? '';
       feld.addEventListener(feld.tagName === 'SELECT' ? 'change' : 'input', () => {
-        speichern(feldKey, feld.value);
         speichern(key('geprueft'), false);
+        speichern(feldKey, feld.value);
         feedback.textContent = '';
       });
     });
@@ -399,6 +410,14 @@
     seite?.training?.binden(inhalt, ansicht, lesen, bindeAufgabe);
     speicherhinweis();
 
+    const lk=window.lernabschluss;
+    if(istUebersicht && lk) lk.show(ansicht.querySelector('#lernstand-titel'),3,()=>kern.map(({k,task})=>{
+      const id=task.id, read=teil=>lk.get(speicherPraefix+id+':'+teil);
+      if(!frei(k)) return {id,chapter:k.id,free:false};
+      const werte=(task.felder||[]).map(f=>read('antwort:'+f.id));
+      return {id,chapter:k.id,href:route(k,{id:'ueben'})+'/'+id,free:true,done:read('done')===true,right:!werte.length ||
+        (read('geprueft')===true && werte.every(w=>typeof w==='string') && auswerten(task,werte).richtig)};
+    }));
     const ziel = istLernstand ? ansicht.querySelector('#lernstand-titel') : ansicht.querySelector('h1');
     if (navigation || istLernstand) ziel.focus();
     if (navigation && !istLernstand) window.scrollTo(0, 0);

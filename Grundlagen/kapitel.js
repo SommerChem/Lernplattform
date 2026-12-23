@@ -132,8 +132,10 @@ function pruefen(a,[unit,y]){
  f.addEventListener('input',()=>out.hidden=true);
  a.querySelector('.numeric').onclick=()=>{
  const x=messwert(f.value,unit),diff=Math.abs(x-y),step=y===0?0:10**(Math.floor(Math.log10(y))-2);
+ const passt=Number.isFinite(x)&&(y===0?x===0:x>0&&(diff<=y*1e-12||Array.from({length:10},(_,i)=>step/10**i).some(d=>Math.abs(x-Math.round(y/d+Number.EPSILON*(y/d))*d)<=y*1e-12)));
+ window.lernabschluss?.proof(a,f,passt);
  out.hidden=false;
- out.textContent=!f.value.trim()?'Trage zuerst eine Zahl ein.':!Number.isFinite(x)?'Prüfe Zahlenformat und Einheit. Versuche nur die Zahl in der angegebenen Einheit.':y===0?(x===0?'Der Zahlenwert passt. Vergleiche Einheit und Begründung selbst.':'Prüfe, ob beide Edukte genau im erforderlichen Verhältnis vorliegen.'):x<=0?'In dieser Aufgabe ist der Wert positiv.':diff<=y*1e-12||Array.from({length:10},(_,i)=>step/10**i).some(d=>Math.abs(x-Math.round(y/d+Number.EPSILON*(y/d))*d)<=y*1e-12)?'Der Zahlenwert passt. Vergleiche Einheit und Begründung selbst.':Math.abs(Math.abs(Math.log10(x/y))-3)<.002?'Prüfe den Faktor 1000 und die Zieleinheit.':'Prüfe Bezugsgröße, Einheit und Rechenweg.'
+ out.textContent=!f.value.trim()?'Trage zuerst eine Zahl ein.':!Number.isFinite(x)?'Prüfe Zahlenformat und Einheit. Versuche nur die Zahl in der angegebenen Einheit.':y===0?(x===0?'Der Zahlenwert passt. Vergleiche Einheit und Begründung selbst.':'Prüfe, ob beide Edukte genau im erforderlichen Verhältnis vorliegen.'):x<=0?'In dieser Aufgabe ist der Wert positiv.':passt?'Der Zahlenwert passt. Vergleiche Einheit und Begründung selbst.':Math.abs(Math.abs(Math.log10(x/y))-3)<.002?'Prüfe den Faktor 1000 und die Zieleinheit.':'Prüfe Bezugsgröße, Einheit und Rechenweg.'
  }
 }
 const eingabe=(id,name,v)=>`<label>${name} <input class="amount" id="${id}" value="${v}"></label>`;
@@ -193,11 +195,16 @@ all('article').forEach((a,i)=>{
  for(const f of a.querySelectorAll('[data-f]')){
   let key=f.dataset.f,prop=key==='done'?'checked':'value';
   f[prop]=s.lesen(key)??(prop==='checked'?false:'');
-  f.oninput=()=>{s.sichern(key,f[prop]);if(key==='done')stand();if(key==='fieldFormel')a.querySelectorAll('output').forEach(o=>o.hidden=true)}
+  f.oninput=()=>{
+   const lk=window.lernabschluss;
+   lk?.edit(0,a.id);
+   if(key.startsWith('field') && key!=='fieldWeg') lk?.proof(a,f.closest('.bil')||f,false);
+   s.sichern(key,f[prop]);if(key==='done')stand();if(key==='fieldFormel')a.querySelectorAll('output').forEach(o=>o.hidden=true)}
  }
  const btn=a.querySelector('.check'),f=a.querySelector('[data-f=fieldFormel]');
  if(btn)btn.onclick=()=>{
   const out=a.querySelector('output'),v=normal(f.value),target=normal(tasks[i][8]);
+  window.lernabschluss?.proof(a,f,!!v && v===target);
   out.hidden=false;out.textContent=!v?'Trage zuerst eine Formel ein.':v===target?'Die Formel stimmt. Prüfe deinen Lösungsweg selbst.':vielfaches(v,target)?'Neutral, aber kürzbar. Teile beide Ionenanzahlen durch ihren größten gemeinsamen Teiler.':/[()]/.test(target)&&!v.includes('(')?'Prüfe die Klammer um das mehrfach benötigte Ion.':'Prüfe Großbuchstaben, Reihenfolge und Indizes. Gib nur die gesuchte Formel ein.'
  };
  if(tasks[i][11])pruefen(a,tasks[i][11]);

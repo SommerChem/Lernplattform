@@ -276,7 +276,7 @@ lektion.binden=(el,k,count,error,gcd)=>{
   block.querySelector('button').onclick=()=>{
    const factors=[...block.querySelectorAll('input')].map(e=>count(e.value));
    out.hidden=false;
-   if(factors.includes(0)){out.textContent=error;return}
+   if(factors.includes(0)){window.lernabschluss?.proof(el,block,false);out.textContent=error;return}
    const names=[...new Set(items.flatMap(x=>Object.keys(x[1]))),'Ladung'];
    let ok=true;
    const lines=names.map(name=>{
@@ -286,6 +286,7 @@ lektion.binden=(el,k,count,error,gcd)=>{
     return name+' · '+l+(l===r?' = ':' ≠ ')+r+(l===r?' ✓':name==='Ladung'?' · Ladungen verschieden':l>r?' · rechts fehlen '+(l-r):' · links fehlen '+(r-l))
    });
    const g=factors.reduce(gcd);
+   window.lernabschluss?.proof(el,block,ok && g===1);
    out.innerHTML='<b>Links und rechts</b><br>'+lines.join('<br>')+'<br><b>'+(!ok?'Noch nicht ausgeglichen.':g>1?'Richtig bilanziert, kürzbar durch '+g+'.':'Richtig und vollständig gekürzt.')+'</b>'
   }
  }

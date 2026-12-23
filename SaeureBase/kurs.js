@@ -50,19 +50,11 @@
     document.querySelectorAll('[data-status]').forEach(el=>{el.textContent=available?'Antworten und Markierungen werden in diesem Browser gespeichert.':'Der Browserspeicher ist gesperrt oder voll. Änderungen bleiben nur bis zum Verlassen dieser Seite verfügbar.'});
   }
   const tasks=[...document.querySelectorAll('[data-task]')];
-  function touch(task,key,value){set(task.dataset.task+':'+key,value)}
-  function restore(task){
-    const id=task.dataset.task,note=task.querySelector('[data-note]'),done=task.querySelector('[data-done]');
-    note.value=get(id+':note')||'';done.checked=get(id+':done')===true;
-    note.addEventListener('input',()=>touch(task,'note',note.value));
-    done.addEventListener('change',()=>touch(task,'done',done.checked));
-    const fields=[...task.querySelectorAll('[data-value],[data-correct]')];
-    const feedback=task.querySelector('.feedback');
-    function grade(){
+  function evaluateFields(fields){
       let blank=false;
       const results=fields.map(el=>{
         if(el.value.trim()===''){blank=true;return false}
-        if(el.hasAttribute('data-correct'))return el.value===el.dataset.correct;
+        if(Object.hasOwn(el.dataset,'correct'))return el.value===el.dataset.correct;
         // Leerraum um das Multiplikationszeichen ist erlaubt, innerhalb der Ziffernfolge nicht.
         if (/\d\s+\d/.test(el.value)) {blank=true;return false}
         const raw=el.value.trim().replace(/−/g,'-').replace(',','.').replace(/\s+/g,'')
@@ -75,13 +67,37 @@
         return Math.abs(actual-expected)<=tolerance+roundoff;
       });
       const right=results.every(Boolean);
+      return {blank,results,right};
+  }
+  const lk=window.lernabschluss;
+  if(lk && document.querySelector('[data-summary]')) {
+    lk.show(document.querySelector('[data-summary]'),2,()=>Object.entries(lk.acid).flatMap(([chapter,tasks])=>
+      Object.entries(tasks).map(([id,defs])=>{
+        const read=k=>lk.get(prefix+id+':'+k);
+        const fields=defs.map((dataset,i)=>({dataset,value:read('field'+(dataset.fieldKey??i))}));
+        return {chapter,id,href:lk.acidPages[chapter]+"#"+(lk.anchors[id]||"")+id,free:true,done:read('done')===true,right:!fields.length ||
+          (read('checked')===true && fields.every(f=>typeof f.value==='string') && evaluateFields(fields).right)};
+      })));
+  }
+  function touch(task,key,value){
+    if(key!=='checked') lk?.edit(2,task.dataset.task);
+    set(task.dataset.task+':'+key,value)}
+  function restore(task){
+    const id=task.dataset.task,note=task.querySelector('[data-note]'),done=task.querySelector('[data-done]');
+    note.value=get(id+':note')||'';done.checked=get(id+':done')===true;
+    note.addEventListener('input',()=>touch(task,'note',note.value));
+    done.addEventListener('change',()=>touch(task,'done',done.checked));
+    const fields=[...task.querySelectorAll('[data-value],[data-correct]')];
+    const feedback=task.querySelector('.feedback');
+    function grade(){
+      const {blank,results,right}=evaluateFields(fields);
       feedback.textContent=blank?'Vervollständige die Auswahl oder trage in jedes Zahlenfeld eine Zahl ein.':right?'Das Ergebnis stimmt. Halte deinen Rechenweg oder deine Begründung fest.':results.length>1?'Prüfe Ergebnisfeld '+results.map((ok,i)=>ok?null:i+1).filter(Boolean).join(' und ')+'. Die Hinweise helfen beim nächsten Schritt.':'Prüfe deinen Ansatz mithilfe der Hinweise.';
       feedback.classList.toggle('wrong',!right);
     }
     fields.forEach((el,i)=>{
       const fieldKey=el.dataset.fieldKey ?? i;
       el.value=get(id+':field'+fieldKey)??'';
-      el.addEventListener(el.tagName==='SELECT'?'change':'input',()=>{touch(task,'field'+fieldKey,el.value);touch(task,'checked',false);feedback.textContent=''});
+      el.addEventListener(el.tagName==='SELECT'?'change':'input',()=>{touch(task,'checked',false);touch(task,'field'+fieldKey,el.value);feedback.textContent=''});
     });
     if(fields.length){task.querySelector('[data-check]').addEventListener('click',()=>{touch(task,'checked',true);grade()});if(get(id+':checked'))grade()}
   }

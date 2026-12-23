@@ -161,13 +161,23 @@ function wireTask(el, t) {
         if ($('self')) {
             $('self').disabled = !r.answer.trim();
             $('self').onchange = e => {
+                if(chapter) window.lernabschluss?.edit(1,chapter.id);
                 r.self = e.target.value || null;
                 persist();
             };
         }
     }
+    const chapter=chapters.find(c=>c.tasks.slice(0,c.practiceCount).includes(t));
+    if(chapter) {
+        const reset=()=>window.lernabschluss?.edit(1,chapter.id);
+        for(const field of el.querySelectorAll('[data-field],[data-action=written],[data-action=done]')){
+            field.addEventListener('input',reset);
+            field.addEventListener('change',reset);
+        }
+    }
     el.querySelectorAll('[data-field]').forEach(input => {
         const update = () => {
+            if(chapter && r.values[Number(input.dataset.field)]!==input.value) r.checked=null;
             r.values[Number(input.dataset.field)] = input.value;
             persist();
             feedback();
@@ -256,6 +266,8 @@ function wireDashboard() {
             const candidate = cleanProgress(JSON.parse(await file.text()));
             if (!isCurrentSelection() || !confirm('Gesicherten Lernstand laden und die derzeitigen Antworten in diesem Browser ersetzen?'))
                 return;
+            window.lernabschluss?.changed(5);
+            window.lernabschluss?.changed(6);
             progress = candidate;
             persist();
             render();
@@ -619,6 +631,17 @@ function render(move = false) {
     const title = main.querySelector('h1')?.textContent;
     document.title = active === 'start' && route !== 'kapitel' ? 'Chemie LK – Lernplattform | Abitur 2028' : title + ' | Chemie LK · Abitur 2028';
     storageNotice();
+    if(route==='fortschritt' || (active==='start' && route!=='kapitel')) {
+        window.lernabschluss?.show(main.querySelector('header,.home-side'),1,()=>{
+            if(!storageAvailable) throw Error();
+            const saved=loadProgress();
+            return chapters.flatMap(c=>c.tasks.slice(0,c.practiceCount).map(t=>{
+                const r=saved.records[t.id];
+                return {chapter:c.id,id:t.id,href:taskUrl(t),free:true,done:r?.done===true,
+                    right:t.fields.length ? currentResult(r)==='right' : !['offen','teilweise'].includes(r?.self)};
+            }));
+        });
+    }
     wireScrollRegions();
     if (target) {
         target.focus();
