@@ -1,4 +1,42 @@
 (() => {
+    // 6.15b · Sperre auf jedem Einstieg, auch vor der ersten automatischen Speicherung.
+    const transferRoot=new URL('../../../',document.currentScript.src);
+    const transferKey='chemie-lk-2028:'+transferRoot.pathname+'transfer:v1:';
+    const journalKey=transferKey+'journal';
+
+    let stopped=false;
+    try {
+        const marker=localStorage.getItem(journalKey);
+        if(marker!==null&&!marker.startsWith('U')){
+            stopped=true;
+            if(!window.LKTransfer && ![transferRoot.pathname,transferRoot.pathname+'index.html'].includes(location.pathname))
+                location.replace(new URL('index.html',transferRoot).href);
+        }
+    } catch { stopped=true; }
+    window.lkSchreibspeicher=()=>{
+        if(stopped)throw Error('Speicher nicht verfügbar oder Übertragung offen');
+        return localStorage;
+    };
+    window.lkRegulaer=ids=>{
+        try{
+            const storage=window.lkSchreibspeicher(),k=transferKey+'regulaer';
+            const known=JSON.parse(storage.getItem(k)||'[]');
+            if(Array.isArray(known))storage.setItem(k,JSON.stringify([...new Set([...known,...ids])]));
+        }catch{/* Im Zweifel bei der Sicherung getrennt führen. */}
+    };
+    window.addEventListener('storage',e=>{
+        if(e.key!==journalKey)return;
+        stopped=true;
+        const warn=()=>{
+            if(document.getElementById('lk-tabwarnung'))return;
+            const p=document.createElement('p');
+            p.id='lk-tabwarnung';p.role='alert';
+            p.textContent='Ein anderer Tab hat den Lernstand übertragen. Sichere offene Eingaben separat und lade diese Seite neu. Änderungen werden hier nicht mehr gespeichert.';
+            p.style.cssText='position:sticky;top:0;z-index:9999;background:#fff3cd;color:#452900;padding:1rem;margin:0';
+            document.body.prepend(p);
+        };
+        if(document.body)warn();else window.addEventListener('DOMContentLoaded',warn,{once:true});
+    });
     const modeKey = 'chemielk28-farbschema';
     const paletteKey = 'chemielk28-designpalette';
     const styleKey = 'chemielk28-farbmodus';
@@ -30,7 +68,7 @@
     }
     function write(key, value, session = false) {
         try {
-            const storage = session ? sessionStorage : localStorage;
+            const storage = session ? sessionStorage : window.lkSchreibspeicher();
             if (value === null) storage.removeItem(key);
             else storage.setItem(key, value);
             return true;
@@ -152,6 +190,15 @@
         function unlocked(id) {
             return available.includes(id==='Kat'?'W04':id==='Capi'?'W12':id);
         }
+        // Nur vorhandene Motive. Namen und Pfade stammen ausschließlich aus der Farbauswahl.
+        if (document.getElementById('ml-dialog')) window.lkSammlung=()=>{
+            const items=[];
+            for(const [id,[name,file]] of Object.entries(worlds)) if(unlocked(id))
+                items.push({id,name,kind:'world',src:asset(file+'-mini.jpg'),selected:choice.on&&choice.world===id});
+            for(const [id,name] of Object.entries(badges)) if(unlocked(id))
+                items.push({id,name,kind:'sticker',src:asset(badgeFile(id)),selected:choice.on&&choice.sticker===id});
+            return items;
+        };
         const codeForm=document.createElement('form');
         codeForm.className='lk-code';
         codeForm.autocomplete='off';
@@ -166,10 +213,12 @@
             const current=saved('erworben');
             const prior=Array.isArray(current)?current:[];
             let message='Dieser Code ist unbekannt.';
+
             if(id && prior.includes(id)) message='Schon freigeschaltet.';
             else if(id) {
                 if(write(prefix+'erworben',JSON.stringify([...prior,id]))) {
                     sync();
+                    window.lkRegulaer([id]);
                     announce([id]);
                     message=worlds[id][0]+' ist jetzt verfügbar.';
                 } else message='Speichern nicht möglich.';
@@ -182,7 +231,7 @@
         const panel = document.createElement('section');
         panel.className='lk-worlds';
         list.prepend(panel);
-        const cover=document.querySelector('#themenmodule')?.previousElementSibling;
+        const cover=document.querySelector('#themenmodule')?.parentElement.querySelector(':scope > .cover');
         const figure=cover?.querySelector('figure');
         const saved = key => { try { return JSON.parse(read(prefix+key)); } catch { return null; } };
         let available,choice;

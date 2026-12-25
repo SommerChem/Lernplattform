@@ -31,7 +31,7 @@ window.lernabschluss = (() => {
   const ranges = [[0,5],[5,7],[7,11],[11,15]];
   const key = i => prefix+'L'+String(i+1).padStart(2,'0');
   const get = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
-  const remove = k => { try { localStorage.removeItem(k); } catch {} };
+  const remove = k => { try { window.lkSchreibspeicher().removeItem(k); } catch {} };
   const groupOf = chapter => groups.findIndex(([label])=>{
     if (!label.includes('–')) return label.split(', ').includes(chapter);
     const [a,b]=label.split('–');
@@ -61,7 +61,7 @@ window.lernabschluss = (() => {
     if(!ok) return;
     const inputs=block.dataset.case?[...block.querySelectorAll('input')]:[block];
     if(!inputs.every(e=>get(bp+article.id+':'+e.dataset.f)===e.value)) return;
-    try { localStorage.setItem(k,JSON.stringify(stamp(inputs.map(e=>e.value)))); }
+    try { window.lkSchreibspeicher().setItem(k,JSON.stringify(stamp(inputs.map(e=>e.value)))); }
     catch { const msg=document.getElementById('speicher'); if(msg) msg.hidden=false; }
   }
   function basicOK(id) {
@@ -104,7 +104,7 @@ window.lernabschluss = (() => {
         const missing=entries.filter(e=>!e.done || !e.right);
         const ready=!locked && !missing.length;
         if(!locked && !ready && get(key(i))===true) changed(i);
-        if(ready && i===confirmIndex) localStorage.setItem(key(i),'true');
+        if(ready && i===confirmIndex) window.lkSchreibspeicher().setItem(key(i),'true');
         const done=ready && get(key(i))===true;
         if(done) {
           total++;
@@ -158,8 +158,9 @@ window.lernabschluss = (() => {
       const earned=get(prefix+'erworben');
       const known=Array.isArray(earned)?earned.filter(id=>/^(W(0[1-59]|10|12)|ST(0[1-9]|1[0-8]))$/.test(id)):[];
       if(ids.some(id=>!known.includes(id))) {
-        try { localStorage.setItem(prefix+'erworben',JSON.stringify([...new Set([...known,...ids])])); }
+        try { window.lkSchreibspeicher().setItem(prefix+'erworben',JSON.stringify([...new Set([...known,...ids])])); }
         catch(error) { if(accepted) changed(confirmIndex); throw error; }
+        window.lkRegulaer(ids.filter(id=>!known.includes(id)));
         note='Neues Design verfügbar. Du findest es in der Farbauswahl.';
         if(!panel.open) title.textContent+=' · Neues Design in der Farbauswahl';
         window.dispatchEvent(new CustomEvent('lk-design',{detail:ids.filter(id=>!known.includes(id))}));

@@ -28,7 +28,7 @@
   }
   function set(key,value) {
     memory.set(key,value);
-    try{localStorage.setItem(prefix+key,JSON.stringify(value))}
+    try{window.lkSchreibspeicher().setItem(prefix+key,JSON.stringify(value))}
     catch{available=false;status()}
   }
   function tasksWithAnswers(){

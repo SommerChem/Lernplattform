@@ -73,7 +73,7 @@
 
   function speichern(key, wert) {
     try {
-      localStorage.setItem(speicherPraefix + key, JSON.stringify(wert));
+      window.lkSchreibspeicher().setItem(speicherPraefix + key, JSON.stringify(wert));
       temporaer.delete(key);
     } catch {
       temporaer.set(key, wert);

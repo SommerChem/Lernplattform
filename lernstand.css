@@ -1,0 +1,111 @@
+/* Bedienelemente der Themenübersicht, mit den Kursfarben aller Paletten. */
+#lernstand,#ls-dialog{color:var(--kurs-text);background:var(--kurs-karte);border:1px solid var(--kurs-linie);border-radius:14px;overflow-wrap:anywhere;box-sizing:border-box}
+#lernstand{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap;padding:12px 16px;margin-block:16px}
+#lernstand>span{color:var(--kurs-sekund);font-size:.94rem}
+#lernstand p{width:100%;margin:0}
+#ls-dialog{position:fixed;inset:0;width:min(42rem,calc(100% - 1.25rem));max-width:none;max-height:92vh;max-height:92dvh;overflow:auto;overscroll-behavior:contain;margin:auto;padding:0;box-shadow:0 20px 70px #0004;line-height:1.48}
+#ls-dialog::backdrop{background:rgba(9,24,31,.64)}
+body:has(#ls-dialog[open]){overflow:hidden}
+#ls-dialog [hidden]{display:none!important}
+#ls-dialog .ls-head,#ls-dialog .ls-actions{display:flex;align-items:center;gap:.55rem}
+#ls-dialog .ls-actions{flex-wrap:wrap;margin:1rem 0}
+#ls-dialog .ls-actions button{flex:1 1 8rem}
+#ls-dialog .ls-head{position:sticky;top:0;z-index:2;background:var(--kurs-karte);padding:.8rem clamp(.8rem,4vw,1.5rem);border-bottom:1px solid var(--kurs-linie);justify-content:space-between}
+#ls-dialog .ls-body{padding:0 clamp(.8rem,4vw,1.5rem) 1.3rem}
+#ls-dialog h2,#ls-dialog h3{margin:0;color:inherit;line-height:1.16}
+#ls-dialog h2{font: bold clamp(1.25rem,4vw,1.7rem)/1.15 Georgia,serif}
+#ls-dialog h3{font-size:1.1rem;margin:1.2rem 0 .6rem}
+#ls-dialog p{font-size:.96rem;color:inherit;margin:.85rem 0}
+#ls-dialog label{display:flex;align-items:flex-start;gap:.7rem;cursor:pointer;margin:.6rem 0;padding:.75rem;border-radius:10px;border:1px solid var(--kurs-linie);font-size:.95rem;min-height:44px;box-sizing:border-box}
+#ls-dialog label:has(:checked){background:var(--kurs-hell);border-color:var(--kurs-akzent)}
+#ls-dialog input{flex:none;width:1.25rem;height:1.25rem;margin:.15rem 0;accent-color:var(--kurs-akzent)}
+#ls-dialog .ls-picker{display:grid;grid-template-columns:minmax(0,1fr);font-weight:bold}
+#ls-dialog input[type=file]{font:inherit;width:100%;min-width:0;height:auto;color:inherit}
+#ls-dialog input::file-selector-button{min-height:44px;padding:.4rem .65rem;cursor:pointer}
+#ls-dialog button,#lernstand button{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:44px;max-width:100%;padding:.55rem .85rem;font-family:inherit;font-weight:650;font-size:.96rem;line-height:1.25;border:1px solid var(--kurs-akzent);border-radius:8px;cursor:pointer;background:var(--kurs-karte);color:var(--kurs-akzent);white-space:normal;box-sizing:border-box}
+#lernstand button{background:var(--kurs-hell)}
+#lernstand svg{flex:none}
+#ls-dialog button[aria-pressed=true],#ls-dialog button.ls-primary{background:var(--kurs-akzent);color:var(--kurs-karte)}
+#ls-dialog button:disabled{opacity:.55;cursor:default}
+#ls-dialog button:not(:disabled):hover,#lernstand button:hover{text-decoration:underline;text-underline-offset:3px}
+#ls-dialog #ls-close{flex:none;width:44px;padding:0;font-size:1.65rem;border-color:var(--kurs-linie)}
+#ls-dialog :is(button,input,summary,[tabindex]){scroll-margin-block:7rem 1rem}
+#ls-dialog :focus-visible,#lernstand :focus-visible{outline:3px solid var(--kurs-akzent);outline-offset:3px}
+#ls-dialog #ls-status,#ls-dialog #ls-details{padding:.8rem 1rem;background:var(--kurs-hell);border-left:4px solid var(--kurs-akzent);border-radius:6px;white-space:pre-line;font-variant-numeric:tabular-nums}
+#ls-dialog #ls-details p{margin:.4rem 0}
+#ls-dialog details,#ls-dialog #ls-undo-section{border-top:1px solid var(--kurs-linie);margin-top:1rem;padding-top:.7rem}
+#ls-dialog summary{cursor:pointer;min-height:44px;line-height:1.5;padding:.55rem 0;color:var(--kurs-akzent);font-weight:600}
+@media(max-width:520px){#lernstand>span{display:none}#lernstand button{width:100%}#lernstand{padding:8px}}
+@media print{#lernstand,#ls-dialog,#ls-dialog::backdrop{display:none!important}body:has(#ls-dialog[open]){overflow:visible}}
+#ls-alternatives{display:grid;gap:.55rem;margin-top:.7rem}
+#ls-dialog #ls-details{white-space:normal}
+#ls-dialog #ls-details p{white-space:pre-line}
+#ls-dialog :is(label,button,input){touch-action:manipulation}
+#ls-dialog:has(#ls-comparison:not([hidden])){width:min(54rem,calc(100% - 1.25rem))}
+#ls-dialog #ls-impact,#ls-dialog #ls-summary{white-space:pre-line;font-variant-numeric:tabular-nums;padding:.9rem 1rem;border-radius:10px;background:var(--kurs-hell)}
+#ls-dialog #ls-impact{margin-top:1rem;border-left:4px solid var(--kurs-akzent)}
+#ls-dialog .ls-unit{border:0;border-top:1px solid var(--kurs-linie);padding:.6rem 0 0;margin:1.2rem 0;min-width:0}
+#ls-dialog .ls-unit legend{font-weight:bold;max-width:100%;padding-right:.55rem}
+#ls-dialog .ls-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
+#ls-dialog .ls-pair label{margin:0;display:block;min-width:0;padding:.85rem}
+#ls-dialog .ls-pair strong{display:flex;align-items:center;gap:.45rem}
+#ls-dialog .ls-name{display:block;color:var(--kurs-sekund);font-size:.87rem;font-weight:600;margin-top:.7rem}
+#ls-dialog .ls-value{display:block;white-space:pre-wrap;overflow-wrap:anywhere;unicode-bidi:plaintext}
+#ls-dialog .ls-empty{font-style:italic}
+#ls-dialog label:has(input:focus-visible){outline:2px solid var(--kurs-akzent);outline-offset:3px}
+#ls-dialog #ls-changes{white-space:pre-line;line-height:1.7}
+#ls-dialog #ls-comparison fieldset:has(:checked) legend::before{content:'✓ ';color:var(--kurs-akzent)}
+@media(max-width:620px){#ls-dialog .ls-pair{grid-template-columns:minmax(0,1fr)}}
+
+/* Persönliche Übersicht. Dieselben Kursfarben wie in der Dateisicherung. */
+#lernstand #ml-open,#ml-dialog button[aria-pressed=true]{background:var(--kurs-akzent);color:var(--kurs-karte)}
+#ls-open,#ml-save{margin-inline-start:auto}
+body:has(#ml-dialog[open]){overflow:hidden}
+#ml-dialog{--pad:clamp(.85rem,3vw,1.5rem);position:fixed;inset:0;width:min(62rem,calc(100% - 1rem));max-width:none;max-height:92vh;max-height:92dvh;overflow:auto;overscroll-behavior:contain;margin:auto;padding:0;color:var(--kurs-text);background:var(--kurs-karte);border:1px solid var(--kurs-linie);border-radius:18px;box-shadow:0 20px 70px #0004;line-height:1.45;overflow-wrap:anywhere;font-size:1rem;font-variant-numeric:tabular-nums}
+#ml-dialog::backdrop{background:rgba(9,24,31,.64)}
+#ml-dialog,#ml-dialog *{box-sizing:border-box}
+#ml-dialog header{position:sticky;top:0;z-index:1;background:var(--kurs-karte);border-bottom:1px solid var(--kurs-linie);padding:.65rem var(--pad) .8rem}
+#ml-dialog h2,#ml-dialog h3,#ml-dialog h4,#ml-dialog p{color:inherit;margin:0;letter-spacing:normal}
+#ml-dialog h2{font:bold clamp(1.35rem,4vw,1.9rem)/1.15 Georgia,serif}
+#ml-dialog h3{font:bold 1.15rem/1.26 Georgia,serif}
+#ml-dialog h4{font-size:1.04rem;line-height:1.2;margin-top:1rem;border-top:1px solid var(--kurs-linie);padding-top:.85rem;margin-bottom:.35rem}
+#ml-dialog p{font-size:.96rem;line-height:1.48}
+#ml-dialog .ml-row,#ml-dialog .ml-choice,#ml-dialog .ml-line{display:flex;align-items:center;gap:.45rem;justify-content:space-between}
+#ml-dialog .ml-row+.ml-row{justify-content:start;flex-wrap:wrap;margin-top:.5rem}
+#ml-dialog :is(a,button,summary){color:var(--kurs-akzent);cursor:pointer;min-height:44px;touch-action:manipulation;scroll-margin-block:11rem 1rem}
+#ml-dialog button{background:var(--kurs-karte);border:1px solid var(--kurs-akzent);border-radius:9px;white-space:normal;padding:.5rem .85rem;font:inherit;font-weight:650;font-size:.95rem;line-height:1.25}
+#ml-dialog #ml-close{padding:0;width:44px;font-size:1.65rem;border-color:var(--kurs-linie)}
+#ml-dialog :is(a,button,summary):hover{text-decoration:underline;text-underline-offset:3px}
+#ml-dialog :focus-visible{outline:3px solid var(--kurs-akzent);outline-offset:3px}
+#ml-body{padding:1rem var(--pad) 1.3rem}
+#ml-dialog .ml-intro,#ml-dialog .ml-choice{margin-bottom:1rem}
+#ml-dialog .ml-choice{flex-wrap:wrap}
+#ml-dialog .ml-choice p{flex:1 1 24rem}
+#ml-dialog .ml-hint{padding:.7rem 1rem;background:var(--kurs-hell);border-left:4px solid var(--kurs-akzent);border-radius:7px;margin-bottom:.85rem}
+#ml-dialog .ml-grid,#ml-dialog .ml-world,#ml-dialog .ml-sticker{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;align-items:start}
+#ml-dialog .ml-card,#ml-dialog .ml-item{border-radius:13px;border:1px solid var(--kurs-linie);padding:.7rem 1rem 1rem;min-width:0;background:var(--kurs-karte)}
+#ml-dialog .ml-card a{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.65rem;text-decoration:none}
+#ml-dialog .ml-id{font:700 .88rem/2.2 system-ui,sans-serif;text-align:center;min-width:2.2rem;background:var(--kurs-hell);border-radius:8px}
+#ml-dialog .ml-line{font-size:.93rem;margin:.22rem 0;align-items:baseline}
+#ml-dialog .ml-line strong{flex:none;max-width:49%;text-align:right}
+#ml-dialog .ml-numbers{margin-top:.7rem}
+#ml-dialog .ml-numbers .ml-line:first-child{font-weight:650}
+#ml-dialog progress{display:block;width:100%;height:.5rem;border:0;border-radius:8px;margin:.45rem 0 .65rem;background:var(--kurs-hell);accent-color:var(--kurs-akzent);appearance:none;overflow:hidden}
+#ml-dialog progress::-webkit-progress-bar{background:var(--kurs-hell)}
+#ml-dialog progress::-webkit-progress-value{background:var(--kurs-akzent)}
+#ml-dialog progress::-moz-progress-bar{background:var(--kurs-akzent)}
+#ml-dialog summary{padding:.7rem 0;font-weight:650;font-size:.92rem}
+#ml-dialog details{border-top:1px solid var(--kurs-linie);margin-top:.6rem}
+#ml-dialog .ml-muted{font-size:.88rem;color:var(--kurs-sekund);margin-top:.5rem}
+#ml-dialog .ml-world,#ml-dialog .ml-sticker{margin:.8rem 0 1.3rem;gap:.6rem}
+#ml-dialog .ml-sticker{grid-template-columns:repeat(3,minmax(0,1fr))}
+#ml-dialog .ml-item{display:flex;align-items:center;gap:.75rem;padding:.65rem;height:100%;font-size:.94rem}
+#ml-dialog .ml-item img{width:30%;height:auto;aspect-ratio:3/2;border-radius:8px;object-fit:cover}
+#ml-dialog .ml-sticker img{width:3.5rem;aspect-ratio:1;object-fit:contain}
+#ml-dialog .ml-item span{display:block;font-size:.85rem}
+#ml-dialog .ml-selected{background:var(--kurs-hell);border:2px solid var(--kurs-akzent)}
+@media(max-width:850px){#ml-dialog .ml-sticker{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:730px){#ml-dialog :is(.ml-grid,.ml-world,.ml-sticker){grid-template-columns:minmax(0,1fr)}#ml-dialog .ml-card{padding:.6rem .8rem}#lernstand>span{display:none}}
+@media(max-width:520px){#ml-dialog .ml-row button{flex:1;padding:.42rem}#ml-dialog #ml-close{flex:none}#ml-dialog #ml-save{flex-basis:100%}}
+@media(max-height:520px){#ml-dialog header{position:static}}
+@media print{#ml-dialog,#ml-dialog::backdrop{display:none!important}body:has(#ml-dialog[open]){overflow:visible}}

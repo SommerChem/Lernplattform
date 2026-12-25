@@ -5,9 +5,14 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#112f36">
   <title>Themenübersicht · Chemie LK 2028</title>
+  <script src="lernstand-vertrag.js?v=6.15f"></script>
+  <script src="lernstand-vergleich.js?v=6.15f"></script>
+  <script src="lernstand-speicher.js?v=6.15f"></script>
+  <script defer src="lernstand.js?v=6.15f"></script>
   <script>
     (() => {
       function legacy() {
+        if(window.LKTransfer?.blocked)return;
         if (!/^#(?:kapitel|pruefung|training|originale|fortschritt|wiederholen)(?:\/|$)/.test(location.hash)) return;
         const url = new URL('ChemieLK_Abitur2028_Gleichgewicht/index.html', location.href);
         url.hash = location.hash;
@@ -19,12 +24,13 @@
     })();
   </script>
   <link rel="icon" href="ChemieLK_Abitur2028_Gleichgewicht/assets/zeichen.svg">
-  <script src="ChemieLK_Abitur2028_Gleichgewicht/assets/js/theme.js?v=6.14e.2"></script>
+  <script src="ChemieLK_Abitur2028_Gleichgewicht/assets/js/theme.js?v=6.15f"></script>
   <link rel="stylesheet" href="SaeureBase/atlas.css?v=4">
   <link rel="stylesheet" href="kursdesign.css?v=6.14e.2">
   <script src="kurszugang.js?v=6.9b"></script>
   <link rel="stylesheet" href="freigabe.css?v=6.9b">
-  <script defer src="Grundlagen/zugang.js"></script>
+  <script defer src="Grundlagen/zugang.js?v=6.15f"></script>
+  <script defer src="mein-lernstand.js?v=6.15f"></script>
   <style>
     #modul00 { grid-column:1/-1; }
     #modul00 p { max-width:74ch; margin:0; }
@@ -43,6 +49,7 @@
       overflow-wrap: anywhere;
     }
   </style>
+  <link rel="stylesheet" href="lernstand.css?v=6.15f">
 </head>
 <body>
   <a class="skip" href="#inhalt">Zum Inhalt</a>
@@ -71,6 +78,94 @@
       </div>
       <figure><img src="bilder/fluoreszenzkolben.jpg" width="1500" height="2000" alt="Drei Erlenmeyerkolben mit rot, türkis und orange fluoreszierenden Lösungen."></figure>
     </section>
+    <div class="ls-bar" id="lernstand">
+      <button type="button" id="ml-open" aria-haspopup="dialog" aria-controls="ml-dialog">
+        <svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20h16M6 16v-5m6 5V4m6 12V8"/></svg>
+        Mein Lernstand
+      </button>
+      <span>Statistik und Sammlung</span>
+      <button id="ls-open" type="button" aria-haspopup="dialog" aria-controls="ls-dialog">
+        <svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>
+        Lernstand sichern und laden
+      </button>
+
+      <p id="ls-info" role="status" hidden></p>
+    </div>
+    <dialog id="ml-dialog" aria-labelledby="ml-title">
+      <header>
+        <div class="ml-row">
+          <h2 tabindex="-1" autofocus id="ml-title">Mein Lernstand</h2>
+          <button type="button" id="ml-close" aria-label="Schließen">×</button>
+        </div>
+        <div class="ml-row" role="group" aria-label="Lernstand anzeigen oder übertragen">
+          <button type="button" id="ml-stats" aria-pressed="true" aria-controls="ml-body">Statistik</button>
+          <button type="button" id="ml-items" aria-pressed="false" aria-controls="ml-body">Sammlung</button>
+          <button type="button" id="ml-save" aria-haspopup="dialog">Sichern und laden</button>
+        </div>
+      </header>
+      <div id="ml-body"></div>
+    </dialog>
+    <dialog id="ls-dialog" aria-labelledby="ls-title">
+      <div class="ls-head">
+        <h2 id="ls-title" tabindex="-1" autofocus>Lernstand sichern und laden</h2>
+        <button id="ls-close" aria-label="Schließen">×</button>
+      </div>
+      <div class="ls-body">
+        <p>Deine Arbeit bleibt in diesem Browser. Sichere sie auf der alten Seite und nimm die Datei privat mit. Öffne auf dem zweiten Gerät oder der neuen Internetadresse wieder dieses Fenster und wähle „Datei laden“.</p>
+        <div class="ls-actions">
+          <button id="ls-out" aria-pressed="true" aria-controls="ls-save">Datei sichern</button>
+          <button id="ls-in" aria-pressed="false" aria-controls="ls-load">Datei laden</button>
+        </div>
+        <section id="ls-save">
+          <h3>Was soll in die Datei?</h3>
+          <label><input type="radio" name="ls-scope" id="ls-full"><span><strong>Gesamter Lernstand</strong><br>Alle dauerhaft gespeicherten Felder der vier Module, Antworten, Lösungswege, Notizen, Training, Extras und Design. Auch Felder, in denen Antworten und Notizen zusammenstehen.</span></label>
+          <label><input type="radio" name="ls-scope" id="ls-small"><span><strong>Ohne Antworten und Notizen</strong><br>Nur Markierungen, Hinweise, Lernweg, letzte Seiten, Extras und Design. Keine Prüfungen, Gruppenbestätigungen oder Trainingsdaten.</span></label>
+          <p>Die Datei ist unverschlüsselt. Auf geteilten Geräten können auch fremde Einträge enthalten sein. Sichere nur deine eigenen Daten. Bei Speicherwarnungen kopiere offene Eingaben vor dem Schließen separat.</p>
+          <button id="ls-download" class="ls-primary" disabled>JSON-Datei herunterladen</button>
+          <div id="ls-alternatives"></div>
+        </section>
+        <section id="ls-load" hidden>
+          <h3>Datei prüfen</h3>
+          <p>Wähle deine Sicherung oder die ältere Datei aus Modul 01. Schließe vorher alle anderen Tabs der Lernplattform.</p>
+          <label class="ls-picker">JSON-Datei auswählen<input id="ls-file" type="file" accept=".json,application/json"></label>
+          <div id="ls-preview" hidden>
+            <h3 id="ls-review" tabindex="-1">Vorschau</h3>
+            <p id="ls-summary"></p>
+            <p id="ls-warning"><strong>Arbeitest du an einem geteilten Gerät?</strong> Beim Zusammenführen siehst du persönliche Antworten und Notizen. Öffne den Vergleich nur, wenn beide Lernstände dir gehören und niemand mitliest.</p>
+            <div class="ls-actions" id="ls-method">
+              <button id="ls-merge" aria-pressed="false" aria-controls="ls-comparison">Zusammenführen</button>
+              <button id="ls-single" aria-pressed="false" aria-controls="ls-details">Vollständig ersetzen</button>
+            </div>
+            <div id="ls-details"></div>
+            <label id="ls-design-box"><input type="checkbox" id="ls-design"><span>Gespeichertes Design und verfügbare Motivauswahl mitnehmen. Farbeinstellungen gelten für die gesamte Domain.</span></label>
+            <section id="ls-comparison" hidden>
+              <h3 id="ls-heading" tabindex="-1">Varianten vergleichen</h3>
+              <p id="ls-rule">Gleiche Einträge zählen einmal. Einseitige Angaben ergänzen sich. Wähle bei Unterschieden jeweils eine Fassung. Du kannst deine Wahl bis zur Übernahme ändern.</p>
+              <div id="ls-options"></div>
+              <div id="ls-impact" role="status" aria-atomic="true"></div>
+              <details id="ls-list"><summary>Änderungen im Einzelnen</summary><div id="ls-changes"></div></details>
+            </section>
+            <div id="ls-replace" hidden>
+              <h3>Zuerst diesen Browser sichern</h3>
+              <p>Behalte beide Dateien. Die Sicherung dieses Browsers enthält auch private Antworten und Notizen. Wähle sie nach dem Herunterladen zur Kontrolle aus.</p>
+              <button id="ls-backup">Zielstand herunterladen</button>
+              <label class="ls-picker">Sicherung des Zielstands prüfen<input id="ls-verify" type="file" accept=".json,application/json" disabled></label>
+            </div>
+            <div id="ls-consent" hidden>
+              <label><input id="ls-confirm" type="checkbox" disabled><span id="ls-consequence"></span></label>
+            </div>
+            <div class="ls-actions"><button id="ls-cancel">Abbrechen</button><button id="ls-apply" class="ls-primary" disabled>Jetzt übernehmen</button></div>
+          </div>
+        </section>
+        <p id="ls-status" tabindex="-1" role="status" hidden></p>
+        <section id="ls-undo-section" hidden>
+          <h3>Letzte Übernahme</h3>
+          <p>Ein Rücknahmepunkt bleibt in diesem Browser, bis du eine weitere Datei übernimmst oder die Übernahme rückgängig machst. Spätere Änderungen an betroffenen Einträgen sperren die Rücknahme.</p>
+          <button id="ls-undo">Übernahme rückgängig machen</button>
+        </section>
+        <details><summary>Grenzen der Sicherung</summary><p>Die Datei enthält nur dauerhaft lesbare Einträge dieses Browsers und Ordners. Bei Speicherwarnungen können neue Antworten nur im offenen Tab stehen. Kopiere sie vor dem Schließen separat. Offene Labore und Zwischenschritte werden nicht gesichert. Bei direkter Dateiöffnung können Browser jede Seite getrennt speichern. Kontrolliere die Anzahl der Felder vor einem Wechsel und behalte die alte Seite.</p></details>
+      </div>
+    </dialog>
     <section class="themenmodule" id="themenmodule" aria-label="Themenmodule">
       <section aria-labelledby="grundlagen">
         <h2 class="section" id="grundlagen">Grundlagen</h2>

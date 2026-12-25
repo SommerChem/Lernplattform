@@ -107,7 +107,7 @@ function storageNotice() {
 }
 function persist() {
     try {
-        localStorage.setItem(storageKey, JSON.stringify(progress));
+        window.lkSchreibspeicher().setItem(storageKey, JSON.stringify(progress));
         storageAvailable = true;
     }
     catch {

@@ -24,7 +24,7 @@
     if (!field.matches('textarea[data-original]')) return;
     const key = base + field.dataset.original;
     values.set(key, field.value);
-    try { localStorage.setItem(key, field.value); } catch { warn(field); }
+    try { window.lkSchreibspeicher().setItem(key, field.value); } catch { warn(field); }
   });
   restore();
   window.addEventListener('hashchange', restore);

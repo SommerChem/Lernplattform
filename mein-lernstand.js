@@ -1,0 +1,235 @@
+// Anzeige aus einer flüchtigen, geprüften Kopie. Kein Schreibzugriff auf das Profil.
+(()=>{
+  'use strict';
+  const by=id=>document.getElementById('ml-'+id);
+  const dialog=by('dialog'), body=by('body');
+  const node=(tag,text='',cls='')=>{
+    const e=document.createElement(tag);
+    if(cls)e.className='ml-'+cls;
+    e.textContent=text;
+    return e;
+  };
+  const count=(rows,predicate)=>rows.filter(predicate).length;
+  const hasText=s=>typeof s==='string'&&!!s.trim();
+  const fraction=(n,max)=>n+' von '+max;
+  const parent=id=>({Kat:'W04',Capi:'W12'})[id]||id;
+  function summarize(doc,basic,amino){
+    const {overview,verify,groupTasks}=LKVertrag;
+    const {fields:f,right}=verify(doc);
+    const allowed=t=>t.m==='00'?basic.offen(t.chapter):t.m==='03'?amino.erlaubt(t.chapter):true;
+    const core=new Set(groupTasks.flat());
+    const rows=overview.tasks.filter(allowed).map(({key,m,chapter,inputs})=>{
+      const done=f[key+'done']===true;
+      const auto=inputs.length>0;
+      const valid=right.has(key);
+      const self=m==='01'&&!auto?f[key+'self']:null;
+      const attempt=done||
+        inputs.some(field=>field==='values'?f[key+field]?.some(hasText):hasText(f[key+field]))||
+        !!doc.fields[key+'checked']||!!doc.fields[key+'result'];
+      // Freitext belegt eine Bearbeitung, allein aber keinen Versuch im Prüffeld.
+      const started=attempt||hasText(f[key+'note'])||hasText(f[key+'fieldWeg'])||hasText(f[key+'answer']);
+      return {key,m,chapter,done,auto,started,self,correct:auto&&valid,pending:auto&&attempt&&!valid,
+        eligible:done&&valid,core:core.has(key),training:chapter==='training'||chapter==='A14'};
+    });
+    const tasks=new Map(rows.map(t=>[t.key,t]));
+    const groups=[];
+    groupTasks.forEach((keys,i)=>{
+      if(!keys.every(k=>tasks.has(k)))return;
+      groups.push({m:tasks.get(keys[0]).m,
+        title:({5:'Grundlagen und Gleichgewichtslage',6:'Technik und Lösungsgleichgewichte'})[i]||overview.labels[i],
+        ready:count(keys,k=>tasks.get(k).eligible),total:keys.length,
+        confirmed:f['extras/L'+String(i+1).padStart(2,'0')]===true});
+    });
+    const originals=count(Object.keys(f),k=>k.startsWith('original/')&&hasText(f[k]));
+    const balance='00/B04-20/';
+    const proofs=tasks.get(balance)?.started?count(['neutral','ions','net'],p=>!!f[balance+'proof/'+p]):null;
+    const cases=overview.exams.map(e=>{
+      const prefix='01/exam/'+e.id+'/';
+      const answers=count(e.parts,p=>hasText(f[prefix+p.id+'/answer']));
+      const submitted=f[prefix+'done']===true;
+      const points=e.parts.flatMap(p=>p.max.map((max,i)=>({max,value:f[prefix+p.id+'/score/'+i]})));
+      const rated=submitted&&answers>0&&points.every(({value,max})=>Number.isInteger(value)&&value>=0&&value<=max);
+      return {submitted,answers,parts:e.parts.length,rated,
+        score:rated?points.reduce((s,p)=>s+p.value,0):0,max:rated?points.reduce((s,p)=>s+p.max,0):0};
+    });
+    const {training}=overview;
+    const complexes=training.submitted.map(id=>{
+      const parts=training.answers.filter(k=>k.startsWith('antwort-'+id));
+      const answers=count(parts,k=>hasText(f['02/exam/'+k.slice(8)]));
+      return {submitted:answers>0&&f['02/submitted/'+id]===true,answers,parts:parts.length};
+    });
+    return {rows,groups,proofs,originals,cases,complexes};
+  }
+  function line(label,value){
+    const p=node('div','','line');
+    p.append(node('span',label),node('strong',value));
+    return p;
+  }
+  function figures(section,title,rows){
+    if(!rows.length)return;
+    const n=count(rows,t=>t.done), auto=rows.filter(t=>t.auto);
+    const block=node('div','','numbers');
+    block.append(line(title+' · markiert',fraction(n,rows.length)));
+    const meter=node('progress');
+    meter.setAttribute('aria-label',title+' als bearbeitet markiert');
+    meter.max=rows.length;meter.value=n;block.append(meter);
+    if(auto.length)block.append(line('Automatisch richtig',fraction(count(auto,t=>t.correct),auto.length)),
+      line('Prüfung offen',count(auto,t=>t.pending)));
+    const free=rows.filter(t=>t.m==='01'&&!t.auto);
+    if(free.length){
+      const selected=count(free,t=>t.self);
+      block.append(line('Selbst eingeschätzt',fraction(selected,free.length)));
+      if(selected)block.append(node('p',['sicher','teilweise','offen'].map(x=>count(free,t=>t.self===x)+' '+x).join(' · '),'muted'));
+    }
+    section.append(block);
+  }
+  function training(card,m,tasks,data){
+    if(m==='00'||(m==='03'&&!tasks.length))return;
+    const box=node('details');
+    box.id='ml-training-'+m;
+    const cases=m==='01'?data.cases:data.complexes;
+    const status=m==='03'?fraction(count(tasks,t=>t.done),tasks.length)+' Teile markiert':
+      fraction(count(cases,t=>t.submitted),cases.length)+' abgegeben';
+    box.append(node('summary','Abiturtraining · '+status));
+    card.append(box);
+    if(m==='03'){
+      box.append(node('p','Einzelbearbeitung ohne Abgabe','muted'));
+      for(const [type,title] of [['K','Komplexteile'],['T','Thementeile']]){
+        const sub=tasks.filter(t=>t.key.startsWith('03/A14-'+type));
+        figures(box,title,sub);
+        box.append(line('Mit Eingabe oder Markierung',fraction(count(sub,t=>t.started),sub.length)));
+      }
+      return;
+    }
+    const list=cases;
+    const sum=k=>list.reduce((n,e)=>n+e[k],0);
+    box.append(line('Fälle mit Entwurf, noch offen',count(list,t=>t.answers&&!t.submitted)),
+      line('Abgegebene Fälle',fraction(count(list,t=>t.submitted),list.length)),
+      line('Teile mit Antwort',fraction(sum('answers'),sum('parts'))));
+    if(m==='01'){
+      const rated=count(list,t=>t.rated);
+      if(rated)box.append(line('Selbstbewertung · '+rated+(rated===1?' Fall':' Fälle'),sum('score')+' / '+sum('max')+' BE'));
+      if(list.some(t=>t.submitted&&!t.rated))box.append(node('p','Punkte zählen erst bei einer Abgabe mit Antwort und vollständig ausgefülltem Bewertungsraster.','muted'));
+    }else figures(box,'Themenaufgaben',tasks);
+  }
+  function stats(data,basic,amino){
+    const {rows,groups,proofs,originals,cases,complexes}=data;
+    const empty=!rows.some(t=>t.started)&&!originals&&![...cases,...complexes].some(t=>t.answers||t.submitted);
+    if(empty)body.append(node('p','Hier ist noch keine Bearbeitung gespeichert. Öffne ein Modul oder lade deine Sicherung.','hint'));
+    const partial=basic.regel.einzeln||amino.einzeln;
+    body.append(node('p','Mit dem Häkchen markierst du eine Aufgabe als bearbeitet. „Automatisch richtig“ bezieht sich auf alle prüfbaren Aufgaben. „Prüfung offen“ zählt markierte Aufgaben oder Eingaben im Prüffeld, die du noch prüfen oder verbessern musst.','intro'));
+    if(partial)body.append(node('p','Bei Teilfreigabe zählen nur zugängliche Aufgaben und vollständig freigegebene Gruppen.','hint'));
+    const grid=node('div','','grid');
+    for(const m of ['00','01','02','03']){
+      if(m==='00'&&!basic.regel.aktiv||m==='03'&&!amino.aktiv)continue;
+      const tile=document.querySelector(({'00':'a#modul00','01':'a.tile[href^="ChemieLK_"]','02':'a.tile[href="SaeureBase/index.html"]','03':'a#modul03'})[m]);
+      if(!tile)throw Error('Modulzugang fehlt');
+      const list=rows.filter(t=>t.m===m), own=groups.filter(g=>g.m===m);
+      const card=node('section','','card');card.dataset.module=m;
+      const title=node('h3'), link=node('a');
+      link.href=tile.getAttribute('href');
+      link.append(node('span',m,'id'),node('span',tile.querySelector('h3').textContent),node('span','→'));
+      title.append(link);card.append(title);
+      figures(card,'Kernaufgaben',list.filter(t=>t.core));
+      if(m==='00'&&proofs!==null)card.append(line('B04-20 · richtige Teilbilanzen',fraction(proofs,3)));
+      if(own.length){
+        const details=node('details');
+        details.id='ml-groups-'+m;
+        details.append(node('summary','Selbstkontrolle · '+fraction(count(own,g=>g.confirmed),own.length)+' Gruppen bestätigt'));
+        for(const g of own)details.append(line(g.title,g.confirmed?'Bestätigt':g.ready===g.total?'Bestätigung offen':fraction(g.ready,g.total)+' erledigt'));
+        details.append(node('p','Vergleiche deine Lösungen und bestätige die Gruppe in der Modulübersicht.','muted'));
+        card.append(details);
+      }
+      figures(card,'Weitere Aufgaben',list.filter(t=>!t.core&&!t.training));
+      training(card,m,list.filter(t=>t.training),data);
+      if(!list.length)card.append(node('p','Zurzeit sind keine Aufgaben freigegeben.'));
+      grid.append(card);
+    }
+    body.append(grid,node('p','Notizen zu Originalaufgaben · '+originals+' belegt. Gemeinsame Notizen zählen einmal. Frühere Aufgaben und das technische Beispiel zählen nicht mit.','muted'));
+    body.append(node('p','Nur dauerhaft gespeicherte Angaben dieses Browsers. Bei direkter Dateiöffnung kann dein Browser die Seiten getrennt speichern.','muted'));
+  }
+  function collection(doc){
+    const f=doc.fields, earned=f[LKVertrag.reward]||[], fresh=f[LKVertrag.fresh]||[];
+    const items=window.lkSammlung().filter(item=>earned.includes(parent(item.id)));
+    const hold=new Set(doc.held||[]);
+    if(earned.length===LKVertrag.earnedIDs.length&&!hold.size)earned.forEach(id=>hold.add(id));
+    const action=node('button','Farbauswahl öffnen →');
+    action.type='button';action.id='ml-colors';
+    action.onclick=()=>child(document.querySelector('.palette-toggle'),action);
+    const top=node('div','','choice');
+    top.append(node('p',items.length?'Wähle deine Motive in der Farbauswahl. Dort kannst du Extras auch ausschalten.':'Noch keine Motive gesammelt. Vergleiche deine Lösungen und bestätige eine vollständige Gruppe im Modul.'),action);
+    body.append(top);
+    if(hold.size)body.append(node('p','„Nur hier“ bedeutet, dass die Herkunft beim Übertragen unklar ist. Diese Motive bleiben vor Ort verfügbar. Die Übernahme auf ein anderes Gerät ist zurückgestellt.','hint'));
+    for(const [kind,title] of [['world','Welten'],['sticker','Sticker und Maskottchen']]){
+      const list=items.filter(t=>t.kind===kind);
+      if(!list.length)continue;
+      const grid=node('div','',kind);
+      body.append(node('h3',title+' · '+list.length),grid);
+      for(const item of list){
+        const card=node('div','','item');
+        const image=node('img');image.alt='';image.src=item.src;
+        const info=node('div');info.append(node('strong',item.name));
+        const tags=[item.selected?'✓ Ausgewählt':'Verfügbar'];
+        if(fresh.includes(item.id))tags.push('NEU');
+        if(hold.has(parent(item.id)))tags.push('Nur hier');
+        info.append(node('span',tags.join(' · ')));
+        card.classList.toggle('ml-selected',item.selected);
+        card.append(image,info);grid.append(card);
+      }
+    }
+  }
+  let page='stats',generation=0;
+  async function render(reset=false){
+    const id=++generation;
+    by('stats').setAttribute('aria-pressed',String(page==='stats'));
+    by('items').setAttribute('aria-pressed',String(page==='items'));
+    if(reset){body.replaceChildren(node('p','Lernstand wird gelesen …'));dialog.scrollTop=0}
+    try{
+      const [basic,amino]=await Promise.all([grundlagen.routen(),kurszugang.modul03]);
+      if(!dialog.open||id!==generation)return;
+      const doc=LKTransfer.view();
+      const expanded=[...body.querySelectorAll('details[open]')].map(e=>e.id);
+      const focus=document.activeElement, key=focus.closest('.ml-card')?.dataset.module, parentId=focus.closest('details')?.id;
+      const scroll=dialog.scrollTop;
+      body.replaceChildren();
+      if(page==='items')collection(doc);
+      else stats(summarize(doc,basic,amino),basic,amino);
+      for(const card of body.querySelectorAll('section')){
+        for(const details of card.querySelectorAll('details'))details.open=expanded.includes(details.id)||(reset&&details.id==='ml-groups-00'&&innerWidth>730);
+        if(key===card.dataset.module)(parentId?document.getElementById(parentId):card)?.querySelector(focus.localName)?.focus({preventScroll:true});
+      }
+      if(focus.id==='ml-colors')by('colors')?.focus({preventScroll:true});
+      dialog.scrollTop=reset?0:scroll;
+    }catch(error){
+      if(id!==generation)return;
+      const msg=node('p','Der Lernstand lässt sich gerade nicht zuverlässig anzeigen. Schließe andere Tabs und lade neu. Behalte deine Browserdaten und Sicherungen.','hint');
+      if(String(error.message).includes('Modul-01-Pfade'))msg.textContent='Zu Modul 01 gibt es unterschiedliche Speicherstände. Sichere die Varianten einzeln unter „Sichern und laden“.';
+      else if(window.LKTransfer?.blocked)msg.textContent=LKTransfer.notice;
+      msg.setAttribute('role','alert');body.replaceChildren(msg);
+    }
+  }
+  function child(trigger,origin){
+    if(!trigger||trigger.disabled)return;
+    const next=document.getElementById(trigger.getAttribute('aria-controls'));
+    next.addEventListener('close',()=>{
+      if(dialog.open){origin.focus({preventScroll:true});render()}
+    },{once:true});
+    trigger.click();
+  }
+  by('open').onclick=()=>{
+    dialog.showModal();by('title').focus({preventScroll:true});page='stats';render(true);
+  };
+  by('close').onclick=()=>dialog.close();
+  dialog.addEventListener('close',()=>{
+    generation++;body.replaceChildren();by('open').focus({preventScroll:true});
+  });
+  for(const name of ['stats','items'])by(name).onclick=()=>{page=name;render(true)};
+  by('save').onclick=()=>child(document.getElementById('ls-open'),by('save'));
+  let timer;
+  function schedule(){
+    clearTimeout(timer);
+    if(dialog.open)timer=setTimeout(()=>{if(dialog.open)render()},50);
+  }
+  for(const event of ['storage','pageshow','focus'])window.addEventListener(event,schedule);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)schedule()});
+})();

@@ -25,7 +25,7 @@ const grundlagen = (() => {
   }
   function sichern(key,wert) {
     cache.set(key,wert);
-    try { localStorage.setItem(prefix+key,JSON.stringify(wert)); cache.delete(key); }
+    try { window.lkSchreibspeicher().setItem(prefix+key,JSON.stringify(wert)); cache.delete(key); }
     catch { warnen(); }
   }
   // Nur bekannte Ursprünge, Phasen und erreichbare Schritte. Keine Rücksprung-URL.

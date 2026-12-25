@@ -237,7 +237,7 @@ function dashboard() {
     })) + '<h2>Abiturtraining</h2>' + table(['Komplex', 'Bearbeitung', 'Selbstbewertung'], cases.map(e => {
         const r = progress.exams[e.id], ss = scoreSummary(e, r);
         return ['<a href="#pruefung/' + e.id + '">' + e.title + '</a>', r?.done ? 'abgegeben' : r && Object.values(r.answers).some(a => a.trim()) ? 'begonnen' : 'offen', ss.complete ? ss.sum + ' / ' + examMax(e) + ' BE' : r?.done ? 'ausstehend / in Arbeit' : '–'];
-    })) + '</section><section class="panel noprint"><h2>Lernstand verwalten</h2><div class="button-row"><button id="export">JSON exportieren</button><button id="import">JSON importieren</button><button id="print">Übersicht drucken</button><button id="reset">Daten zurücksetzen</button></div><input id="upload" type="file" accept=".json,application/json" hidden><p role="status" id="file-msg"></p></section>';
+    })) + '</section><section class="panel noprint"><h2>Lernstand verwalten · nur Modul 01</h2><p>Diese Datei enthält nur Chemisches Gleichgewicht einschließlich Training. Gemeinsame Originalnotizen und Extras sicherst du auf der <a href="../index.html#lernstand">Themenübersicht</a>. Dort kannst du auch eine ältere Datei mit Vorschau und Rücknahme laden.</p><div class="button-row"><button id="export">JSON exportieren</button><button id="import">JSON importieren</button><button id="print">Übersicht drucken</button><button id="reset">Daten zurücksetzen</button></div><input id="upload" type="file" accept=".json,application/json" hidden><p role="status" id="file-msg"></p></section>';
 }
 function wireDashboard() {
     const $ = x => document.getElementById(x);
@@ -264,14 +264,14 @@ function wireDashboard() {
             if (file.size > 4e6)
                 throw Error();
             const candidate = cleanProgress(JSON.parse(await file.text()));
-            if (!isCurrentSelection() || !confirm('Gesicherten Lernstand laden und die derzeitigen Antworten in diesem Browser ersetzen?'))
+            if (!isCurrentSelection() || !confirm('Nur Modul 01 einschließlich Training ersetzen und seine Gruppenbestätigungen zurücksetzen? Hier gibt es keine Rücknahme. Die Themenübersicht bietet Vorschau und Sicherung.'))
                 return;
             window.lernabschluss?.changed(5);
             window.lernabschluss?.changed(6);
             progress = candidate;
             persist();
             render();
-            $('file-msg').textContent = 'Lernstand geladen.';
+            $('file-msg').textContent = storageAvailable ? 'Lernstand geladen.' : 'Nur vorübergehend geladen. Datei aufbewahren.';
         }
         catch {
             if (isCurrentSelection())
