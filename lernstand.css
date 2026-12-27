@@ -109,3 +109,10 @@ body:has(#ml-dialog[open]){overflow:hidden}
 @media(max-width:520px){#ml-dialog .ml-row button{flex:1;padding:.42rem}#ml-dialog #ml-close{flex:none}#ml-dialog #ml-save{flex-basis:100%}}
 @media(max-height:520px){#ml-dialog header{position:static}}
 @media print{#ml-dialog,#ml-dialog::backdrop{display:none!important}body:has(#ml-dialog[open]){overflow:visible}}
+
+#ml-dialog .ml-collection{padding:1rem 1.15rem;border:1px solid var(--kurs-linie);background:var(--kurs-karte);border-radius:14px;margin-bottom:1rem}
+#ml-dialog .ml-collection .ml-row{flex-wrap:wrap}
+#ml-dialog .ml-collection .ml-row strong{color:var(--kurs-akzent);font-size:1.15rem}
+#ml-dialog .ml-collection progress{height:.75rem;margin:.75rem 0}
+#ml-dialog .ml-breakdown{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.35rem 1.4rem}
+#ml-dialog .ml-breakdown .ml-line{border-top:1px solid var(--kurs-linie);padding-top:.45rem;margin:0}

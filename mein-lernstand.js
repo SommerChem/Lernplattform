@@ -148,28 +148,56 @@
     body.append(grid,node('p','Notizen zu Originalaufgaben · '+originals+' belegt. Gemeinsame Notizen zählen einmal. Frühere Aufgaben und das technische Beispiel zählen nicht mit.','muted'));
     body.append(node('p','Nur dauerhaft gespeicherte Angaben dieses Browsers. Bei direkter Dateiöffnung kann dein Browser die Seiten getrennt speichern.','muted'));
   }
-  function collection(doc){
+  // Eine Erwerbung pro ID. Begleitmotive gehören zu ihrer Welt.
+  const bonus=new Set(['W01','W09']);
+  function collectionProgress(earned,basic,amino){
+    const ids=LKVertrag.earnedIDs.filter(id=>!bonus.has(id));
+    const have=id=>earned.includes(id);
+    const total=ids.length, got=count(ids,have);
+    const box=node('div','','collection');
+    const head=node('div','','row');
+    head.append(node('h3',fraction(got,total)+' freigeschaltet'),node('strong',Math.round(100*got/total)+' %'));
+    const bar=node('progress');
+    bar.max=total;bar.value=got;
+    bar.setAttribute('aria-label','Sammlung · durch Lernen freigeschaltet');
+    const split=node('div','','breakdown');
+    for(const [key,label] of [['W','Welten'],['ST','Sticker']]){
+      const group=ids.filter(id=>id.startsWith(key));
+      split.append(line(label,fraction(count(group,have),group.length)));
+    }
+    box.append(head,bar,split);
+    // Gleiche Gruppen und Modulabschlüsse wie in lernabschluss.js.
+    const open=new Set(LKVertrag.overview.tasks.filter(t=>t.m==='00'?basic.offen(t.chapter):t.m==='03'?amino.erlaubt(t.chapter):true).map(t=>t.key));
+    const groups=LKVertrag.groupTasks.map(keys=>keys.every(k=>open.has(k)));
+    const extras={ST18:groups[4],W05:groups[5],ST16:groups[5],W10:groups[8],ST17:groups[8],W04:groups[9],W12:groups[13],W03:groups.slice(0,5).every(Boolean),W02:groups.slice(7,11).every(Boolean)};
+    const later=count(ids,id=>!have(id)&&!(extras[id]??groups[Number(id.slice(2))-1]));
+    if(later)box.append(node('p',later===1?'Eine Belohnung ist erst später erreichbar.':later+' Belohnungen sind erst später erreichbar.','muted'));
+    body.append(box);
+  }
+  function collection(doc,basic,amino){
     const f=doc.fields, earned=f[LKVertrag.reward]||[], fresh=f[LKVertrag.fresh]||[];
     const items=window.lkSammlung().filter(item=>earned.includes(parent(item.id)));
+    collectionProgress(earned,basic,amino);
     const hold=new Set(doc.held||[]);
     if(earned.length===LKVertrag.earnedIDs.length&&!hold.size)earned.forEach(id=>hold.add(id));
     const action=node('button','Farbauswahl öffnen →');
     action.type='button';action.id='ml-colors';
     action.onclick=()=>child(document.querySelector('.palette-toggle'),action);
     const top=node('div','','choice');
-    top.append(node('p',items.length?'Wähle deine Motive in der Farbauswahl. Dort kannst du Extras auch ausschalten.':'Noch keine Motive gesammelt. Vergleiche deine Lösungen und bestätige eine vollständige Gruppe im Modul.'),action);
+    top.append(node('p',items.length?'Wähle deine Motive in der Farbauswahl. Dort kannst du Extras auch ausschalten.':'Hier erscheinen deine freigeschalteten Motive.'),action);
     body.append(top);
     if(hold.size)body.append(node('p','„Nur hier“ bedeutet, dass die Herkunft beim Übertragen unklar ist. Diese Motive bleiben vor Ort verfügbar. Die Übernahme auf ein anderes Gerät ist zurückgestellt.','hint'));
     for(const [kind,title] of [['world','Welten'],['sticker','Sticker und Maskottchen']]){
       const list=items.filter(t=>t.kind===kind);
       if(!list.length)continue;
       const grid=node('div','',kind);
-      body.append(node('h3',title+' · '+list.length),grid);
+      body.append(node('h3',title),grid);
       for(const item of list){
         const card=node('div','','item');
         const image=node('img');image.alt='';image.src=item.src;
         const info=node('div');info.append(node('strong',item.name));
         const tags=[item.selected?'✓ Ausgewählt':'Verfügbar'];
+        if(bonus.has(item.id)||parent(item.id)!==item.id)tags.push('Bonus');
         if(fresh.includes(item.id))tags.push('NEU');
         if(hold.has(parent(item.id)))tags.push('Nur hier');
         info.append(node('span',tags.join(' · ')));
@@ -192,7 +220,7 @@
       const focus=document.activeElement, key=focus.closest('.ml-card')?.dataset.module, parentId=focus.closest('details')?.id;
       const scroll=dialog.scrollTop;
       body.replaceChildren();
-      if(page==='items')collection(doc);
+      if(page==='items')collection(doc,basic,amino);
       else stats(summarize(doc,basic,amino),basic,amino);
       for(const card of body.querySelectorAll('section')){
         for(const details of card.querySelectorAll('details'))details.open=expanded.includes(details.id)||(reset&&details.id==='ml-groups-00'&&innerWidth>730);
