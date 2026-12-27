@@ -32,3 +32,15 @@ nachweis-labor .dn-choice fieldset:last-child{grid-column:auto}
   #modulansicht:has(.tabs :is([href^="#A12/"],[href^="#A13/"])) nachweis-labor .pep-plate svg{max-width:76mm}
   #modulansicht:has(.tabs :is([href^="#A12/"],[href^="#A13/"])) nachweis-labor .nw-rack{grid-template-columns:repeat(4,1fr);break-inside:avoid}
 }
+
+.nw-befund,.nw-pair{display:flex;flex-wrap:wrap;gap:.65rem 1.25rem;align-items:center;margin-block:1rem;break-inside:avoid}
+.nw-befund span{display:inline-flex;align-items:center;gap:.55rem;font-weight:650}
+.nw-befund span::before{content:"";width:1.15rem;height:1.15rem;border-radius:50%;background:#4cb8ff;border:1px solid currentColor;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.nw-befund span+span::before{background:#c26be4}
+.nw-pair{font-size:1.12em;justify-content:center}
+.nw-pair svg{display:block;width:100%;max-width:18rem;height:auto}
+@media print{.nw-pair svg{max-width:62mm}.nw-pair text,.nw-pair circle{fill:#111!important}.nw-pair path{stroke:#111!important}}
+@media print{
+  .nw:has(.nw-pair) .loesungsweg{padding:1mm 3mm!important}
+  .nw:has(.nw-pair) + .nw + .nw{break-before:page}
+}

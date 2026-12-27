@@ -44,15 +44,15 @@ const glycinLabor = (() => {
               <div class="ion-fine"><button data-dv="-1" aria-label="0,01 mL weniger">−</button><input id="tit-v" type="range" min="0" max="50" step="0.01" value="0"><button data-dv="1" aria-label="0,01 mL mehr">+</button></div>
             </div></div>
             <div class="ion-actions tit-spruenge"></div>
-            <details><summary>Stoffmengen im Modell</summary><div class="tit-bilanz"></div></details>
-            <b>Gleiche Anteile · nächster Messpunkt</b>
+            <details><summary>Stoffmengen im Modell</summary><div class="tit-bilanz"></div><p>Das sind Gleichgewichtswerte. Für eine Vorbilanz rechne zuerst so, als würde die Zugabe vollständig mit dem jeweiligen Partner reagieren.</p></details>
+            <b>Gleiche Anteile · nächster Modellpunkt</b>
             <div class="ion-actions tit-gleich"></div>
             <label class="tit-band"><input type="checkbox" checked> Pufferbereiche schattieren</label>
             <p class="tit-zone"></p><p class="tit-phase" role="status"></p>
             <div class="ion-actions"><button data-reset>Zurücksetzen</button></div>
           </div>
         </div>
-        <details><summary>Hilfe zu Kurve und Bedienung</summary><p>Tippe ins Diagramm oder wähle ein Volumen. Nutze die Pfeiltasten am Regler oder ± für 0,01 mL. Beide Diagramme teilen sich die Volumenachse. Die senkrechte Linie zeigt denselben Messpunkt. Die Schattierung oben gilt für pKₛ ± 1. Unten beziehen sich die Anteile nur auf Glycin. Kleine Restanteile bleiben erhalten, Rundung kann die Summe verändern.</p>
+        <details><summary>Hilfe zu Kurve und Bedienung</summary><p>Tippe ins Diagramm oder wähle ein Volumen. Nutze die Pfeiltasten am Regler oder ± für 0,01 mL. Beide Diagramme teilen sich die Volumenachse. Die senkrechte Linie zeigt dasselbe Zugabevolumen. Die Schattierung oben gilt für pKₛ ± 1. Unten beziehen sich die Anteile nur auf Glycin. Kleine Restanteile bleiben erhalten, Rundung kann die Summe verändern.</p>
         <p>Vergleiche bei gleicher Zugabe beide Proben. Ein Wechsel behält das Volumen bei. Für die Zuordnung teile n(NaOH) durch die 2,00 mmol Glycin. Jede volle Stufe kostet ein Äquivalent. Die Tasten für gleiche Anteile springen zum nächsten einstellbaren Volumen bei pH = pKₛ. Bei F liegt der erste Schnittpunkt schon unter dem Start-pH und ist mit Lauge unerreichbar.</p></details>
         <div class="tit-check"><h3>Welcher Punkt passt zur Begründung?</h3>
         <label for="tit-frage">Wähle einen Auftrag, stelle das Volumen ein und prüfe deine Zuordnung.</label>
@@ -95,7 +95,7 @@ const glycinLabor = (() => {
           const marke=punkte.find(([,f])=>Math.abs(r.v-2*f/b)<.005);
           const phase=marke ? marke[0] : r.v===0 ? 'Start' : r.na>(sauer?4:2) ? 'Laugenüberschuss' : sauer && r.na<2 ? 'Erste Stufe' : sauer ? 'Zweite Stufe' : 'Stufe von HG zu G⁻';
           const form=['H₂G⁺','HG','G⁻'][r.f.indexOf(Math.max(...r.f))];
-          q('.tit-phase').textContent=phase+' · '+(Math.max(...r.f)>.51 ? form+' überwiegt' : 'beide Pufferpartner ähnlich häufig');
+          q('.tit-phase').textContent=(sauer?'S mit HCl':'F ohne HCl')+' · '+phase+' · '+(Math.max(...r.f)>.51 ? form+' überwiegt' : 'beide Pufferpartner ähnlich häufig');
           const stufe=pk.findIndex(p=>Math.abs(p-r.p)<=1);
           q('.tit-zone').textContent=stufe<0?'Außerhalb beider Pufferbereiche.':
            'Pufferpaar '+(stufe?'HG / G⁻':'H₂G⁺ / HG')+' · pKₛ '+fmt(pk[stufe])+' · Verhältnis Base zu Säure ≈ '+fmt(10**(r.p-pk[stufe]),3);

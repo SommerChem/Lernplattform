@@ -114,10 +114,9 @@ const proteinAufgaben = [
   },
   {
     "titel": "Pfeile im Faltblatt",
-    "frage": "Du liest am Faltblatt die Richtung der Kette ab. Rekonstruiere die Orientierung der Stränge.",
+    "frage": "Markiere die beiden benachbarten Stränge I und II in deiner Skizze. Zeichne die N→C-Pfeile in Richtung steigender Restnummern. Vergleiche ihre Laufrichtung.",
     "material": [
-      "Fünf Stränge von Ubiquitin liegen im Blatt nebeneinander. I (10–17) zeigt nach oben. II (1–7) läuft entgegengesetzt zu I. III (64–72) läuft wie II. IV (40–45) und V (48–50) wechseln jeweils gegenüber ihrem Vorgänger die Richtung. Jeder Pfeil zeigt vom kleineren zum größeren Positionswert.",
-      "Zwei Rückgratkontakte sind markiert. X verbindet die Reste 3 und 15, Y die Reste 4 und 67."
+      "Die Zahlen gehören zu einer einzigen Ubiquitinkette."
     ],
     "felder": [
       {
@@ -140,7 +139,7 @@ const proteinAufgaben = [
       {
         "frage": "Zeichne alle fünf N→C-Pfeile in Blattreihenfolge.",
         "hinweis": "Starte mit I. Übernimm bei gleicher Richtung den vorherigen Pfeil.",
-        "loesung": "I ↑, II ↓, III ↓, IV ↑, V ↓. II kehrt die Richtung um, III behält sie bei, IV und V kehren sie jeweils wieder um."
+        "loesung": "Von 10 zu 17 geht es in I aufwärts, von 1 zu 7 in II abwärts. Beide laufen antiparallel. Im Fünfermodell gilt I ↑, II ↓, III ↓, IV ↑, V ↓. III folgt II, dann wechselt die Richtung zweimal."
       },
       {
         "frage": "Ordne X und Y den Strangpaaren zu und vergleiche die Laufrichtungen.",
@@ -153,7 +152,21 @@ const proteinAufgaben = [
         "loesung": "Die Zahlen bezeichnen Stranganfänge in räumlicher Blattreihenfolge. Entlang der Kette folgen die Anfänge 1, 10, 40, 48 und 64. Schleifen und weitere Abschnitte führen entfernte Sequenzbereiche zusammen."
       }
     ],
-    "id": "A10-04"
+    "id": "A10-04",
+    "abbildung": {
+      "svg": "<svg viewBox=\"0 0 250 156\" aria-hidden=\"true\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"41\" y=\"29\" width=\"68\" height=\"122\" rx=\"14\"/><rect x=\"141\" y=\"29\" width=\"68\" height=\"122\" rx=\"14\"/><path d=\"M75 61V118 M175 61V118\"/></g><text x=\"75\" y=\"14\">I</text><text x=\"175\" y=\"14\">II</text><text x=\"75\" y=\"46\">17</text><text x=\"175\" y=\"46\">1</text><text x=\"75\" y=\"134\">10</text><text x=\"175\" y=\"134\">7</text></svg>",
+      "alt": "Zwei benachbarte Stränge. Links I mit 17 oben und 10 unten. Rechts II mit 1 oben und 7 unten.",
+      "legende": "Ausschnitt aus dem Faltblatt · links I, rechts II."
+    },
+    "stufe": {
+      "ab": 0,
+      "feld": true,
+      "titel": "Wahlauftrag · Fünf Stränge im Modell mit Prüffeld",
+      "material": [
+        "Blattfolge von links nach rechts · I (10–17), II (1–7), III (64–72), IV (40–45), V (48–50). III läuft wie II. IV und V wechseln jeweils gegenüber ihrem linken Nachbarn die Richtung.",
+        "Rückgratkontakt X verbindet 3 und 15, Kontakt Y verbindet 4 und 67."
+      ]
+    }
   },
   {
     "titel": "Wie halten zwei Seitenketten zusammen?",

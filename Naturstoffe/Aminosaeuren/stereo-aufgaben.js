@@ -165,8 +165,8 @@ const stereoAufgaben = [
   },
   {
     "id": "A02-07",
-    "titel": "Eine Markierung am Glycin",
-    "frage": "Du unterscheidest die Kennzeichnung am Modell von einer Änderung am Teilchen.",
+    "titel": "Wahlaufgabe · Eine Markierung am Glycin",
+    "frage": "Vergleiche jedes Bild mit dem Ausgangsmodell. Welche vier Gruppen trägt das zentrale C jeweils?",
     "teile": [
       {
         "frage": "Erläutere, was die Filzstiftmarkierung für die Chiralität des dargestellten Glycins bedeutet.",
@@ -175,35 +175,35 @@ const stereoAufgaben = [
       },
       {
         "frage": "Beurteile den Isotopenaustausch unter der Annahme, dass ²H an diesem Platz bleibt.",
-        "hinweis": "Unterschiedliche Isotope lassen sich physikalisch unterscheiden.",
+        "hinweis": "Vergleiche die Massen der beiden gebundenen Wasserstoffatome.",
         "loesung": "Nach dem Austausch trägt das zentrale Kohlenstoffatom NH₂, COOH, ¹H und ²H. Die zwei Wasserstoffisotope sind unterscheidbar. Dadurch entstehen für das einfach deuterierte Molekül zwei spiegelbildliche Konfigurationen, obwohl die Elementfolge der Bindungspartner gleich ist."
       }
     ],
     "material": [
-      "Zwei Modelle von Glycin tragen am zentralen Kohlenstoffatom je zwei H-Atome. Im ersten Versuch wird nur eine der H-Kugeln mit einem Filzstift markiert. Im zweiten Gedankenversuch ersetzt Deuterium (²H) eines der gewöhnlichen ¹H-Atome des Moleküls.",
-      "Modellannahme · ¹H und ²H sind Isotope mit unterschiedlicher Masse. Sie zählen hier als verschiedene Substituenten."
-    ]
+      "Der Punkt ist Filzstiftfarbe auf einer Modellkugel. Im dritten Modell steht ²H für Deuterium, ein schwereres Wasserstoffisotop."
+    ],
+    "grafik": "isotop"
   },
   {
     "id": "A02-08",
-    "titel": "Zwei Zentren im selben Molekül",
-    "frage": "Du prüfst an zwei vorgegebenen Zentren, ob ein vollständiges Spiegelbild vorliegt.",
+    "titel": "Wahlaufgabe · Zwei Zentren im selben Molekül",
+    "frage": "Vergleiche die drei Anordnungen von Threonin. Nummeriere die C-Atome von der Carboxygruppe aus.",
     "teile": [
       {
-        "frage": "Bestimme, welche Form das vollständige Spiegelbild von X ist.",
-        "hinweis": "Eine Spiegelung betrifft die räumliche Anordnung an jedem Zentrum.",
-        "loesung": "Z ist das Spiegelbild von X. Beide Zentren sind umgekehrt. Die unterschiedlichen Kettenenden COOH und CH₃ verhindern ein Vertauschen der beiden Zentren bei der Zuordnung."
+        "frage": "Vergleiche X mit Y und X mit Z. Notiere für C2 und C3 jeweils „gleich“ oder „vertauscht“. Welche Form ist das vollständige Spiegelbild von X?",
+        "hinweis": "Spiegle das ganze Bild an einer senkrechten Linie. Was geschieht in jeder Zeile?",
+        "loesung": "Bei X/Y bleibt an C2 die Aminogruppe links, an C3 wechselt OH von rechts nach links. Bei X/Z wechseln beide Gruppen die Seite. Nur Z spiegelt X vollständig. COOH und CH₃ legen die Kettenenden eindeutig fest."
       },
       {
         "frage": "Beurteile die Aussage „Alle Stereoisomere bilden Spiegelbildpaare miteinander“ am Paar X/Y.",
         "hinweis": "Vergleiche die Konfiguration an jedem einzelnen Zentrum.",
-        "loesung": "X und Y haben die gleiche Konstitution und unterscheiden sich an C3, sind also Stereoisomere. C2 ist in beiden gleich. Y ist deshalb nicht das vollständige Spiegelbild von X. Solche Stereoisomere heißen Diastereomere."
+        "loesung": "X und Y haben die gleiche Konstitution und unterscheiden sich an C3, sind also Stereoisomere. C2 ist in beiden gleich. Y ist deshalb nicht das vollständige Spiegelbild von X."
       }
     ],
     "material": [
-      "Bei Threonin, HOOC–CH(NH₂)–CH(OH)–CH₃, sind C2 und C3 stereogen. Von einer festgelegten Form X aus wird bei Y nur C3 umgekehrt. Bei Z werden C2 und C3 umgekehrt.",
-      "Für diesen Vergleich gilt eine einfache Prüfhilfe. Im Spiegel kehrt sich die Anordnung an jedem Zentrum um. Die Kettenenden bleiben unterscheidbar."
-    ]
+      "Die Kreuzungen sind C2 und C3. Waagerechte Bindungen zeigen nach vorn, senkrechte nach hinten."
+    ],
+    "grafik": "threonin"
   },
   {
     "id": "A02-09",

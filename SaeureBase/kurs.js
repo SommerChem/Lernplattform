@@ -102,6 +102,26 @@
     if(fields.length){task.querySelector('[data-check]').addEventListener('click',()=>{touch(task,'checked',true);grade()});if(get(id+':checked'))grade()}
   }
   tasks.forEach(restore);
+  // Frühere Antworten bleiben lesbar, ohne die neue Aufgabe zu bearbeiten.
+  for(const task of tasks.filter(t=>t.dataset.frueher)){
+    const old=task.dataset.frueher;
+    const note=get(old+':note'), ph=old==='b2' && get(old+':field0');
+    if(!note && !ph && get(old+':done')!==true)continue;
+    const archive=document.createElement('details');
+    archive.className='print-hide';
+    const title=document.createElement('summary');
+    title.textContent='Frühere Fassung · eigener Stand';
+    archive.append(title);
+    const text=document.createElement('p');
+    text.style.whiteSpace='pre-wrap';
+    text.style.overflowWrap='anywhere';
+    text.textContent=[old==='b2'?'Frühere pH-Rechnung':'Frühere Planung ohne Skizze',
+      get(old+':done')===true?'Damals als bearbeitet markiert.':'Damals offen.',
+      ph?'Deine damalige pH-Eingabe: '+ph:'',note||'',
+      'Diese Angaben zählen nur für die frühere Fassung.'].filter(Boolean).join('\n');
+    archive.append(text);
+    task.append(archive);
+  }
   document.querySelectorAll('[data-marker]').forEach(group=>{
     const select=group.querySelector('select');
     const label=select.closest('label');
@@ -253,7 +273,7 @@
   }
   function summary(){
     const el=document.querySelector('[data-summary]');if(!el)return;
-    const ids=["p1", "p2", "sb2-protonen-1", "sb2-protonen-2", "p3", "sb2-paare-1", "sb2-paare-2", "sb2-paare-3", "p4", "sb2-paare-4", "sb2-wasser-1", "sb2-wasser-2", "sb2-wasser-3", "sb2-wasser-4", "sb2-skala-1", "sb2-skala-2", "sb2-skala-3", "sb2-skala-4", "sb3-skala-transfer", "sb2-konstanten-1", "sb2-konstanten-2", "sb2-konstanten-3", "sb3-konstanten-transfer", "s1", "s2", "sb2-staerke-1", "sb2-staerke-2", "s3", "s4", "h1", "sb2-ph-1", "sb2-ph-2", "sb2-ph-3", "h4", "h5", "S07-R01", "sb2-schwach-1", "sb2-schwach-2", "sb2-schwach-3", "sb51-schwach-messwert", "sb51-schwach-verduennung", "S08-R01", "sb2-staerke-3", "sb2-salzloesungen-1", "sb2-salzloesungen-2", "sb2-salzloesungen-3", "sb2-salzloesungen-4", "sb3-salzloesungen-transfer", "sb2-mehrprotonig-1", "sb2-mehrprotonig-2", "sb2-mehrprotonig-3", "sb2-mehrprotonig-4", "sb3-mehrprotonig-transfer", "b1", "b2", "sb2-puffer-1", "sb2-puffer-2", "sb2-puffer-3", "b3", "b4", "sb2-puffer-4", "sb2-pufferrechnung-1", "sb2-pufferrechnung-2", "sb2-pufferrechnung-3", "sb2-pufferrechnung-4", "sb3-pufferrechnung-transfer", "sb2-indikatoren-1", "sb2-indikatoren-2", "sb2-indikatoren-3", "sb2-indikatoren-4", "sb3-indikatoren-transfer", "sb2-chromatografie-1", "sb2-chromatografie-2", "sb2-chromatografie-3", "sb2-chromatografie-4", "sb3-chromatografie-transfer", "sb2-neutralisation-1", "sb2-neutralisation-2", "sb2-neutralisation-3", "sb2-neutralisation-4", "sb3-neutralisation-transfer", "sb2-massanalyse-1", "sb2-massanalyse-2", "sb2-massanalyse-3", "sb2-massanalyse-4", "sb3-massanalyse-transfer", "t1", "t2", "t3", "sb2-titration-1", "sb2-titration-2", "sb51-titration-ueberschuss", "t4", "t5", "sb2-titration-4", "sb2-leitfaehigkeit-1", "sb2-leitfaehigkeit-2", "sb2-leitfaehigkeit-3", "sb2-leitfaehigkeit-4", "sb3-leitfaehigkeit-transfer", "sb2-protonen-5", "sb2-paare-5", "sb2-wasser-5", "sb2-skala-5", "sb51-konstanten-bilanz", "sb2-staerke-5", "sb2-ph-5", "sb2-schwach-5", "sb2-salzloesungen-5", "sb2-mehrprotonig-5", "sb2-puffer-5", "sb2-pufferrechnung-5", "sb2-indikatoren-5", "sb2-chromatografie-5", "sb2-neutralisation-5", "sb2-massanalyse-5", "sb2-titration-5", "sb2-leitfaehigkeit-5", "sb4-protonen", "sb4-wasser", "sb4-konstanten", "sb4-staerke", "sb4-ph", "sb4-schwach", "sb4-salzloesungen", "sb4-mehrprotonig", "sb4-puffer", "sb4-pufferrechnung", "sb4-indikatoren", "sb4-chromatografie", "sb4-neutralisation", "sb4-massanalyse", "sb4-titration", "sb4-leitfaehigkeit", "S01-R01", "S01-R02", "S01-R03", "S01-R04", "S02-R01", "S02-R02", "S02-R03", "S03-R02", "S03-R01", "S04-R01", "S04-R02", "S05-R01", "S05-R02", "S06-R01", "S06-R02"];
+    const ids=["p1", "p2", "sb2-protonen-1", "sb2-protonen-2", "p3", "sb2-paare-1", "sb2-paare-2", "sb2-paare-3", "p4", "sb2-paare-4", "sb2-wasser-1", "sb2-wasser-2", "sb2-wasser-3", "sb2-wasser-4", "sb2-skala-1", "sb2-skala-2", "sb2-skala-3", "sb2-skala-4", "sb3-skala-transfer", "sb2-konstanten-1", "sb2-konstanten-2", "sb2-konstanten-3", "sb3-konstanten-transfer", "s1", "s2", "sb2-staerke-1", "sb2-staerke-2", "s3", "s4", "h1", "sb2-ph-1", "sb2-ph-2", "sb2-ph-3", "h4", "h5", "S07-R01", "sb2-schwach-1", "sb2-schwach-2", "sb2-schwach-3", "sb51-schwach-messwert", "sb51-schwach-verduennung", "S08-R01", "sb2-staerke-3", "sb2-salzloesungen-1", "sb2-salzloesungen-2", "sb2-salzloesungen-3", "sb2-salzloesungen-4", "sb3-salzloesungen-transfer", "sb2-mehrprotonig-1", "sb2-mehrprotonig-2", "sb2-mehrprotonig-3", "sb2-mehrprotonig-4", "sb3-mehrprotonig-transfer", "b1", "b2-bilanz", "sb2-puffer-1", "sb2-puffer-2", "sb2-puffer-3", "b3", "b4", "sb2-puffer-4", "sb2-pufferrechnung-1", "sb2-pufferrechnung-2", "sb2-pufferrechnung-3", "sb2-pufferrechnung-4", "sb3-pufferrechnung-transfer", "sb2-indikatoren-1", "sb2-indikatoren-2", "sb2-indikatoren-3", "sb2-indikatoren-4", "sb3-indikatoren-transfer", "sb2-chromatografie-1", "sb2-chromatografie-2", "sb2-chromatografie-3", "sb2-chromatografie-4", "sb3-chromatografie-transfer", "sb2-neutralisation-1", "sb2-neutralisation-2", "sb2-neutralisation-3", "sb2-neutralisation-4", "sb3-neutralisation-transfer", "sb2-massanalyse-1", "sb2-massanalyse-2", "sb2-massanalyse-3", "sb2-massanalyse-4", "sb3-massanalyse-transfer", "t1", "t2", "t3", "sb2-titration-1", "sb2-titration-2", "sb51-titration-ueberschuss", "t4", "t5", "sb2-titration-4", "sb2-leitfaehigkeit-1", "sb2-leitfaehigkeit-2", "sb2-leitfaehigkeit-3", "sb2-leitfaehigkeit-4", "sb3-leitfaehigkeit-transfer", "sb2-protonen-5", "sb2-paare-5", "sb2-wasser-5", "sb2-skala-5", "sb51-konstanten-bilanz", "sb2-staerke-5", "sb2-ph-5", "sb2-schwach-5", "sb2-salzloesungen-5", "sb2-mehrprotonig-5", "sb2-puffer-5", "sb2-pufferrechnung-5", "sb2-indikatoren-5", "sb2-chromatografie-5", "sb2-neutralisation-5", "sb2-massanalyse-skizze", "sb2-titration-5", "sb2-leitfaehigkeit-5", "sb4-protonen", "sb4-wasser", "sb4-konstanten", "sb4-staerke", "sb4-ph", "sb4-schwach", "sb4-salzloesungen", "sb4-mehrprotonig", "sb4-puffer", "sb4-pufferrechnung", "sb4-indikatoren", "sb4-chromatografie", "sb4-neutralisation", "sb4-massanalyse", "sb4-titration", "sb4-leitfaehigkeit", "S01-R01", "S01-R02", "S01-R03", "S01-R04", "S02-R01", "S02-R02", "S02-R03", "S03-R02", "S03-R01", "S04-R01", "S04-R02", "S05-R01", "S05-R02", "S06-R01", "S06-R02"];
     const done=ids.filter(id=>get(id+':done')===true).length;
     const answered=tasksWithAnswers();
     const started=ids.filter(id=>get(id+':note')||answered.has(id)||get(id+':done')).length;

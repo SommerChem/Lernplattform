@@ -33,8 +33,10 @@ const ladungen = (() => {
       const p=i*37%100;
       return glyph(15+25*(i%10),14+20*Math.floor(i/10),p<counts[0]?0:p<counts[0]+counts[1]?1:2);
     });
-    return `<figure class="ion-cloud"><svg viewBox="0 0 255 208" role="img" aria-label="100 Symbole, davon ${counts.join(', ')} in der Reihenfolge Kation, Zwitterion, Anion">${dots.join('')}</svg>
-      <figcaption>100 Symbole · je ≈ 1 %<br>Momentbild ohne räumlichen Maßstab</figcaption></figure>`;
+    const fehlt=namen.filter((_,i)=>f[i]>0 && counts[i]===0);
+    const rundung=fehlt.length ? '0 Symbole durch Rundung für '+fehlt.join(' und ')+'. Der jeweilige Anteil ist größer als null.' : '';
+    return `<figure class="ion-cloud"><svg viewBox="0 0 255 208" role="img" aria-label="100 Symbole, davon ${counts.join(', ')} in der Reihenfolge Kation, Zwitterion, Anion. ${rundung}">${dots.join('')}</svg>
+      <figcaption>100 Symbole · je ≈ 1 %<br>${rundung || "Momentbild ohne räumlichen Maßstab"}</figcaption></figure>`;
   }
   const formen=['H₃N⁺–CH₂–COOH','H₃N⁺–CH₂–COO⁻','H₂N–CH₂–COO⁻'];
   const namen=['Kation','Zwitterion','Anion'];
@@ -64,7 +66,7 @@ const ladungen = (() => {
   function stufen(r) {
     const {pk,start,pi,name}=r;
     return `<div class="ion-chain"><b>${name}</b>${pk.map((p,i)=>`<div class="${i===start-1||i===start?'ion-pair':''}">z = ${vor(start-i)} → ${vor(start-i-1)} <span>pKₛ = ${n(p)}</span></div>`).join('')}
-      <small>Fett markiert sind die Nachbarn von z = 0.</small>
+      <small>Die markierten Übergänge führen zu z = 0 und wieder davon weg.</small>
       <p>pI ≈ (${n(pk[start-1])} + ${n(pk[start])}) / 2 = <b>${n(pi)}</b></p></div>`;
   }
   class Ladungslabor extends HTMLElement {
@@ -96,10 +98,15 @@ const ladungen = (() => {
         const getauscht=feld&&flip.getAttribute('aria-pressed')==='true';
         $('[data-bild]').innerHTML=feld?`<div class="ion-grid">${bahnen(rows,key,getauscht)}${stufen(r)}</div>`:teilchen(r);
         const mittel=r.richtung===0?'0':(r.z>0?'+':'−')+(Math.abs(r.z)<.0001?n(Math.abs(r.z),7):n(Math.abs(r.z),4));
-        const ziel=r.richtung===0?'am pI · keine gerichtete Nettowanderung':r.richtung>0?'über dem pI · zur Anode (+)':'unter dem pI · zur Kathode (−)';
+        const ziel=r.richtung===0?'am Modell-pI · keine gerichtete Nettowanderung':r.richtung>0?'über dem pI · zur Anode (+)':'unter dem pI · zur Kathode (−)';
         const haupt=r.f.map((x,i)=>Math.abs(x-Math.max(...r.f))<1e-12?namen[i]:'').filter(Boolean);
-        $('.ion-read').textContent=r.name+' bei pH '+n(ph)+' · '+(feld?ziel:haupt.length===2?haupt.join(' und ')+' gleich häufig':haupt[0]+' am häufigsten')+' · '+(r.richtung===0?'im Mittel neutral':r.richtung>0?'im Mittel negativ':'im Mittel positiv');
-        $('.ion-numbers p').textContent='z̄ ≈ '+mittel+' · Mittelwert über alle Teilchen dieser Aminosäure. Ein einzelnes Teilchen hat eine ganzzahlige Ladungszahl.';
+        $('.ion-read').textContent=r.name+' bei pH '+n(ph)+' · '+(feld?ziel:haupt.length===2?haupt.join(' und ')+' gleich häufig':haupt[0]+' am häufigsten')+(feld?' · '+(r.richtung===0?'im Mittel neutral':r.richtung>0?'im Mittel negativ':'im Mittel positiv'):'');
+        if(!feld){
+          $('.ion-numbers').open=false;
+          $('.ion-numbers summary').textContent=ph===7?'Vorhersage prüfen · mittlere Ladungszahl':'Mittlere Ladungszahl anzeigen';
+        }
+        $('.ion-numbers p').textContent='z̄ ≈ '+mittel+(feld && r.richtung===0 && key!=='Gly'?' (am gerundeten Modell-pI als null behandelt)':'')+' · Mittelwert über alle Teilchen dieser Aminosäure. Ein einzelnes Teilchen hat eine ganzzahlige Ladungszahl.'+
+          (!feld&&ph===7?' Die meisten Teilchen sind Zwitterionen (z = 0). Es gibt etwas mehr Anionen (−1) als Kationen (+1). Deshalb ist der Mittelwert leicht negativ. Er beruht auf den ungerundeten Anteilen.':'');
       };
       slider.oninput=draw;
       if(feld)select.onchange=draw;

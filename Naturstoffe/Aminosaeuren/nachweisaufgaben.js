@@ -7,7 +7,7 @@ const nachweisAufgaben = {
       "titel": "Wer bindet an wen?",
       "frage": "Du unterscheidest den Liganden von seinem Donoratom. Entschlüssle eine Skizze aus dem Biuret-Versuch.",
       "material": [
-        "Ein Ausschnitt zeigt …–C(=O)–N⁻–CH₂–… mit einem Pfeil vom N zu Cu(II). Die Punkte am Rand stehen für die fortlaufende Kette. Die Ladung am N gehört zur formalen Zerlegung vor der Bindung."
+        "Zur violetten Albuminprobe ist …–C(=O)–N⁻(:)–CH₂–… neben Cu²⁺ skizziert. Der Doppelpunkt zeigt nur ein ausgewähltes freies Elektronenpaar. Die Punkte am Rand stehen für die fortlaufende Kette. Die Ladung am N gehört zur formalen Zerlegung vor der Bindung."
       ],
       "felder": [
         {
@@ -32,14 +32,14 @@ const nachweisAufgaben = {
       ],
       "teile": [
         {
-          "frage": "Benenne Metallion, Ligand und gezeigtes Donoratom.",
-          "hinweis": "Unterscheide das ganze Teilchen von der Kontaktstelle.",
-          "loesung": "Das Metallzentrum ist ein Kupfer(II)-Ion. Die Peptidkette wirkt als Ligand. Das deprotonierte Amid-N ist im Ausschnitt das Donoratom."
+          "frage": "Markiere das eingezeichnete freie Elektronenpaar. Benenne Metallion, Ligand und Donoratom.",
+          "hinweis": "Suche den Doppelpunkt direkt neben einem Atomsymbol.",
+          "loesung": "Markiere den Doppelpunkt am N. Das Metallzentrum ist ein Kupfer(II)-Ion. Die Peptidkette wirkt als Ligand. Das deprotonierte Amid-N ist im Ausschnitt das Donoratom."
         },
         {
-          "frage": "Erkläre die Pfeilrichtung mit der Herkunft der Bindungselektronen.",
+          "frage": "Zeichne den Bindungspfeil und erkläre seine Richtung mit der Herkunft der Bindungselektronen.",
           "hinweis": "Wer stellt das Elektronenpaar bereit?",
-          "loesung": "Beide Elektronen des betrachteten Bindungspaars stammen in der Modellzerlegung vom N. Das Metallzentrum nimmt das Paar zur gemeinsamen Bindung an. Deshalb weist der Pfeil vom N zum Cu."
+          "loesung": "N → Cu(II). Beide Elektronen des betrachteten Bindungspaars stammen in der Modellzerlegung vom N. Das Metallzentrum nimmt das Paar zur gemeinsamen Bindung an. Deshalb weist der Pfeil vom N zum Cu."
         },
         {
           "frage": "Korrigiere den Eintrag „Durch den Pfeil entsteht elementares Kupfer“.",
@@ -83,10 +83,12 @@ const nachweisAufgaben = {
     },
     {
       "id": "A12-03",
-      "titel": "Vier Liganden oder fünf Kontakte?",
-      "frage": "Du zählst Liganden und Kontakte getrennt und prüfst die Ladung. Prüfe eine formale Bilanz für einen fiktiven, vollständig aufgelisteten Teilchensatz.",
+      "titel": "Freiwillige Vertiefung · Vier Liganden oder fünf Kontakte?",
+      "frage": "Betrachte zuerst eine Bindungsstelle. Prüfe dann nacheinander die Ladung und die Zahl der Kontakte. In c) änderst du das Modell.",
       "material": [
-        "Ein Zentrum Cu²⁺, ein Ligand L²⁻, ein weiterer Ligand X⁻ und zwei neutrale Wassermoleküle bilden im Rechenmodell eine Einheit. Keine weiteren Bestandteile. L bindet an zwei Stellen, die übrigen Liganden je an einer. Keine Strukturangabe zu einer realen Probe."
+        "Eine Stelle von L ist als N → Cu(II) gegeben. Markiere in deiner Skizze das Donoratom.",
+        "Für a) · Die gesamte Modelleinheit besteht aus Cu²⁺, einem Liganden L²⁻, einem Liganden X⁻ und zwei neutralen Wassermolekülen.",
+        "Für b) · L bindet über zwei Atome an Cu(II). Die anderen Liganden binden jeweils über ein Atom."
       ],
       "felder": [
         {
@@ -98,8 +100,8 @@ const nachweisAufgaben = {
       "teile": [
         {
           "frage": "Berechne die Ladungszahl der Einheit und gib die Oxidationszahl des Kupfers an.",
-          "hinweis": "Addiere die Ladungszahlen der Bestandteile genau einmal.",
-          "loesung": "z = (+2) + (−2) + (−1) + 2 · 0 = −1. Die Einheit ist einfach negativ geladen. Kupfer bleibt in der Oxidationsstufe +II."
+          "hinweis": "Von welchem Atom stammt das gemeinsame Paar? Lege für die Ladung danach für jedes Teilchen genau einen Eintrag an.",
+          "loesung": "Markiere das N von L. Es stellt das Bindungspaar bereit. Für die gesamte Einheit gilt z = (+2) + (−2) + (−1) + 2 · 0 = −1. Die Einheit ist einfach negativ geladen. Kupfer bleibt in der Oxidationsstufe +II."
         },
         {
           "frage": "Bestimme die Anzahl der Ligandenteilchen und der direkten Donorkontakte.",
@@ -107,7 +109,7 @@ const nachweisAufgaben = {
           "loesung": "Ein L, ein X und zwei H₂O ergeben vier Ligandenteilchen. Die Zahl der Kontakte ist 2 + 1 + 2 · 1 = 5. Nur die zweite Zahl erfasst die Mehrzähnigkeit von L."
         },
         {
-          "frage": "Prüfe, wie sich die Ladung bei Ersatz von X⁻ durch ein neutrales Teilchen ändert und ob die Kontaktzahl die Raumform festlegt.",
+          "frage": "Prüfe, wie sich die Ladung beim Austausch von X⁻ gegen einen neutralen, ebenfalls einzähnigen Liganden ändert und ob die Kontaktzahl die Raumform festlegt.",
           "hinweis": "Ersetze nur den betreffenden Summanden. Was fehlt für eine räumliche Aussage?",
           "loesung": "Beim Ersatz eines einfach negativen Liganden durch einen neutralen steigt z um eins auf 0. Bei einem ebenfalls einzähnigen Ersatz bleiben fünf Kontakte. Weder Winkel noch Abstände sind vorgegeben, somit ist keine eindeutige Geometrie herleitbar."
         }
@@ -326,8 +328,8 @@ const nachweisAufgaben = {
     },
     {
       "id": "A13-03",
-      "titel": "Gelb statt Blauviolett",
-      "frage": "Du nutzt eine Referenz, ohne daraus vorschnell auf einen Reinstoff zu schließen. Vergleiche drei Ninhydrinbefunde mit zwei Referenzen.",
+      "titel": "Zusatzbefund mit Prolin als Referenz",
+      "frage": "Vergleiche zuerst die Blindprobe mit der Alaninprobe. Nutze anschließend die angegebene Prolinprobe als zweite Referenz. Was kannst du aus einer übereinstimmenden Farbe schließen?",
       "material": [
         "Modellversuch bei einheitlicher Erwärmung · Blindprobe fast farblos, Alanin blauviolett, Prolin gelb. Die vorher farblosen Unbekannten X, Y, Z erscheinen danach gelb, blauviolett bzw. fast farblos. Gemische sind möglich.",
         "Strukturhilfe · In der neutral gezeichneten Aminoform ist das N von Prolin mit zwei C-Atomen des Rings und einem H verbunden. Bei Alanin sitzt die Gruppe –NH₂ an einem C-Atom."
@@ -551,9 +553,10 @@ const nachweisAufgaben = {
     {
       "id": "A13-09",
       "titel": "Zwei Kandidaten, dasselbe Muster",
-      "frage": "Du nutzt eine Hydrolyse, um zwei gleich aussehende Befunde zu unterscheiden. Werte die Zusatzmessung aus.",
+      "frage": "Vergleiche zuerst nur die beiden Reinstoffe. Entscheide dich im Auswahlfeld, bevor du den zweiten Schritt öffnest.",
       "material": [
-        "Eine farblose Probe enthält entweder nur Glycin (G) oder nur Gly–Gly (D). Für die gewählten Konzentrationen liefern beide Referenzen Ninhydrin-Blauviolett und im Biuret-Vergleich Blau. Gleiche Teilchenstoffmenge vor Behandlung. Nach vollständiger Hydrolyse und Angleichung von pH und Volumen beträgt das korrigierte Ninhydrinsignal der Probe das 1,96-Fache. Modellannahme nach Kalibrierung an beiden Referenzen · gleiches lineares Signal je freier primärer Aminofunktion, Abweichung bis 0,10 vom Sollquotienten zulässig."
+        "Die farblose Probe enthält entweder nur Glycin (G) oder nur Gly–Gly (D). Bei gleicher Ausgangsstoffmenge zeigen beide Referenzen mit Ninhydrin Blauviolett und im Biuret-Vergleich Blau.",
+        "Nach vollständiger Hydrolyse und Angleichung von pH und Volumen ist das korrigierte Ninhydrinsignal der Probe 1,96-mal so groß wie vorher. Nur für diese Kalibrierung gilt ein gleiches, lineares Signal je freier primärer Aminofunktion. Zulässige Abweichung vom Sollquotienten höchstens 0,10."
       ],
       "felder": [
         {
@@ -588,11 +591,19 @@ const nachweisAufgaben = {
           "loesung": "G bleibt Glycin, also 1 / 1 = 1. D liefert zwei Glycinteilchen, also 2 / 1 = 2. Die Abweichungen betragen 0,96 bzw. 0,04. Nur D liegt innerhalb von 0,10. Das Urteil gilt für die beiden Kandidaten und das kalibrierte Modell."
         },
         {
-          "frage": "Prüfe, ob derselbe Wert bei zugelassenen Gemischen Reinheit beweist. Konstruiere ein Zahlenbeispiel.",
-          "hinweis": "Rechne mit 100 Ausgangsteilchen.",
-          "loesung": "Vier G und 96 D liefern zuerst 100 freie Aminofunktionen. Danach sind es 4 + 2 · 96 = 196. Der Quotient 196 / 100 = 1,96 reproduziert den Wert sogar exakt. Ohne die Beschränkung auf Reinstoffe ist Reinheit nicht nachgewiesen."
+          "frage": "Prüfe mit einem Gegenbeispiel, was der Messwert über die Reinheit aussagt. Vergleiche die Zahl der freien primären Aminofunktionen vor und nach der Hydrolyse. Nutze die Hilfen oder wähle als Zusatz eine eigene Zusammensetzung.",
+          "hinweis": "Gehe von insgesamt 100 Ausgangsteilchen aus. Lege für G und D je eine Zeile mit den Anzahlen vor und nach der Spaltung an.",
+          "weiter": "Prüfe 4 Teilchen Glycin und 96 Teilchen Gly–Gly. Wie viele freie primäre Aminofunktionen liefert jede Sorte jeweils?",
+          "loesung": "4 G und 96 D tragen vor der Hydrolyse 4 + 96 = 100 freie primäre Aminofunktionen. Danach liefern sie 4 + 2 · 96 = 196. Der Quotient 196/100 = 1,96 passt exakt. Auch 1 G und 24 D ergeben 49/25 = 1,96. Der Messwert beweist keine Reinheit. Andere Gemische innerhalb der Toleranz sind ebenfalls möglich. Die Rechnung gilt nur für die hier kalibrierten Signale."
         }
-      ]
+      ],
+      "stufe": {
+        "ab": 2,
+        "titel": "Nach der Auswahl · Wie weit reicht dein Urteil?",
+        "material": [
+          "Nun darf die Probe auch ein Gemisch aus G und D sein. Die Kalibrierung bleibt gleich."
+        ]
+      }
     }
   ]
 };

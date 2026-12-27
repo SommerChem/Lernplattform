@@ -1,0 +1,33 @@
+.task .vergleich03 {
+  margin-block: 1rem .5rem;
+  padding: .7rem 1rem;
+  background: var(--pale);
+  color: var(--ink);
+  border-inline-start: 3px solid var(--accent);
+  font-size: .94rem;
+  line-height: 1.48;
+  hyphens: auto;
+  overflow-wrap: anywhere;
+}
+.task .vergleich03 strong { display: block }
+.task .prueffragen { margin: .4rem 0 0; padding-inline-start: 1.5em }
+.task .prueffragen li { display: list-item; padding: 0; margin: .12em 0; border: 0 }
+.task .prueffragen li::marker { color: var(--accent); font-weight: 650 }
+@media print {
+  /* Die Feldgrenze erläutert die Bildschirmprüfung. Das Raster bleibt vollständig. */
+  .task .vergleich03, .task .prueffragen { display: none !important }
+}
+@media print {
+  /* Auf dem Aufgabenblatt zu A08 den letzten Leerumbruch vermeiden. */
+  #modulansicht:has(#A08-09):not(:has(.task details[open])) .task > ol {
+    margin-block: 1.5mm;
+  }
+}
+
+.task .aufgabenstufe {margin:1rem 0;padding:.75rem;border-radius:.65rem;background:var(--pale)}
+.task .aufgabenstufe summary {font-weight:650;cursor:pointer}
+@media print {
+  #modulansicht .task .aufgabenstufe[open] {display:block!important;background:none;padding:0}
+  #modulansicht .task .aufgabenstufe:not([open]) {display:none!important}
+  #modulansicht .task .aufgabenstufe:not([open]) + .stufendruck[hidden] {display:block!important}
+}

@@ -333,7 +333,7 @@ const ladungsAufgaben = {
       "felder": [
         {
           "id": "wert",
-          "titel": "Korrigierter pI (nur Zahl)",
+          "titel": "Korrigierter pI · begründe die Wahl der Nachbarn in der Notiz",
           "soll": 9.74
         }
       ]
@@ -389,7 +389,7 @@ const ladungsAufgaben = {
         {
           "frage": "Ordne Glycin, Glutaminsäure und Lysin je eine Spurposition zu. Begründe aus dem Vergleich mit dem pI.",
           "hinweis": "Trage die drei pI-Werte auf einer pH-Achse ein.",
-          "loesung": "Glycin (+1, 0, −1) ergibt (2,34 + 9,60)/2 = 5,97. Glutaminsäure (+1, 0, −1, −2) ergibt näherungsweise (2,19 + 4,25)/2 = 3,22. Für Lysin (+2, +1, 0, −1) gilt pI ≈ (8,95 + 10,53)/2 = 9,74. Glutaminsäure hat pI ≈ 3,22. Bei 5,97 ist ihre mittlere Ladung negativ, sie wandert nach rechts zur Anode (+). Lysin mit pI ≈ 9,74 ist im Mittel positiv und wandert nach links zur Kathode (−). Glycin mit pI = 5,97 bleibt im Mittel am Start."
+          "loesung": "Glycin (+1, 0, −1) ergibt (2,34 + 9,60)/2 = 5,97. Glutaminsäure (+1, 0, −1, −2) ergibt näherungsweise (2,19 + 4,25)/2 = 3,22. Für Lysin (+2, +1, 0, −1) gilt pI ≈ (8,95 + 10,53)/2 = 9,74. Bei 5,97 ist ihre mittlere Ladung negativ, sie wandert nach rechts zur Anode (+). Lysin mit pI ≈ 9,74 ist im Mittel positiv und wandert nach links zur Kathode (−). Glycin mit pI = 5,97 bleibt im Mittel am Start."
         },
         {
           "frage": "Erkläre, weshalb der Glycinfleck trotz unveränderter Mitte breiter werden kann.",
@@ -466,7 +466,7 @@ const ladungsAufgaben = {
     },
     {
       "id": "A06-08",
-      "titel": "Abstand von der Startlinie",
+      "titel": "Wahlaufgabe vor K03 · Abstand von der Startlinie",
       "frage": "Du trennst die elektrische Wanderung von der Strömung. Fiktive Messwerte bei pH 7,00 nach 20 min. Positive Ortswerte weisen zur Anode. Ein neutraler Marker zeigt die gemeinsame Strömung an.",
       "material": [
         "Marker +4 mm · Probe X +1 mm · Probe Y +9 mm"

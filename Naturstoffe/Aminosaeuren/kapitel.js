@@ -19,8 +19,8 @@ const naturstoffModul = {
       titel: 'Protolysen und Ladungszustände',
       kapitel: [
         { id: 'A05', titel: 'Zwitterionen und Stoffeigenschaften', thema: 'Ladungsverteilung, Protonierungszustand und Stoffeigenschaften erklären.', inhalte: zwitterionen },
-        { id: 'A06', titel: 'Isoelektrischer Punkt und Elektrophorese', thema: 'Den isoelektrischen Punkt bestimmen und die Wanderung im elektrischen Feld begründen.', inhalte: elektrophorese },
-        { id: 'A07', titel: 'Titration und Puffereigenschaften', thema: 'Ordne die Glycinformen den Kurvenabschnitten zu und erkläre, wo die Lösung puffert.', inhalte: glycinTitration }
+        { id: 'A06', titel: 'Isoelektrischer Punkt und Elektrophorese', thema: 'Von der Ladungsfolge zum pI und zum Zielpol. Danach kannst du direkt zu A08 gehen.', inhalte: elektrophorese },
+        { id: 'A07', titel: 'Titration und Puffereigenschaften', thema: 'Wahlweg nach S12 und S17 · Ordne die drei Glycinformen der Kurve zu und erkläre die Pufferwirkung.', inhalte: glycinTitration }
       ]
     },
     {
@@ -35,7 +35,7 @@ const naturstoffModul = {
     {
       titel: 'Komplexchemie und Nachweise',
       kapitel: [
-        { id: 'A12', titel: 'Koordinative Bindung und Komplexbildung', thema: 'Metallion, Liganden und Donoratome beim Biuret-Nachweis zuordnen.', inhalte: nachweise.A12 },
+        { id: 'A12', titel: 'Koordinative Bindung und Komplexbildung', thema: 'Den Farbwechsel beim Biuret-Test erklären und ein freies Elektronenpaar dem Donoratom zuordnen.', inhalte: nachweise.A12 },
         { id: 'A13', titel: 'Nachweis von Aminosäuren und Proteinen', thema: 'Ninhydrin- und Biuret-Nachweis auswerten und mit Kontrollproben absichern.', inhalte: nachweise.A13 }
       ]
     },
@@ -544,9 +544,10 @@ const naturstoffModul = {
 };
   function alterLink() {
     const id = location.hash.slice(1);
-    if (/^A1[23]-/.test(id)) {
+    if (/^A(02|04|08|10|12|13)-/.test(id)) {
       const kapitel = id.slice(0, 3);
-      const abschnitt = nachweise[kapitel].find(x => x.aufgaben?.some(q => q.id === id));
+      const seite = naturstoffModul.gruppen.flatMap(g=>g.kapitel).find(k=>k.id===kapitel);
+      const abschnitt = seite?.inhalte?.find(x => x.aufgaben?.some(q => q.id === id));
       if (abschnitt) {
         location.replace('#' + kapitel + '/' + abschnitt.id + '/' + id);
         return;

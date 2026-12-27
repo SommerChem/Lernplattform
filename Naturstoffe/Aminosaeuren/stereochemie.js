@@ -1,6 +1,31 @@
 'use strict';
 
+// Gleich ausgerichtete Projektionen. Bild und Textalternative lesen dieselben Plätze.
+function vergleichsbilder(threonin) {
+  const bilder=threonin ? [
+    ['X',['H₂N','H'],['H','OH']], ['Y',['H₂N','H'],['HO','H']], ['Z',['H','NH₂'],['HO','H']]
+  ] : [['Glycin',['H₂N','¹H']],['Farbpunkt',['H₂N','¹H']],['Austausch',['H₂N','²H']]];
+  const unten=threonin?'CH₃':'¹H';
+  const position=(x,y,t)=>`<text x="${x}" y="${y}">${t}</text>`;
+  const svg=bilder.map(([name,...paare],i)=>{
+    const y=threonin?157:115;
+    return `<svg viewBox="0 0 142 ${y+15}" aria-hidden="true">
+      ${position(71,12,name)}${position(71,38,'COOH')}
+      <line x1="71" y1="51" x2="71" y2="${y-13}"/>
+      ${paare.map(([links,rechts],j)=>{
+        const h=76+40*j;
+        return `<line x1="41" y1="${h}" x2="101" y2="${h}"/>${position(21,h,links)}${position(121,h,rechts)}`;
+      }).join('')}
+      ${!threonin && i===1?'<circle cx="121" cy="58" r="5" fill="#ec8842" stroke="currentColor"/>':''}
+      ${position(71,y,unten)}</svg>`;
+  }).join('');
+  const alt=bilder.map(([name,...paare],i)=>name+' mit COOH oben und '+unten+' unten. '+
+    paare.map(([l,r],j)=>'C'+(j+2)+', links '+l+', rechts '+r+(!threonin&&i===1?' mit Farbpunkt':'')+'.').join(' ')).join(' ');
+  return {svg,alt,legende:threonin?'Gleiche Blickrichtung · C2 oben, C3 unten.':'Gleiche Blickrichtung · waagerecht nach vorn, senkrecht nach hinten. An der Kreuzung sitzt das zentrale C.'};
+}
+
 function stereoBild(id) {
+  if(id==='isotop'||id==='threonin')return vergleichsbilder(id==='threonin');
   const {plaetze,alanin,drehen,struktur}=stereoGeometrie;
   let punkte=plaetze, namen=alanin, kreuz=true, alt, legende;
   switch(id) {
@@ -42,8 +67,8 @@ function stereoUebungen(kapitel, ersteVertiefung) {
   const alle=stereoAufgaben.filter(t=>t.id.startsWith(kapitel+'-')).map(t=>
     t.grafik ? {...t,abbildung:stereoBild(t.grafik)} : t);
   return [
-    {id:'ueben',titel:'Üben',text:kapitel==='A02' ? '<article class="sheet"><h2>Erst die Gruppen, dann die räumliche Lage</h2><p>Für die letzten beiden Aufgaben brauchst du den <a href="#A02/modell">Modellvergleich</a>. Sage die Passung zuerst voraus und überprüfe sie durch Ausrichten.</p></article>' : '<article class="sheet"><h2>Vier Plätze kontrollieren</h2><p>Zeichne auf Papier. Lies zuerst die Tiefe, richte dann das Modell aus und prüfe dein Kreuz auf dem Rückweg in der <a href="#A03/modell">Fischer-Werkstatt</a>.</p></article>',aufgaben:alle.slice(0,ersteVertiefung-1)},
-    {id:'vertiefung',titel:'Vertiefung',text:kapitel==='A03' ? '<fruehere-antworten gruppe="A03/vertiefung"></fruehere-antworten>' : '',aufgaben:alle.slice(ersteVertiefung-1)}
+    {id:'ueben',titel:'Üben',text:kapitel==='A02' ? '<article class="sheet"><h2>Erst die Gruppen, dann die räumliche Lage</h2><p>Prüfe in <a href="#A02/ueben/A02-01">01</a> zuerst ohne Hilfe, ob Glycin und Alanin chiral sind. Sage vor der <a href="#A02/modell">Spiegelprobe</a> für beide die Deckung voraus. Prüfe deine Idee durch Ausrichten. Nutze das Modell auch für 05 und 06.</p></article>' : '<article class="sheet"><h2>Vier Plätze kontrollieren</h2><p>Zeichne auf Papier. Lies zuerst die Tiefe, richte dann das Modell aus und prüfe dein Kreuz auf dem Rückweg in der <a href="#A03/modell">Fischer-Werkstatt</a>.</p></article>',aufgaben:alle.slice(0,ersteVertiefung-1)},
+    {id:'vertiefung',titel:'Vertiefung',text:kapitel==='A03' ? '<fruehere-antworten gruppe="A03/vertiefung"></fruehere-antworten>' : '<article class="sheet"><p>Schon <a href="#A02/ueben/A02-01">Glycin und Alanin</a> ohne Hilfe verglichen und die <a href="#A02/modell">Spiegelprobe</a> gemacht? Danach kannst du 07 und 08 unabhängig voneinander wählen.</p></article>' ,aufgaben:alle.slice(ersteVertiefung-1)}
   ];
 }
 
@@ -75,7 +100,7 @@ const chiralitaet = [
   {id:'modell',titel:'Modellvergleich',darstellung:(bild,modellkarte)=>`
     <article class="sheet"><h2>Lassen sich die vier Gruppen überlagern?</h2>
       <p>Wähle ein Paar und drehe das rechte Tetraeder. Prüfe zuerst die beiden Bindungsrichtungen zu NH₂ und COOH. An welchen Plätzen stehen dann H und die Seitenkette? Volle Keile zeigen nach vorn, gestrichelte nach hinten. Die Gruppenansicht idealisiert Winkel und Bindungslängen.</p>
-      <stereo-vergleich><p><strong>SVG-Ersatzansicht · Alanin und Spiegelbild</strong></p><div class="stereo-paar">${bild(stereoBild('alanin'))}${bild(stereoBild('spiegel'))}</div><p>Beim Ausrichten von NH₂ und COOH bleiben H und CH₃ vertauscht. Dieselbe Ausrichtung bringt beim Glycin H auf H.</p></stereo-vergleich>
+      <stereo-vergleich><p><strong>SVG-Ersatzansicht · Alanin und Spiegelbild</strong></p><div class="stereo-paar">${bild(stereoBild('alanin'))}${bild(stereoBild('spiegel'))}</div><p>Beim Ausrichten von NH₂ und COOH bleiben H und CH₃ vertauscht. Dieselbe Ausrichtung bringt beim Glycin H auf H.</p></stereo-vergleich><p><a href="#A02/ueben/A02-01">Zurück zum Gruppenvergleich</a> · <a href="#A02/vertiefung">Zu den Wahlaufgaben</a></p>
     </article>
     <details class="sheet"><summary>Modellgrenze nach A03 · Symmetrie bei Weinsäure</summary><p>Hier kannst du prüfen, wie zwei gleiche Kettenenden den Vergleich beeinflussen. Für den Spiegelbildtest an Alanin genügt das Modell oben.</p><p>Jede Kreuzung trägt H und OH. Waagerechte Bindungen zeigen nach vorn. Vergleiche die Formen durch Spiegeln und Drehen der gesamten Projektion.</p><weinsaeure-vergleich></weinsaeure-vergleich></details><details class="sheet"><summary>Alle Atome im 3D-Modell vergleichen</summary><p>Öffne beide Modelle. Drehe eines der Moleküle und hebe bei Bedarf dieselbe Gruppe in beiden hervor. Die Referenz verwendet idealisierte Atomkoordinaten des wwPDB. Für den Gegenpart wurden alle Atompositionen an derselben Ebene gespiegelt.</p>
       <div class="stereo-atompaare">${['l','d'].map(k=>modellkarte({id:k+'-alanin',titel:k.toUpperCase()+'-Alanin',frage:'Wo liegen NH₂, COOH, CH₃ und H um das zentrale Kohlenstoffatom?',alt:'SVG-Ersatzansicht: COOH oben, CH₃ unten, NH₂ '+(k==='l'?'links':'rechts')+', H gegenüber.',legende:'SVG-Ersatzansicht · Fischer-Projektion, waagerecht nach vorn und senkrecht nach hinten.',quelle:k==='l'?'wwPDB · CCD ALA':'Spiegelung der CCD-Referenz ALA',link:'https://www.rcsb.org/ligand/ALA'})).join('')}</div></details>`},

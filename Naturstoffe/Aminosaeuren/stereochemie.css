@@ -47,3 +47,6 @@ fruehere-antworten:not([hidden]) {display:grid;gap:1rem}
   #modulansicht:has(.tabs :is([href^="#A01/"],[href^="#A02/"],[href^="#A03/"],[href^="#A04/"])) .task > p:first-of-type {break-after:avoid}
   #modulansicht:has(.tabs :is([href^="#A01/"],[href^="#A02/"],[href^="#A03/"],[href^="#A04/"])) .task .stereo-zeichnung {max-height:47mm}
 }
+
+:is(#A02-07,#A02-08) .strukturformel {display:flex;flex-wrap:wrap;justify-content:center;max-width:32rem;gap:.45rem;break-inside:avoid}
+:is(#A02-07,#A02-08) .strukturformel svg {flex:1 1 124px;max-width:156px;min-width:0}

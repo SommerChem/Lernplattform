@@ -290,13 +290,17 @@
         let description=level===1?'Verfolge die Folge der Reste. Die Lage im Raum dient hier nur der Orientierung.':
           level===2?(hb?'Die erste α-Helix reicht von '+chain.secondary[0][1]+' bis '+chain.secondary[0][2]+'. Die Bezeichnung der Kette gibt keinen Helix- oder Blatttyp vor.':
           ['Ile 23 bis Glu 34 · Prüfe, wie sich die Kette um die Helixachse windet.','Die Stränge 1–7 und 10–17 laufen gegenläufig.','Die Stränge 1–7 und 64–72 laufen gleichgerichtet.'][pat]):
-          level===3?(hb?'Du siehst die Faltung einer einzelnen Globinkette. Vergleiche mit der Quartärstruktur.':'Bei protoniertem Lys und deprotoniertem Asp ist eine Salzbrücke möglich.'):
+          level===3?(hb?'Du siehst die Faltung einer einzelnen Globinkette. Vergleiche mit der Quartärstruktur.':'Welche Wechselwirkung erwartest du zwischen den Seitenketten von Asp 52 und Lys 27?'):
           group?'Zwei α- und zwei β-Ketten bilden die biologische Einheit. Die vier Hämgruppen sind Cofaktoren.':'Eine Kette bildet die biologische Einheit. Wechsle oben zu Hämoglobin und vergleiche.';
         if(pair){
           const [a,b]=pair,dist=Math.hypot(...sub(points(a),points(b))).toFixed(2).replace('.',',');
           label=detail?title(a)+' · O ⋯ N · '+title(b)+' · '+dist+' Å':
             ['α-Helix · eine Kette','β-Faltblatt · gegenläufig','β-Faltblatt · gleichgerichtet','Faltung einer Kette'][idx];
-          description+=' '+(idx===3?'Betrachte das Carboxylat und die Ammoniumgruppe der Seitenketten.':'Rückgrat-O und Rückgrat-N liegen nahe beieinander. Die H-Lage fehlt.')+(detail?' Weiß gestrichelt ist der O···N-Abstand (1 Å = 100 pm). Stäbe geben die Verknüpfung ohne Bindungsordnung an.':' Wähle „Atompaar“ für die Messstrecke.');
+          description=detail
+            ? 'Die gestrichelte Linie zeigt den O···N-Abstand (1 Å = 100 pm). Sie ist eine Messhilfe. Stäbe zeigen Bindungen ohne Bindungsordnung. '+(idx===3
+              ? 'Was spricht bei –COO⁻ und –NH₃⁺ für eine Anziehung? Was bleibt über ihre Stärke offen?'
+              : 'Was spricht für eine mögliche Wasserstoffbrücke? Welche geometrische Angabe fehlt dir für ein sicheres Urteil?')
+            : description+' Triff zuerst deine Wahl. Blende dann mit „Atompaar“ die Messstrecke ein.';
         }
         const tags=detail?['C','N','O']:group?['A','B','C','D']:level===1?['pin','beta']:level===2&&!hb?[pat?'beta':'alpha']:['alpha',...(!hb?['beta']:[]),'310','coil'];
         if(level===2&&!hb&&!detail)tags.push('other');
@@ -308,6 +312,7 @@
         $('#pr-read').textContent=description;
         canvas.setAttribute('aria-label',(hb?'Hämoglobin':'Ubiquitin')+' · '+label+'. '+description);
         const id=level===1?0:hb?level+4:level===2?pat+1:level+1;
+        if(change==='mode')fb.textContent='';
         if(id!==active||change==='m'||change==='l'){
           active=id;const [question,choices]=lessons[id];
           $('.pep-test label').textContent=question;
@@ -334,7 +339,12 @@
       $('#pr-mark').onclick=()=>{s.mark=!s.mark;update()};
       $('#pr-heme').onclick=()=>{s.heme=!s.heme;update()};
       ans.onchange=()=>fb.textContent='';
-      $('#pr-check').onclick=()=>{const [,choices,right,why]=lessons[active];fb.textContent=ans.value===''?'Wähle zuerst eine Antwort.':+ans.value===right?'Richtig. '+why:'Prüfe deine Wahl. '+why};
+      $('#pr-check').onclick=()=>{
+        const [,,right,why]=lessons[active];
+        fb.textContent=ans.value===''?'Wähle zuerst eine Antwort.':
+          pair && v.value!=='detail'?'Vergleiche deine Vermutung zuerst mit der Ansicht „Atompaar“.':
+          +ans.value===right?'Richtig. '+why:'Prüfe deine Wahl.';
+      };
       this.querySelectorAll('[data-pr]').forEach(b=>b.onclick=()=>move(+b.dataset.pr));
       canvas.onkeydown=e=>{
         const i=['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','+','-','Escape','Home'].indexOf(e.key);

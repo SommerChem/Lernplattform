@@ -36,3 +36,24 @@ glycin-labor :focus-visible {outline:3px solid var(--accent);outline-offset:3px}
  .tit-kopf {font-size:1.08rem}
 }
 .tit-check select {-webkit-appearance:none;appearance:none;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-size:6px 6px;background-position:calc(100% - 17px) 50%,calc(100% - 11px) 50%;background-repeat:no-repeat;padding-right:2rem}
+
+.gly-start {max-width:31rem;margin:1rem auto;break-inside:avoid}
+.gly-start svg {display:block;width:100%;height:auto}
+.gly-start figcaption {font-size:.92rem;text-align:center}
+@media print {
+ .gly-start {max-width:92mm}
+ .gly-start figcaption {font-size:10pt}
+}
+.task .wahlrechnung[open] {background:var(--pale);padding:.8rem;border-radius:.65rem}
+.task .wahlrechnung input {display:block;max-width:100%;margin-block:.5rem}
+@media print {
+ .task .wahlrechnung :is(label,input,.control,.feedback) {display:none!important}
+}
+@media print {
+ #modulansicht #A07-10:has(.loesungsweg[open]), #modulansicht #A07-11:has(.loesungsweg[open]) {break-before:page}
+ #modulansicht:has(.tabs [href="#A06/modell"]) .sheet h2 {break-after:avoid-page}
+}
+@media print {
+ #modulansicht .ion-weiter {display:none!important}
+ #modulansicht .task .wahlrechnung:not([open]) + .wahl-druck[hidden] {display:block!important}
+}

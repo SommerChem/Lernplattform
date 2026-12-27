@@ -33,17 +33,22 @@ const polarAufgaben = [
   {
     "id": "A04-02",
     "titel": "Eine Messung für Q vorhersagen",
-    "frage": "Du vergleichst eine Vorhersage aus Modelldaten mit deiner eigenen Messung.",
+    "frage": "Sage zuerst den Drehsinn voraus. Miss dann selbst und notiere den Winkel mit Vorzeichen.",
     "teile": [
       {
-        "frage": "Berechne die Massenkonzentration in g/mL. Gib die passende Einstellung in g pro 100 mL an.",
-        "hinweis": "Teile die Masse durch das Endvolumen. Welche Masse steckt dann in 100 mL?",
-        "loesung": "β = 3,0 g / 75 mL = 0,040 g/mL. In 100 mL sind damit 0,040 g/mL · 100 mL = 4,0 g enthalten. Stelle 4 g/100 mL und 15 cm ein."
+        "frage": "Welches Vorzeichen erwartest du für Q? Begründe mit P und prüfe, ob die Rohrlänge das Vorzeichen beeinflusst.",
+        "hinweis": "Wie hängen die Drehungen zweier reiner Enantiomere unter gleichen Bedingungen zusammen?",
+        "loesung": "Unter gleichen Bedingungen drehen die Enantiomere gleich stark in entgegengesetzte Richtungen. P dreht positiv, Q daher negativ. Das längere Rohr vergrößert den Betrag. Aus D/L oder einer Fischer-Projektion allein folgt kein Drehsinn."
       },
       {
-        "frage": "Berechne den Winkel. Bestimme ihn anschließend unabhängig mit der Betriebsart „Selbst messen“ und vergleiche die Vorzeichen.",
-        "hinweis": "Die Länge in dm ist gegeben. Notiere deine Vorhersage, bevor du mit dem Puffer die Nullstellung bestimmst.",
-        "loesung": "α = (−200 °·mL·g⁻¹·dm⁻¹) · 1,5 dm · 0,040 g/mL = −12°. Mit Puffer das Minimum suchen und die Nullstellung speichern. Anschließend Q, 4 g pro 100 mL und 15 cm wählen und den Analysator drehen. Bei −12° verschwindet das Licht. Beide Vorzeichen sind negativ. Bei Blick zur Lichtquelle liegt das Minimum gegen den Uhrzeigersinn."
+        "frage": "Wähle „Selbst messen“ und 15 cm. Suche mit Puffer das Minimum und übernimm die Nullstellung. Setze Q ein, prüfe die Konzentration und suche erneut das Minimum. Blicke vom Okular zur Quelle. Stimmen Drehrichtung und Vorhersage überein?",
+        "hinweis": "Vergleiche mit beiden Nachbarstellungen. In welche Richtung hast du von der Nullstellung aus gedreht?",
+        "loesung": "Bei 15 cm übernehme ich das Pufferminimum bei 0°. Mit Q und 4,0 g pro 100 mL ist das Feld bei −12° dunkel und beidseits heller. Vom Okular zur Quelle drehe ich gegen den Uhrzeigersinn. Das negative Vorzeichen stimmt mit der Vorhersage überein."
+      },
+      {
+        "frage": "Rechne 3,0 g Q in 75 mL fertiger Lösung in g/mL und g pro 100 mL um. Berechne den Winkel und vergleiche ihn mit der Messung.",
+        "hinweis": "Verwende das Endvolumen und rechne die Rohrlänge in dm um.",
+        "loesung": "β = 3,0 g / 75 mL = 0,040 g/mL, also 4,0 g pro 100 mL. 15 cm = 1,5 dm. α = (−200 °·mL·g⁻¹·dm⁻¹) · 1,5 dm · 0,040 g/mL = −12°. Auch −8° · 15/10 = −12° bestätigt die Messung."
       }
     ],
     "felder": [
@@ -54,9 +59,15 @@ const polarAufgaben = [
       }
     ],
     "material": [
-      "3,0 g Q in 75 mL fertiger Lösung. Rohrlänge 15 cm = 1,5 dm.",
-      "Rechenhilfe für diese Aufgabe · β = m/V in g/mL. Für Q gilt hier α = (−200 °·mL·g⁻¹·dm⁻¹) · ℓ · β mit ℓ in dm."
-    ]
+      "P und Q sind Enantiomere. Die reine Referenz P dreht bei 4,0 g pro 100 mL und 10 cm um +8°. Verwende für Q 4,0 g pro 100 mL und 15 cm, sonst dieselben Bedingungen."
+    ],
+    "stufe": {
+      "ab": 2,
+      "titel": "Nach der Messung · freiwillige Kontrollrechnung",
+      "material": [
+        "Nur für Q unter diesen Modellbedingungen gilt α = (−200 °·mL·g⁻¹·dm⁻¹) · ℓ · β. Setze ℓ in dm und β = m/V in g/mL ein."
+      ]
+    }
   },
   {
     "id": "A04-03",
@@ -209,7 +220,7 @@ const polarimetrie = [
     <details class="loesungsweg"><summary>Musterlösung</summary><p>Die doppelte Länge verdoppelt den Betrag auf 16°. Q dreht weiter gegen den Uhrzeigersinn, also misst du −16°. Bei 2 g/100 mL halbiert sich der Betrag auf 8°. Der Winkel ist wieder −8°. Derselbe Winkel kann somit zu unterschiedlichen Messbedingungen gehören.</p></details><p><a href="#A04/modell">Vorhersage am Polarimeter prüfen →</a></p></article>`},
   {id:'modell',titel:'Polarimeter',text:`<article class="sheet"><h2>Das optische Polarimeter</h2><p><b>Erkunden</b> · Beginne mit P. Verdopple nur die Rohrlänge und setze sie wieder zurück. Verdopple dann nur die Konzentration. Vergleiche anschließend mit Q und dem Gemisch aus gleichen Anteilen.</p>
     <p><b>Selbst messen</b> · Suche beim Puffer die dunkelste Stellung. Übernimm sie und wähle erst jetzt die Probe. Prüfe mit den Feintasten beide Nachbarstellungen. Ist es auf beiden Seiten heller? Notiere Winkel und Richtung, bevor du im Modus „Erkunden“ vergleichst.</p>
-    <polarimeter-labor></polarimeter-labor></article>
+    <polarimeter-labor></polarimeter-labor><a href="#A04/ueben/A04-02">Zurück zur Messung für Q →</a></article>
     <article class="sheet"><h2>Messbedingungen und Grenzen</h2><p>${polarBedingungen}</p><p>Das Modell zeigt ideale Filter und klare Lösungen. Bei einem Gemisch wird die Gesamtmasse auf P und Q verteilt. Im Bereich von −45° bis +45° gibt es für die einstellbaren Proben genau ein Minimum. In Wirklichkeit begrenzen Resthelligkeit und Ablesegenauigkeit die Messung. Sehr kleine Drehungen können unbemerkt bleiben.</p></article>`},
-  ...[['ueben','Üben',polarAufgaben.slice(0,4)],['vertiefung','Vertiefung',polarAufgaben.slice(4)]].map(([id,titel,aufgaben])=>({id,titel,aufgaben,text:`<fruehere-antworten gruppe="A04/${id}"></fruehere-antworten><article class="sheet"><h2>Messbedingungen für die Aufgaben</h2><p>${polarBedingungen}</p><p><a href="#A04/modell">Zum Polarimeter für die Kontrollmessung →</a></p></article>`}))
+  ...[['ueben','Üben',polarAufgaben.slice(0,4)],['vertiefung','Vertiefung',polarAufgaben.slice(4)]].map(([id,titel,aufgaben])=>({id,titel,aufgaben,text:`<fruehere-antworten gruppe="A04/${id}"></fruehere-antworten><article class="sheet"><h2>Messbedingungen für die Aufgaben</h2><p>${polarBedingungen}</p><p><a href="#A04/modell">Zum Polarimeter für die Kontrollmessung →</a></p>${id==='ueben'?'<p>Für den Abschluss A01–A04 zählt bei Q der geprüfte Messwert. Die Kontrollrechnung ist freiwillig.</p>':''}</article>`}))
 ];

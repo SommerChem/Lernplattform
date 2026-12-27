@@ -264,8 +264,8 @@ const abiturKomplexe = [
         "titel": "Entscheidung mit Fehlergrenzen",
         "bezug": "23",
         "frage": "Beurteile die Freigabe von P mit allen Grenzen aus M2 und M3. Leite den kleinsten und größten möglichen L-Anteil her und ermittle, wie groß der angezeigte Zentralwert mindestens sein müsste, damit alle zulässigen Fälle bestehen. Gib für beide Grenzfälle Winkel und Gesamtgehalt an. Runde Anteile auf eine Nachkommastelle in Prozent.",
-        "hinweis": "Prüfe zuerst 1,09° bei 50,0 g/L, dann 1,15° bei 46,0 g/L. Warum begrenzen genau diese Paare den L-Anteil? Vergleiche den benötigten Nettowinkel mit der Geräteanzeige.",
-        "loesung": "Mit S = β(L) + β(D) und Δ = β(L) − β(D) gilt x(L) = ½(1 + Δ/S). Aus der Kalibrierung folgt Δ = α · 50,0 g/L / 1,40°.\n\nFür α zwischen 1,09° und 1,15° erhält man 38,93 bis 41,07 g/L. Beide liegen unter der kleinsten Summe. Die untere Grenze entsteht bei kleinstem Winkel und S = 50,0 g/L, also 88,9 %. Die obere entsteht bei größtem Winkel und S = 46,0 g/L, also 94,6 %. Glycin verringert bei festem Winkel den Nenner.\n\nEine Freigabe ist nicht abgesichert. Im ungünstigsten Fall muss Δ mindestens 0,800 · 50,0 g/L betragen. Das erfordert α ≥ 1,12° auch nach Abzug der Unsicherheit. Die Anzeige muss daher mindestens 1,12° + 0,03° + 0,04° = 1,19° betragen. Schon der mögliche Fall mit 50,0 g/L Alanin und 1,09° unterschreitet die Vorgabe.",
+        "hinweis": "Welches Verhältnis ergibt sich aus dem korrigierten Winkel und der Kalibrierung? Halte zunächst den Winkel fest und erhöhe den Alaningehalt. Wie ändert sich der L-Anteil? Prüfe dann den Einfluss des Winkelfehlers.",
+        "loesung": "Die Drehbeiträge von L und D sind entgegengesetzt. Der korrigierte Winkel ist daher proportional zur Differenz Δ = β(L) − β(D). Teilt man sie durch die Summe S = β(L) + β(D), erhält man den relativen L-Überschuss. Da S + Δ = 2β(L) ist, gilt für den L-Anteil x(L) = ½(1 + Δ/S). Aus der Kalibrierung folgt Δ = α · 50,0 g/L / 1,40°.\n\nFür α zwischen 1,09° und 1,15° erhält man 38,93 bis 41,07 g/L. Beide liegen unter der kleinsten Summe. Die untere Grenze entsteht bei kleinstem Winkel und S = 50,0 g/L, also 88,9 %. Die obere entsteht bei größtem Winkel und S = 46,0 g/L, also 94,6 %. Glycin verringert bei festem Winkel den Nenner.\n\nEine Freigabe ist nicht abgesichert. Im ungünstigsten Fall muss Δ mindestens 0,800 · 50,0 g/L betragen. Das erfordert α ≥ 1,12° auch nach Abzug der Unsicherheit. Die Anzeige muss daher mindestens 1,12° + 0,03° + 0,04° = 1,19° betragen. Schon der mögliche Fall mit 50,0 g/L Alanin und 1,09° unterschreitet die Vorgabe.",
         "raster": [
           [
             2,
@@ -301,8 +301,17 @@ const abiturKomplexe = [
         "id": "A14-K01-f",
         "afb": "III",
         "be": 9,
-        "ziel": "Grenzfälle für die Freigabe prüfen",
-        "minuten": 22
+        "ziel": "Aus der Drehung auf den L-Überschuss schließen und die Freigabe prüfen",
+        "minuten": 22,
+        "uebung": {
+          "auftrag": "Betrachte die glycinfreie Probe aus d). Beurteile die Aussage „Die Probe dreht die Polarisationsebene zu 80 % so stark wie X. Also sind 80 % des Alanins L-Alanin.“ Erkläre dann, wie sich bei gleicher Drehung ein geringerer Alaningehalt auf den L-Anteil auswirkt.",
+          "zusatz": "Die Rechnung mit den Extremwerten und der Mindestanzeige ist beim Üben ein Zusatz.",
+          "weg": [
+            "Nach Abzug des Blindwerts erhält man für P +1,12° und für X +1,40°. In diesem Medium dreht L-Alanin nach rechts, D-Alanin gleich stark nach links. Das folgt aus der Kalibrierung. Die Bezeichnung L allein verrät die Drehrichtung nicht.",
+            "Bei gleichem Alaningehalt ist 1,12°/1,40° = 0,80 der relative Überschuss von L über D. Von 100 Alaninteilchen bleiben nach dem paarweisen Ausgleich 80 L-Teilchen übrig. Die übrigen 20 sind 10 L und 10 D. Der L-Anteil beträgt also 90 %.",
+            "Glycin trägt nichts zur Drehung bei. Bei gleicher Drehung bleibt die Differenz der Massenkonzentrationen gleich. Verteilt sie sich auf weniger Alanin, steigen der relative Überschuss und damit der L-Anteil."
+          ]
+        }
       }
     ],
     "ziel": "Entscheide anhand von Referenzen und Messunsicherheit, ob die Charge den geforderten L-Anteil sicher erreicht."
@@ -626,7 +635,16 @@ const abiturKomplexe = [
         "afb": "III",
         "be": 9,
         "ziel": "Dosiertoleranz bewerten",
-        "minuten": 22
+        "minuten": 22,
+        "uebung": {
+          "auftrag": "Vergleiche zwei Dosierungen für Bad B mit anfangs 1,90 oder 2,10 mmol G⁻. Ergänze jeweils mit HG auf 5,00 mmol. Berechne den pH am Anfang und nach jeder der beiden Belastungen aus M3. Entscheide, welche Dosis alle drei Bedingungen erfüllt. Vergleiche vor dem Runden.",
+          "zusatz": "Das vollständige Dosierintervall ist beim Üben ein Zusatz.",
+          "weg": [
+            "Starte für jede Belastung mit dem frischen Bad. Säure wandelt 0,50 mmol G⁻ in HG um. Lauge setzt 1,50 mmol HG zu G⁻ um. Setze jeweils die verbleibenden Mengen in pH = 9,60 + lg(n(G⁻)/n(HG)) ein.",
+            "Bei 1,90 mmol G⁻ ergeben sich aus 1,90/3,10 am Anfang, 1,40/3,60 nach Säure und 3,40/1,60 nach Lauge die pH-Werte 9,387, 9,190 und 9,927. Alle drei liegen im Bereich von 9,15 bis 10,00.",
+            "Bei 2,10 mmol G⁻ liefern 2,10/2,90, 1,60/3,40 und 3,60/1,40 entsprechend 9,460, 9,273 und 10,010. Es bleibt weniger HG zum Abfangen der Lauge. Der letzte Wert überschreitet 10,00. Von den beiden Dosen passt nur 1,90 mmol."
+          ]
+        }
       }
     ],
     "ziel": "Prüfe, welche Glycinmischung den pH bei Säure- und Laugenzutritt im Sollbereich hält."
@@ -903,7 +921,42 @@ const abiturKomplexe = [
         "afb": "III",
         "be": 9,
         "ziel": "Sammelfenster absichern",
-        "minuten": 22
+        "minuten": 22,
+        "uebung": {
+          "auftrag": "Die Tabelle zeigt, wie weit jede Zone im ungünstigsten Fall nach links oder rechts reichen kann. Breite und Flüssigkeitsversatz sind schon berücksichtigt. Wähle die kürzeste sichere Laufzeit. Begründe deine Wahl an den Rändern des Ausschnitts aus M3 für alle drei Zonen.",
+          "tabelle": [
+            [
+              "Zeit in min",
+              "I in mm",
+              "II in mm",
+              "III in mm"
+            ],
+            [
+              "6",
+              "−13,5 bis −5,5",
+              "−1,5 bis 6,5",
+              "7,5 bis 15,5"
+            ],
+            [
+              "9",
+              "−18,75 bis −9,75",
+              "−0,75 bis 8,25",
+              "12,75 bis 21,75"
+            ],
+            [
+              "12",
+              "−24 bis −14",
+              "0 bis 10",
+              "18 bis 28"
+            ]
+          ],
+          "zusatz": "Beim Üben kannst du als Zusatz die Grenzbahnen selbst herleiten und die Reserve bestimmen.",
+          "weg": [
+            "Der Ausschnitt reicht von −1,0 bis +11,0 mm. Bei 6 min kann Glycin (II) links bis −1,5 mm reichen. Dann fehlt ein Teil. Bei einem Versatz nach links kann außerdem III in den Ausschnitt gelangen.",
+            "Bei 9 min liegt II von −0,75 bis 8,25 mm vollständig darin. I reicht höchstens bis −9,75 mm, III beginnt frühestens bei 12,75 mm. Keine der beiden Fremdzonen berührt den Ausschnitt.",
+            "Auch bei 12 min passt II ganz hinein und die Fremdzonen bleiben draußen. Die kürzeste sichere Zeit ist daher 9 min."
+          ]
+        }
       }
     ],
     "ziel": "Unterscheide Flüssigkeitsbewegung und elektrische Wanderung, um Glycin sicher abzutrennen."

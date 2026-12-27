@@ -18,7 +18,7 @@
   ];
   function schema(i,art){
     const [name,form,aktiv]=bindung[i], innen=i>=2;
-    const label=aktiv?['Freies Paar','N → Cu','N – Cu'][art]:i===0?'Kein freies Paar':'Paar delokalisiert';
+    const label=art===0?'Elektronenpaare am N':aktiv?(art===1?'N → Cu':'N – Cu'):i===0?'Kein freies Paar':'Paar delokalisiert';
     const kontakt=aktiv && art>0;
     const xy=(x,y,s)=>`<text x="${x}" y="${y}">${s}</text>`;
     const linien=d=>`<path d="${d}" stroke="currentColor" fill="none" stroke-width="2"/>`;
@@ -71,7 +71,7 @@
           ['2 · Welche Begründung passt?','Farbstoffbildung mit einer Aminofunktion','Cu(II)-Koordination mit typischer Peptidfarbe','Kontrollen stimmen, kein sichtbares Signal gegenüber Wasser','Die Positivkontrolle versagt']
         ])}</div>
         <div class="pep-row"><button type="button" class="btn" data-nw-check>Auswertung prüfen</button><button type="button" class="btn" data-nw-reset>Zurücksetzen</button></div>
-        <p class="feedback" role="status"></p><details><summary>Hilfe zur Entscheidung</summary><p>${bind?'Zähle die Bindungen am N. Beachte beim Amid die Nachbarschaft zur Carbonylgruppe. Vergleiche je zwei Formen derselben Stelle.':'Prüfe zuerst Wasser, dann Negativ- und Positivkontrolle. Erwarte bei Ninhydrin für Glycin ◆ blauviolett, bei Biuret für Albumin ★ violett. Vergleiche die Probe erst danach mit dem Hintergrund.'}</p></details>`;
+        <p class="feedback" role="status"></p><details><summary>Hilfe zur Entscheidung</summary><p>${bind?'Zähle die Bindungen am N. Beachte beim Amid die Nachbarschaft zur Carbonylgruppe. Vergleiche je zwei Formen derselben Stelle. Bei der Protonenabgabe bleibt das Elektronenpaar der N–H-Bindung am N.':'Prüfe zuerst Wasser, dann Negativ- und Positivkontrolle. Erwarte bei Ninhydrin für Glycin ◆ blauviolett, bei Biuret für Albumin ★ violett. Vergleiche die Probe erst danach mit dem Hintergrund.'}</p></details>`;
       const select=find('select'),panne=find('[type=checkbox]'),fb=find('.feedback');
       let art=0,antwort;
       const render=()=>{
@@ -82,14 +82,14 @@
         if(bind){
           antwort=bindung[i].slice(2);
           find('.nw-scene').innerHTML=`<div class="pep-grid">${schema(i,art)}<div><h3>${bindung[i][0]}</h3>
-            <p>${!art?(i===0?'Vier Bindungen am N lassen kein freies Paar übrig.':'Die Punkte zeigen freie Elektronenpaare am N in der gezeichneten Grenzform.'):!antwort[0]?'Bei dieser Form bleibt der Kontakt über N im Modell aus. Wechsle zur anderen Protonierungsform.':art===1?'Der Pfeil beginnt am N. Der Pfeil steht für das gemeinsame Bindungspaar. Ein noch sichtbares Punktpaar ist daran nicht beteiligt.':'Der Strich stellt dasselbe gemeinsame Paar dar. Seine Herkunft ist nun nicht mehr ablesbar.'}</p>
+            <p>${!art?(i===3?'Zwei Paare sind am N eingezeichnet. Verfolge beim Umschalten das rechte Paar. Die negative Ladung gehört zur gezeigten Grenzform.':i===2?'Beachte die benachbarte C=O-Gruppe. Ist das eingezeichnete Paar genauso verfügbar wie am Aminoende?':'Zähle die Bindungen am N. Wo könnte ein Bindungspfeil beginnen?'):!antwort[0]?'Bei dieser Form bleibt der Kontakt über N im Modell aus. Wechsle zur anderen Protonierungsform.':art===1?'Der Pfeil beginnt am N. Beide Elektronen des gemeinsamen Bindungspaars stammen von dort. Kupfer bleibt in Stufe +II. Ein noch sichtbares Punktpaar ist an dieser Bindung nicht beteiligt.':'Der Strich stellt dasselbe gemeinsame Paar dar. Seine Herkunft ist nun nicht mehr ablesbar.'}</p>
             <p>Die Vorzeichen am Liganden gelten für die formale Zerlegung. Cu(II) nennt die Oxidationsstufe. Winkel und Gesamtladung sind offen.</p></div></div>`;
         }else{
           const [view,...rest]=reihe(i,art,panne.checked);antwort=rest;
           find('.nw-scene').innerHTML=`<p><b>${art?'Biuret · alkalisches Cu(II)-Reagenz':'Ninhydrin · nach dem Erwärmen'}</b> · Endfarben bei gleicher Ablesezeit</p><p>Prüfe zuerst die Kontrollen. Erwartet werden für Wasser und Negativkontrolle ${art?"● Blau":"○ fast farblos"}, für die Positivkontrolle ${art?"★ Violett":"◆ Blauviolett"}.</p>${view}`;
         }
       };
-      this.addEventListener('change',e=>{if(e.target===select||e.target===panne)render();else fb.textContent='';});
+      this.addEventListener('change',e=>{if(e.target===select||e.target===panne){if(bind)art=0;render();}else fb.textContent='';});
       this.addEventListener('click',e=>{
         const b=e.target.closest('button');
         if(!b)return;
@@ -100,11 +100,11 @@
             +g.value!==antwort[1]?'Prüfe deine Begründung. '+(bind?'Unterscheide ein fehlendes von einem delokalisierten Paar.':'Welche Kontrollfarbe und welche Reaktion sind hier entscheidend?'):'Richtig. '+antwort[2];
           return;
         }
-        if(b.hasAttribute('data-nw-reset')){select.value='0';if(panne)panne.checked=false;art=0;find('details').open=false;}
+        if(b.hasAttribute('data-nw-reset')){select.value=bind?'1':'0';if(panne)panne.checked=false;art=0;find('details').open=false;}
         else art=+b.dataset.art;
         render();
       });
-      select.value='0';render();
+      select.value=bind?'1':'0';render();
       const alt=this.parentElement.querySelector('.nw-fallback');
       if(alt&&find('svg'))alt.open=false;
     }

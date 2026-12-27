@@ -23,7 +23,13 @@ const abiturTraining = (() => {
       <div class="over">Leistungsfach · Baden-Württemberg 2028</div>
       <h2>Wähle deinen Prüfungsfall</h2>
       <div class="a14-wege"><a href="#A14/themen">Gezielt üben · 18 Themenaufgaben →</a></div>
-      <p>Plane je Komplex etwa 90 Minuten ein. Lies zuerst die drei Materialien. Bearbeite die Aufträge ohne Hilfen und vergleiche danach jeden Lösungsweg mit dem zugehörigen Erwartungshorizont.</p>
+      <p><strong>Für den ersten vollständigen Prüfungssatz</strong> empfehlen wir dir einen dieser beiden Fälle.</p>
+      <ul class="a14-start">
+        <li><a href="#A14/K04">K04 · Die zweite Fraktion</a>Du vergleichst Proteinmenge und Enzymaktivität und erklärst deine Befunde mit der Proteinstruktur.</li>
+        <li><a href="#A14/K05">K05 · Der violette Extrakt</a>Du wertest Farbtests und Kontrollproben aus und prüfst, wie weit die Belege für eine Produktangabe reichen.</li>
+      </ul>
+      <p><strong>K01–K03</strong> sind materialintensive Wahlfälle. In <strong>K06</strong> übst du den Strukturtransfer von Peptidfragmenten auf die ganze Kette.</p>
+      <p>Plane etwa 90 Minuten ein. Lies die drei Materialien und bearbeite a) bis f) ohne Hilfen. Vergleiche danach deine Antworten mit den Lösungen und dem Erwartungshorizont. Beim angeleiteten Üben kannst du Hilfen öffnen. Für 40 BE zählt der vollständige Prüfungssatz.</p>
       ${stand(lesen, false)}
       <details><summary>Prüfungsformat und Hilfsmittel</summary>
       <p>In der schriftlichen Prüfung wählst du drei von vier Aufgaben. Die 300 Minuten schließen die Auswahl ein. Hier übst du einzelne selbst erstellte Aufgaben mit je 40 Bewertungseinheiten (BE). Die Zeit pro Komplex ist ein Richtwert für dein Training. Wir verteilen die 40 BE hier auf die Anforderungsbereiche I, II und III mit 12, 19 und 9 BE. Diese Aufteilung ist eine eigene Übungsvorgabe.</p>
@@ -145,25 +151,53 @@ const abiturTraining = (() => {
       <div class="a14-wege">${ziel('auftraege','Zu den Aufträgen ↓')}<button type="button" data-zurueck hidden></button></div>
     </article>`;
   }
+  function film() {
+    // Projektion der Richtungen aus M1. Unterschiedliche Längen halten beide Linien sichtbar.
+    const bilder = [-176,-92,-6].map((winkel,i) => {
+      const x = 50 + 100*i;
+      return `<text x="${x}" y="18">${'ABC'[i]}</text>
+        <path d="M${x} 75v-43"/>
+        <path d="M${x} 75v-34" transform="rotate(${winkel} ${x} 75)" style="stroke:var(--accent);stroke-width:3" stroke-dasharray="5 3"/>
+        <circle cx="${x}" cy="75" r="3"/>`;
+    });
+    return svg(300,120,'Blick entlang C–N. Der vordere Strich zeigt nach oben. Der hintere zeigt in A fast nach unten, in B nach links und in C fast nach oben.',bilder.join(''));
+  }
+  function ueben(t) {
+    const u = t.uebung;
+    if (!u) return '';
+    const id = t.id + '-hilfe';
+    return `<details class="a14-uebung">
+      <summary id="${id}-titel">Angeleitet üben · ohne BE</summary>
+      <p>${u.auftrag}</p>${tabelle(u,id)}
+      <p>${u.zusatz} Für die ${t.be} BE musst du den vollständigen Auftrag oben selbstständig lösen.</p>
+      <details><summary>Lösung zur Übung</summary>${u.weg.map(s=>`<p>${s}</p>`).join('')}</details>
+    </details>`;
+  }
   function teil(t, i, feld) {
     const nr = String.fromCharCode(97+i);
     return `<article class="task a14" tabindex="-1" id="${t.id}" aria-labelledby="${t.id}-titel" data-aufgabe="${t.id}">
       <div class="over">${t.id} · AFB ${t.afb} · ${t.be} BE · ca. ${t.minuten} min</div>
       <h2 id="${t.id}-titel">${nr}) ${t.titel}</h2><p><strong>Lernziel</strong> · ${t.ziel}</p><p>${t.frage}</p>
       <div class="a14-wege">${[...t.bezug].map(n=>ziel('M'+n,'Material M'+n+' ↑')).join('')}</div>
+      ${ueben(t)}
       <label for="${t.id}-notiz">Deine Antwort und Notizen zu ${nr})</label>
       <textarea data-notiz id="${t.id}-notiz" maxlength="16000"></textarea>
       ${t.felder.length ? `<div class="taskmat">${feld(t.id,t.felder[0])}
          <div class="control"><button type="button" class="btn" data-pruefen>Nur Zahlenwert prüfen</button></div>
          <p class="feedback" data-feedback role="status"></p></div>` : ''}
-      <details><summary>Hinweis zu ${nr})</summary><p>${t.hinweis}</p></details>
+      <details class="a14-hinweis"><summary>Hinweis zu ${nr})</summary><p>${t.hinweis}</p>
+        ${t.bildhilfe === 'film' ? film() : ''}
+        ${t.winkelhilfe ? `<details><summary>Winkel prüfen</summary><p>${t.winkelhilfe}</p></details>` : ''}
+      </details>
       <details class="loesungsweg"><summary>Musterlösung zu ${nr})</summary>
         ${t.id==='A14-K06-a' ? fischer('L-Serin',false,'CH₂OH') : ''}<p>${t.loesung.split('\n\n').join('</p><p>')}</p></details>
       <details class="a14-raster"><summary>Erwartungshorizont · ${t.be} BE</summary>
+        ${selbstvergleich03.kriterien(t)}
         <ul>${t.raster.map(([be,w])=>`<li><strong>${be} BE</strong> ${w}</li>`).join('')}</ul>
         <p>${t.alternative}</p>
         <p class="a14-legende">Gleichwertige Wege zählen gleich. Vergib ganze BE für nachgewiesene Schritte. Werte einen Ausgangsfehler einmal und erkenne folgerichtige weitere Schritte an.</p>
       </details>
+      ${selbstvergleich03.grenze(t)}
       <label><input type="checkbox" data-bearbeitet> ${nr}) als bearbeitet markieren</label>
     </article>`;
   }
@@ -180,6 +214,7 @@ const abiturTraining = (() => {
     ${k.material.map(material).join('')}
     <section class="sheet a14" tabindex="-1" id="auftraege">
       <div class="over">${k.id} · ${summe(k)} BE</div><h2>Teilaufträge</h2>
+      ${k.teile.some(t=>t.uebung||t.winkelhilfe||t.id==='A14-T03-b') ? '<p>Wenn du unter Prüfungsbedingungen arbeitest, lass die Hilfen geschlossen. Vergleiche danach nur selbst erarbeitete Schritte mit dem BE-Raster.</p>' : ''}
       <p>Notiere deine Herleitung und zeichne bei Bedarf auf Papier. Du beurteilst deine Begründungen selbst. AFB bezeichnet den Anforderungsbereich, BE die Bewertungseinheiten. Ein Haken dokumentiert die Bearbeitung, unabhängig vom Ergebnis.</p>
       <div class="a14-wege">${k.teile.map((t,i)=>ziel(t.id,String.fromCharCode(97+i)+') · '+t.be+' BE')).join('')}</div>
       <p class="status" data-status role="status"></p>

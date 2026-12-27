@@ -305,9 +305,9 @@ const abiturThemen = [
       {
         "id": "A14-T03-b",
         "titel": "Zwei Unbekannte",
-        "frage": "Berechne die Massenkonzentrationen von U und V auf eine Nachkommastelle und prüfe sie an beiden Anzeigen. Halte für jede Wellenlänge eine eigene Rechnung fest.",
-        "hinweis": "Falls du keine Gleichungen lösen möchtest, prüfe die Paare (U, V) in g/L (2,0 und 1,0) sowie (2,5 und 2,0) an beiden Messungen. Die beiden Zeilen gewichten U und V unterschiedlich.",
-        "loesung": "Seien u und v die Zahlenwerte der Massenkonzentrationen in g/L. Für die Winkel in Grad gilt 0,40u − 0,20v = 0,60 und 0,60u − 0,10v = 1,30. Zweimal die zweite Gleichung minus die erste ergibt 0,80u = 2,00, also u = 2,5. Aus 1,00 − 0,20v = 0,60 folgt v = 2,0. Damit β(U) = 2,5 g/L und β(V) = 2,0 g/L. Probe in Grad ergibt 1,00 − 0,40 = 0,60 und 1,50 − 0,20 = 1,30. Die Beiträge von V müssen in beiden Zeilen negativ sein. Ein Pluszeichen würde bereits bei 590 nm zu viel Drehung liefern.",
+        "frage": "Berechne die Massenkonzentrationen von U und V auf eine Nachkommastelle. Prüfe sie an beiden Anzeigen. Begründe anhand der Messwerte, warum du zwei voneinander unabhängige Messungen brauchst.",
+        "hinweis": "u und v sind die Zahlenwerte der Massenkonzentrationen in g/L. Für die Drehwinkel in Grad gilt bei 590 nm zunächst 0,40u − 0,20v = 0,60 und bei 480 nm gilt 0,60u − 0,10v = 1,30. Vergleiche die Faktoren, mit denen sich die Beiträge von U und V ändern. Alternativ kannst du die Paare (2,0 | 1,0) und (2,5 | 2,0) an beiden Anzeigen prüfen.",
+        "loesung": "Eine Anzeige lässt mehrere Zusammensetzungen zu. Bei 590 nm ergeben sowohl 2,0 g/L U und 1,0 g/L V als auch 2,5 g/L U und 2,0 g/L V genau +0,60°. Eine zweite Messung mit demselben Verhältnis der Beiträge könnte diese Paare nicht unterscheiden. Bei 480 nm steigt der Beitrag je g/L U auf das 1,5-Fache, während sich der Betrag für V halbiert. Damit sind die Messungen unabhängig. Das erste Paar liefert hier nur 1,20° − 0,10° = 1,10°.\n\nMit u und v als Zahlenwerten in g/L gilt für die Winkel in Grad bei 590 nm 0,40u − 0,20v = 0,60 und bei 480 nm 0,60u − 0,10v = 1,30. Zweimal die zweite Gleichung minus die erste ergibt 0,80u = 2,00, also u = 2,5. Aus 1,00 − 0,20v = 0,60 folgt v = 2,0. Damit β(U) = 2,5 g/L und β(V) = 2,0 g/L. Rückprobe bei 590 nm ergibt 1,00° − 0,40° = 0,60°, bei 480 nm 1,50° − 0,20° = 1,30°.",
         "raster": [
           [
             1,
@@ -319,7 +319,7 @@ const abiturThemen = [
           ],
           [
             1,
-            "Elimination oder begründeter Ausschluss des zweiten Kandidaten"
+            "Eindeutigkeit mit unterschiedlicher Gewichtung oder durch Vergleich beider Paare begründet"
           ],
           [
             1,
@@ -334,7 +334,7 @@ const abiturThemen = [
             "beide Rückproben"
           ]
         ],
-        "alternative": "Einsetzen oder ein hinreichend genauer grafischer Schnittpunkt mit Rückprobe zählt. Einen Vorzeichenfehler beim Aufstellen nur dort abziehen. Auch die Prüfung der beiden Kandidaten mit beiden Lichtfarben ist zulässig.",
+        "alternative": "Einsetzen, Elimination, ein grafischer Schnittpunkt oder ein begründeter Paarvergleich sind gleichwertig. Eine nachvollziehbare Erklärung, warum nur ein Paar beide Messungen erfüllt, genügt. Einen Vorzeichenfehler beim Aufstellen nur dort abziehen.",
         "be": 6,
         "afb": "II",
         "bezug": "1",
@@ -914,7 +914,37 @@ const abiturThemen = [
         "bezug": "1",
         "felder": [],
         "ziel": "Eine Näherung widerlegen",
-        "minuten": 7
+        "minuten": 7,
+        "uebung": {
+          "auftrag": "Ordne die Teilchen nach ihrer Nettoladung. Nutze das Ergebnis aus b) für Q. Reichen die positiven Ladungen aus, um schon die Hydroxid-Ionen beim Rezeptwert auszugleichen? Erkläre, weshalb das Mischungsverhältnis hier in die Irre führt.",
+          "tabelle": [
+            [
+              "Ladung",
+              "Teilchen",
+              "Worauf kommt es an?"
+            ],
+            [
+              "+1",
+              "Na⁺, H₃O⁺",
+              "Na⁺ aus dem Salz und H₃O⁺ bei basischem pH"
+            ],
+            [
+              "−1",
+              "OH⁻, A⁻",
+              "Vergleiche zuerst nur OH⁻."
+            ],
+            [
+              "0",
+              "Z",
+              "Berücksichtige beide Gruppen im Zwitterion."
+            ]
+          ],
+          "zusatz": "Die vollständige rechnerische Widerlegung ist beim Üben ein Zusatz.",
+          "weg": [
+            "Beim Rezeptwert bräuchte man laut b) fast achtmal so viele OH⁻-Ionen, wie Na⁺-Ionen aus dem Salz da sind. In der basischen Lösung gibt es viel zu wenige H₃O⁺-Ionen, um die Lücke zu schließen. A⁻ bringt weitere negative Ladung mit. Die Ladungen im Zwitterion gleichen sich aus.",
+            "Eine Lösung muss insgesamt elektrisch neutral sein. Der Rezeptwert passt also nicht zu Q. Wenn A⁻ mit Wasser zu Z und OH⁻ reagiert, verändert sich das Verhältnis bei dieser Verdünnung erheblich. Die Puffergleichung benötigt das Verhältnis im Gleichgewicht."
+          ]
+        }
       }
     ],
     "ziel": "Teste mit einer Ladungsbilanz, wie weit eine Pufferrechnung bei Verdünnung trägt."
@@ -1485,9 +1515,9 @@ const abiturThemen = [
       {
         "id": "A14-T12-b",
         "titel": "Filmsequenz",
-        "frage": "Werte die Winkel anhand der Grenze aus und erkläre, weshalb das mittlere Bild energetisch ungünstig sein dürfte. Gib jeweils den Abstand zur nächsten planaren Lage an.",
-        "hinweis": "Vergleiche jeden Winkel mit der jeweils nächsten planaren Lage.",
-        "loesung": "A liegt 4° von −180° entfernt und ist annähernd trans. C liegt 6° von 0° entfernt und ist annähernd cis. B hat mindestens 88° Abstand und ist stark verdrillt. In dieser Lage kann sich das Elektronenpaar weniger gut über die Peptidgruppe verteilen. Die geringere Stabilisierung erhöht die Energie.",
+        "frage": "Vergleiche zuerst die räumliche Lage in A, B und C. Bestimme dann für jedes Bild den Abstand zur nächsten planaren Lage. Wende die 10°-Grenze an und erkläre, weshalb Bild B energetisch ungünstig sein dürfte.",
+        "hinweis": "Blicke entlang der C–N-Bindung. Der durchgezogene Strich zeigt zum vorderen α-C-Atom, der gestrichelte zum hinteren. In welchem Bild weisen beide fast in dieselbe Richtung, in welchem fast genau entgegengesetzt?",
+        "loesung": "In A zeigen die Bindungen zu den beiden α-C-Atomen fast in entgegengesetzte Richtungen. Der Abstand von −176° zu −180° beträgt 4° (annähernd trans). In C weisen sie fast in dieselbe Richtung. Von −6° bis 0° fehlen 6° (annähernd cis). Beide Abstände liegen unter 10°.\n\nIn B stehen die Richtungen fast senkrecht aufeinander. Von −92° bis 0° sind es 92°, bis −180° nur 88°. Auch der kleinere Abstand überschreitet 10°. Bei so starker Verdrehung ist das Elektronenpaar weniger über die Peptidgruppe delokalisiert. Dadurch fällt ein Teil der Stabilisierung weg und die Energie steigt.",
         "raster": [
           [
             1,
@@ -1510,13 +1540,15 @@ const abiturThemen = [
             "energetische Konsequenz"
           ]
         ],
-        "alternative": "Eine Skizze der Orbitalorientierung mit begründeter qualitativer Energieordnung genügt. Die Winkel liefern keine absoluten Energien.",
+        "alternative": "Eine beschriftete Skizze mit den drei Abständen und begründeter Energieaussage ist gleichwertig. Die Winkel liefern keine absoluten Energien.",
         "be": 5,
         "afb": "II",
         "bezug": "1",
         "felder": [],
         "ziel": "Winkel am Modell prüfen",
-        "minuten": 10
+        "minuten": 10,
+        "bildhilfe": "film",
+        "winkelhilfe": "Vergleiche für jeden Winkel den Abstand zu 0° mit dem Abstand zu −180° oder +180°. Der kleinere Abstand zählt. Bis einschließlich 10° gilt die Lage hier als annähernd planar."
       },
       {
         "id": "A14-T12-c",
@@ -1594,9 +1626,9 @@ const abiturThemen = [
       {
         "id": "A14-T13-b",
         "titel": "Kontaktfläche",
-        "frage": "Ermittle die acht Winkel und erkläre die Eignung der Sequenz für die Grenzfläche.",
-        "hinweis": "Ziehe für jede volle Umdrehung 360° ab.",
-        "loesung": "Aus (Position − 1) · 100° folgen nach Abzug voller Umdrehungen 0°, 100°, 200°, 300°, 40°, 140°, 240° und 340°. Somit liegen 1, 4, 5 und 8 mit Leu in der Tasche. Die übrigen Positionen tragen Ser. Unpolare Reste können dicht mit der Tasche in Kontakt treten, die OH-Gruppen können mit Wasser Wasserstoffbrücken-Wechselwirkungen bilden.",
+        "frage": "Ordne am Helixrad die Reste der Tasche oder der Wasserseite zu. Erkläre, warum die Sequenz zur Grenzfläche passt. Belege die Zuordnung mit den acht Winkeln.",
+        "hinweis": "Betrachte das Helixrad aus M1. Die beiden Randlinien gehören noch zur Tasche. Vergleiche die Seitenketten in diesem Sektor mit denen auf der Wasserseite. Welche Gruppen können mit Wasser Wasserstoffbrücken-Wechselwirkungen eingehen?",
+        "loesung": "Zur unpolaren Tasche weisen die Leu-Reste 1, 4, 5 und 8. Ihre unpolaren Seitenketten können dort enge Kontakte eingehen. Zur Wasserseite weisen die Ser-Reste 2, 3, 6 und 7. Ihre OH-Gruppen können mit Wasser Wasserstoffbrücken-Wechselwirkungen eingehen.\n\nDie ersten vier Richtungen sind 0°, 100°, 200° und 300°. Position 4 liegt genau auf der eingeschlossenen Grenze. Für Position 5 folgt 300° + 100° − 360° = 40°. Weiter geht es mit 140°, 240° und 340°. Auch 340° liegt im Sektor, der über 0° verläuft.",
         "raster": [
           [
             1,
@@ -1625,7 +1657,8 @@ const abiturThemen = [
         "bezug": "1",
         "felder": [],
         "ziel": "Winkel auf die Umgebung beziehen",
-        "minuten": 10
+        "minuten": 10,
+        "winkelhilfe": "Beginne oben bei 0° und gehe je Rest 100° im Uhrzeigersinn weiter. Ziehe bei jeder vollen Runde 360° ab. Prüfe Richtungen nahe 0° von beiden Seiten."
       },
       {
         "id": "A14-T13-c",

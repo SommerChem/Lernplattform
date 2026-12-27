@@ -7,6 +7,13 @@
   .lernzettel-gruppe > section { margin-block-start: 1.15rem; overflow-wrap: anywhere; }
   .lernzettel-gruppe > section + section { padding-block-start: .2rem; border-block-start: 1px solid var(--kurs-linie); }
   .lernzettel-gruppe .data { width: 100%; }
+  @media screen {
+    .abruf-frage { margin: .55rem 0; font-weight: 600; }
+    .abruf-frage button { display: block; margin-top: .4rem; }
+    .abruf-frage button:focus-visible, #alles-lesen:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+    .abruf-zu { display: none; }
+
+  }
   @media print {
     .kurskopf { display: none; }
     .lernzettel-kopf { display: block !important; }
@@ -63,6 +70,7 @@
     </ol>
   </div>
 </nav>
+<p class="print-hide" hidden id="abruf-gesamt"><button type="button" id="alles-lesen">S11–S18 vollständig lesen</button></p>
 
 <p>Die Rechnungen verwenden das Konzentrationsmodell für verdünnte wässrige Lösungen. Tabellenwerte und Zahlenbeispiele beziehen sich, soweit temperaturabhängig, auf 25&nbsp;°C. Runde erst am Ende.</p>
 
@@ -150,29 +158,41 @@
 
     <section id="s11">
       <h3>S 11 · Pufferwirkung und Pufferkapazität</h3>
+      <div class="abruf-frage print-hide" hidden><span id="frage-11">Zwei Acetatpuffer haben denselben pH. Welche Angaben fehlen, um ihre Reserven gegen Säure und Lauge zu vergleichen?</span>
+        <button type="button" aria-expanded="true" aria-controls="antwort-11" aria-describedby="frage-11">Antwort schließen</button>
+      </div>
+      <div id="antwort-11"><p>Der Arbeitsbereich liegt ungefähr bei pK<sub>S</sub> ± 1. Das Verhältnis der Partner bestimmt näherungsweise den pH, ihre Konzentrationen bestimmen die Kapazität pro Liter für eine bestimmte pH-Änderung. Für die Reserve der ganzen Portion brauchst du außerdem ihr Volumen oder direkt die Stoffmengen. Die stöchiometrische Reserve beträgt n(A⁻) gegen Säure und n(HA) gegen Lauge. Das geforderte pH-Fenster kann schon vorher verlassen werden. Auch wenn die Vorbilanz kein Acetat mehr ergibt, bildet die Protolyse der Essigsäure wieder etwas Acetat.</p></div>
       <p>Ein Puffersystem enthält beide Formen eines korrespondierenden Paares. A⁻ + H₃O⁺ → HA + H₂O fängt Säure ab. HA + OH⁻ → A⁻ + H₂O fängt Lauge ab. Beispiel Phosphatpuffer mit H₂PO₄⁻/HPO₄²⁻ und pK<sub>S</sub> 7,21. Im offenen Hydrogencarbonatpuffer des Bluts verschiebt CO₂-Abgabe die gekoppelten Gleichgewichte. Dabei werden H₃O⁺-Ionen verbraucht.</p>
-      <p>Der Arbeitsbereich liegt ungefähr bei pK<sub>S</sub> ± 1. Das Verhältnis der Partner bestimmt näherungsweise den pH, ihre Konzentrationen bestimmen die Kapazität pro Liter für eine bestimmte pH-Änderung. Die stöchiometrische Reserve beträgt n(A⁻) gegen Säure und n(HA) gegen Lauge. Das geforderte pH-Fenster kann schon vorher verlassen werden. Auch wenn die Vorbilanz kein Acetat mehr ergibt, bildet die Protolyse der Essigsäure wieder etwas Acetat.</p>
       <p class="print-hide"><a href="puffer.html#beispiel-pufferwirkung">Säurezugabe zum Acetatpuffer</a> · <a href="puffer.html#pufferkapazitaet">Arbeitsbereich und Belastbarkeit</a> · <a href="puffer.html#n-sb2-puffer-4">CO₂-Abgabe im offenen System</a></p>
     </section>
 
     <section id="s12">
       <h3>S 12 · Henderson-Hasselbalch und Auslegung</h3>
-      <p>Bilanziere zugegebene starke Säure oder Base zuerst im Verhältnis 1 : 1. Aus dem MWG folgt pH ≈ pK<sub>S</sub> + lg[c(A⁻)/c(HA)]. Im gemeinsamen Endvolumen kannst du die formalen Restmengen einsetzen, wenn ein Paar dominiert und beide Mengen durch die Gleichgewichtseinstellung nur wenig verändert werden. 3,00/2,00 mmol Acetat/Essigsäure in 100,0 mL ergeben pH ≈ 4,93. Je 0,500 mmol HCl bzw. NaOH in 5,00 mL zu getrennten Proben ergeben 4,75 bzw. 5,12.</p>
-      <p>Für einen Ziel-pH gilt r = n(A⁻)/n(HA) ≈ 10<sup>pH − pKₛ</sup>. Mit n<sub>ges</sub> erhältst du n(HA) ≈ n<sub>ges</sub>/(1 + r) und n(A⁻) ≈ r · n(HA). Bei Restmenge null entfällt der Logarithmus. Prüfe die Protolyse des verbliebenen Partners (S 08/09) oder bei deutlichem Überschuss dessen Konzentration an starker Säure bzw. Lauge im Endvolumen (S 07). Extreme Verdünnung oder winzige Restmengen machen die Näherung unsicher.</p>
+      <div class="abruf-frage print-hide" hidden><span id="frage-12">Zu 3,00 mmol Acetat und 2,00 mmol Essigsäure kommen 0,500 mmol HCl. Welche Mengen stehen danach im Quotienten? Wann gilt die Näherung?</span>
+        <button type="button" aria-expanded="true" aria-controls="antwort-12" aria-describedby="frage-12">Antwort schließen</button>
+      </div>
+      <div id="antwort-12"><p>Bilanziere zugegebene starke Säure oder Base zuerst im Verhältnis 1 : 1. HCl setzt Acetat zu Essigsäure um. Es bleiben 2,50 mmol Acetat und es liegen nun 2,50 mmol Essigsäure vor. Aus dem MWG folgt pH ≈ pK<sub>S</sub> + lg[c(A⁻)/c(HA)]. Im gemeinsamen Endvolumen kannst du die formalen Restmengen einsetzen, wenn ein Paar dominiert und beide Mengen durch die Gleichgewichtseinstellung nur wenig verändert werden. Aus 3,00 mmol Acetat und 2,00 mmol Essigsäure in 100,0 mL folgt pH ≈ 4,93. Mit 0,500 mmol HCl in 5,00 mL ergibt sich 4,75, mit ebenso viel NaOH in einer zweiten Probe 5,12. Extreme Verdünnung oder winzige Restmengen machen die Näherung unsicher.</p></div>
+      <p>Für einen Ziel-pH gilt r = n(A⁻)/n(HA) ≈ 10<sup>pH − pKₛ</sup>. Mit n<sub>ges</sub> erhältst du n(HA) ≈ n<sub>ges</sub>/(1 + r) und n(A⁻) ≈ r · n(HA). Bei Restmenge null entfällt der Logarithmus. Prüfe die Protolyse des verbliebenen Partners (S 08/09) oder bei deutlichem Überschuss dessen Konzentration an starker Säure bzw. Lauge im Endvolumen (S 07).</p>
       <p class="print-hide"><a href="pufferrechnung.html#beispiel-pufferrechnung">Säure- und Laugenzugabe berechnen</a> · <a href="pufferrechnung.html#puffer-modellwahl">Grenzen der Puffergleichung</a></p>
     </section>
 
     <section id="s13">
       <h3>S 13 · Säure-Base-Indikatoren</h3>
+      <div class="abruf-frage print-hide" hidden><span id="frage-13">Wie prüfst du an einer Titrationskurve, ob ein Indikator geeignet ist?</span>
+        <button type="button" aria-expanded="true" aria-controls="antwort-13" aria-describedby="frage-13">Antwort schließen</button>
+      </div>
+      <div id="antwort-13"><p>pK<sub>S,Ind</sub> ± 1 beschreibt den modellhaften Umschlag. Markiere den tatsächlichen Umschlagsbereich auf der pH-Achse. Liegt er im steilen Kurvenabschnitt um den ÄP, entspricht der Farbwechsel nur einer kleinen Volumenänderung. IQB-Beispiele sind Methylorange 3,0–4,4, Bromthymolblau 6,0–7,6 und Phenolphthalein 8,2–10,0. Eigenfarbe kann den Umschlag verdecken. Liest du zu früh ab, unterschätzt du mit n = c · V den Verbrauch und damit die Konzentration der Probe.</p></div>
       <p>HInd + H₂O ⇌ Ind⁻ + H₃O⁺. Unterschiedliche Farben der beiden Formen machen die Gleichgewichtslage sichtbar. Für r = c(Ind⁻)/c(HInd) gilt r ≈ 10<sup>pH − pKₛ,Ind</sup>. Bei pK<sub>S,Ind</sub> = 7,0 ergeben pH 6,0 / 7,0 / 8,0 die Verhältnisse 1 ∶ 10 / 1 ∶ 1 / 10 ∶ 1. Erst dominiert HInd, dann liegen gleiche Mengen vor, zuletzt dominiert Ind⁻. Freiwillige Kontrolle über den Anteil r/(1 + r).</p>
-      <p>pK<sub>S,Ind</sub> ± 1 beschreibt den modellhaften Umschlag. Wähle bei einer Titration nach dem empirischen Bereich und dem steilen Kurvenabschnitt um den ÄP. IQB-Beispiele sind Methylorange 3,0–4,4, Bromthymolblau 6,0–7,6 und Phenolphthalein 8,2–10,0. Eigenfarbe kann den Umschlag verdecken. Liest du zu früh ab, unterschätzt du mit n = c · V den Verbrauch und damit die Konzentration der Probe.</p>
       <p class="print-hide"><a href="indikatoren.html#beispiel-indikatoranteil">Formenverhältnis aus dem pH berechnen</a> · <a href="indikatoren.html#indikatorwahl">Empirische Umschlagsbereiche und Auswahl</a></p>
     </section>
 
     <section id="s14">
       <h3>S 14 · Dünnschichtchromatografie (DC)</h3>
+      <div class="abruf-frage print-hide" hidden><span id="frage-14">Warum beweist ein einzelner Fleck auf der DC-Platte keine Reinheit?</span>
+        <button type="button" aria-expanded="true" aria-controls="antwort-14" aria-describedby="frage-14">Antwort schließen</button>
+      </div>
+      <div id="antwort-14"><p>Die Startlinie über dem Laufmittel halten, nach dem Lauf die Front sofort markieren. Probe und Referenzen auf derselben Platte unter gleichen Bedingungen vergleichen. Eine Mischspur oder ein zweites Laufmittel helfen bei der Zuordnung. Bildet jeder stabile Stoff höchstens eine Zone, zeigen drei Zonen mindestens drei Stoffe an. Gleichlauf ist ein Hinweis. Verschiedene Stoffe können zusammen wandern, farblose oder schwache Flecke können unentdeckt bleiben.</p></div>
       <p>Ein Universalindikator ist ein Gemisch. Das Laufmittel bildet die mobile Phase, etwa Kieselgel die stationäre. Häufigerer Aufenthalt in der stationären Phase bedeutet unter gleichen Bedingungen kürzere Wanderung. R<sub>f</sub> = Strecke zur Fleckmitte / Strecke zur Laufmittelfront. Beide Strecken ab derselben Startlinie messen. R<sub>f</sub> ist dimensionslos. Beispiel bei 6,0 cm Front und 1,8/4,2 cm Fleckstrecke ergibt 0,30/0,70.</p>
-      <p>Die Startlinie über dem Laufmittel halten, nach dem Lauf die Front sofort markieren. Probe und Referenzen auf derselben Platte unter gleichen Bedingungen vergleichen. Eine Mischspur oder ein zweites Laufmittel helfen bei der Zuordnung. Bildet jeder stabile Stoff höchstens eine Zone, zeigen drei Zonen mindestens drei Stoffe an. Gleichlauf ist ein Hinweis. Verschiedene Stoffe können zusammen wandern, farblose oder schwache Flecke können unentdeckt bleiben.</p>
       <p class="print-hide"><a href="chromatografie.html#beispiel-rf">DC-Spur auswerten</a> · <a href="chromatografie.html#n-sb4-chromatografie">Referenz- und Mischspur beurteilen</a></p>
     </section>
   </section>
@@ -182,25 +202,34 @@
 
     <section id="s15">
       <h3>S 15 · Neutralisation und Stoffmengenbilanz</h3>
+      <div class="abruf-frage print-hide" hidden><span id="frage-15">Wann teilst du durch das Mischvolumen, wann durch das ursprüngliche Probenvolumen?</span>
+        <button type="button" aria-expanded="true" aria-controls="antwort-15" aria-describedby="frage-15">Antwort schließen</button>
+      </div>
+      <div id="antwort-15"><p>n = c · V. Am ÄP benötigen 0,150 mmol gelöstes Ca(OH)₂ wegen der zwei OH⁻ je Formeleinheit 0,300 mmol HCl, also 6,00 mL bei 0,0500 mol/L. Teile einen deutlichen H₃O⁺- oder OH⁻-Überschuss für den pH durch das Gesamtvolumen. Für die Konzentration der ursprünglichen Probe gilt das Probenvolumen.</p></div>
       <p>H₃O⁺ + OH⁻ → 2 H₂O und HA + OH⁻ → A⁻ + H₂O verlaufen 1 : 1. Bis zur zweiten Stufe reagiert H₂A dagegen mit zwei OH⁻ je Molekül. Leite den Faktor aus der ausgeglichenen Gleichung ab. Am ÄP stimmt die Stoffmengenbilanz. Am Neutralpunkt gilt c(H₃O⁺) = c(OH⁻). Acetat bildet mit Wasser OH⁻, daher liegt der ÄP für Essigsäure mit NaOH bei 25 °C über pH 7.</p>
-      <p>n = c · V. Am ÄP benötigen 0,150 mmol gelöstes Ca(OH)₂ wegen der zwei OH⁻ je Formeleinheit 0,300 mmol HCl, also 6,00 mL bei 0,0500 mol/L. Teile einen deutlichen H₃O⁺- oder OH⁻-Überschuss für den pH durch das Gesamtvolumen. Für die Konzentration der ursprünglichen Probe gilt das Probenvolumen.</p>
       <p class="print-hide"><a href="neutralisation.html#beispiel-stoffmengenbilanz">Calciumhydroxid vollständig umsetzen</a></p>
     </section>
 
     <section id="s16">
       <h3>S 16 · Maßanalyse</h3>
+      <div class="abruf-frage print-hide" hidden><span id="frage-16">Die Bürette zeigt zuerst 1,20 mL und zuletzt 17,60 mL. Was liest du ab und wie bestimmst du den Verbrauch?</span>
+        <button type="button" aria-expanded="true" aria-controls="antwort-16" aria-describedby="frage-16">Antwort schließen</button>
+      </div>
+      <div id="antwort-16"><p>Du liest zwei Skalenstände ab. Verbrauch = Endstand − Anfangsstand, z. B. 17,60 mL − 1,20 mL = 16,40 mL. Rechne über n(Maßlösung) = c · V und das Stoffmengenverhältnis auf die Probe zurück. Bei Vorverdünnung multipliziere die Konzentration im Aliquot mit V<sub>Messkolben</sub>/V<sub>Originalaliquot</sub>. Im Essigmodell ergeben 16,40 mL Verbrauch an 0,1000-molarer NaOH 1,640 mmol und für das 10,00-mL-Aliquot 0,1640 mol/L Essigsäure. Faktor 5,000 ergibt 0,8200 mol/L in der Originalprobe. Wasser im Kolben nach der Entnahme ändert den Bedarf nicht. Kleine Streuung schließt einen systematisch zu späten Endpunkt nicht aus.</p></div>
       <p>Wähle für die Maßlösung bekannter Konzentration eine passende Bürette. Das Aliquot ist ein abgemessener Teil der gemischten Probe. Pipettiere die Probe, fülle die Bürettenspitze luftblasenfrei, lies den Meniskus in Augenhöhe ab, mische und dosiere nahe dem Endpunkt in kleinen Schritten. Der beobachtete Endpunkt (z.&nbsp;B. bleibender Farbumschlag) liefert eine Schätzung für das stöchiometrische ÄP-Volumen.</p>
-      <p>Verbrauch = Endstand − Anfangsstand, z. B. 17,60 mL − 1,20 mL = 16,40 mL. Rechne über n(Maßlösung) = c · V und das Stoffmengenverhältnis auf die Probe zurück. Bei Vorverdünnung multipliziere mit V<sub>Messkolben</sub>/V<sub>Originalaliquot</sub>. Im Essigmodell ergeben 16,40 mL Verbrauch an 0,1000-molarer NaOH 1,640 mmol und für das 10,00-mL-Aliquot 0,1640 mol/L Essigsäure. Faktor 5,000 ergibt 0,8200 mol/L in der Originalprobe. Wasser im Kolben nach der Entnahme ändert den Bedarf nicht. Kleine Streuung schließt einen systematisch zu späten Endpunkt nicht aus.</p>
       <p class="print-hide"><a href="massanalyse.html#beispiel-massanalyse">Bürettenstände und Verdünnung auswerten</a></p>
     </section>
 
     <section id="s17">
       <h3>S 17 · Titrationskurven, ÄP und HÄP</h3>
-      <ul>
+      <div class="abruf-frage print-hide" hidden><span id="frage-17">Wie unterscheidest du Äquivalenzpunkt, Halbäquivalenzpunkt und Endpunkt? Wo liegen die Stufenmitten bei Sprüngen nach 10,0 und 20,0 mL?</span>
+        <button type="button" aria-expanded="true" aria-controls="antwort-17" aria-describedby="frage-17">Antwort schließen</button>
+      </div>
+      <div id="antwort-17"><ul>
         <li><strong>ÄP.</strong> Stöchiometrisch passende Stoffmenge. Der Wendebereich eines gut aufgelösten Sprungs hilft bei der Schätzung. Der pH ergibt sich aus der Lösung am ÄP, etwa aus der Protolyse von Acetat.</li>
-        <li><strong>HÄP.</strong> Halbierter Verbrauch der betrachteten Stufe. Bei einer schwachen einprotonigen Säure ist c(A⁻)/c(HA) ≈ 1 und somit pH ≈ pK<sub>S</sub>. Für eine schwache Base gilt entsprechend pOH ≈ pK<sub>B</sub> bzw. pH ≈ pK<sub>S</sub> ihrer Partnersäure. Für spätere Stufen liegt das Halbäquivalenzvolumen mittig zwischen den benachbarten ÄP-Volumina, sofern die Stufen getrennt auswertbar sind.</li>
+        <li><strong>HÄP.</strong> Halbierter Verbrauch der betrachteten Stufe. Bei einer schwachen einprotonigen Säure im Pufferbereich ist c(A⁻)/c(HA) ≈ 1 und somit pH ≈ pK<sub>S</sub>. Für eine schwache Base gilt entsprechend pOH ≈ pK<sub>B</sub> bzw. pH ≈ pK<sub>S</sub> ihrer Partnersäure. Für spätere Stufen liegt das Halbäquivalenzvolumen mittig zwischen den benachbarten ÄP-Volumina, sofern die Stufen getrennt auswertbar sind. Bei zwei getrennten Sprüngen bei 10,0 und 20,0 mL liegen die Stufenmitten bei 5,0 und 15,0 mL.</li>
         <li><strong>Endpunkt.</strong> Beobachtetes Messkriterium. Ein zu früher Umschlag ergibt einen zu kleinen Verbrauch, ein zu später einen zu großen.</li>
-      </ul>
+      </ul></div>
       <p>Simulierte pH-Werte für je 20,0 mL HCl bzw. Essigsäure (je 0,100 mol/L), titriert mit 0,100-molarer NaOH bei 25&nbsp;°C. Ideales Konzentrationsmodell mit additiven Volumina und pK<sub>S</sub>(Essigsäure) = 4,75.</p>
       <table class="data">
         <thead><tr><th scope="col">V(NaOH) / mL</th><th scope="col">pH HCl</th><th scope="col">pH Essigsäure</th></tr></thead>
@@ -212,19 +241,50 @@
           <tr><th scope="row">20,1</th><td>10,40</td><td>10,40</td></tr>
         </tbody>
       </table>
-      <p>Bei zwei getrennten Sprüngen bei 10,0 und 20,0 mL liegen die Stufenmitten bei 5,0 und 15,0 mL. Am Anfang gilt das Säuremodell. Vor dem ÄP rechnest du bei HCl mit dem H₃O⁺-Rest, bei Essigsäure im Pufferbereich mit dem Paar HA/A⁻. Am ÄP entscheidet das Salz, danach bei hinreichender Zugabe der OH⁻-Überschuss im Gesamtvolumen. Lies dicht am Sprung ab. Bei 22,0 mL dominiert in beiden Proben der Überschuss von 0,200 mmol OH⁻ in 42,0 mL (pH 11,68).</p>
+      <p>Am Anfang gilt das Säuremodell. Vor dem ÄP rechnest du bei HCl mit dem H₃O⁺-Rest, bei Essigsäure im Pufferbereich mit dem Paar HA/A⁻. Am ÄP entscheidet das Salz, danach bei hinreichender Zugabe der OH⁻-Überschuss im Gesamtvolumen. Lies dicht am Sprung ab. Bei 22,0 mL dominiert in beiden Proben der Überschuss von 0,200 mmol OH⁻ in 42,0 mL (pH 11,68).</p>
       <p class="print-hide"><a href="titration.html#beispiel-titrationskurven">Beide Kurven abschnittsweise rechnen</a> · <a href="titration.html#n-t4">Zweiprotonige Säure</a> · <a href="titration.html#n-sb2-titration-4">Fallende Kurve einer schwachen Base</a></p>
     </section>
 
     <section id="s18">
       <h3>S 18 · Leitfähigkeitstitration</h3>
+      <div class="abruf-frage print-hide" hidden><span id="frage-18">Warum genügt der kleinste Rohmesswert allein nicht, um den Äquivalenzpunkt festzulegen?</span>
+        <button type="button" aria-expanded="true" aria-controls="antwort-18" aria-describedby="frage-18">Antwort schließen</button>
+      </div>
+      <div id="antwort-18"><p>Ein grobes Messraster kann das Minimum verfehlen. Verdünnung kann die Rohkurve krümmen. Beim bereits korrigierten relativen Signal S verlängerst du die beiden geraden Äste bis zum Schnitt. Im Beispiel liest du 12,0 mL ab. Wegen der 1 ∶ 1-Reaktion folgt für 20,0 mL Probe c(HCl) = 0,100 mol/L · 12,0 / 20,0 = 0,0600 mol/L.</p></div>
       <p>Trage κ (z. B. in mS/cm) gegen die NaOH-Zugabe in mL auf. Halte Temperatur und Eintauchtiefe konstant. Bei HCl ersetzt Na⁺ zunächst das beweglichere H₃O⁺. Am ÄP leiten Na⁺ und Cl⁻ weiter. Danach erhöhen Na⁺ und überschüssiges OH⁻ die Leitfähigkeit.</p>
-      <p>Verdünnung kann die Rohkurve krümmen. Beim bereits korrigierten relativen Signal S verlängerst du die beiden geraden Äste bis zum Schnitt. Der kleinste Messwert allein genügt nicht. Im Beispiel liest du 12,0 mL ab. Wegen der 1 ∶ 1-Reaktion folgt für 20,0 mL Probe c(HCl) = 0,100 mol/L · 12,0 / 20,0 = 0,0600 mol/L.</p>
-      <p class="print-hide"><a href="leitfaehigkeit.html#beispiel-leitfaehigkeit">Schnitt der Leitfähigkeitsäste berechnen</a></p>
+      <p class="print-hide"><a href="leitfaehigkeit.html#beispiel-leitfaehigkeit">Messreihe auswerten</a></p>
     </section>
   </section>
 </div>
 
 <p class="print-hide"><a href="#themen">Zum Inhaltsverzeichnis ↑</a> · <a href="index.html">Zur Modulübersicht</a></p>
 <p><small>Formeln und Tabellenwerte nach IQB, Mathematisch-naturwissenschaftliche Formelsammlung, Stand 14.02.2024, S. 10–12 und 63. <a class="print-hide" href="https://km.baden-wuerttemberg.de/fileadmin/redaktion/m-km/intern/PDF/Dateien/Gymnasium/Dokumente_Abitur/Abitur_2027/M_Mathematisch-naturwissenschaftliche_Formelsammlung.pdf#page=63" target="_blank" rel="noopener noreferrer">IQB-Tabelle öffnen ↗</a></small></p>
-</main><div class="wrap"><footer class="foot"><span>Chemie · Leistungsfach · Abitur 2028</span><a href="../index.html" class="">Zur Themenauswahl ↑</a></footer></div></body></html>
+</main><div class="wrap"><footer class="foot"><span>Chemie · Leistungsfach · Abitur 2028</span><a href="../index.html" class="">Zur Themenauswahl ↑</a></footer></div><script>
+(() => {
+  const alle = document.getElementById('alles-lesen');
+  const fragen = [...document.querySelectorAll('.abruf-frage button')];
+  function zeige(knopf, offen) {
+    document.getElementById(knopf.getAttribute('aria-controls')).classList.toggle('abruf-zu', !offen);
+    knopf.setAttribute('aria-expanded', String(offen));
+    knopf.textContent = offen ? 'Antwort schließen' : 'Antwort aufdecken';
+  }
+  const komplett = () => fragen.every(k => k.getAttribute('aria-expanded') === 'true');
+  function beschriften() {
+    alle.textContent = komplett() ? 'S11–S18 Antworten schließen' : 'S11–S18 vollständig lesen';
+  }
+  fragen.forEach(k => {
+    k.parentElement.hidden = false;
+    zeige(k, false);
+    k.addEventListener('click', () => {
+      zeige(k, k.getAttribute('aria-expanded') !== 'true');
+      beschriften();
+    });
+  });
+  alle.parentElement.hidden = false;
+  alle.addEventListener('click', () => {
+    const offen = !komplett();
+    fragen.forEach(k => zeige(k, offen));
+    beschriften();
+  });
+})();
+</script></body></html>

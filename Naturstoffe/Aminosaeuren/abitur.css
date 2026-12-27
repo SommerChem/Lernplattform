@@ -69,3 +69,28 @@
   .course-stack .task.a14:has(details[open]) .a14-legende { display:none }
   .course-stack .task.a14:has(details[open]) details { margin:2pt 0; border:0 }
 }
+
+.a14 .a14-start { list-style:none; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr)); gap:1rem; padding:0 }
+.a14-start li { border-inline-start:3px solid var(--accent); padding:.45rem 1rem .7rem; background:var(--pale) }
+.a14-start a { display:block; font-weight:700; padding:.45rem 0; color:var(--accent) }
+.a14 .a14-uebung { border:1px solid var(--line); padding-inline:.85rem; margin-block:1rem; border-radius:8px }
+.a14 .a14-uebung > summary, .a14 .a14-hinweis summary { line-height:1.4 }
+.a14 .a14-uebung table { table-layout:fixed; width:100% }
+.a14 .a14-uebung th:first-child { width:20% }
+.a14 .a14-uebung th:nth-last-child(2):nth-child(2) { width:28% }
+.a14 .a14-uebung td, .a14 .a14-uebung th { overflow-wrap:normal; hyphens:auto }
+@media (max-width:480px) {
+  .a14 .a14-uebung { padding-inline:.4rem }
+  .a14 .a14-uebung th, .a14 .a14-uebung td { padding-inline:3px; font-size:13px }
+  .a14 .a14-uebung :is(th,td) + :is(th,td) { border-inline-start:1px solid var(--line) }
+  .a14 .a14-uebung th:first-child { width:22% }
+}
+@media print {
+  .a14 .a14-hinweis svg { max-width:190pt }
+  .a14 .a14-uebung { padding-inline:0 }
+  .course-stack .task.a14:has(.a14-uebung[open]) { font-size:9.5pt; line-height:1.16 }
+  .course-stack .task.a14:has(.a14-uebung[open]) :is(p,li,th,td,summary,details) {
+    font-size:9.5pt; line-height:1.16; margin-block:2pt; padding-block:0
+  }
+  .course-stack .task.a14 .a14-raster { break-inside:avoid }
+}

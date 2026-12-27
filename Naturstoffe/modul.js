@@ -20,6 +20,7 @@
 
 
   const modul = naturstoffModul;
+  const vergleich = modul.schluessel === 'aminosaeuren' ? selbstvergleich03 : null;
   const kapitel = modul.gruppen.flatMap(gruppe => gruppe.kapitel);
   const seiten = [...kapitel, modul.lernzettel, modul.beispiel];
   const seitenNachId = new Map(seiten.map(seite => [seite.id, seite]));
@@ -134,6 +135,7 @@
       <section id="lernstand" class="sheet" aria-labelledby="lernstand-titel">
         <h2 id="lernstand-titel" tabindex="-1" data-route-heading>Dein Lernstand</h2>
         ${zugang.einzeln ? `<p>Freigegeben sind ${fachAufgaben.length} von ${aufgaben.length} Fachaufgaben.</p>` : ''}${fachAufgaben.length ? `<p>${anzahlFach} von ${fachAufgaben.length} ${zugang.einzeln ? 'freigegebenen ' : ''}Fachaufgaben als bearbeitet markiert.</p>` : ''}
+        ${fachAufgaben.length ? '<p>Die Gesamtzahl umfasst auch freiwillige Aufgaben. Für die Selbstkontrolle zählen nur die Kernaufgaben der jeweiligen Gruppe. Du kannst Wahlaufgaben jederzeit bearbeiten, ohne eine bestätigte Gruppe erneut abschließen zu müssen.</p>' : ''}
         ${zugang.erlaubt('A14') ? seitenNachId.get('A14')?.training?.stand(lesen) ?? '' : ''}
         ${zugang.alle ? `<p>${anzahlBeispiel} von ${pruefAufgaben.length} Aufgaben im technischen Beispiel als bearbeitet markiert.</p>
         <a class="btn" href="${route(modul.beispiel, uebung)}">Zum technischen Beispiel →</a>` : ''}
@@ -183,24 +185,37 @@
   function aufgabe(aufgabe) {
     const felder = aufgabe.felder ?? [];
     const teile = aufgabe.teile ?? [];
-    const teilliste = schluessel => `<ol type="a">${teile.map(teil => `<li>${text(teil[schluessel])}</li>`).join('')}</ol>`;
+    const typ = vergleich?.art(aufgabe);
+    const stufe = aufgabe.stufe;
+    const teileAb = stufe?.ab ?? teile.length;
+    const liste = (key, von=0, bis=teile.length) => von===bis ? '' :
+      `<ol type="a"${von ? ' start="'+(von+1)+'"' : ''}>${teile.slice(von,bis).map(t => `<li>${text(t[key])}</li>`).join('')}</ol>`;
+    const feldblock = `${felder.map(feld => aufgabenfeld(aufgabe.id, feld)).join('')}
+        ${felder.length ? `<div class="control"><button class="btn" type="button" data-pruefen>${typ ? 'Nur ' + typ : 'Antwort'} prüfen</button></div><p class="feedback" data-feedback role="status"></p>` : ''}`;
+    const zusatz = stufe ? (stufe.material || []).map(x=>`<p>${text(x)}</p>`).join('') + liste('frage',teileAb) : '';
+    const hilfe = (hinweis, index) => `<details><summary>${teile.length ? `Hinweis zu ${String.fromCharCode(97 + index)})` : `Hinweis ${index + 1}`}</summary><p>${text(hinweis)}</p>${teile[index]?.weiter ? `<details><summary>Weitere Hilfe</summary><p>${text(teile[index].weiter)}</p></details>` : ''}</details>`;
     const hinweise = aufgabe.hinweise ?? teile.map(teil => teil.hinweis);
     return `
       <article class="task" id="${aufgabe.id}" data-aufgabe="${aufgabe.id}">
+        ${window.lernabschluss?.istWahl03?.(aufgabe.id) ? '<div class="over">Freiwillig · für den Gruppenabschluss nicht erforderlich</div>' : ''}
         <h2>${text(aufgabe.titel)}</h2>
         <p>${text(aufgabe.frage)}</p>
         ${aufgabe.material?.length ? `<div class="taskmat">${aufgabe.material.map(zeile => `<p>${text(zeile)}</p>`).join('')}</div>` : ''}
         ${aufgabe.abbildung ? fachgrafik(aufgabe.abbildung) : ''}
-        ${teile.length ? teilliste('frage') : ''}
-        ${felder.map(feld => aufgabenfeld(aufgabe.id, feld)).join('')}
-        ${felder.length ? '<div class="control"><button class="btn" type="button" data-pruefen>Antwort prüfen</button></div><p class="feedback" data-feedback role="status"></p>' : ''}
+        ${liste('frage',0,teileAb)}
+        ${aufgabe.rechnung ? `<details class="wahlrechnung"><summary>Wahlrechnung mit Prüffeld</summary><p>${text(aufgabe.rechnung)}</p>` : ''}
+        ${stufe?.feld ? '' : feldblock}
+        ${aufgabe.rechnung ? `</details><p class="wahl-druck" hidden><b>Wahlrechnung · </b>${text(aufgabe.rechnung)}</p>` : ''}
+        ${stufe ? `<details class="aufgabenstufe"><summary>${text(stufe.titel)}</summary>${zusatz}${stufe.feld ? feldblock : ''}${hinweise.slice(teileAb).map((h,i)=>hilfe(h,i+teileAb)).join('')}</details>
+        <div class="stufendruck" hidden><b>${text(stufe.titel)}</b>${zusatz}</div>` : ''}
         <label for="${aufgabe.id}-notiz">${felder.length ? 'Deine Notizen und Begründung' : 'Deine Antwort und Notizen'}</label>
         <textarea id="${aufgabe.id}-notiz" data-notiz maxlength="16000"></textarea>
-        ${hinweise.map((hinweis, index) => `<details><summary>${teile.length ? `Hinweis zu ${String.fromCharCode(97 + index)})` : `Hinweis ${index + 1}`}</summary><p>${text(hinweis)}</p></details>`).join('')}
+        ${hinweise.slice(0,stufe ? teileAb : hinweise.length).map(hilfe).join('')}
         <details class="loesungsweg">
           <summary>Musterlösung</summary>
-          <div>${teile.length ? teilliste('loesung') : `<p>${text(aufgabe.loesung)}</p>`}</div>
+          <div>${teile.length ? liste('loesung') : `<p>${text(aufgabe.loesung)}</p>`}</div>
         </details>
+        ${vergleich?.grenze(aufgabe) ?? ''}
         <label><input type="checkbox" data-bearbeitet> Als bearbeitet markieren</label>
       </article>`;
   }
@@ -265,7 +280,7 @@
         ${seite.training ? seite.training.html(inhalt, lesen, aufgabenfeld) : inhalt
           ? (inhalt.text ?? '') + (inhalt.abbildungen ?? []).map(bild => fachgrafik(bild)).join('') +
             (inhalt.darstellung?.(fachgrafik, modellkarte) ?? '') + (inhalt.modelle ?? []).map(modellkarte).join('') +
-            (inhalt.aufgaben ?? []).map(aufgabe).join('')
+            (inhalt.anzeigefolge ?? inhalt.aufgaben ?? []).map(aufgabe).join('')
           : '<section class="sheet"><h2>In Vorbereitung</h2><p>Dieser Bereich wird noch ausgearbeitet.</p></section>'}
         <nav class="next" aria-label="Seitennavigation">
           ${vorher ? `<a href="${route(vorher)}">← ${vorher.id}</a>` : ''}
@@ -292,7 +307,7 @@
       return {gueltig,richtig};
   }
   const kern = kapitel.slice(0,13).flatMap(k=>
-    (k.inhalte?.find(p=>p.id==='ueben')?.aufgaben || []).map(task=>({k,task})));
+    (k.inhalte?.find(p=>p.id==='ueben')?.aufgaben || []).filter(task=>!window.lernabschluss?.istWahl03?.(task.id)).map(task=>({k,task})));
   function bindeAufgabe(aufgabenDaten) {
     const element = document.getElementById(aufgabenDaten.id);
     if(kern.some(e=>e.task.id===aufgabenDaten.id)){
@@ -308,13 +323,22 @@
 
     function bewerten() {
       const {gueltig,richtig}=auswerten(aufgabenDaten,felder.map(feld=>feld.value));
-      feedback.textContent = aufgabenDaten.id.startsWith('A14-') ? (
-        !gueltig ? 'Gib eine Zahl ohne Einheit ein. Komma und Punkt sind möglich.'
-          : richtig ? 'Der Zahlenwert stimmt. Prüfe deinen Lösungsweg selbst am Erwartungshorizont.'
-            : 'Prüfe Zahlenwert und Rundung.'
-      ) : !gueltig ? 'Vervollständige die Auswahl und trage in jedes Zahlenfeld eine Zahl ein.'
-        : richtig ? (aufgabenDaten.teile ? 'Die Einträge stimmen. Vergleiche deine Begründung mit der Musterlösung.' : 'Die Antworten stimmen.')
-          : 'Prüfe deine Antworten mithilfe der Hinweise.';
+      let hinweis = '';
+      if (gueltig && !richtig && aufgabenDaten.id === 'A07-04') {
+        const wert = Number(felder[0].value.trim().replace(',', '.'));
+        if (wert === 9.77 || Math.abs(wert - 9.7733) < 0.0006) {
+          hinweis = 'Das passt zum Gleichgewichtsmodell. Für b) brauchst du die Vorbilanz. Wie viel HG bleibt und wie viel G⁻ entsteht, wenn das zugegebene OH⁻ vollständig reagiert?';
+        } else if (Math.abs(wert - (9.60 + Math.log10(1.2 / 0.8))) < 0.0001) {
+          hinweis = 'Der Rechenwert passt. Runde erst das Ergebnis auf zwei Nachkommastellen.';
+        } else {
+          hinweis = 'Prüfe die Stoffmengen nach beiden Zugaben. Steht G⁻ im Zähler und HG im Nenner?';
+        }
+      }
+      feedback.textContent = vergleich?.art(aufgabenDaten)
+        ? vergleich.meldung(aufgabenDaten, gueltig, richtig, hinweis)
+        : !gueltig ? 'Vervollständige die Auswahl und trage in jedes Zahlenfeld eine Zahl ein.'
+          : richtig ? (aufgabenDaten.teile ? 'Die Einträge stimmen. Vergleiche deine Begründung mit der Musterlösung.' : 'Die Antworten stimmen.')
+            : 'Prüfe deine Antworten mithilfe der Hinweise.';
       feedback.classList.toggle('wrong', !richtig);
     }
 
@@ -335,6 +359,12 @@
       speichern(key('geprueft'), true);
       bewerten();
     });
+    if (aufgabenDaten.rechnung && (felder.some(f=>f.value) || lesen(key('geprueft')))) {
+      element.querySelector('.wahlrechnung').open = true;
+    }
+    if (aufgabenDaten.stufe?.feld && (felder.some(f=>f.value) || lesen(key('geprueft')))) {
+      element.querySelector('.aufgabenstufe').open = true;
+    }
     if (felder.length && lesen(key('geprueft'))) bewerten();
   }
 
@@ -421,6 +451,14 @@
     const ziel = istLernstand ? ansicht.querySelector('#lernstand-titel') : ansicht.querySelector('h1');
     if (navigation || istLernstand) ziel.focus();
     if (navigation && !istLernstand) window.scrollTo(0, 0);
+    if (['A06','A07','A12'].includes(id) || (modul.schluessel==='aminosaeuren' && ['A02','A04','A08','A10','A13'].includes(id))) {
+      const karte = document.getElementById(fragment.split('/')[2] || '');
+      if (karte?.matches('.task, fruehere-antworten details') && ansicht.contains(karte)) {
+        karte.tabIndex = -1;
+        karte.focus({preventScroll:true});
+        karte.scrollIntoView({block:'start'});
+      }
+    }
   }
 
   document.querySelector('.skip').addEventListener('click', event => {

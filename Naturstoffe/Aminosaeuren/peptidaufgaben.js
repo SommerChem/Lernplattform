@@ -35,12 +35,8 @@ const peptidAufgaben = [
   },
   {
     "id": "A08-02",
-    "titel": "Eine Markierung verfolgen",
-    "frage": "Du verfolgst ein markiertes Atom beim Aufbau und beim Abbau. Prüfe, was die formale Atombilanz vorhersagt.",
-    "material": [
-      "Gly + Ala → Gly–Ala + Wasser. Nur das OH-Sauerstoffatom von Gly trägt die Marke ¹⁸O. Verwende die feste Zuordnung des Modells ohne Austausch.",
-      "¹⁸O ist ein unterscheidbares Sauerstoffisotop. Es wird hier wie jedes andere O-Atom gebunden."
-    ],
+    "titel": "Wahlauftrag · Eine Markierung verfolgen",
+    "frage": "Bearbeite diesen Wahlauftrag nach deiner Hydrolysezeichnung.",
     "felder": [
       {
         "id": "wert",
@@ -62,19 +58,28 @@ const peptidAufgaben = [
       {
         "frage": "Gib an, wo die Marke im Modell endet. Ordne auch die beiden H des Wassers zu.",
         "hinweis": "Trenne das Carbonyl-O vom OH-Sauerstoff.",
-        "loesung": "Das markierte OH von Gly liefert O und ein H des Wassers. Das zweite H stammt formal vom Amino-N des Alanins. Das Carbonyl-O bleibt am Gly-Rest."
+        "loesung": "Die Marke landet im Wasser. Das markierte OH von Gly liefert O und ein H des Wassers. Das zweite H stammt formal vom Amino-N des Alanins. Das Carbonyl-O bleibt am Gly-Rest."
       },
       {
         "frage": "Spalte ein unmarkiertes Gly–Ala formal mit H₂¹⁸O. Zeichne die markierte Gruppe.",
         "hinweis": "Lies die Zuordnung in Gegenrichtung.",
-        "loesung": "An das Carbonyl-C des Gly-Rests tritt ¹⁸OH. Es entsteht H₂N–CH₂–C(=O)–¹⁸OH. Das andere H ergänzt das Amid-N zum Amino-N des Alanins."
+        "loesung": "An das Carbonyl-C des Gly-Rests tritt ¹⁸OH. Es entsteht H₂N–CH₂–C(=O)–¹⁸OH. Das andere H ergänzt das Amid-N zum Amino-N des Alanins. Das zweite Produkt ist H₂N–CH(CH₃)–COOH."
       },
       {
         "frage": "Beurteile die Behauptung, eine ausgeglichene Gleichung beweise diesen Weg im Experiment.",
         "hinweis": "Was könnte ein Austausch mit dem Lösungsmittel ändern?",
         "loesung": "Die Bilanz fixiert die Gesamtzahl markierter Atome. Sie legt weder die Zwischenstufen noch einen möglichen O-Austausch mit Wasser fest. Ein Vergleich mit einer Austauschkontrolle unter gleichen Bedingungen wäre nötig, selbst eine passende Endverteilung wäre kein eindeutiger Mechanismusbeweis."
       }
-    ]
+    ],
+    "stufe": {
+      "ab": 0,
+      "feld": true,
+      "titel": "Isotopenweg bei Bildung und Hydrolyse · mit Prüffeld",
+      "material": [
+        "Gly + Ala → Gly–Ala + Wasser. Nur das OH-Sauerstoffatom der Carboxygruppe von Gly ist mit ¹⁸O markiert. Verfolge die Atome in beiden Richtungen nach der formalen Zuordnung ohne Austausch mit dem Lösungsmittel.",
+        "¹⁸O ist ein unterscheidbares Sauerstoffisotop. Es wird hier wie jedes andere O-Atom gebunden."
+      ]
+    }
   },
   {
     "id": "A08-03",
@@ -92,7 +97,7 @@ const peptidAufgaben = [
     ],
     "teile": [
       {
-        "frage": "Schreibe die beiden Produkte als ungeladene Halbstrukturformeln.",
+        "frage": "Zeichne beide Produkte der Hydrolyse als ungeladene Halbstrukturformeln. Markiere, wo H und OH aus dem Wasser hinzukommen.",
         "hinweis": "Trenne nach dem zweiten Carbonyl-C.",
         "loesung": "Links entsteht H₂N–CH₂–C(=O)–NH–CH(CH₃)–COOH, rechts H₂N–CH₂–C(=O)–NH–CH₂–COOH. OH ergänzt links die Carboxygruppe, H rechts die Aminogruppe."
       },
@@ -110,11 +115,8 @@ const peptidAufgaben = [
   },
   {
     "id": "A08-04",
-    "titel": "Eine Bilanz mit zwei Produkten",
-    "frage": "Du bestimmst aus der Wassermenge die Anteile zweier Produkte. Werte ein idealisiertes Reaktionsprotokoll ohne Nebenreaktionen aus.",
-    "material": [
-      "3,00 mmol Glycin werden restlos in lineares Gly–Gly und Gly–Gly–Gly überführt. Formale Wasserabgabe 1,80 mmol."
-    ],
+    "titel": "Wahlauftrag · Eine Bilanz mit zwei Produkten",
+    "frage": "Bearbeite diesen Wahlauftrag nach deiner Hydrolysezeichnung.",
     "felder": [
       {
         "id": "wert",
@@ -126,7 +128,7 @@ const peptidAufgaben = [
       {
         "frage": "Stelle für die Stoffmengen x des Di- und y des Tripeptids zwei Bilanzen auf.",
         "hinweis": "Zähle einmal Reste und einmal neue Verknüpfungen.",
-        "loesung": "Die Restebilanz lautet 2x + 3y = 3,00 mmol. Pro Di- bzw. Tripeptid entstehen formal ein bzw. zwei Wasser. Damit x + 2y = 1,80 mmol."
+        "loesung": "Die Restebilanz lautet 2x + 3y = 3,00 mmol. Pro Di- bzw. Tripeptid entstehen formal ein bzw. zwei Wasser. Damit x + 2y = 1,80 mmol. Die Wasserbilanz zählt die neuen Peptidbindungen. Sie beschreibt keinen Mechanismus."
       },
       {
         "frage": "Bestimme beide Produktmengen und prüfe sie durch Einsetzen.",
@@ -138,7 +140,15 @@ const peptidAufgaben = [
         "hinweis": "Tausche zwei Dreierketten gegen gleich viele Ketten anderer Längen.",
         "loesung": "Zwei Dreierketten lassen sich bilanziell durch eine Zweier- und eine Viererkette ersetzen. Auch 0,90 mmol Di-, 0 mmol Tri- und 0,30 mmol Tetrapeptid ergeben 1,80 + 1,20 = 3,00 mmol Reste und 0,90 + 0,90 = 1,80 mmol Wasser. Die Mischung ist nicht eindeutig."
       }
-    ]
+    ],
+    "stufe": {
+      "ab": 0,
+      "feld": true,
+      "titel": "Stoffmengen zweier linearer Produkte · mit Prüffeld",
+      "material": [
+        "3,00 mmol Glycin werden restlos in lineares Gly–Gly und Gly–Gly–Gly überführt. Formale Wasserabgabe 1,80 mmol."
+      ]
+    }
   },
   {
     "id": "A08-05",
@@ -174,12 +184,8 @@ const peptidAufgaben = [
   },
   {
     "id": "A08-06",
-    "titel": "Das fehlende Elektronenpaar",
-    "frage": "Du prüfst eine gezeichnete Peptidgruppe mit der Oktettregel. Korrigiere ein fehlerhaftes Lewis-Modell. Nutze die Mesomerieansicht.",
-    "material": [
-      "Aus –C(=O)–NH– soll durch Verschieben des freien N-Paares allein –C(=O)=N⁺H– entstehen. Beide äußeren Bindungen führen zu Kohlenstoffatomen.",
-      "Zum Vergleich sind die Grenzformeln –C(=O)–NH– ↔ –C(–O⁻)=N⁺H– gegeben. Ein gebogener Pfeil zeigt vom Elektronenpaar zu seinem neuen Platz."
-    ],
+    "titel": "Wahlauftrag · Das Oktett prüfen",
+    "frage": "Vergleiche zuerst die beiden Grenzformeln im Modell.",
     "felder": [
       {
         "id": "wert",
@@ -195,15 +201,24 @@ const peptidAufgaben = [
       },
       {
         "frage": "Ergänze die freien Elektronenpaare in beiden vorgegebenen Grenzformeln. Zeige mit zwei Pfeilen, wie sich das Oktett erhalten lässt.",
-        "hinweis": "Wohin kann das π-Paar der C=O-Bindung ausweichen?",
+        "hinweis": "Welche Bindungsordnung am C muss sich gleichzeitig ändern?",
         "loesung": "–C(=O)–NH– ↔ –C(–O⁻)=N⁺H–. Links O mit zwei freien Paaren, N mit einem. Ein gebogener Vollpfeil führt vom freien N-Paar in die C–N-Bindung, zugleich einer vom π-Paar der C=O-Bindung zum O. Rechts hat O drei freie Paare, N keines. Beide C-Darstellungen erfüllen die Oktettregel."
       },
       {
         "frage": "Begründe die Formalladungen rechts rechnerisch und deute ↔.",
         "hinweis": "Ordne jedem Atom die Hälfte der Bindungselektronen zu.",
-        "loesung": "O erhält formal 6 + 1 Elektronen, also 6 − 7 = −1. N erhält 0 + 4, also 5 − 4 = +1. Die Summe ist null. ↔ verbindet zwei Beiträge zur Beschreibung eines delokalisierten Zustands."
+        "loesung": "O erhält formal 6 + 1 Elektronen, also 6 − 7 = −1. N erhält 0 + 4, also 5 − 4 = +1. Die Summe ist null. ↔ verbindet zwei Beiträge zur Beschreibung eines delokalisierten Zustands. Die C–N-Bindung hat partiellen Doppelbindungscharakter. Drehen stört die Überlappung der p-Orbitale. Das begünstigt die annähernd ebene Peptidgruppe."
       }
-    ]
+    ],
+    "stufe": {
+      "ab": 0,
+      "feld": true,
+      "titel": "Grenzformeln und Elektronenpfeile · mit Prüffeld",
+      "material": [
+        "Aus –C(=O)–NH– soll durch Verschieben des freien N-Paares allein –C(=O)=N⁺H– entstehen. Beide äußeren Bindungen führen zu Kohlenstoffatomen.",
+        "Zum Vergleich sind die Grenzformeln –C(=O)–NH– ↔ –C(–O⁻)=N⁺H– gegeben. Ein gebogener Pfeil zeigt vom Elektronenpaar zu seinem neuen Platz."
+      ]
+    }
   },
   {
     "id": "A08-07-abstand",
@@ -297,10 +312,9 @@ const peptidAufgaben = [
   {
     "id": "A08-09",
     "titel": "Bilanz oder Syntheseweg?",
-    "frage": "Du prüfst, was eine Stoffbilanz über den Reaktionsweg aussagt. Entscheide, welche Aussagen ein Modellversuch trägt.",
+    "frage": "Was verrät die Nettogleichung über eine Peptidsynthese?",
     "material": [
-      "Fiktive Proben bei gleicher Auswertungszeit. A enthält nur Gly und Ala in Wasser bei Raumtemperatur, kein Peptid nachweisbar. B enthält einen aktivierten Gly-Ester Gly–OR und Ala mit reaktionsfähiger Aminogruppe, Gly–Ala und ROH nachgewiesen. R steht für einen organischen Rest.",
-      "Am Ribosom hängt die Kette über eine Esterbindung an einer Träger-RNA. Eine zweite Träger-RNA bringt den nächsten, nach der Sequenz ausgewählten Baustein. Dessen Aminogruppe übernimmt die Kette."
+      "Modellversuch A · Nach dem Mischen von Glycin und Alanin in Wasser bei Raumtemperatur ist zum Messzeitpunkt kein Peptid nachweisbar."
     ],
     "felder": [
       {
@@ -330,8 +344,8 @@ const peptidAufgaben = [
         "loesung": "Gly + Ala → Gly–Ala + H₂O gibt die formale Zusammensetzung an. In Wasser sind die Aminogruppen häufig protoniert, eine freie Carboxygruppe ist wenig reaktiv. Eine schnelle, selektive Bildung folgt daraus nicht. Unter der Nachweisgrenze bleibt eine kleine Umsetzung möglich."
       },
       {
-        "frage": "Formuliere für B die Stoffgleichung mit Halbstrukturformeln.",
-        "hinweis": "Verfolge die Estergruppe bis zum Alkohol.",
+        "frage": "Zeichne für B die Stoffgleichung mit Halbstrukturformeln. Welches zweite Produkt entsteht?",
+        "hinweis": "Vergleiche die Bindungspartner des Carbonyl-C vor und nach der Reaktion. Was geschieht mit –OR?",
         "loesung": "H₂N–CH₂–C(=O)–OR + H₂N–CH(CH₃)–COOH → H₂N–CH₂–C(=O)–NH–CH(CH₃)–COOH + ROH. Beim Ersatz der OR-Gruppe durch den Aminoteil wird formal ein H auf OR übertragen."
       },
       {
@@ -339,7 +353,16 @@ const peptidAufgaben = [
         "hinweis": "Was trägt die wachsende Kette vor der Übertragung?",
         "loesung": "Auch am Ribosom wird eine an tRNA über eine Esterbindung aktivierte Acylgruppe auf eine Aminogruppe übertragen. Die bisherige Träger-tRNA wird frei. In B fehlt die Bindung des zweiten Bausteins an seine tRNA und die sequenzgesteuerte Auswahl. B erklärt die Reaktivität nur ausschnittsweise."
       }
-    ]
+    ],
+    "stufe": {
+      "ab": 1,
+      "feld": true,
+      "titel": "Wahlauftrag · Übertragung vom aktivierten Ester",
+      "material": [
+        "Modellversuch B · Ein aktivierter Glycinester Gly–OR reagiert mit Alanin zu Gly–Ala und einem weiteren Produkt. R ist ein organischer Rest. Die Aminogruppe ist reaktionsfähig.",
+        "Am Ribosom ist die wachsende Kette über eine Esterbindung an tRNA gebunden. Die Aminogruppe des nächsten, an eine zweite tRNA gebundenen Bausteins übernimmt die Kette. Die Sequenz bestimmt die Auswahl."
+      ]
+    }
   },
   {
     "id": "A09-01",
@@ -513,8 +536,8 @@ const peptidAufgaben = [
   },
   {
     "id": "A09-06",
-    "titel": "Was kostet ein Ringschluss?",
-    "frage": "Du prüfst, wann die Regel für offene Ketten gilt. Vergleiche die lineare Kette Gly–Ala–Gly mit ihrem hypothetischen Kopf-Schwanz-Ring.",
+    "titel": "Wie verändert der Ringschluss die Wasserbilanz?",
+    "frage": "Zeichne zuerst die lineare Kette Gly–Ala–Gly. Verbinde dann in deiner Skizze beide Enden zu einem Ring. Prüfe, für welche Form die Regel n − 1 gilt. Der Vergleich bereitet dich auf K06 vor.",
     "material": [
       "Summenformeln freier Bausteine Gly C₂H₅NO₂, Ala C₃H₇NO₂. Nur Verknüpfungen zwischen Amino- und Carboxyenden betrachten.",
       "Im Ring ist das letzte Carbonyl-C zusätzlich mit dem N des ersten Gly-Rests verbunden."

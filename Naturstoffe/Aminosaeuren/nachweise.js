@@ -15,38 +15,58 @@ const nachweise = (() => {
       {id:'modell',titel:name,text:block('Interaktives Modell · '+key,frage,`<p>${text}</p>
         <nachweis-labor data-kapitel="${key}"></nachweis-labor>
         <details open class="nw-fallback"><summary>Ersatzansicht · Vergleich ohne Grafik</summary>${ersatz}</details>`,'sheet')},
-      {id:'ueben',titel:'Üben',text:guide,aufgaben:tasks.slice(0,grenze)},
+      {id:'ueben',titel:'Üben',text:key==='A12'?`<article class="sheet"><h2>Vom Elektronenpaar zur Bindung</h2><p>Beginne mit 01 und 02. Gehe für die Protonenabgabe direkt zu <a href="#A12/ueben/A12-04">04</a>. Die <a href="#A12/ueben/A12-03">Rechnung in 03</a> ist eine freiwillige Vertiefung.</p><p>Notiere deine Begründungen. Das Prüffeld erfasst nur das angegebene Teilergebnis. Vergleiche alle drei Antworten mit der Musterlösung.</p></article>`:guide,aufgaben:tasks.slice(0,grenze)},
       {id:'vertiefung',titel:'Vertiefung',text:(key==='A12'?'<fruehere-antworten gruppe="A12/vertiefung"></fruehere-antworten>':'')+guide,aufgaben:tasks.slice(grenze)}
     ];
   };
   const A12=kapitel('A12',
-    block('Biuret-Reaktion','Warum bleibt nur die Wasserprobe blau?',`
-      <p>Vergleiche zwei farblose Lösungen. Zu Wasser und zu einer Proteinlösung kommt jeweils dasselbe blaue, alkalische Biuret-Reagenz. Der Wasseransatz bleibt blau, der Proteinansatz erscheint violett. Welche Rolle spielen die Peptidgruppen?</p>
-      <p>In der Lösung ist Kupfer(II) schon vor dem Test von Bindungspartnern umgeben. Im hier gewählten Reagenz hilft Tartrat, Cu(II) in alkalischer Lösung zu halten. Kommen passende Peptidketten hinzu, können Gruppen der Kette an Kupferzentren binden und bisherige Partner verdrängen. Das Gemisch absorbiert andere Anteile des sichtbaren Lichts. Das durchgelassene Licht erscheint nun violett.</p>
-      <p class="dn-note">Die Farbe ist eine Beobachtung. Der Austausch von Bindungspartnern ist eine Deutung. Für eine Zuordnung zu einem ganz bestimmten Teilchen reicht der Farbeindruck allein nicht.</p>`)+
-    block('Teilchen und Symbole','Woher kommt das Bindungspaar?',`
-      <p>Ein <b>Komplex</b> umfasst ein Zentralteilchen und die daran gebundenen Liganden. Hier ist das Metallzentrum Cu(II). Als <b>Ligand</b> kann ein Molekül oder Ion wirken, etwa eine Peptidkette mit geeigneten Bindungsstellen. Das unmittelbar beteiligte Atom im Liganden heißt <b>Donoratom</b>. Ein Ligand kann mit mehreren Donoratomen an dasselbe Zentrum binden.</p>
-      <p class="dn-note"><b>N: &nbsp; + &nbsp; Cu(II) &nbsp; → &nbsp; N→Cu(II)</b><br>Symbolischer Ausschnitt. Der Doppelpunkt steht für ein ausgewähltes freies Elektronenpaar. Ladungen und übrige Bindungen sind hier ausgeblendet.</p>
-      <p>Bei der Bildung einer <b>koordinativen Bindung</b> stellt das Donoratom beide Elektronen des gemeinsamen Bindungspaars bereit. Das Metallion nimmt das Paar als Bindungspartner an. Am kurzen Pfeil N→Cu liest du die Herkunft des Paars ab. Ein Strich N–Cu markiert denselben Kontakt, ohne diese Herkunft zu zeigen. Ein langer Reaktionspfeil zwischen zwei Zuständen hat eine andere Aufgabe.</p>
-      <p>Das Metall wird dabei im Modell nicht reduziert. Die römische Zahl II bezeichnet die Oxidationsstufe. Cu²⁺ steht für das Ion bei der formalen Zerlegung. Die Gesamtladung eines Komplexes ergibt sich aus der Summe aller Ionen- und Ligandenladungen in der jeweils gebundenen Protonierungsform. Mehrere Kontakte eines Liganden vervielfachen seine Ladung nicht.</p>`)+
-    block('Von A08 und A09 zur Koordination','Welches Stickstoffatom kann binden?',`
-      <p><b>Am Kettenanfang</b> besitzt ein protoniertes –NH₃⁺ vier Bindungen am N. Das freie Paar der Aminogruppe ist in der Bindung zum Proton aufgegangen. Eine Base kann ein Proton aufnehmen. In der Form –NH₂ steht am N wieder ein freies Paar zur Verfügung.</p>
-      <p class="dn-note">R–NH₃⁺ + OH⁻ ⇌ R–NH₂ + H₂O</p>
-      <p><b>Im Rückgrat</b> ist die Situation anders. In der neutralen <a href="#A08/modell">Peptidgruppe</a> ist ein Elektronenpaar des N über das Amidsystem delokalisiert. Das erklärt den partiellen Doppelbindungscharakter. Ein neutrales Amid-N ist ein viel schlechterer Donor als ein Amin-N.</p>
-      <p>Eine Koordination in der Nachbarschaft kann die Abgabe eines Protons am Amid-N begünstigen. Das Cu(II)-Zentrum stabilisiert durch Bindung die deprotonierte Form. Im alkalischen Milieu kann eine Base das Proton aufnehmen. Die folgende formale Bilanz zeigt nur die Änderung an einer Stelle.</p>
+    block('Biuret-Reaktion','Warum wird die Albuminprobe violett?',`
+      <p>Zwei farblose Proben erhalten dasselbe blaue, alkalische Biuret-Reagenz. Vergleiche die Farben nach gleicher Zeit.</p>
+      <div class="nw-befund"><span>Wasser · blau</span><span>Albuminlösung · violett</span></div>
+      <p><b>Beobachtung.</b> Nur der Ansatz mit dem Protein Albumin weicht vom Blau der Wasserprobe ab. Welche Stelle der Peptidkette könnte an ein Kupfer(II)-Ion binden?</p>
+      <p><b>Deine Skizze.</b> Die gezeigte Peptidgruppe hat bereits ein Proton abgegeben. Die beiden Punkte stehen für ein freies Elektronenpaar. Übertrage den Ausschnitt, markiere das Paar und zeichne den Bindungspfeil zum Metallion.</p>
+      <div class="dn-note nw-pair" role="img" aria-label="Kettenausschnitt R–C(=O)–N minus–R Strich. Am N ist ein freies Elektronenpaar markiert. Daneben ein Kupfer(II)-Ion.">
+        <svg viewBox="0 0 270 112" aria-hidden="true">
+          <g fill="currentColor" text-anchor="middle" font-size="19" font-weight="650">
+            <text x="19" y="62">R</text><text x="69" y="62">C</text><text x="69" y="19">O</text>
+            <text x="124" y="62">N</text><text x="138" y="45">−</text><text x="124" y="105">R′</text>
+            <text x="231" y="62">Cu²⁺</text>
+            <circle cx="148" cy="51" r="2.8"/><circle cx="148" cy="61" r="2.8"/>
+          </g>
+          <path d="M31 55H57 M66 25V43 M72 25V43 M81 55H112 M124 68V86" stroke="currentColor" stroke-width="2"/>
+        </svg></div>
+      <p>R und R′ stehen für die übrige Kette. Die Ladung am N ist die formale Ladung in der gezeigten Grenzform. Weitere Elektronenpaare und Bindungspartner des Kupfers sind ausgeblendet.</p>
+      <details><summary>Hinweis zur Skizze</summary><p>Neben welchem Atom liegen die beiden Punkte? Dort beginnt dein Pfeil.</p></details>
+      <details class="loesungsweg"><summary>Skizze und Begründung vergleichen</summary><p><b>N → Cu(II)</b> · Das N-Atom stellt beide Elektronen für das gemeinsame Bindungspaar bereit. Das Kupfer(II)-Ion ist der Bindungspartner. Der Pfeil zeigt vom N zum Kupferzentrum.</p></details>`)+
+    block('Teilchenmodell','Wie erklärt die Bindung den Farbwechsel?',`
+      <p>Die Peptidkette ist ein <b>Ligand</b>. Das N-Atom, das sein freies Elektronenpaar für die Bindung bereitstellt, heißt <b>Donoratom</b>. Diese gemeinsame Bindung heißt <b>koordinative Bindung</b>. Das Kupfer(II)-Ion bildet mit seinen Liganden einen <b>Komplex</b>.</p>
+      <p>Schon im blauen Reagenz hat Cu(II) Bindungspartner. Tartrat hilft hier, Cu(II) in alkalischer Lösung zu halten. Geeignete Gruppen der Peptidkette können bisherige Bindungspartner verdrängen. Dadurch verändert sich die Absorption von sichtbarem Licht. Die Lösung erscheint violett.</p>
+      <p class="dn-note">Die Farbe passt zu einer veränderten Umgebung des Kupfers. Welche Atome genau beteiligt sind, lässt sich an der Farbe allein nicht ablesen. Der Pfeil zeigt eine mögliche Bindung im Ausschnitt.</p>`)+
+    block('Drei Vorgänge unterscheiden','Was passiert mit dem Elektronenpaar?',`
+      <p><b>Koordination.</b> Bei N → Cu(II) stellt N das Paar für eine gemeinsame Bindung bereit. N–Cu zeigt dieselbe Bindung, lässt aber offen, von welchem Atom das Paar stammt.</p>
+      <p><b>Protonenübertragung.</b> Beim neutralen Amid ist das Paar am N über die <a href="#A08/modell">Peptidgruppe</a> delokalisiert und für die Bindung an Cu(II) schlecht verfügbar. Bindet Cu(II) an eine benachbarte Gruppe, kann das die Protonenabgabe am Amid-N erleichtern. Eine Base nimmt H⁺ auf. Das Elektronenpaar der gelösten N–H-Bindung bleibt am N.</p>
       <p class="dn-note">…–C(=O)–NH–… + OH⁻ ⇌ …–C(=O)–N⁻–… + H₂O</p>
-      <p>Die negative Ladung ist hier in einer Grenzform am N eingetragen. Das deprotonierte Amid-N kann nun ein Paar zur Koordination beitragen. Auch bei dieser Änderung bleibt die Kette intakt. Das ist keine Hydrolyse. Die Darstellung legt weder die zeitliche Reihenfolge der Bindungsbildung und Protonenabgabe noch das Ausmaß der Deprotonierung fest.</p>`)+
-    block('Grenzen des Modells','Was fehlt am Bildrand?',`
-      <p>Vergleiche im <a href="#A12/modell">Bindungsmodell</a> das Ende mit einer inneren Gruppe. Ein Kontakt zeigt nur einen Ausschnitt. Weitere Donoren, auch O-Atome, sind möglich. Sequenz, pH, Verhältnis von Kupfer zu Peptid und Zugänglichkeit beeinflussen das Gemisch. Selbst bei Ovalbumin ließ sich der Befund nicht auf eine einzige Chelatstruktur zurückführen.</p>
-      <p>Wie bei den <a href="#A10/modell">Proteinstrukturen</a> bräuchtest du für räumliche Aussagen geeignete Strukturdaten. Ohne sie liefert die Richtung eines Pfeils auf dem Papier keinen Bindungswinkel. Auch Zahl der Liganden und Gesamtladung bleiben ohne vollständige Zusammensetzung offen.</p>`),
-    beispiel('Ein Ligand mit zwei Kontaktstellen',`
-      <p><b>Auftrag.</b> Eine fiktive Einheit enthält genau ein Cu²⁺, einen Peptidliganden L⁻ mit zwei N-Kontakten zum selben Zentrum und zwei neutrale einzähnige Liganden. Ermittle Ligandenzahl, Kontakte und Ladung. Kann das auch aus nur einem gezeichneten N→Cu folgen?</p>
-      <p><b>1 · Teilchen zählen.</b> L ist zweizähnig und bleibt trotz seiner zwei Kontakte ein Teilchen. Mit den beiden neutralen Liganden sind es drei Liganden.</p>
-      <p><b>2 · Bindungen zählen.</b> Zwei Kontakte von L und je einer der beiden anderen ergeben 2 + 1 + 1 = 4 Kontakte zum Zentrum.</p>
-      <p><b>3 · Ladung prüfen.</b> Die Liste ist vollständig. Daher gilt z = +2 − 1 + 2 · 0 = +1. Ein einfach negatives Gegenion außerhalb der Einheit würde die Ladung ausgleichen. Ein einzelner Pfeil verrät diese Bilanz nicht. Die Zahlen sind Rechenvorgaben für ein Gedankenmodell.</p>`)+
-    begleitet('Ein Proton wechselt den Partner','Ein bereits über eine andere Stelle gebundener Ligand trägt eine innere –C(=O)–NH–Gruppe. Die gesamte Einheit hat zunächst z = +1. Das N gibt genau ein Proton an OH⁻ ab und bindet zusätzlich an Cu(II). Wie ändern sich Gesamtladung und Kontaktzahl? Was gilt für die Oxidationsstufe?','Bilanziere zuerst das Proton außerhalb der Einheit. Was passiert mit dem Bindungspaar der N–H-Bindung?','Die Einheit verliert H⁺, das Elektronenpaar bleibt zurück. Daher sinkt z von +1 auf 0. Mit OH⁻ entsteht H₂O, die Gesamtladung beider Seiten ist 0. Der neue Kontakt erhöht die Kontaktzahl um eins. Es kommt kein weiterer Ligand hinzu. Kupfer bleibt in Stufe +II.'),
+      <p>Das deprotonierte Amid-N kann nun ein Paar bereitstellen. Die C–N-Bindung bleibt erhalten. Cu(II) kann die deprotonierte Form stabilisieren. Die Bilanz legt weder eine zeitliche Reihenfolge noch eine vollständige Protonenabgabe aller Peptidgruppen fest.</p>
+      <p><b>Redoxreaktion.</b> Dafür müssten sich Oxidationszahlen ändern. Bei der gezeigten Koordination bleibt Kupfer in der Oxidationsstufe +II. Der Bindungspfeil bedeutet keine Reduktion zu elementarem Kupfer.</p>
+      <p><b>Zum Vergleich am Kettenanfang</b> · Bei R–NH₃⁺ hat N vier Bindungen und kein freies Paar. Nach R–NH₃⁺ + OH⁻ ⇌ R–NH₂ + H₂O besitzt das Amin-N ein verfügbares Paar. Im <a href="#A12/modell">Bindungsmodell</a> kannst du beide Stellen vergleichen.</p>`)+
+    block('Modellgrenzen','Was bleibt außerhalb des Ausschnitts offen?',`
+      <p>Ein Ligand kann an mehreren Stellen binden. Auch O-Atome kommen als Donoren infrage. Welche Stellen erreichbar sind, hängt unter anderem von Sequenz, Faltung und pH ab. Ein gezeichneter Winkel liefert keinen Messwert für die Raumstruktur.</p>
+      <p><a href="#A12/ueben/A12-01">Erkläre zuerst einen Kontakt.</a> Wenn dir das gelingt, kannst du <a href="#A13">die Nachweise vergleichen</a> oder <a href="#A12/vertiefung/A12-07">eine Skizze kritisch prüfen</a>. Für Kontaktzahl und Ladung findest du ein <a href="#A12/beispiele">zusätzliches Rechenbeispiel</a>.</p>`),
+    beispiel('Vom Farbbefund zum Bindungspfeil',`
+      <p><b>Auftrag.</b> Der Blindansatz bleibt blau, die Albuminprobe wird violett. Erkläre den Befund mit der gegebenen Stelle …–C(=O)–N⁻–CH₂–… .</p>
+      <p><b>1 · Stelle finden.</b> Das N ist hier deprotoniert. In dieser Grenzform hat es zwei Einfachbindungen und zwei freie Elektronenpaare. Für die gezeigte Bindung genügt eines davon.</p>
+      <p><b>2 · Pfeil begründen.</b> Beide Elektronen des gemeinsamen Bindungspaars stammen vom N. Deshalb zeichne ich N → Cu(II). Die ganze Kette ist der Ligand.</p>
+      <p><b>3 · Zur Farbe zurückkehren.</b> Die Bindung von Peptidgruppen verändert die Umgebung von Cu(II) und damit die Lichtabsorption. Das erklärt den Unterschied zum Blindansatz. Die genaue Struktur des Komplexes bleibt offen.</p>`)+
+    begleitet('Welches Paar steht nach der Protonenabgabe bereit?','Am Kettenende wird aus R–NH₃⁺ mit OH⁻ die Form R–NH₂. Für diese Form siehst du N → Cu(II). Erkläre, wohin das Proton gelangt und wofür das Elektronenpaar verwendet wird.','Verfolge zuerst nur das H-Atom der gelösten N–H-Bindung. Bei welchem Atom bleiben die beiden Elektronen?','OH⁻ nimmt H⁺ auf und wird zu H₂O. Das bisherige Bindungspaar bleibt am N zurück. Es steht am Amin-N als freies Paar für die koordinative Bindung zur Verfügung. Am gemeinsamen Paar sind anschließend N und Cu beteiligt. Kupfer bleibt in der Oxidationsstufe +II.')+
+    block('Freiwillige Vertiefung','Ein Ligand mit zwei Kontaktstellen',`
+      <p>In einem Gedankenmodell binden eine Peptidkette L an zwei Stellen und zwei Wassermoleküle an je einer Stelle an dasselbe Kupferzentrum.</p>
+      <p><b>Teilchen.</b> Die Kette bleibt ein Ligand. Mit den Wassermolekülen sind es 1 + 2 = 3 Liganden.</p>
+      <p><b>Kontakte.</b> Zähle nun die Bindungen zum Kupferzentrum. Du erhältst 2 + 1 + 1 = 4 Kontakte. Die Winkel sind unbekannt.</p>
+      <details><summary>Zusatzangaben für die Ladungsbilanz</summary><p>Die Liste ist vollständig. Gegeben sind Cu²⁺, L⁻ und zwei neutrale H₂O. Bestimme die Ladungszahl z der Einheit. Berücksichtige jedes Teilchen genau einmal.</p>
+      <details class="loesungsweg"><summary>Rechnung vergleichen</summary><p>z = (+2) + (−1) + 2 · 0 = +1. Die Kette trägt trotz zweier Kontakte nur einmal −1 bei. Ein einfach negatives Gegenion außerhalb der Einheit würde die Ladung ausgleichen.</p></details></details>
+      <p><a href="#A12/ueben/A12-03">Mit einer anderen Zusammensetzung üben</a></p>`,'sample'),
     'Bindungsmodell','Wann kann N ein Elektronenpaar bereitstellen?',
-    'Beginne beim protonierten Aminoende. Sage vor jedem Wechsel voraus, ob du einen Pfeil zum Cu-Zentrum zeichnen kannst. Prüfe die Vorhersage zuerst mit den Elektronenpaaren und dann mit dem Bindungspfeil. Vergleiche die Punkte mit der Darstellung am Metall. Die beiden Formen jeder Stelle sind Grenzfälle ohne fest zugewiesenen pH-Wert. In der Zeichnung steht R für einen Kettenrest, R′ für einen weiteren.',
+    'Starte am neutralen Aminoende. Zeichne das freie Paar und sage voraus, ob ein Kontakt möglich ist. Prüfe deine Begründung. Vergleiche dann Bindungspfeil und Strich. Wechsle zur Peptidgruppe und vergleiche die Formen mit und ohne Proton am N. R und R′ stehen für Kettenreste. Die Formen sind keinem festen pH-Wert zugeordnet.',
     `<p>Am Ende hat R–NH₃⁺ kein freies Paar am N. R–NH₂ hat eines. Im Inneren ist bei R–C(=O)–NH–R′ das Paar delokalisiert. Bei R–C(=O)–N⁻–R′ kann eines der formal zwei Paare als Donorpaar wirken.</p><p>Zeichne für die am N geeigneten Fälle einen Pfeil vom N zu Cu(II). Ersetze ihn durch einen Strich und erkläre, welche Information entfällt. Der Strich kennzeichnet die Bindung, der Pfeil zusätzlich die Herkunft beider Elektronen. Für die anderen Formen wird hier keine N-Bindung angesetzt. Aussagen über andere Stellen bleiben offen.</p>`,4);
   const A13=kapitel('A13',
     block('Eine Probe, zwei Fragen','Glycin und Albumin sehen gleich aus. Was trennt sie?',`
