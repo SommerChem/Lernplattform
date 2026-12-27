@@ -244,20 +244,43 @@
     },{once:true});
     trigger.click();
   }
-  by('open').onclick=()=>{
+  const compact=document.getElementById('kurzstand');
+  const meter=compact.querySelector('progress'), ratio=document.getElementById('anteil');
+  const label=document.getElementById('kernzahl');
+  async function overview(){
+    try {
+      const [basic,amino]=await Promise.all([grundlagen.routen(),kurszugang.modul03]);
+      const rows=summarize(LKTransfer.view(),basic,amino).rows.filter(t=>t.core);
+      const n=count(rows,t=>t.done);
+      meter.hidden=!rows.length;
+      meter.max=rows.length||1;
+      meter.value=n;
+      ratio.textContent=rows.length?Math.round(100*n/rows.length)+' %':'';
+      label.textContent=rows.length?fraction(n,rows.length)+' Kernaufgaben als bearbeitet markiert':'Keine Kernaufgaben freigegeben';
+    } catch {
+      meter.hidden=true;
+      ratio.textContent='';
+      label.textContent='Lernstand derzeit nicht lesbar · Details öffnen';
+    }
+  }
+  let opener;
+  compact.onclick=by('open').onclick=event=>{
+    opener=event.currentTarget;
     dialog.showModal();by('title').focus({preventScroll:true});page='stats';render(true);
   };
   by('close').onclick=()=>dialog.close();
   dialog.addEventListener('close',()=>{
-    generation++;body.replaceChildren();by('open').focus({preventScroll:true});
+    generation++;body.replaceChildren();
+    (opener?.getClientRects().length?opener:document.getElementById('menue')).focus({preventScroll:true});
   });
   for(const name of ['stats','items'])by(name).onclick=()=>{page=name;render(true)};
   by('save').onclick=()=>child(document.getElementById('ls-open'),by('save'));
   let timer;
   function schedule(){
     clearTimeout(timer);
-    if(dialog.open)timer=setTimeout(()=>{if(dialog.open)render()},50);
+    timer=setTimeout(()=>{overview();if(dialog.open)render()},50);
   }
+  schedule();
   for(const event of ['storage','pageshow','focus'])window.addEventListener(event,schedule);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)schedule()});
 })();

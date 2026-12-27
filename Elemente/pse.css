@@ -1,0 +1,251 @@
+/* Entdecken · an Kursfarben und Welten gebunden */
+#entdecken {
+  --papier:var(--welt-karte,var(--kurs-karte));
+  --rand:var(--welt-rand,var(--kurs-linie));
+  --dunkel:color-mix(in srgb,var(--kurs-text) 43%,var(--kurs-akzent));
+  --sek:color-mix(in srgb,var(--kurs-text) 79%,var(--kurs-karte));
+  --r:var(--welt-radius,16px);
+  color:var(--kurs-text);overflow-wrap:anywhere;scroll-margin-top:9rem;
+}
+#entdecken :is(button,input,select,summary) {font:inherit;color:inherit;cursor:pointer;min-height:44px}
+#entdecken :is(button,select,input) {border:1px solid var(--rand);border-radius:10px;padding:8px 14px;background:var(--kurs-karte)}
+#entdecken button {font-weight:650}
+#entdecken :is(button,summary,a):hover {text-decoration:underline;text-underline-offset:3px}
+#startseite #entdecken :is(input,summary,select,button,a):focus-visible {outline:3px solid var(--kurs-text);outline-offset:2px;z-index:3}
+#entdecken h1 {margin:0 auto 0 0;font:500 clamp(1.75rem,3.3vw,2.52rem)/1.15 Georgia,serif;letter-spacing:-.035em;color:inherit}
+.ps-top {display:flex;align-items:center;gap:12px;margin:6px 0 19px;scroll-margin:20px}
+.ps-suche {position:relative;width:min(380px,42%);display:flex;align-items:center}
+.ps-suche svg {position:absolute;left:13px;pointer-events:none;color:var(--sek)}
+#entdecken #ps-input {width:100%;padding:10px 41px;cursor:text;min-width:0;font:inherit}
+#ps-input::placeholder {color:var(--sek);opacity:1}
+#entdecken #ps-reset {position:absolute;right:0;width:44px;font:1.55rem/1 Arial;padding:0;border:none;background:none}
+#entdecken #ps-heute {color:var(--dunkel);background:var(--kurs-hell);white-space:nowrap;min-height:46px}
+.ps-popup {position:absolute;top:calc(100% + 6px);left:0;right:0;z-index:8;border-radius:12px;box-shadow:0 12px 40px #101e2c29;background:var(--kurs-karte);border:1px solid var(--rand);padding:5px}
+#ps-list {max-height:min(42vh,310px);overflow:auto;overscroll-behavior:contain}
+#ps-list [role=option] {display:grid;grid-template-columns:3ch 3ch 1fr;gap:12px;align-items:center;min-height:46px;padding:5px 12px;cursor:pointer;border-radius:7px}
+#ps-list [aria-selected=true] {background:var(--kurs-hell);box-shadow:inset 3px 0 var(--dunkel)}
+#ps-list [role=option]:hover {text-decoration:underline}
+#ps-leer {padding:10px;font-size:.95rem}
+.ps-sr {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.ps-panel,#entdecken .portraet {background:var(--papier);border:1px solid var(--rand);border-radius:var(--r);box-shadow:var(--welt-schatten,0 6px 20px #16363805);padding:clamp(12px,1.65vw,22px)}
+.ps-panel {padding-top:14px;padding-bottom:5px}
+#ps-tabelle,#ps-felder {
+  display:grid;grid-template-columns:20px repeat(18,minmax(0,1fr));gap:5px;
+  grid-template-rows:20px repeat(7,max(3.85rem,min(5vw,66px))) 9px repeat(2,max(3.85rem,min(5vw,66px)));
+}
+#ps-felder {grid-area:1/1/-1/-1}
+.ps-achse {align-self:center;text-align:center;color:var(--sek);font-size:.87rem;font-weight:650;line-height:1.2}
+.ps-achse:nth-last-of-type(-n+2) {text-align:right;padding-right:10px}
+/* Farben der Stoffklassen bleiben beim Wechsel der Kursfarben erkennbar. */
+#entdecken {
+  --metall:#cee5f8;--halb:#bce6ce;--nicht:#ffdf94;--offen:#e6e5ec;
+  --feldtext:#172d39;--feldlinie:#1a43552e
+}
+[data-theme=dark] #entdecken {
+  --metall:#244561;--halb:#195444;--nicht:#634814;--offen:#414252;
+  --feldtext:#f7fbff;--feldlinie:#f1f8ff38
+}
+[data-stoff=metall] {--fuellung:var(--metall)}
+[data-stoff=halb] {--fuellung:var(--halb)}
+[data-stoff=nicht] {--fuellung:var(--nicht)}
+[data-stoff=offen] {--fuellung:var(--offen)}
+[data-stoff=halb-nicht] {--fuellung:linear-gradient(110deg,var(--halb) 50%,var(--nicht) 50%)}
+[data-stoff=metall-halb] {--fuellung:linear-gradient(110deg,var(--metall) 50%,var(--halb) 50%)}
+.ps-schluessel {
+  display:flex;gap:6px clamp(13px,1.8vw,26px);align-items:center;justify-content:center;flex-wrap:wrap;
+  padding:0 0 12px;border-bottom:1px solid var(--rand);margin:0 0 12px;font-size:.9rem;font-weight:550
+}
+.ps-schluessel span {display:flex;align-items:center;gap:6px}
+.ps-schluessel i {width:15px;height:15px;border-radius:4px;background:var(--fuellung);border:1px solid var(--feldlinie)}
+.ps-strahlung {display:inline-block;width:1.12em;height:1.12em;flex:none;vertical-align:-.16em}
+#entdecken .ps-zelle,#entdecken #hg-elemente button {
+  display:flex;position:relative;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  min-width:0;padding:3px 4px;font:inherit;line-height:1;letter-spacing:0;border-radius:7px;
+  border:1px solid var(--feldlinie);background:var(--fuellung);color:var(--feldtext)
+}
+#entdecken [data-stoff] small {font-size:.75rem;line-height:1.12;align-self:start;font-weight:550;font-variant-numeric:tabular-nums}
+#entdecken [data-stoff] b {font-weight:700;font-size:1.29rem;line-height:1.05;white-space:nowrap;letter-spacing:-.025em}
+#entdecken [data-stoff] .ps-en {font:600 .79rem/1.1 "Avenir Next","Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+#entdecken [data-stoff] i,#entdecken [data-stoff] svg {position:absolute;right:4px;top:4px;font:normal .8rem/1 Arial}
+#entdecken [data-stoff] svg {width:14px;height:14px;right:3px;top:3px}
+#entdecken .ps-zelle:hover,#entdecken #hg-elemente button:hover {box-shadow:inset 0 0 0 1.5px currentColor;text-decoration:none}
+.ps-symbol {background:var(--dunkel);color:var(--kurs-karte)}
+#entdecken .ps-zelle[aria-pressed=true],.ps-legende i {
+  box-shadow:inset 0 0 0 2px var(--feldtext);outline:2px solid var(--kurs-text);outline-offset:1px
+}
+#entdecken .ps-zelle[aria-pressed=true] {border-color:transparent}
+#ps-aktuell .ps-kern {font-weight:650}
+#ps-aktuell .ps-eigenschaft strong {white-space:nowrap}
+#ps-aktuell {position:relative;grid-area:2/4/5/14;z-index:1;display:flex;align-items:center;gap:clamp(12px,1.4vw,20px);padding:10px 18px;margin:3px 12px 6px;border:1px solid var(--rand);border-radius:13px;scroll-margin:12px;background:var(--kurs-karte)}
+.ps-symbol {display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none;border-radius:11px;width:2em;height:2.1em;font-size:clamp(2.1rem,3.7vw,2.9rem);line-height:1.14;font-weight:650;letter-spacing:-.03em}
+.ps-symbol small {font:600 .94rem/1.2 "Avenir Next",Arial,sans-serif;align-self:flex-start;margin-left:12%}
+.ps-info {flex:1}
+#ps-aktuell h2 {font:500 clamp(1.65rem,2.25vw,2.06rem)/1.15 Georgia,serif;letter-spacing:-.03em;color:inherit;margin:0 0 4px}
+#ps-aktuell p {line-height:1.45;font-size:.94rem;color:inherit;margin:0}
+#ps-aktuell img {width:26%;align-self:center;min-height:0;height:auto;aspect-ratio:619/410;object-fit:contain;border-radius:9px}
+#entdecken #ps-aktuell button,#entdecken .ps-zum-pse {background:none;border:none;color:var(--dunkel);padding:5px 0;font-size:.94rem;display:block;text-align:left;margin-bottom:-6px}
+.ps-legende {display:flex;align-items:baseline;gap:6px 22px;flex-wrap:wrap;font-size:.9rem;color:var(--sek);margin-top:10px}
+.ps-legende span {display:inline-flex;align-items:center;gap:7px}
+.ps-legende i {width:14px;height:14px;border:1px solid var(--kurs-karte);border-radius:3px;background:var(--metall)}
+#entdecken .ps-legende details {margin-left:auto;background:none;border:0;padding:0}
+#entdecken .ps-legende details[open] {width:100%;padding-bottom:14px}
+#entdecken summary {padding:10px 0;color:var(--dunkel);font-weight:650}
+#entdecken .ps-legende p {font-size:.97rem;max-width:84ch;line-height:1.5;margin:0 0 .6em;color:var(--kurs-text)}
+#entdecken .portraet {margin:18px 0 0;padding:0;overflow:hidden;scroll-margin-top:18px}
+.ps-story {display:grid;grid-template-columns:32% 1fr;align-items:stretch}
+.ps-story>div {padding:clamp(18px,2.4vw,32px)}
+.ps-story img {width:100%;height:auto;aspect-ratio:619/410;align-self:center;object-fit:contain;border-radius:10px}
+#entdecken .ps-story h2 {font:500 clamp(1.5rem,2.4vw,2rem)/1.2 Georgia,serif;letter-spacing:-.02em;color:inherit;margin:8px 0 12px}
+#entdecken .portraet p {font-size:1rem;line-height:1.55;color:inherit;margin:0;max-width:75ch}
+#entdecken .ps-zum-pse {margin-top:7px}
+#entdecken #et-steckbrief {background:none;border:none;border-top:1px solid var(--rand);padding:6px clamp(18px,2.4vw,32px);border-radius:0;margin:0}
+.ps-fakten {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 4%;padding:10px 0 24px}
+#entdecken .ps-fakten h3 {margin:0 0 4px;color:inherit;font:700 1.05rem/1.4 "Avenir Next",Arial,sans-serif}
+.ps-links {display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 20px;margin-top:8px}
+.ps-links a {display:flex;align-items:center;min-height:44px;color:var(--dunkel);font-weight:650;font-size:.95rem}
+.ps-perioden {display:none}
+@media(max-width:979px) {
+  #ps-tabelle {display:block}
+  #ps-aktuell {margin:0;min-height:146px;padding:12px 15px}
+  .ps-perioden {display:flex;align-items:center;gap:14px;margin:12px 0;font-weight:650}
+  #entdecken #ps-periode {flex:1;font-size:1rem;max-width:20em}
+  #ps-felder {grid-template-columns:repeat(auto-fill,minmax(60px,1fr));grid-template-rows:none;grid-auto-rows:max(66px,4rem);gap:7px}
+  #entdecken .ps-zelle {grid-area:auto!important}
+  .ps-achse {display:none}
+  .ps-top {flex-wrap:wrap}
+  #entdecken .ps-suche {flex:auto;min-width:295px}
+  .ps-story {grid-template-columns:28% 1fr}
+}
+@media(max-width:790px) {
+  .ps-top {gap:10px;margin:0 0 12px}
+  #entdecken .ps-suche {order:3;flex:0 0 100%;min-width:0}
+  #entdecken .ps-legende {gap:1px 14px;font-size:.84rem;margin-top:14px}
+  .ps-story,.ps-fakten {grid-template-columns:1fr}
+  .ps-story img {max-width:440px;justify-self:center}
+  #ps-felder {grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:6px}
+}
+@media(max-width:535px) {
+  #ps-aktuell {padding:12px 10px;gap:10px;min-height:110px}
+  #ps-aktuell img {display:none}
+  #ps-aktuell h2 {font-size:1.48rem}
+  #ps-aktuell p {font-size:.875rem}
+  #ps-aktuell strong {white-space:nowrap}
+  .ps-symbol {font-size:1.88rem}
+  #entdecken #ps-heute {font-size:.88rem;padding-inline:9px}
+  #entdecken #ps-input {font-size:1rem;padding-left:34px;padding-right:34px}
+  #ps-input::placeholder {font-size:.88rem}
+  .ps-suche svg {left:9px;width:17px}
+  #entdecken .ps-legende details {width:100%}
+  #entdecken #ps-aktuell button {font-size:.87rem}
+}
+@media(max-width:360px) {
+  #entdecken h1 {font-size:1.5rem}
+  #entdecken #ps-heute {font-size:.82rem;padding-inline:6px}
+  #entdecken .ps-legende {gap:0 9px;font-size:.77rem}
+  #ps-input::placeholder {font-size:.79rem}
+  .ps-symbol {font-size:1.63rem}
+}
+@media(forced-colors:active) {
+  #entdecken .ps-zelle[aria-pressed=true] {border:3px double Highlight}
+}
+#entdecken .ps-zelle small {white-space:nowrap}
+@media(min-width:980px) and (max-width:1080px) {
+  #ps-tabelle,#ps-felder {column-gap:4px}
+  #entdecken .ps-zelle b {font-size:1.16rem}
+  #entdecken .ps-zelle small {font-size:.71rem}
+  #entdecken .ps-zelle svg {right:2px;top:5px;width:13px;height:13px}
+  #ps-aktuell {padding-inline:12px;margin-inline:8px;gap:12px}
+  #ps-aktuell p {font-size:.875rem}
+  #ps-aktuell img {width:23%}
+}
+@media(max-width:979px) {
+  #entdecken #ps-periode {
+    appearance:none;-webkit-appearance:none;height:46px;padding:8px 36px 8px 12px;
+    background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);
+    background-position:calc(100% - 19px) 50%,calc(100% - 13px) 50%;background-size:6px 6px;background-repeat:no-repeat
+  }
+}
+
+/* Die acht Schaltflächen stehen genau über ihren Spalten im 18er-Raster. */
+#ps-gruppen {
+  display:grid;grid-template-columns:20px repeat(18,minmax(0,1fr));gap:5px;
+  margin-bottom:5px;align-items:center
+}
+#hg-titel,#hg-rechts {
+  display:flex;gap:6px;align-items:center;justify-content:center;grid-area:1/2/2/4;
+  font-size:clamp(.75rem,1.17vw,.89rem);line-height:1.25;color:var(--sek);font-weight:650;white-space:nowrap
+}
+#hg-rechts {grid-area:1/14/2/20}
+#hg-rechts::before,#hg-rechts::after {content:"";flex:1;height:1px;background:var(--rand)}
+#entdecken #ps-gruppen button {
+  grid-column:var(--spalte);grid-row:2;min-width:0;padding:3px 0;
+  background:var(--kurs-hell);color:var(--dunkel);border-radius:8px;
+  font:700 1.05rem/1.1 Georgia,serif;white-space:nowrap;letter-spacing:-.02em;
+}
+#entdecken #ps-gruppen button[aria-current] {box-shadow:inset 0 -3px var(--dunkel);border-color:var(--dunkel)}
+#entdecken #ps-gruppen button:hover {
+  background:var(--dunkel);color:var(--kurs-karte);border-color:var(--dunkel);text-decoration:none
+}
+#ps-gruppeninfo {
+  --abstand:clamp(16px,4vw,28px);position:fixed;inset:0;
+  padding:var(--abstand);margin:auto;width:min(540px,calc(100% - 24px));
+  max-width:unset;max-height:calc(100% - 28px);max-height:calc(100dvh - 28px);
+  overflow:auto;overscroll-behavior:contain;
+  border:1px solid var(--rand);border-radius:var(--r);background:var(--kurs-karte);
+  color:var(--kurs-text);box-shadow:0 12px 64px #07182147;
+}
+#ps-gruppeninfo::backdrop {background:rgb(8 23 30 / .53)}
+#entdecken #hg-schliessen {position:absolute;right:11px;top:11px;width:44px;background:transparent;
+  border:0;font:400 1.65rem/1 Arial;padding:0;border-radius:50%}
+#entdecken #hg-schliessen:hover {background:var(--kurs-hell);text-decoration:none}
+#entdecken #hg-nummer {color:var(--dunkel);margin-right:38px;line-height:1.55}
+#ps-gruppeninfo #hg-name {margin:8px 0 6px;font:500 clamp(1.6rem,4vw,2.1rem)/1.16 Georgia,serif;
+  letter-spacing:-.03em;color:inherit;hyphens:auto}
+#hg-elektronen {color:var(--dunkel);font-size:1rem}
+#ps-gruppeninfo p {font:inherit;font-size:1rem;line-height:1.5;margin:10px 0 0;color:inherit}
+#ps-gruppeninfo .hg-merk {background:var(--kurs-hell);border-left:3px solid var(--dunkel);
+  margin:16px 0 20px;padding:12px 15px;border-radius:0 9px 9px 0}
+#ps-gruppeninfo .hg-merk p {margin:4px 0 0}
+#ps-gruppeninfo h3 {font:700 1rem/1.35 "Avenir Next","Segoe UI",Arial,sans-serif;color:inherit;margin:0}
+#hg-elemente {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:8px}
+#entdecken #hg-elemente button {min-height:max(64px,4rem)}
+.hg-fuss {display:flex;justify-content:space-between;margin-top:19px;border-top:1px solid var(--rand);padding-top:12px}
+#entdecken .hg-fuss button {padding:6px 12px;color:var(--dunkel);font-size:.95rem}
+@media(min-width:980px) and (max-width:1080px) {
+  #ps-gruppen {column-gap:4px}
+  #entdecken #ps-gruppen button {font-size:.96rem}
+}
+@media(max-width:979px) {
+  #ps-gruppen {grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin-bottom:12px}
+  #hg-titel {grid-area:1/1/2/-1;font-size:.95rem;margin:0 0 3px}
+  #hg-rechts {display:none}
+  .ps-schluessel {font-size:.85rem;gap:8px 14px}
+  #entdecken #ps-gruppen button {grid-area:auto}
+}
+@media(max-width:475px) {
+  #ps-gruppen {grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(max-width:425px) {
+  #hg-elemente {grid-template-columns:repeat(4,minmax(0,1fr))}
+  #ps-gruppeninfo .hg-merk {padding:10px 12px;margin:12px 0}
+  #ps-gruppeninfo p {font-size:.96rem}
+  #entdecken #hg-nummer {font-size:.7rem;letter-spacing:.045em}
+}
+
+@media(max-width:620px) {
+  .ps-schluessel {display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;font-size:.8rem;gap:7px 4px}
+  .ps-schluessel span {gap:4px}
+  .ps-schluessel i {width:12px;height:12px}
+  .ps-schluessel span:last-child {grid-column:1/-1}
+}
+@media(max-width:460px) {
+  .ps-schluessel {grid-template-columns:auto auto}
+  .ps-schluessel span:last-child {grid-column:auto}
+}
+@media(max-width:375px) {
+  .ps-schluessel {font-size:.75rem}
+}
+
+/* Das Porträt nutzt ohne Abbildung die volle Spaltenbreite. */
+.ps-story>div:only-child {grid-column:1/-1}
+#entdecken .ps-story h2, #entdecken .ps-fakten h3, #entdecken .portraet p {overflow-wrap:anywhere;hyphens:auto}

@@ -33,8 +33,9 @@
   <link rel="stylesheet" href="freigabe.css?v=6.9b">
   <script defer src="Grundlagen/zugang.js"></script>
   <link rel="stylesheet" href="Lernauftraege/ansicht.css?v=6.17g">
-  <script defer src="Lernauftraege/ansicht.js?v=6.17g"></script>
-  <script defer src="mein-lernstand.js?v=6.18"></script>
+  <script defer src="startseite.js?v=6.19b"></script>
+  <script defer src="Lernauftraege/ansicht.js?v=6.19b"></script>
+  <script defer src="mein-lernstand.js?v=6.19b"></script>
   <style>
     html body .photo-cover h1 { font-size:clamp(26px,3.8vw,48px); hyphens:none; }
     .photo-cover > div { padding-block:clamp(24px,3vw,40px); }
@@ -44,65 +45,155 @@
       html body .photo-cover h1 { font-size:clamp(25px,8vw,42px); }
       .photo-cover figure { min-height:210px; }
     }
-    #modul00 { grid-column:1/-1; }
-    #modul00 p { max-width:74ch; margin:0; }
-    @media(min-width:860px) {
-      #modul00 { display:grid; grid-template-columns:1fr auto; align-items:center; gap:5px 24px; }
-      #modul00 :is(.go,.sperrstatus) { grid-column:2; grid-row:1/4; margin:auto; padding-block:6px; }
-    }
-    #modul00:focus-visible { outline:3px solid var(--kurs-akzent); outline-offset:3px; }
-    .themenmodule .section { font-size: 26px; margin: 30px 0 12px; }
-    .themenmodule .tile { overflow-wrap: anywhere; }
-    .themenmodule .tile h3 {
-      margin: 0;
-      font-size: clamp(26px, 3vw, 32px);
-      line-height: 1.16;
-      letter-spacing: -.033em;
-      overflow-wrap: anywhere;
-    }
   </style>
   <link rel="stylesheet" href="lernstand.css?v=6.18">
+  <link rel="stylesheet" href="Elemente/tageskarte.css?v=6.19c">
+  <script defer src="Elemente/daten.js?v=6.19f"></script>
+  <script defer src="Elemente/tageskarte.js?v=6.19e"></script>
+  <link rel="stylesheet" href="startseite.css?v=6.19f">
+  <link rel="stylesheet" href="Elemente/pse.css?v=6.19e">
 </head>
-<body>
+<body id="startseite">
   <a class="skip" href="#inhalt">Zum Inhalt</a>
   <header class="kurskopf">
     <div class="wrap kurskopf-innen">
-      <a class="brand" href="index.html">
-        <img src="ChemieLK_Abitur2028_Gleichgewicht/assets/zeichen.svg" alt="" width="37" height="37">
+      <a class="brand" href="#startseite">
+        <svg width="37" height="37" aria-hidden="true" viewBox="0 0 100 100" fill="#fffdf7">
+          <path d="M82 21.6 54.6 5.8Q52 4.3 49.4 5.8L15 25.7Q12.4 27.2 12.4 30.2V69.8Q12.4 72.8 15 74.3L49.4 94.2Q52 95.7 54.6 94.2L85 76.6" fill="none" stroke="#fffdf7" stroke-width="8" stroke-linecap="round"/>
+          <path fill-rule="evenodd" d="M45.4 23.3H63a2.8 2.8 0 0 1 0 5.6q-2.1 0-2.1 2.1v6.2q0 2.1 1.1 4L76.1 65.6A7.2 7.2 0 0 1 69.86 76.4H38.54A7.2 7.2 0 0 1 32.3 65.6L46.4 41.2q1.1-1.9 1.1-4V31q0-2.1-2.1-2.1a2.8 2.8 0 0 1 0-5.6Z M39 59.4C52 52.3 60 66 71.8 62.5L69.5 58.5C59 61.5 52 49.5 41.9 54.4Z"/>
+          <g fill="var(--kurs-gold,#efbc70)">
+            <circle cx="82" cy="21.6" r="6.8"/>
+            <path d="M39 59.4C52 52.3 60 66 71.8 62.5L74 66.3A4.9 4.9 0 0 1 69.76 73.65H38.64A4.9 4.9 0 0 1 34.4 66.3Z"/>
+          </g>
+        </svg>
         <span>
           <span class="brand-line"><span>Sommer<span class="chem-akzent">Chem</span></span><span class="course-school">Kepler-Gymnasium Pforzheim</span></span>
           <small>LK · Abitur 2028 · Baden-Württemberg</small>
         </span>
       </a>
-      <nav aria-label="Hauptnavigation">
-        <a href="index.html" aria-current="page">Themen</a>
-        <a href="https://km.baden-wuerttemberg.de/fileadmin/redaktion/m-km/intern/PDF/Dateien/Gymnasium/Dokumente_Abitur/Abitur_2027/M_Mathematisch-naturwissenschaftliche_Formelsammlung.pdf#page=10" title="IQB-Formelsammlung · Gleichgewichte und Protonenübergänge, S. 10" target="_blank" rel="noopener noreferrer">IQB-Formelsammlung ↗</a>
+      <nav id="hauptmenue" aria-label="Hauptnavigation">
+        <a href="#startseite" aria-current="page">Startseite</a>
+        <a href="#themenmodule">Lernen</a>
+        <a href="#lernauftraege">Lernaufträge</a>
+        <a href="#entdecken">Entdecken</a>
+        <button type="button" id="ml-open" aria-haspopup="dialog" aria-controls="ml-dialog">Mein Lernstand</button>
+      </nav>
+      <nav id="werkzeuge" aria-label="Hilfsmittel und Design">
+        <a href="https://km.baden-wuerttemberg.de/fileadmin/redaktion/m-km/intern/PDF/Dateien/Gymnasium/Dokumente_Abitur/Abitur_2027/M_Mathematisch-naturwissenschaftliche_Formelsammlung.pdf#page=10" title="IQB-Formelsammlung · Gleichgewichte und Protonenübergänge, S. 10" target="_blank" rel="noopener noreferrer" aria-label="IQB-Formelsammlung in neuem Tab öffnen">
+          <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15"/></svg>
+        </a>
         <button type="button" data-theme-button>Farbmodus</button>
+        <button type="button" id="menue" aria-label="Hauptmenü" aria-expanded="false" aria-controls="hauptmenue">
+          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg>
+        </button>
       </nav>
     </div>
   </header>
   <main class="wrap" id="inhalt" tabindex="-1">
-    <section class="cover photo-cover">
-      <div>
-        <div class="over">Leistungsfach · Abitur 2028</div>
-        <h1>Chemie verstehen.<br>Üben. Entdecken.</h1>
-        <p>Wähle ein Thema, wiederhole die Grundlagen oder starte direkt mit den Aufgaben.</p>
+    <span id="lernstand" hidden></span>
+    <p id="ls-info" role="status" hidden></p>
+    <button id="ls-open" type="button" aria-haspopup="dialog" aria-controls="ls-dialog" hidden>Lernstand sichern und laden</button>
+    <p id="wechselwarnung" class="la-warnung" hidden tabindex="-1"></p>
+    <div id="startinhalt">
+      <section class="cover photo-cover">
+        <div>
+          <div class="over">Leistungsfach · Abitur 2028</div>
+          <h1>Chemie verstehen.<br>Üben. Entdecken.</h1>
+          <p>Wähle ein Thema, wiederhole die Grundlagen oder starte direkt mit den Aufgaben.</p>
+        </div>
+        <figure><img src="bilder/fluoreszenzkolben.jpg" width="1500" height="2000" alt="Drei Erlenmeyerkolben mit rot, türkis und orange fluoreszierenden Lösungen."></figure>
+      </section>
+      <div class="ueberblick">
+        <div class="links">
+          <section class="startkarte" id="aktuell" aria-labelledby="auftragskopf">
+            <div class="startzeile">
+              <h2 class="rubrik" id="auftragskopf">
+                <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="16" rx="2"/><rect x="9" y="2" width="6" height="5" rx="1" fill="var(--kurs-karte)"/><path d="m9 14 2 2 4-5"/></svg>
+                Aktueller Lernauftrag
+              </h2>
+              <span id="dauer"></span>
+            </div>
+            <div id="kurzauftrag"><a href="#lernauftraege">Lernaufträge ansehen →</a></div>
+          </section>
+          <button class="startkarte" id="kurzstand" aria-haspopup="dialog" aria-controls="ml-dialog" type="button">
+            <span class="startzeile"><strong>
+              <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M8 16v-6m5 6V5m5 11v-4"/></svg>
+              Mein Lernstand</strong><b id="anteil"></b></span>
+            <progress hidden aria-label="Als bearbeitet markierte Kernaufgaben"></progress>
+            <span class="startzeile"><span id="kernzahl">Statistik und Sammlung</span><span aria-hidden="true">→</span></span>
+          </button>
+        </div>
+        <section id="tageselement" aria-label="Element des Tages" hidden></section>
       </div>
-      <figure><img src="bilder/fluoreszenzkolben.jpg" width="1500" height="2000" alt="Drei Erlenmeyerkolben mit rot, türkis und orange fluoreszierenden Lösungen."></figure>
-    </section>
-    <div class="ls-bar" id="lernstand">
-      <button type="button" id="ml-open" aria-haspopup="dialog" aria-controls="ml-dialog">
-        <svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20h16M6 16v-5m6 5V4m6 12V8"/></svg>
-        Mein Lernstand
-      </button>
-      <span>Statistik und Sammlung</span>
-      <button id="ls-open" type="button" aria-haspopup="dialog" aria-controls="ls-dialog">
-        <svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>
-        Lernstand sichern und laden
-      </button>
-
-      <p id="ls-info" role="status" hidden></p>
+      <section class="themenmodule" id="themenmodule" tabindex="-1" aria-labelledby="thementitel">
+        <h2 id="thementitel">Themenmodule</h2>
+        <section aria-labelledby="grundlagen">
+          <h2 class="section" id="grundlagen">Grundlagen</h2>
+          <div class="modules">
+            <div class="tile sperre" id="modul00">
+              <span class="over">Modul 00</span>
+              <h3 class="serif">Grundlagen für den Chemie-LK</h3>
+              <span class="sperrstatus">Noch nicht freigegeben</span>
+            </div>
+          </div>
+        </section>
+        <section aria-labelledby="gleichgewichte">
+          <h2 class="section" id="gleichgewichte">Gleichgewichte</h2>
+          <div class="modules">
+            <a class="tile" href="ChemieLK_Abitur2028_Gleichgewicht/index.html#start">
+              <span class="over">Modul 01</span>
+              <h3 class="serif">Chemisches Gleichgewicht</h3>
+              <span class="go">Modul öffnen →</span>
+            </a>
+            <a class="tile" href="SaeureBase/index.html">
+              <span class="over">Modul 02</span>
+              <h3 class="serif">Säure-Base-Gleichgewichte</h3>
+              <span class="go">Modul öffnen →</span>
+            </a>
+          </div>
+        </section>
+        <section aria-labelledby="naturstoffe">
+          <h2 class="section" id="naturstoffe">Naturstoffe</h2>
+          <div class="modules">
+            <div class="tile sperre" id="modul03">
+              <span class="over">Modul 03</span>
+              <h3 class="serif">Aminosäuren, Peptide und Proteine</h3>
+              <span class="sperrstatus">Noch nicht freigegeben</span>
+            </div>
+            <script>
+              kurszugang.modul03.then(zugang => {
+                const kachel = document.getElementById('modul03');
+                if (!zugang.aktiv) {
+                  kachel.querySelector('.sperrstatus').insertAdjacentHTML('afterbegin', kurszugang.schloss + ' ');
+                  return;
+                }
+                const link = document.createElement('a');
+                link.className = 'tile';
+                link.id = kachel.id;
+                link.href = 'Naturstoffe/Aminosaeuren/index.html';
+                link.append(kachel.querySelector('.over'), kachel.querySelector('h3'));
+                link.append(document.createElement('span'));
+                link.lastChild.className = 'go';
+                link.lastChild.textContent = zugang.alle ? 'Modul öffnen' : 'Teilweise freigegeben';
+                if (!zugang.alle) link.lastChild.classList.add('teilweise');
+                kachel.replaceWith(link);
+              });
+            </script>
+            <div class="tile sperre" id="modul04">
+              <span class="over">Modul 04</span>
+              <h3>Kohlenhydrate</h3>
+              <span class="sperrstatus">In Planung</span>
+            </div>
+            <div class="tile sperre" id="modul05">
+              <span class="over">Modul 05</span>
+              <h3>Fette und Lipide</h3>
+              <span class="sperrstatus">In Planung</span>
+            </div>
+          </div>
+        </section>
+      </section>
     </div>
+    <a class="rueckweg" href="#startseite" hidden>← Zurück zur Startseite</a>
     <dialog id="ml-dialog" aria-labelledby="ml-title">
       <header>
         <div class="ml-row">
@@ -180,80 +271,92 @@
         <details><summary>Grenzen der Sicherung</summary><p>Die Datei enthält nur dauerhaft lesbare Einträge dieses Browsers und Ordners. Bei Speicherwarnungen können neue Antworten nur im offenen Tab stehen. Kopiere sie vor dem Schließen separat. Offene Labore und Zwischenschritte werden nicht gesichert. Bei direkter Dateiöffnung können Browser jede Seite getrennt speichern. Kontrolliere die Anzahl der Felder vor einem Wechsel und behalte die alte Seite.</p></details>
       </div>
     </dialog>
-    <section id="lernauftraege" aria-labelledby="la-titel" tabindex="-1">
+    <section hidden id="lernauftraege" aria-labelledby="la-titel" tabindex="-1">
       <div class="la-zeile">
         <h2 id="la-titel">Aktuelle Lernaufträge</h2>
       </div>
       <p id="la-ladefehler">Die Lernaufträge konnten nicht geladen werden. Lade die Seite erneut.</p>
     </section>
-    <section class="themenmodule" id="themenmodule" aria-label="Themenmodule">
-      <section aria-labelledby="grundlagen">
-        <h2 class="section" id="grundlagen">Grundlagen</h2>
-        <div class="modules">
-          <div class="tile sperre" id="modul00">
-            <span class="over">Themenmodul 00</span>
-            <h3 class="serif">Grundlagen für den Chemie-LK</h3>
-            <span class="sperrstatus">Noch nicht freigegeben</span>
+    <section id="entdecken" aria-labelledby="entdecktitel" tabindex="-1" hidden>
+      <div class="ps-top">
+        <h1 id="entdecktitel">Periodensystem</h1>
+        <div class="ps-suche" role="search">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+          <input type="text" id="ps-input" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-label="Nach Name, Symbol oder Ordnungszahl suchen" placeholder="Name, Symbol oder Ordnungszahl" role="combobox" aria-autocomplete="list" aria-controls="ps-list" aria-expanded="false">
+          <button type="button" id="ps-reset" aria-label="Suche zurücksetzen" title="Suche zurücksetzen" hidden>×</button>
+          <div class="ps-popup" hidden>
+            <div role="listbox" aria-label="Suchergebnisse" id="ps-list"></div>
+            <p id="ps-leer" hidden>Kein Treffer. Probiere Eisen, Fe oder 26.</p>
+          </div>
+          <span class="ps-sr" id="ps-status" role="status"></span>
+        </div>
+        <button type="button" id="ps-heute"></button>
+      </div>
+      <div class="ps-panel">
+        <div class="ps-schluessel" role="group" aria-label="Legende der Elementkacheln">
+          <span><i data-stoff="nicht"></i>Nichtmetalle</span>
+          <span><i data-stoff="halb"></i>Halbmetalle</span>
+          <span><i data-stoff="metall"></i>Metalle</span>
+          <span><i data-stoff="offen"></i>Zuordnung offen</span>
+          <span id="ps-radio">Radioaktiv</span>
+          <span><b>EN</b> Elektronegativität</span>
+        </div>
+        <div id="ps-gruppen" role="group" aria-labelledby="hg-titel" aria-describedby="hg-tasten">
+          <span id="hg-titel">Hauptgruppen</span>
+          <span id="hg-rechts" aria-hidden="true">Hauptgruppen</span>
+          <span class="ps-sr" id="hg-tasten">Mit den Pfeiltasten eine Hauptgruppe wählen und mit der Eingabetaste öffnen.</span>
+        </div>
+        <div id="ps-tabelle">
+          <section id="ps-aktuell" aria-label="Ausgewähltes Element" aria-live="polite" aria-atomic="true"></section>
+          <label class="ps-perioden">Periode <select id="ps-periode"></select></label>
+          <div id="ps-felder" role="group" aria-label="Elemente nach Ordnungszahl" aria-describedby="ps-hilfe"></div>
+        </div>
+        <div class="ps-legende">
+          <span><b aria-hidden="true">★</b> Heute</span>
+          <span><i aria-hidden="true"></i> Auswahl</span>
+          <details>
+            <summary>So liest du das PSE</summary>
+            <p>Die Zahl über dem Symbol ist die Ordnungszahl. Sie gibt die Anzahl der Protonen im Atomkern an. Die Zeilen heißen Perioden, die Spalten Gruppen.</p>
+            <p><strong>Elektronegativität (EN).</strong> Die Zahl unter dem Elementsymbol gibt an, wie stark ein Atom die Elektronen einer Bindung anzieht. Je größer der Wert, desto stärker die Anziehung. Die Werte folgen der Pauling-Skala in der IQB-Formelsammlung auf S. 71. Ein Strich bedeutet, dass dort kein Wert angegeben ist.</p>
+            <p><strong>Radioaktivität.</strong> Das Strahlensymbol markiert Elemente, bei denen alle bekannten Isotope radioaktiv sind. Ihre Atomkerne zerfallen spontan. Auch von unmarkierten Elementen gibt es radioaktive Isotope, etwa Kohlenstoff-14. Wie schnell die Kerne zerfallen, lässt sich am Symbol nicht ablesen.</p>
+            <p><strong>Stoffklassen.</strong> Die Farben folgen dem PSE³ von Klett. Bei Arsen, Selen und Zinn hängt die Zuordnung von der Form des elementaren Stoffs ab. Wähle eine zweifarbige Kachel, um die Unterschiede zu sehen. Für die Elemente 113 bis 118 lässt Klett die Zuordnung offen.</p>
+            <p>Die römischen Ziffern I bis VIII öffnen die Hauptgruppen. Sie stehen über den Gruppen 1, 2 und 13 bis 18. An der Hauptgruppennummer erkennst du, wie viele Außenelektronen ein neutrales Atom im Grundzustand hat. Helium hat nur zwei.</p>
+            <p>Wie in der IQB-Formelsammlung auf S. 71 stehen La und Ac in Gruppe 3. Zwischen La und Hf gehören die Elemente 58–71, zwischen Ac und Rf die Elemente 90–103. Für diese beiden Abschnitte gibt die Tabelle keine einzelnen Gruppennummern an.</p>
+            <p>Die mittlere Atommasse berücksichtigt die Häufigkeiten der Isotope. Eine Isotopenmasse bezieht sich auf ein bestimmtes Isotop. Bei den Elementen 104–118 siehst du die ganzzahlige Massenzahl aus der IQB-Tabelle. Sie zählt Protonen und Neutronen zusammen.</p>
+            <p id="ps-hilfe">Mit den Pfeiltasten wechselst du zwischen Feldern. Die Eingabetaste oder die Leertaste wählt ein Element aus. Mit Pos1 und Ende springst du zum ersten oder letzten sichtbaren Element.</p>
+          </details>
+        </div>
+      </div>
+      <dialog id="ps-gruppeninfo" aria-labelledby="hg-nummer hg-name" aria-describedby="hg-elektronen hg-text">
+        <button type="button" id="hg-schliessen" aria-label="Gruppeninfo schließen" autofocus>×</button>
+        <div aria-live="polite" aria-atomic="true">
+          <div class="rubrik" id="hg-nummer"></div>
+          <h2 id="hg-name"></h2>
+          <strong id="hg-elektronen"></strong>
+          <p id="hg-text"></p>
+          <div class="hg-merk">
+            <h3 id="hg-merkpunkt"></h3>
+            <p id="hg-beispiel"></p>
           </div>
         </div>
-      </section>
-      <section aria-labelledby="gleichgewichte">
-        <h2 class="section" id="gleichgewichte">Gleichgewichte</h2>
-        <div class="modules">
-          <a class="tile" href="ChemieLK_Abitur2028_Gleichgewicht/index.html#start">
-            <span class="over">Themenmodul 01</span>
-            <h3 class="serif">Chemisches Gleichgewicht</h3>
-            <p>Dynamisches Gleichgewicht, Massenwirkungsgesetz, Le Chatelier, Haber-Bosch und Löslichkeitsgleichgewichte.</p>
-            <span class="go">Modul öffnen →</span>
-          </a>
-          <a class="tile" href="SaeureBase/index.html">
-            <span class="over">Themenmodul 02</span>
-            <h3 class="serif">Säure-Base-Gleichgewichte</h3>
-            <p>Protonenübertragung, Säurestärke und pH. Untersuche Titrationskurven und vergleiche Wasser mit einer Pufferlösung.</p>
-            <span class="go">Modul öffnen →</span>
-          </a>
+        <h3 id="hg-uebersicht"></h3>
+        <div id="hg-elemente" role="group" aria-labelledby="hg-uebersicht"></div>
+        <div class="hg-fuss">
+          <button type="button" id="hg-vor"></button>
+          <button type="button" id="hg-nach"></button>
         </div>
-      </section>
-      <section aria-labelledby="naturstoffe">
-        <h2 class="section" id="naturstoffe">Naturstoffe</h2>
-        <div class="modules">
-          <div class="tile sperre" id="modul03">
-            <span class="over">Themenmodul 03</span>
-            <h3 class="serif">Aminosäuren, Peptide und Proteine</h3>
-            <p>Dieses Modul wird im Laufe der Unterrichtsreihe freigeschaltet.</p>
-            <span class="sperrstatus">Noch nicht freigegeben</span>
-          </div>
-          <script>
-            kurszugang.modul03.then(zugang => {
-              const kachel = document.getElementById('modul03');
-              if (!zugang.aktiv) {
-                kachel.querySelector('.sperrstatus').insertAdjacentHTML('afterbegin', kurszugang.schloss + ' ');
-                return;
-              }
-              const link = document.createElement('a');
-              link.className = 'tile';
-              link.id = kachel.id;
-              link.href = 'Naturstoffe/Aminosaeuren/index.html';
-              link.append(kachel.querySelector('.over'), kachel.querySelector('h3'));
-              const info = document.createElement('p');
-              info.textContent = zugang.alle
-                ? 'Vom Aufbau der Aminosäuren bis zur räumlichen Struktur und zum Nachweis von Proteinen.'
-                : 'In der Übersicht siehst du, welche Kapitel bereits freigegeben sind.';
-              const aktion = document.createElement('span');
-              aktion.className = 'go';
-              aktion.textContent = zugang.alle ? 'Modul öffnen →' : 'Kapitelübersicht öffnen →';
-              link.append(info, aktion);
-              kachel.replaceWith(link);
-            });
-          </script>
-        </div>
-      </section>
+      </dialog>
+      <article class="portraet" hidden></article>
+      <div class="ps-links">
+        <a href="#tageselement">Zur Tageskarte</a>
+        <a href="#startseite">Zur Startseite</a>
+      </div>
     </section>
   </main>
   <div class="wrap">
     <footer class="foot">
       <span>Chemie · Leistungsfach · Abitur 2028</span>
-      <a href="index.html">Zur Themenauswahl ↑</a>
+      <a href="#themenmodule">Zu den Themenmodulen ↑</a>
     </footer>
   </div>
 </body>

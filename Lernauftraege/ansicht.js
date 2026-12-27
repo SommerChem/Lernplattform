@@ -3,7 +3,9 @@
   const root = document.getElementById('lernauftraege');
   const model = window.LKAuftragModell;
   if (!model?.liste || !window.LKTransfer?.auftragFeld || LKTransfer.blocked) return;
-  const entwicklung = false;
+  // Auch lokal nur den regulären Unterrichtskatalog zeigen.
+  const kurz = document.getElementById('kurzauftrag');
+  const wechsel = document.getElementById('wechselwarnung');
   const karten = new Map();
   // Auch Fehler in einer anderen oder inzwischen zugeklappten Aufgabe berücksichtigen.
   const ungesichert = new Map();
@@ -57,14 +59,18 @@
     if (!ziel || ziel.hasAttribute('download') || ziel.target === '_blank' ||
         ziel.getAttribute('href').startsWith('#')) return;
     event.preventDefault();
-    const [feld] = ungesichert.values();
-    root.querySelector('.la-wechsel')?.remove();
-    const hinweis = element(root, 'p', 'Seitenwechsel pausiert. Kopiere deine Eingabe und wähle „Erneut speichern“. ', 'la-warnung la-wechsel la-fehler');
-    if (feld.box.isConnected) link(hinweis, window.lkAuftragsentwurf(), '#' + feld.box.id);
-    root.prepend(hinweis);
-    hinweis.tabIndex = -1;
-    hinweis.focus();
+    zeigeWarnung(true);
   });
+  function zeigeWarnung(wechselversuch = false) {
+    const [feld] = ungesichert.values();
+    wechsel.hidden = !feld || (!wechselversuch && !root.hidden);
+    if (wechsel.hidden) return;
+    wechsel.textContent = (wechselversuch ? 'Seitenwechsel pausiert. ' : 'Änderung nicht gespeichert. ') +
+      'Kopiere deine Eingabe und wähle „Erneut speichern“. ';
+    if (feld.box.isConnected) link(wechsel, window.lkAuftragsentwurf(), '#' + feld.box.id);
+    if (wechselversuch) wechsel.focus();
+  }
+  window.addEventListener('hashchange', () => zeigeWarnung());
   function klappe(parent, titel, text) {
     const d = element(parent, 'details');
     element(d, 'summary', titel);
@@ -182,6 +188,7 @@
           versuche.delete(name);
           if (ungesichert.delete(key + name) && !ungesichert.size) {
             window.removeEventListener('beforeunload', warnen);
+            wechsel.hidden = true;
             root.querySelectorAll('.la-warnung').forEach(n => n.remove());
           }
         } catch {
@@ -254,6 +261,7 @@
   const leer = element(root, 'p', 'Zurzeit gibt es keinen aktuellen Lernauftrag.');
   const laufend = element(root, 'div');
   const alt = element(root, 'details', '', 'la-archiv');
+  alt.id = 'lernauftraege-archiv';
   const archivTitel = element(alt, 'summary');
   element(alt, 'p', 'Die Frist ist vorbei. Du kannst hier weiterarbeiten.');
   const zeitinfo = element(root, 'p', 'Für die Termine zählt die Uhr deines Geräts in Berliner Zeit. Der letzte Tag zählt ganz.');
@@ -275,6 +283,26 @@
       davor = card;
     }
   }
+  function vorschau(aktuell, archiv) {
+    kurz.replaceChildren();
+    const [a] = aktuell;
+    document.getElementById('dauer').textContent = a ? 'ca. ' + a.minuten + ' Min.' : '';
+    if (!a) {
+      element(kurz, 'h3', 'Zurzeit gibt es keinen Lernauftrag.');
+      if (archiv.length) link(kurz, 'Zum Archiv (' + archiv.length + ') →', '#' + alt.id);
+      else link(kurz, 'Zu den Themenmodulen →', '#themenmodule');
+      return;
+    }
+    element(kurz, 'h3', a.titel);
+    const n = a.aufgaben.length;
+    element(kurz, 'p', model.frist(a.bis, tag) + ' · ' + n + (n === 1 ? ' Teilaufgabe' : ' Teilaufgaben'));
+    const aktionen = element(kurz, 'div', '', 'kurzlinks');
+    link(aktionen, 'Auftrag öffnen →', '#auftrag-' + a.id, 'oeffnen');
+    if (aktuell.length > 1 || archiv.length) {
+      if (aktuell.length > 1) link(aktionen, 'Alle Aufträge (' + aktuell.length + ' aktuell) →', '#lernauftraege');
+      else link(aktionen, 'Zum Archiv →', '#' + alt.id);
+    }
+  }
   function kalender() {
     clearTimeout(timer);
     const jetzt = new Date();
@@ -286,7 +314,8 @@
       const auswahl = anker?.matches('textarea,input[type=text]') ?
         [anker.selectionStart, anker.selectionEnd, anker.selectionDirection] : null;
       tag = neu;
-      const {aktuell, archiv} = model.auswahl(model.liste, entwicklung, tag);
+      const {aktuell, archiv} = model.auswahl(model.liste, false, tag);
+      vorschau(aktuell, archiv);
       leer.hidden = !!aktuell.length;
       alt.hidden = !archiv.length;
       archivTitel.textContent = 'Archiv (' + archiv.length + ')';
@@ -321,14 +350,18 @@
     const oeffnen = gueltig ? karten.get(karte) : null;
     for (const k of karten.values()) if (k !== oeffnen) k.anzeigen(false);
     if (oeffnen) oeffnen.anzeigen(true, ziel);
-    else if (hash === '#lernauftraege' || hash.startsWith('#auftrag-')) {
+    else if (hash === '#' + alt.id && !alt.hidden) {
+      alt.open = true;
+      archivTitel.focus({preventScroll:true});
+      alt.scrollIntoView({block:'start'});
+    } else if (hash === '#lernauftraege' || hash === '#' + alt.id || hash.startsWith('#auftrag-')) {
       root.focus({preventScroll:true});
-      root.scrollIntoView({block:'start'});
+      document.querySelector('.rueckweg').scrollIntoView({block:'start'});
     }
   }
   window.addEventListener('hashchange', route);
   // Der native Fragmentsprung kann beim Laden den Fokus wieder auf body setzen.
-  if (location.hash.startsWith('#auftrag-') || location.hash === '#lernauftraege') {
+  if (location.hash.startsWith('#auftrag-') || location.hash === '#lernauftraege' || location.hash === '#' + alt.id) {
     window.addEventListener('pageshow', () => setTimeout(route, 0), {once:true});
   } else route();
 })();
