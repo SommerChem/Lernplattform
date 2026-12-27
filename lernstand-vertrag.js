@@ -119,7 +119,7 @@ const eq=(a,b)=>a===b || (Array.isArray(a)&&Array.isArray(b)&&a.length===b.lengt
 const versions=['6.11f','6.14e.2','6.14f','6.15b','6.15c'], previous='lk28-2026-12-23-r1', content='lk28-2026-12-26-r2', limit=8*1024*1024
 const lengthUTF=s=>new TextEncoder().encode(s).length
 const keyG='ChemieLK_Abitur2028_Gleichgewicht/', tag='chemie-lk-2028:'
-const prefixes={'00':'Grundlagen/grundlagen:v1:','02':'SaeureBase/saeure-base:v1:','03':'Naturstoffe/Aminosaeuren/naturstoffe:aminosaeuren:v1:',extras:'extras:v1:'}
+const prefixes={la:'lernauftraege:v1:','00':'Grundlagen/grundlagen:v1:','02':'SaeureBase/saeure-base:v1:','03':'Naturstoffe/Aminosaeuren/naturstoffe:aminosaeuren:v1:',extras:'extras:v1:'}
 const obj=(properties,required=[])=>({type:'object',properties,required,additionalProperties:false})
 const str=(maxLength=32000)=>({type:'string',maxLength}), bool={type:'boolean'}, one=(...values)=>({enum:values})
 const arr=(items,maxItems,uniqueItems=false)=>({type:'array',items,maxItems,uniqueItems})
@@ -202,6 +202,12 @@ register(fresh,arr(one(...worlds,...badges),28,true),prefixes.extras+'neu')
 register(choice,obj({on:bool,world:one('',...worlds),sticker:one('',...badges)},['on','world','sticker']),prefixes.extras+'wahl')
 for(const [name,values] of [['farbschema',['light','dark']],['designpalette',C.palettes],['farbmodus',C.modes]])
  register('design/'+name,one(...values),'chemielk28-'+name,true)
+// Eigenständige Aufträge bleiben außerhalb der Modulstatistik und der Freischaltungen.
+for(const a of window.LKAuftragModell?.liste || [])for(const t of a.aufgaben){
+ const k=LKAuftragModell.key(a,t), local=prefixes.la+a.id+':'+t.id+':'
+ register(k+'answer',str(16000),local+'answer')
+ register(k+'done',bool,local+'done')
+}
 const schema={ $schema:'https://json-schema.org/draft/2020-12/schema',title:'Chemie LK · Lernstand 1',
  ...obj({formatVersion:one(1),platformVersion:one(...versions),contentVersion:one(content,previous),
  scope:one("voll","marken"),held:arr(one(...earnedIDs),26,true),fields:obj(types),deleted:arr(one(...Object.keys(types)),Object.keys(types).length,true)},['formatVersion','platformVersion','contentVersion','fields','deleted'])}
@@ -330,7 +336,7 @@ function balanced(name,values){
  return names.every(a=>items.reduce((sum,[,atoms,z=0],i)=>sum+(i<cut?1:-1)*n[i]*(a==='Ladung'?z:atoms[a]||0),0)===0)
 }
 // Verwendet die entsprechenden Prüfer der Zielversion. Keine Anerkennung allein über ein Ergebnisflag.
-function isMark(k){return /^(00|01|02|03)\/[^/]+\/(done|marked|hints|revealed)$/.test(k)||k==='00/path'||k==='01/visited'||k==='01/last'||k==='02/last'||[reward,fresh,choice].includes(k)||k.startsWith('design/')}
+function isMark(k){return k.startsWith("la/")&&k.endsWith("/done")||/^(00|01|02|03)\/[^/]+\/(done|marked|hints|revealed)$/.test(k)||k==='00/path'||k==='01/visited'||k==='01/last'||k==='02/last'||[reward,fresh,choice].includes(k)||k.startsWith('design/')}
 function verify(doc){
  const x=clone(doc.fields),retry=[],invalidGroups=[],quarantine=[],right=new Set()
  for(const [k,{m,t,fields,old}] of Object.entries(modules)){

@@ -21,6 +21,7 @@ window.LKVergleich=(()=>{
   function locked(k,access){
     if(group(k))return groupTasks[Number(k.slice(-2))-1].some(t=>locked(t,access));
     const [m,id]=k.split('/'),rule=access[m];
+    if(m==='la' && rule)return !rule.has(id);
     if(!['00','03'].includes(m))return false;
     return !rule||(!rule.alle&&!(id==='path'?rule.aktiv:rule.erlaubt(id.slice(0,3))));
   }

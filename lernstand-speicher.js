@@ -56,7 +56,7 @@ window.LKTransfer = (() => {
     const doc=legacy?oldG(text,version):decode(text);
     // Die vorhandenen Abgabemasken erzeugen Rasterpunkte nur bei abgegebenem Fall.
     for(const [k,v] of Object.entries(doc.fields)){
-      if(k.includes('/score/')){
+      if(k.startsWith('01/exam/')&&k.includes('/score/')){
         const parts=k.split('/');
         assert(v===null||doc.fields['01/exam/'+parts[2]+'/done']===true,'Bewertung ohne Abgabe in Modul 01.');
         for(let i=0;i<Number(parts[5]);i++)assert(own(doc.fields,k.slice(0,k.lastIndexOf('/')+1)+i),'Lücke im Bewertungsraster.');
@@ -90,7 +90,8 @@ window.LKTransfer = (() => {
     const next={...before};
     let reason='';
     if(doc.deleted.length)reason='Ausdrückliche Löschungen brauchen einen Variantenvergleich. Beide Stände bleiben getrennt.';
-    if(replace&&(small||(!legacy&&doc.scope!=='voll')))reason='Der Umfang dieser Teildatei ist für einen Ersatz nicht eindeutig. Verwende ein leeres Profil.';
+    if(replace&&small)reason='Wähle „Zusammenführen“. Deine bisherigen Antworten und Notizen bleiben erhalten.';
+    else if(replace&&!legacy&&doc.scope!=='voll')reason='Der Umfang dieser Teildatei ist für einen Ersatz nicht eindeutig. Verwende ein leeres Profil.';
     if(replace)for(const k of dstKeys)delete next[k];
     for(const k of srcKeys)next[k]=incoming[k];
     // Über ein gesperrtes Kapitel kann im Dialog keine informierte Auswahl getroffen werden.
@@ -112,7 +113,7 @@ window.LKTransfer = (() => {
     const {after,rows,added}=prepared;
     reason=prepared.reason;
     const covered=legacy?'Modul 01 mit Training und den zwei Gruppenbestätigungen. Originalnotizen und andere Module bleiben erhalten.':
-      'Module 00 bis 03 mit Training, Gruppenbestätigungen und gemeinsamen Originalnotizen.';
+      'Module 00 bis 03 mit Training, Gruppenbestätigungen, gemeinsamen Originalnotizen und allen Lernaufträgen einschließlich Archiv.';
     const scope=legacy?'Alte Einzeldatei · nur Modul 01':small?'Teilsicherung ohne Antworten':doc.scope?'Gesamtsicherung':'Ältere Datei mit offenem Umfang';
     const omitted=count(doc.fields,k=>!own(incoming,k)||(!style&&design(k)));
     return {raw,after,rows,replace,reason,access,protectedData,covered,scope,legacy,doc,style,text,changed,omitted,
@@ -280,7 +281,21 @@ window.LKTransfer = (() => {
     blocked=true;
     notice=e.name==='SecurityError'?'Der Browser sperrt den Speicher. Es ist keine verlässliche Sicherung möglich. Prüfe die Browsereinstellungen und behalte offene Eingaben.':pending;
   }
-  return Object.freeze({fileText,inspect,merge,commit,undo,notice,blocked,base,
+  // Nur registrierte Einzelfelder. Ein zweiter Tab darf keine fremde Fassung überschreiben.
+  function auftragFeld(k,value,previous){
+    assert(k.startsWith('la/')&&own(keys,k),'Unbekannte Aufgabe');
+    const s=localStorage, name=physical(base,k);
+    stableJournal(s);
+    const raw=s.getItem(name);
+    const old=raw===null?undefined:readJSON(raw);
+    const valid=v=>k.endsWith('/done')?typeof v==='boolean':typeof v==='string'&&v.length<=16000;
+    assert(raw===null||valid(old),'Unlesbarer Lernauftrag');
+    if(value===undefined)return old;
+    assert(valid(value)&&old===previous,conflict);
+    write(s,name,json(value));
+    return value;
+  }
+  return Object.freeze({auftragFeld,fileText,inspect,merge,commit,undo,notice,blocked,base,
     // Keine Wiederherstellung, Probe-Schreibvorgänge oder Änderung des Journals beim Anzeigen.
     view:()=>stableRead(raw=>{
       const doc=current(raw);

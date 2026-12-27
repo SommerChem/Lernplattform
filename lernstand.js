@@ -2,6 +2,19 @@
   'use strict';
   const el=id=>document.getElementById('ls-'+id);
   const api=window.LKTransfer, dlg=el('dialog'), status=el('status');
+  let opener=el('open');
+  function entwurf(){
+    const ort=window.lkAuftragsentwurf?.();
+    const text=ort?'Nicht gespeichert · '+ort+'. Die Datei enthält nur den letzten gespeicherten Stand. Vor dem Laden oder Rückgängigmachen schließe dieses Fenster, kopiere offene Eingaben separat und wähle bei der Aufgabe „Erneut speichern“.':'';
+    el('draft').textContent=text;
+    show('draft',!!text);
+    return text;
+  }
+  function schutz(){
+    const meldung=entwurf();
+    if(meldung)say(meldung);
+    return !!meldung;
+  }
   let generation=0, plan, verified, access, refresh=false;
   const show=(id,on)=>{el(id).hidden=!on};
   function say(text,focus=true){
@@ -27,6 +40,7 @@
     generation++;
     plan=verified=null;
     el('options').replaceChildren();el('list').open=false;
+    el('tasks').open=false;el('tasks').lastElementChild.textContent='';show('tasks',false);
     el('changes').textContent=el('impact').textContent='';
     selectMethod('');
     el('confirm').checked=el('design').checked=false;
@@ -46,17 +60,19 @@
     try{if(!api.blocked)show('undo-section',api.hasUndo())}catch{}
     if(api.blocked)say(api.notice,false);
   }
-  function open(){
-    mode(false);
+  function open(origin=el('open')){
+    if(!api||dlg.open)return;
+    opener=origin;
+    mode(false);entwurf();
     dlg.showModal();
     dlg.scrollTop=0;el('title').focus({preventScroll:true});
   }
-  el('open').onclick=open;
+  el('open').onclick=()=>open();
   el('out').onclick=()=>mode(false);
   el('in').onclick=()=>mode(true);
   el('close').onclick=el('cancel').onclick=()=>dlg.close();
   dlg.addEventListener('close',()=>{
-    mode(false);el('open').focus({preventScroll:true});
+    mode(false);opener.focus({preventScroll:true});
     if(refresh)location.reload();
   });
   if(!api){
@@ -79,6 +95,7 @@
       const data=api.save(full),doc=JSON.parse(data);
       save(data,full?'Lernstand':'Markierungen');
       say('Download angefordert · '+Object.keys(doc.fields).length+' Felder. Bei direkter Dateiöffnung kann dein Browser die Seiten getrennt speichern. Prüfe, ob die Datei gespeichert wurde. Nur im Tab vorhandene Eingaben fehlen.'+
+        (entwurf()?'\n'+el('draft').textContent:'')+
         (doc.held?.length?'\n'+api.heldMsg:''));
     }catch(e){
       say(failure(e));
@@ -103,8 +120,34 @@
     n.textContent=text;parent.append(n);
     return n;
   }
+  function sichtbareAuftraege(){
+    const m=window.LKAuftragModell;
+    if(!m?.liste)return new Map();
+    const {aktuell,archiv}=m.auswahl(m.liste,false);
+    const liste=[...aktuell,...archiv];
+    return new Map(liste.map(a=>{
+      const gleich=liste.some(b=>a!==b&&a.titel===b.titel);
+      return [a.id,{a,name:(archiv.includes(a)?'Archiv':'Lernauftrag')+' · '+a.titel+(gleich?' ('+a.id+')':'')}];
+    }));
+  }
+  function auftragsVorschau(doc){
+    const keys=Object.keys(doc.fields).filter(k=>k.startsWith('la/'));
+    const sichtbar=keys.filter(k=>!LKVergleich.locked(k,access));
+    const zeilen=sichtbar.map(k=>title(k)+' · '+label(k));
+    if(keys.length>sichtbar.length)zeilen.push((keys.length-sichtbar.length)+' gesperrte Felder');
+    const box=el('tasks');
+    box.firstElementChild.textContent='Lernaufträge in der Datei · '+keys.length+' Felder';
+    box.lastElementChild.textContent=zeilen.join('\n');
+    show('tasks',!!keys.length);
+  }
   function title(k){
     const [m,id,f]=k.split('/');
+    if(m==='la'){
+      const eintrag=access.la.get(id);
+      if(!eintrag)return 'Gesperrter Lernauftrag';
+      const i=eintrag.a.aufgaben.findIndex(t=>t.id===f);
+      return eintrag.name+' · '+(i+1)+'. '+eintrag.a.aufgaben[i].titel;
+    }
     if(m==='original')return 'Originalnotiz · '+id;
     if(m==='extras')return 'Selbstkontrolle · Gruppe '+id.slice(1);
     const prefix='Modul '+m+' · ';
@@ -115,6 +158,7 @@
   }
   function label(k){
     const [m,id,f,p,sub,i]=k.split('/');
+    if(m==='la')return p==='answer'?'Antwort':'Bearbeitet';
     if(id==='exam'&&sub)return p+' · '+(sub==='answer'?'Antwort':'BE '+(Number(i)+1));
     if(id==='submitted')return 'Abgegeben';
     if(m==='02'&&id==='exam')return 'Antwort '+f;
@@ -157,7 +201,9 @@
           const removed=!left&&p.doc.deleted.includes(k),v=source[k];
           node(card,'span',label(k),'ls-name');
           const val=removed?'Ausdrücklich löschen':k.endsWith('/result')&&v?(v==='right'?'Richtig':'Falsch'):display(v);
-          node(card,'span',val,'ls-value'+(removed||v==null||v===''?' ls-empty':''));
+          const option=k.startsWith('la/')&&k.endsWith('/answer')&&!removed&&
+            access.la.get(k.split('/')[1])?.a.aufgaben.find(t=>t.id===k.split('/')[2])?.optionen?.find(o=>o.id===v);
+          node(card,'span',option?option.text:val,'ls-value'+(removed||v==null||v===''?' ls-empty':''));
         }
       }
     });
@@ -223,12 +269,13 @@
     if(plan&&(!LKVertrag.eq(p.raw,plan.raw)||p.previous!==plan.previous))throw Error('Der Browserstand hat sich geändert. Prüfe die Datei erneut.');
     const comparison=LKVergleich.compare(LKVertrag.snapshot(p.raw,api.base,'6.15c').doc,p.doc,p.legacy,access);
     summary(comparison.counts);
+    auftragsVorschau(p.doc);
     el('summary').textContent=p.scope+'\n'+el('summary').textContent;
     const choose=!explicit&&(p.replace||p.reason);
     selectMethod(choose?'':'single');
     el('single').textContent=p.replace?'Vollständig ersetzen':'Einfach übernehmen';
     el('single').disabled=!!p.reason;
-    if(p.protectedData)el('summary').textContent+='\n'+p.reason;
+    if(p.protectedData||(p.reason&&p.doc.scope==='marken'))el('summary').textContent+='\n'+p.reason;
     else if(p.reason)el('summary').textContent+='\nEinfacher Import gesperrt. Nutze den Vergleich.';
     el('options').replaceChildren();
     plan=p;verified=null;
@@ -239,6 +286,7 @@
     const line=message=>{const node=document.createElement('p');node.textContent=message;details.append(node)};
     line(p.scope+(p.legacy?' · Version 1':' · Plattform '+p.doc.platformVersion+' · Format 1 · '+p.doc.contentVersion));
     line('Felder einschließlich Training\n'+p.amount.map((n,i)=>'0'+i+'  '+['Grundlagen','Gleichgewicht','Säure-Base','Naturstoffe'][i]+' · '+n).join('\n'));
+    line('Lernaufträge · '+Object.keys(p.doc.fields).filter(k=>k.startsWith('la/')).length+' Felder');
     const locked=Object.keys(p.doc.fields).filter(k=>LKVergleich.locked(k,access)).length;
     line('Textfelder mit Notizen oder Ausarbeitungen · '+p.privateCount+' (davon '+p.originals+' gemeinsame Originalnotizen)');
     line('Konflikte · '+p.changed+'\nBei Ersatz entfallen · '+p.missing+
@@ -276,7 +324,7 @@
       say('Datei wird lokal geprüft …',false);
       const [text,b,a]=await Promise.all([api.fileText(file),kurszugang.fuer('00',[...Array.from({length:21},(_,i)=>'B'+String(i+1).padStart(2,'0')),'lernzettel']),kurszugang.modul03]);
       if(id!==generation)return;
-      access={'00':b,'03':a};
+      access={'00':b,'03':a,la:sichtbareAuftraege()};
       render(text);el('review').focus();
     }catch(e){if(id===generation)say(failure(e))}
   };
@@ -311,12 +359,14 @@
     say(message+' Beim Schließen wird die Seite neu geladen. Vergleiche die Eingaben, bevor du die alte Datei entfernst.');
   }
   el('apply').onclick=()=>{
+    if(schutz())return;
     try{
       api.commit(plan,verified,el('confirm').checked);
       done('Lernstand übernommen und zurückgelesen.');
     }catch(e){clearPlan();say(failure(e))}
   };
   el('undo').onclick=()=>{
+    if(schutz())return;
     if(!confirm('Die letzte Übernahme rückgängig machen und die vorherigen Werte wiederherstellen?'))return;
     try{api.undo();done('Vorheriger Stand wiederhergestellt und geprüft.')}
     catch(e){clearPlan();say(failure(e))}

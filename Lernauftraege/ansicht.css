@@ -1,0 +1,75 @@
+#lernauftraege {
+  background:var(--kurs-karte);
+  color:var(--kurs-text);
+  border:1px solid var(--kurs-linie);
+  border-inline-start:5px solid var(--kurs-akzent);
+  border-radius:14px;
+  padding:clamp(14px,2.4vw,25px);
+  margin:16px 0;
+  overflow-wrap:anywhere;
+}
+#lernauftraege, .la-karte, .la-aufgabe {scroll-margin-top:1rem}
+.la-aufgabe:target h4, .la-aufgabe h4:focus, .la-warnung:focus {
+  outline:2px solid var(--kurs-akzent);outline-offset:4px;border-radius:4px;
+  background:var(--kurs-hell);padding:6px 10px;
+}
+#lernauftraege h2 {font-size:26px;margin:0}
+#lernauftraege h3 {font-size:1.15rem;margin:.25rem 0 0}
+#lernauftraege h4 {font-size:1.05rem;margin:0}
+#lernauftraege p {margin:0;white-space:pre-line}
+#lernauftraege small, #lernauftraege>p {font-size:.94rem;color:var(--kurs-sekund)}
+#lernauftraege>p {margin-top:.35rem}
+.la-karte,.la-archiv {border-top:1px solid var(--kurs-linie);margin-top:14px;padding-top:14px}
+.la-zeile {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px 22px}
+.la-info {flex:1 1 21rem;min-width:0}
+.la-stand {display:grid;gap:5px;max-width:100%}
+.la-stand progress {width:9rem;max-width:100%;height:.65rem;accent-color:var(--kurs-akzent)}
+#lernauftraege .la-blatt:not([hidden]), .la-aufgabe {display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+.la-blatt {margin-top:1.25rem}
+.la-ziel {background:var(--kurs-hell);padding:14px;border-radius:9px;font-weight:600}
+.la-aufgabe {padding:1.15rem 0;border-block-start:1px solid var(--kurs-linie)}
+.la-aufgabe textarea {display:block;width:100%;min-height:6rem;resize:vertical;margin-top:5px;padding:10px;border:1px solid var(--kurs-sekund);border-radius:8px;color:var(--kurs-text);background:var(--kurs-seite);font:inherit;font-weight:400}
+.la-aufgabe input {width:1.2rem;height:1.2rem;vertical-align:middle;accent-color:var(--kurs-akzent)}
+.la-blatt label, #lernauftraege summary {cursor:pointer;font-weight:600;padding-block:6px}
+#lernauftraege summary,.la-blatt a {color:var(--kurs-akzent)}
+.la-blatt a {width:fit-content;max-width:100%;padding-block:6px}
+.la-aufgabe details p {padding:10px 14px;background:var(--kurs-hell);border-radius:8px}
+#lernauftraege .la-fehler {color:var(--error);font-weight:bold}
+@media(max-width:550px){
+  .la-info {flex-basis:100%}
+  .la-stand,.la-karte .btn {width:100%;justify-content:center}
+  .la-stand progress {width:100%}
+}
+#lernauftraege summary, .la-blatt a, .la-zeile label {min-height:44px;padding-block:10px}
+.la-wahl {display:grid;gap:8px;min-width:0;margin:0;padding:0;border:0}
+.la-wahl legend {font-weight:600;padding:0 0 6px}
+.la-aufgabe .la-wahl label {
+  display:flex;align-items:flex-start;gap:12px;padding:12px 14px;
+  font-weight:400;border:1px solid var(--kurs-linie);border-radius:9px;
+}
+.la-wahl input {flex:none;margin:.2em 0 0}
+.la-wahl label:has(:checked), .la-wahl label:hover {
+  background:var(--kurs-hell);border-color:var(--kurs-akzent);
+}
+.la-aufgabe input[type=text] {
+  display:block;margin-top:5px;width:min(100%,16rem);height:46px;
+  border:1px solid var(--kurs-sekund);border-radius:8px;
+  background:var(--kurs-seite);color:var(--kurs-text);padding:8px 12px;font:inherit;font-weight:400;
+}
+.la-aufgabe .btn {justify-self:start;min-width:8rem;justify-content:center}
+.la-ergebnis:empty {position:absolute}
+.la-ergebnis:not(:empty) {
+  padding:12px 14px;background:var(--kurs-hell);color:var(--kurs-text);
+  border-inline-start:4px solid var(--kurs-akzent);border-radius:6px;max-width:76ch;
+}
+.la-ergebnis:is([data-status=falsch],[data-status=ungueltig]) {border-inline-start-color:var(--error)}
+#lernauftraege .la-termin {display:flex;flex-wrap:wrap;gap:.2rem 1rem;align-items:baseline}
+.la-termin strong {color:var(--kurs-text)}
+.la-termin strong[data-nah] {color:var(--kurs-akzent)}
+#lernauftraege [hidden] {display:none!important}
+#lernauftraege .la-archiv > p {color:var(--kurs-sekund)}
+#lernauftraege .la-zeile .la-retry {width:auto;min-height:44px}
+#ls-dialog #ls-draft {border-inline-start:4px solid var(--error);padding:.6rem .9rem;background:var(--kurs-hell)}
+#ls-tasks div {white-space:pre-line}
+#lernauftraege .la-wechsel {padding:.6rem 0 1rem}
+#lernauftraege .la-wechsel a {color:var(--kurs-akzent)}

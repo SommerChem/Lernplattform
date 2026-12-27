@@ -521,14 +521,26 @@
     }
 
     document.addEventListener('DOMContentLoaded', () => {
-        // Einige lokale WebViews erkennen den SVG-Dateityp nicht.
-        const mark = document.querySelector('.kurskopf .brand img');
+        // Gemeinsames Zeichen für beide bisherigen Kopfvarianten (Bild und Inline-SVG).
+        const brand = document.querySelector('.kurskopf .brand');
+        const mark = brand?.querySelector(':scope > img, :scope > svg');
         if (mark) {
-            const fallback = () => {
-                mark.outerHTML = '<svg width="37" height="37" aria-hidden="true" style="flex:none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="#173d47"/><g fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.7"><path stroke="#a8e2cb" d="M10 19h27l-8-7"/><path stroke="#f2bc73" d="M38 29H11l8 7"/></g></svg>';
-            };
-            if (mark.complete && !mark.naturalWidth) fallback();
-            else mark.addEventListener('error', fallback, {once: true});
+            mark.outerHTML = `<svg class="chemie-logo" width="37" height="37" aria-hidden="true" style="flex:none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="#fffdf7">
+              <path d="M82 21.6 54.6 5.8Q52 4.3 49.4 5.8L15 25.7Q12.4 27.2 12.4 30.2V69.8Q12.4 72.8 15 74.3L49.4 94.2Q52 95.7 54.6 94.2L85 76.6" fill="none" stroke="#fffdf7" stroke-width="8" stroke-linecap="round"/>
+              <path fill-rule="evenodd" d="M45.4 23.3H63a2.8 2.8 0 0 1 0 5.6q-2.1 0-2.1 2.1v6.2q0 2.1 1.1 4L76.1 65.6A7.2 7.2 0 0 1 69.86 76.4H38.54A7.2 7.2 0 0 1 32.3 65.6L46.4 41.2q1.1-1.9 1.1-4V31q0-2.1-2.1-2.1a2.8 2.8 0 0 1 0-5.6Z M39 59.4C52 52.3 60 66 71.8 62.5L69.5 58.5C59 61.5 52 49.5 41.9 54.4Z"/>
+              <g fill="var(--kurs-gold,#efbc70)">
+                <circle cx="82" cy="21.6" r="6.8"/>
+                <path d="M39 59.4C52 52.3 60 66 71.8 62.5L74 66.3A4.9 4.9 0 0 1 69.76 73.65H38.64A4.9 4.9 0 0 1 34.4 66.3Z"/>
+              </g>
+            </svg>`;
+            const name = brand.querySelector('.brand-line > span:first-child');
+            const course = brand.querySelector('small');
+            if (name?.textContent.trim() === 'Chemie LK' && course) {
+                name.innerHTML = 'Sommer<span class="chem-akzent">Chem</span>';
+                const teacher = brand.querySelector('.course-teacher');
+                if (teacher?.textContent.trim() === 'Sommer') teacher.remove();
+                course.textContent = 'LK · ' + course.textContent.trim();
+            }
         }
         const button = document.querySelector('[data-theme-button]');
         if (!button) return;

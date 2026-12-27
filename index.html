@@ -4,11 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#112f36">
-  <title>Themenübersicht · Chemie LK 2028</title>
-  <script src="lernstand-vertrag.js?v=6.16j"></script>
-  <script src="lernstand-vergleich.js?v=6.15f"></script>
-  <script src="lernstand-speicher.js?v=6.15f"></script>
-  <script defer src="lernstand.js?v=6.15f"></script>
+  <title>SommerChem · Themenübersicht</title>
+  <script src="Lernauftraege/katalog.js?v=6.17g"></script>
+  <script src="Lernauftraege/modell.js?v=6.17g"></script>
+  <script src="lernstand-vertrag.js?v=6.17g"></script>
+  <script src="lernstand-vergleich.js?v=6.17g"></script>
+  <script src="lernstand-speicher.js?v=6.17g"></script>
+  <script defer src="lernstand.js?v=6.17g"></script>
   <script>
     (() => {
       function legacy() {
@@ -24,14 +26,24 @@
     })();
   </script>
   <link rel="icon" href="ChemieLK_Abitur2028_Gleichgewicht/assets/zeichen.svg">
-  <script src="ChemieLK_Abitur2028_Gleichgewicht/assets/js/theme.js?v=6.15f"></script>
+  <script src="ChemieLK_Abitur2028_Gleichgewicht/assets/js/theme.js?v=6.17g"></script>
   <link rel="stylesheet" href="SaeureBase/atlas.css?v=4">
-  <link rel="stylesheet" href="kursdesign.css?v=6.14e.2">
+  <link rel="stylesheet" href="kursdesign.css?v=6.17g">
   <script src="kurszugang.js?v=6.9b"></script>
   <link rel="stylesheet" href="freigabe.css?v=6.9b">
-  <script defer src="Grundlagen/zugang.js?v=6.15f"></script>
-  <script defer src="mein-lernstand.js?v=6.15f"></script>
+  <script defer src="Grundlagen/zugang.js"></script>
+  <link rel="stylesheet" href="Lernauftraege/ansicht.css?v=6.17g">
+  <script defer src="Lernauftraege/ansicht.js?v=6.17g"></script>
+  <script defer src="mein-lernstand.js?v=6.15d"></script>
   <style>
+    html body .photo-cover h1 { font-size:clamp(26px,3.8vw,48px); hyphens:none; }
+    .photo-cover > div { padding-block:clamp(24px,3vw,40px); }
+    .photo-cover figure { align-self:stretch; height:auto; min-height:clamp(235px,31vw,330px); position:relative; }
+    .photo-cover figure > img:first-child { position:absolute; inset:0; }
+    @media(max-width:680px) {
+      html body .photo-cover h1 { font-size:clamp(25px,8vw,42px); }
+      .photo-cover figure { min-height:210px; }
+    }
     #modul00 { grid-column:1/-1; }
     #modul00 p { max-width:74ch; margin:0; }
     @media(min-width:860px) {
@@ -49,17 +61,17 @@
       overflow-wrap: anywhere;
     }
   </style>
-  <link rel="stylesheet" href="lernstand.css?v=6.15f">
+  <link rel="stylesheet" href="lernstand.css?v=6.15d">
 </head>
 <body>
   <a class="skip" href="#inhalt">Zum Inhalt</a>
   <header class="kurskopf">
     <div class="wrap kurskopf-innen">
       <a class="brand" href="index.html">
-        <svg width="37" height="37" aria-hidden="true" style="flex:none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="#173d47"/><g fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.7"><path stroke="#a8e2cb" d="M10 19h27l-8-7"/><path stroke="#f2bc73" d="M38 29H11l8 7"/></g></svg>
+        <img src="ChemieLK_Abitur2028_Gleichgewicht/assets/zeichen.svg" alt="" width="37" height="37">
         <span>
-          <span class="brand-line"><span>Chemie LK</span><span class="course-school">Kepler-Gymnasium Pforzheim</span><span class="course-teacher">Sommer</span></span>
-          <small>Abitur 2028 · Baden-Württemberg</small>
+          <span class="brand-line"><span>Sommer<span class="chem-akzent">Chem</span></span><span class="course-school">Kepler-Gymnasium Pforzheim</span></span>
+          <small>LK · Abitur 2028 · Baden-Württemberg</small>
         </span>
       </a>
       <nav aria-label="Hauptnavigation">
@@ -73,8 +85,8 @@
     <section class="cover photo-cover">
       <div>
         <div class="over">Leistungsfach · Abitur 2028</div>
-        <h1>Chemie lernen</h1>
-        <p>Wähle dein Themenmodul. In jedem Kapitel kannst du Grundlagen wiederholen, Aufgaben bearbeiten und Zusammenhänge vertiefen.</p>
+        <h1>Chemie verstehen.<br>Üben. Entdecken.</h1>
+        <p>Wähle ein Thema, wiederhole die Grundlagen oder starte direkt mit den Aufgaben.</p>
       </div>
       <figure><img src="bilder/fluoreszenzkolben.jpg" width="1500" height="2000" alt="Drei Erlenmeyerkolben mit rot, türkis und orange fluoreszierenden Lösungen."></figure>
     </section>
@@ -116,10 +128,11 @@
           <button id="ls-out" aria-pressed="true" aria-controls="ls-save">Datei sichern</button>
           <button id="ls-in" aria-pressed="false" aria-controls="ls-load">Datei laden</button>
         </div>
+        <p id="ls-draft" class="la-fehler" role="alert" hidden></p>
         <section id="ls-save">
           <h3>Was soll in die Datei?</h3>
-          <label><input type="radio" name="ls-scope" id="ls-full"><span><strong>Gesamter Lernstand</strong><br>Alle dauerhaft gespeicherten Felder der vier Module, Antworten, Lösungswege, Notizen, Training, Extras und Design. Auch Felder, in denen Antworten und Notizen zusammenstehen.</span></label>
-          <label><input type="radio" name="ls-scope" id="ls-small"><span><strong>Ohne Antworten und Notizen</strong><br>Nur Markierungen, Hinweise, Lernweg, letzte Seiten, Extras und Design. Keine Prüfungen, Gruppenbestätigungen oder Trainingsdaten.</span></label>
+          <label><input type="radio" name="ls-scope" id="ls-full"><span><strong>Gesamter Lernstand</strong><br>Gespeicherte Antworten und Haken aus aktuellen und archivierten Lernaufträgen. Dazu alle vier Module mit Antworten, Lösungswegen, Notizen, Training, Extras und Design.</span></label>
+          <label><input type="radio" name="ls-scope" id="ls-small"><span><strong>Ohne Antworten und Notizen</strong><br>Aus Lernaufträgen nur die Haken. Aus den Modulen Markierungen, Hinweise, Lernweg und letzte Seiten sowie Extras und Design. Keine Prüfungen, Gruppenbestätigungen oder Trainingsdaten.</span></label>
           <p>Die Datei ist unverschlüsselt. Auf geteilten Geräten können auch fremde Einträge enthalten sein. Sichere nur deine eigenen Daten. Bei Speicherwarnungen kopiere offene Eingaben vor dem Schließen separat.</p>
           <button id="ls-download" class="ls-primary" disabled>JSON-Datei herunterladen</button>
           <div id="ls-alternatives"></div>
@@ -131,6 +144,7 @@
           <div id="ls-preview" hidden>
             <h3 id="ls-review" tabindex="-1">Vorschau</h3>
             <p id="ls-summary"></p>
+            <details id="ls-tasks" hidden><summary></summary><div></div></details>
             <p id="ls-warning"><strong>Arbeitest du an einem geteilten Gerät?</strong> Beim Zusammenführen siehst du persönliche Antworten und Notizen. Öffne den Vergleich nur, wenn beide Lernstände dir gehören und niemand mitliest.</p>
             <div class="ls-actions" id="ls-method">
               <button id="ls-merge" aria-pressed="false" aria-controls="ls-comparison">Zusammenführen</button>
@@ -166,6 +180,12 @@
         <details><summary>Grenzen der Sicherung</summary><p>Die Datei enthält nur dauerhaft lesbare Einträge dieses Browsers und Ordners. Bei Speicherwarnungen können neue Antworten nur im offenen Tab stehen. Kopiere sie vor dem Schließen separat. Offene Labore und Zwischenschritte werden nicht gesichert. Bei direkter Dateiöffnung können Browser jede Seite getrennt speichern. Kontrolliere die Anzahl der Felder vor einem Wechsel und behalte die alte Seite.</p></details>
       </div>
     </dialog>
+    <section id="lernauftraege" aria-labelledby="la-titel" tabindex="-1">
+      <div class="la-zeile">
+        <h2 id="la-titel">Aktuelle Lernaufträge</h2>
+      </div>
+      <p id="la-ladefehler">Die Lernaufträge konnten nicht geladen werden. Lade die Seite erneut.</p>
+    </section>
     <section class="themenmodule" id="themenmodule" aria-label="Themenmodule">
       <section aria-labelledby="grundlagen">
         <h2 class="section" id="grundlagen">Grundlagen</h2>
