@@ -46,7 +46,7 @@ lernblatt-chemie button:focus-visible { outline:3px solid currentColor; outline-
   .lz-abruf:has([aria-expanded=false]) + .lz-inhalt { display:none }
 }
 @media print {
-  .lz-abruf { display:none!important }
+  .lz-abruf button { display:none!important }
   lernblatt-chemie .lz-druck { display:block; font-size:18pt; margin:0 0 12pt }
   @page {size:A4; margin:14mm}
   body:has(lernblatt-chemie) :is(.kurskopf,.crumb,.chapterhead,.lightline,.next,.foot,.skip,.lz-index,.lz-karte nav,[data-speicherhinweis]) {display:none!important}
@@ -55,7 +55,7 @@ lernblatt-chemie button:focus-visible { outline:3px solid currentColor; outline-
     background:white!important; color:black!important; box-shadow:none!important; border:0!important; font:10.5pt/1.24 "Helvetica Neue",Arial,sans-serif;
   }
   lernblatt-chemie * { color:black!important; background:transparent!important; text-shadow:none!important }
-  .lz-karte:nth-of-type(odd):not(:first-of-type) {page-break-before:always;break-before:page}
+  .lz-karte:is([data-teil="ladung"],[data-teil="peptide"],[data-teil="faltung"],[data-teil="komplex"]) {page-break-before:always;break-before:page}
   lernblatt-chemie .lz-karte .over { margin:0; padding:0; font-size:9pt }
   lernblatt-chemie .lz-karte h2 { font-size:16pt; line-height:1.15; margin:2pt 0 }
   lernblatt-chemie .lz-karte h3 { font-size:11pt; margin:4pt 0 2pt!important; padding:0 }
@@ -63,4 +63,44 @@ lernblatt-chemie button:focus-visible { outline:3px solid currentColor; outline-
   lernblatt-chemie .lz-karte :is(figure,.lz-weg) { padding:3pt 8pt; border-left:1.5pt solid black; border-radius:0; margin:3pt 0; break-inside:avoid }
   lernblatt-chemie .lz-karte svg { width:186pt; margin-bottom:3pt }
   .lz-karte:nth-of-type(even) .over { margin-top:9pt!important; border-top:1pt solid black; padding-top:5pt!important }
+}
+.lz-karte .lz-structure { margin:.8rem 0 }
+.lz-karte .lz-structure svg { width:min(100%,26rem) }
+.lz-messung { width:100%; table-layout:fixed; border-collapse:collapse; font-variant-numeric:tabular-nums }
+.lz-messung caption { text-align:left; font-weight:600; padding-block:.45rem }
+.lz-messung :is(td,th) { text-align:right; padding:.45rem; border-bottom:1px solid currentColor; overflow-wrap:anywhere }
+.lz-messung th:first-child { width:39%; text-align:left }
+@media screen and (max-width:520px) {
+  .lz-karte figure { padding:.4rem }
+  .lz-messung { font-size:.86rem }
+  .lz-messung :is(td,th) { padding:.3rem .1rem }
+  .lz-messung th:first-child { width:30% }
+  .lz-messung th:nth-child(3) { width:29% }
+}
+@media print {
+  lernblatt-chemie p.lz-druck.lz-rat { font:10.5pt/1.26 "Helvetica Neue",Arial,sans-serif; margin-bottom:8pt }
+  lernblatt-chemie .lz-abruf { display:block!important; margin:5pt 0 3pt; break-after:avoid }
+  lernblatt-chemie .lz-karte .lz-abruf p { font-weight:bold }
+  lernblatt-chemie .lz-messung :is(td,th),lernblatt-chemie .lz-messung caption { font-size:10pt; padding:2pt }
+  lernblatt-chemie .lz-karte .lz-structure { margin:3pt 0; padding:0 6pt }
+  lernblatt-chemie .lz-karte .lz-structure svg { width:227pt; margin-bottom:1pt }
+  lernblatt-chemie .lz-karte[data-teil="puffer"] svg { width:210pt; margin-bottom:1pt }
+  lernblatt-chemie .lz-karte[data-teil="faltung"] .over { margin:0; border-top:0 }
+  lernblatt-chemie .lz-karte .lz-plan { font-weight:bold; margin-bottom:5pt }
+  lernblatt-chemie .lz-karte .lz-weg { break-inside:auto }
+  lernblatt-chemie .lz-karte[data-teil="peptide"] :is(p,h3) { margin-block:7pt }
+  lernblatt-chemie .lz-karte[data-teil="peptide"] .lz-structure svg { width:295pt }
+  lernblatt-chemie .lz-karte a { text-decoration:none }
+}
+@media print {
+  lernblatt-chemie .lz-karte:not([data-teil="faltung"],[data-teil="peptide"]) { font-size:10.15pt!important; line-height:1.19!important }
+  lernblatt-chemie .lz-karte .lz-abruf { margin:3pt 0 2pt }
+  lernblatt-chemie .lz-karte .lz-abruf p { margin:2pt 0 }
+  lernblatt-chemie .lz-karte:nth-of-type(even) .over { margin-top:5pt;padding-top:3pt }
+  lernblatt-chemie .lz-karte[data-teil="faltung"] .over { margin:0;padding:0 }
+  lernblatt-chemie .lz-karte[data-teil="ladung"] svg { width:175pt }
+  lernblatt-chemie .lz-karte[data-teil="puffer"] svg { width:193pt }
+  lernblatt-chemie .lz-karte .lz-weg,lernblatt-chemie .lz-karte figure { margin:2pt 0; padding-block:2pt }
+  lernblatt-chemie .lz-karte .lz-plan { margin-bottom:2pt }
+  lernblatt-chemie .lz-druck { margin-bottom:5pt }
 }

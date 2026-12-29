@@ -1,25 +1,65 @@
 <!doctype html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#112f36"><title>Lernzettel Säure-Base · Chemie LK 2028</title><link rel="icon" href="../ChemieLK_Abitur2028_Gleichgewicht/assets/zeichen.svg"><script src="../ChemieLK_Abitur2028_Gleichgewicht/assets/js/theme.js?v=6.17g"></script><link rel="stylesheet" href="atlas.css?v=4"><link rel="stylesheet" href="../kursdesign.css?v=6.17g"><style>
-  .sheet-directory { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: .75rem 1.75rem; }
-  .sheet-directory h2 { font-size: 1.05rem; }
-  .sheet-directory ol { padding-inline-start: 1.6em; margin: .25rem 0 0; }
-  .sheet-directory li { padding-block: .16rem; }
-  .lernzettel-gruppe > section { margin-block-start: 1.15rem; overflow-wrap: anywhere; }
-  .lernzettel-gruppe > section + section { padding-block-start: .2rem; border-block-start: 1px solid var(--kurs-linie); }
-  .lernzettel-gruppe .data { width: 100%; }
+  .sheet-directory { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr)); gap:1rem }
+  .sheet-directory h2 { font-size:1.04rem }
+  .sheet-directory ol { padding-inline-start:1.65rem; margin:.4rem 0 }
+  .sheet-directory li { padding:.23rem 0 }
+  .lernzettel-gruppe,.lz-guide { overflow-wrap:anywhere; --lz-line:var(--accent,currentColor) }
+  .lernzettel-gruppe > section { margin-block-start:1.3rem; padding-block-start:.5rem; border-top:1px solid var(--line); scroll-margin-top:6rem }
+  .lernzettel-gruppe h3 { margin:.6rem 0 }
+  .lernzettel-gruppe p { max-width:76ch; margin:.6em 0 }
+  .lz-guide ol { padding:0; list-style:none; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr)); gap:.8rem }
+  .lz-guide li,.lz-fig,.lz-calc { margin:0; padding:1rem; border-radius:.8rem; color:var(--ink); background:var(--pale) }
+  .lz-guide b { display:block }
+  .lz-fig { margin:1rem 0; max-width:36rem; text-align:center }
+  .lz-fig svg { display:block; width:100%; height:auto; margin:0 auto }
+  .lz-fig figcaption { margin-top:.4em; font-size:.94em; line-height:1.4 }
+  .lz-ways { display:flex; flex-wrap:wrap; gap:.3rem 1rem; font-size:.95em; margin:.8rem 0 }
+  .lz-ways a { padding:.35rem 0 }
+  .lz-ways a:last-child { margin-left:auto }
+  .lernzettel-gruppe .data { width:100%; max-width:42rem; table-layout:fixed; min-width:0 }
+  .lernzettel-gruppe .data :is(th,td) { padding:.42em .45em; font-size:.96em; overflow-wrap:anywhere; white-space:normal }
+  .abruf-frage { margin:.85rem 0 .45rem; font-weight:650 }
+  .abruf-frage button, #abruf-gesamt button { font:inherit; font-weight:600; color:var(--ink); background:var(--panel); border:1px solid currentColor; border-radius:.8rem; cursor:pointer; padding:.55rem .95rem; min-height:44px }
+  .abruf-frage button[hidden], #abruf-gesamt[hidden] { display:none!important }
+  .abruf-frage button { display:block; margin-top:.5em }
+  .abruf-frage button:hover, #abruf-gesamt button:hover { background:var(--pale) }
+  .abruf-frage button:focus-visible, #abruf-gesamt button:focus-visible { outline:3px solid currentColor; outline-offset:3px }
+  .lz-answer { padding-left:.9rem; border-left:.2rem solid var(--accent) }
+  .lz-nowrap { white-space:nowrap }
   @media screen {
-    .abruf-frage { margin: .55rem 0; font-weight: 600; }
-    .abruf-frage button { display: block; margin-top: .4rem; }
-    .abruf-frage button:focus-visible, #alles-lesen:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
-    .abruf-zu { display: none; }
-
+    .abruf-zu { display:none }
+    #abruf-gesamt:not([hidden]) { display:flex; flex-wrap:wrap; gap:.6rem }
+    @media(max-width:480px) { .lz-fig { padding:.45rem } .lernzettel-gruppe .data :is(th,td) { font-size:.88rem; padding:.32em .18em } }
+  }
+  @media screen and (max-width:560px) {
+    #s13 .data thead th:first-child { width:43% }
+    #s13 .data thead th:nth-child(2) { width:25% }
+    #s13 .data th { hyphens:auto; -webkit-hyphens:auto }
   }
   @media print {
-    .kurskopf { display: none; }
-    .lernzettel-kopf { display: block !important; }
-    .lernzettel-gruppe { break-inside: auto; margin-block-end: 6mm; }
-    .lernzettel-gruppe > section { break-inside: avoid; margin-block-start: 4mm; }
-    .lernzettel-gruppe h2 { break-after: avoid; }
+    @page { size:A4; margin:14mm }
+    .kurskopf,.sheet-directory,.crumb,.foot,.print-hide,.abruf-frage button {display:none!important}
+    body,main.wrap,.lernzettel-kopf,.stack.course-stack,.sheet.lernzettel-gruppe,.lz-guide { display:block!important; width:auto!important; margin:0!important; padding:0!important; border:0!important; background:white!important; box-shadow:none!important; max-width:none!important; break-inside:auto!important }
+    #inhalt, #inhalt * { color:black!important; background:transparent!important; --lz-line:black; text-shadow:none!important }
+    #inhalt :is(p,ol,li,th,td,figcaption,.abruf-frage,.lz-answer),#inhalt { font:10.7pt/1.29 "Helvetica Neue",Arial,sans-serif; max-width:none }
+    #inhalt p { margin:4pt 0 }
+    #inhalt h1 { font-size:20pt; line-height:1.1; margin:0 0 6pt }
+    #inhalt h2 { font-size:16pt; line-height:1.15; margin:0 0 6pt }
+    #inhalt h3 { font-size:13pt; margin:0 0 4pt; line-height:1.2 }
+    #inhalt .lz-guide ol { display:grid; grid-template-columns:1fr 1fr; gap:4pt 10pt; margin:3pt 0 7pt }
+    #inhalt .lz-guide li,#inhalt .lz-calc { padding:3pt 7pt; border-left:1.5pt solid black; border-radius:0 }
+    #inhalt .lernzettel-gruppe > section { border-top:1px solid #999; margin:7pt 0 0; padding:6pt 0 0; break-inside:avoid }
+    #inhalt .abruf-frage { font-weight:700; margin:4pt 0 }
+    #inhalt .lz-answer { border-left:1pt solid black; padding-left:8pt; display:block!important }
+    #inhalt .lz-fig { margin:5pt auto; padding:1pt; max-width:none; break-inside:avoid }
+    #inhalt .lz-fig svg { width:265pt }
+    #inhalt .lz-fig figcaption { font-size:9.8pt }
+    #inhalt .data { margin:4pt 0; width:100%; max-width:none }
+    #inhalt .data :is(th,td) { padding:2.5pt 4pt; border-bottom:.6pt solid #aaa }
+    #inhalt .lz-page { page-break-before:always; break-before:page }
+    #inhalt .lz-page > section:first-of-type { margin-top:0 }
+    #inhalt .lz-source { font-size:9pt; margin-top:9pt }
   }
 </style>
 </head>
@@ -27,9 +67,8 @@
 <div class="crumb"><a href="../index.html">Themen</a> › <a href="index.html">Säure-Base-Gleichgewichte</a> › Lernzettel</div>
 <div class="chapterhead lernzettel-kopf">
   <h1>Lernzettel Säure-Base</h1>
-  <p>Tritt zuerst die Stoffmengenbilanz in den Vordergrund oder bestimmt ein Gleichgewicht den pH? Die Kapitelbeispiele zeigen den passenden Ansatz.</p>
+  <p>Beantworte zuerst die Leitfrage jedes Abschnitts. Vergleiche dann deine Begründung und deinen Rechenweg mit der Lösung.</p>
 </div>
-
 <nav class="sheet sheet-directory" id="themen" aria-label="Themen des Lernzettels">
   <div>
     <h2>Protonen und Gleichgewichte</h2>
@@ -70,195 +109,295 @@
     </ol>
   </div>
 </nav>
-<p class="print-hide" hidden id="abruf-gesamt"><button type="button" id="alles-lesen">S11–S18 vollständig lesen</button></p>
 
-<p>Die Rechnungen verwenden das Konzentrationsmodell für verdünnte wässrige Lösungen. Tabellenwerte und Zahlenbeispiele beziehen sich, soweit temperaturabhängig, auf 25&nbsp;°C. Runde erst am Ende.</p>
-
-<div class="stack course-stack">
-  <section class="sheet lernzettel-gruppe" aria-labelledby="grundlagen">
-    <h2 id="grundlagen">Protonen und Gleichgewichte</h2>
-
-    <section id="s01">
-      <h3>S 01 · Brønsted und Protolyse</h3><p>HCl + NH₃ → Cl⁻ + NH₄⁺. Das Proton wechselt von HCl zu NH₃. Das Bindungselektronenpaar bleibt bei Cl. Beim Zeichnen die freien Paare ergänzen. Gasblasen allein identifizieren kein Ion.</p><div class="tablebox"><table><tr><th>Probe</th><th>Gas und Nachweis</th></tr><tr><td>NH₄⁺ + OH⁻ → NH₃ + H₂O</td><td>Ammoniak</td></tr><tr><td>NH₃ + H₂O ⇌ NH₄⁺ + OH⁻</td><td>Feuchter roter Lackmus wird blau.</td></tr><tr><td>CO₃²⁻ + 2 H₃O⁺ → CO₂ + 3 H₂O</td><td>CO₂ + Ca(OH)₂ → CaCO₃↓ + H₂O. Auch HCO₃⁻ liefert CO₂.</td></tr></table></div><p class="print-hide"><a href="protonen.html#S01-R01">Zur passenden Übung →</a></p>
-      <p>Bei einer Protolyse gibt eine Säure H⁺ ab (Donator), eine Base nimmt es auf (Akzeptor). HCl(g) + NH₃(g) → NH₄Cl(s). In Wasser gilt HCl + H₂O → H₃O⁺ + Cl⁻ und NH₃ + H₂O ⇌ NH₄⁺ + OH⁻. Der Indikator zeigt den Überschuss an H₃O⁺ bzw. OH⁻ im Wasser an.</p>
-      <p><strong>Ammonium:</strong> NH₄⁺ + OH⁻ → NH₃ + H₂O. Im feuchten Papier bildet NH₃ mit Wasser OH⁻. Laugetropfen dürfen das Papier nicht erreichen. <strong>Carbonat:</strong> CO₃²⁻ + 2 H₃O⁺ → CO₂ + 3 H₂O. Das CO₂ trübt Kalkwasser: Ca²⁺ + 2 OH⁻ + CO₂ → CaCO₃↓ + H₂O. Auch Hydrogencarbonat setzt CO₂ frei. Bekannte positive Proben und Blindproben mit Wasser sichern den Vergleich.</p>
-      <p class="print-hide"><a href="protonen.html#beispiel-protonenuebergang">Protonenübergang in Gasphase und Wasser</a> · <a href="protonen.html#n-p3">Ammonium- und Carbonatnachweis</a></p>
-    </section>
-
-    <section id="s02">
-      <h3>S 02 · Korrespondierende Paare und Ampholyte</h3><p>H₃PO₄ → H₂PO₄⁻ → HPO₄²⁻ → PO₄³⁻. Je Schritt wird ein H⁺ abgegeben. Prüfe rückwärts mit +1 bei der Ladungszahl. Nur Nachbarn bilden ein Paar.</p><p class="print-hide"><a href="paare.html#S02-R01">Zur passenden Übung →</a></p>
-      <p>Die Formen eines korrespondierenden Paars unterscheiden sich um genau ein H⁺, z. B. NH₄⁺/NH₃. Die protonenreichere Form steht zuerst. HCO₃⁻ ist ein Ampholyt: HCO₃⁻ + H₂O ⇌ H₂CO₃ + OH⁻ (Protonenaufnahme) und HCO₃⁻ + H₂O ⇌ CO₃²⁻ + H₃O⁺ (Protonenabgabe).</p>
-      <p>Auch Wasser kann beide Rollen übernehmen. H₂O nimmt H⁺ von HCl auf und gibt H⁺ an NH₃ ab. Selbst eine Base ohne eigenes H kann H⁺ aufnehmen: O²⁻ + H₂O → 2 OH⁻.</p>
-      <p class="print-hide"><a href="paare.html#beispiel-ampholyt">Wasser als Ampholyt</a> · <a href="paare.html#beispiel-hydrogencarbonat">Hydrogencarbonat als Ampholyt</a> · <a href="paare.html#n-sb2-paare-4">Oxid-Ionen und Wasser</a></p>
-    </section>
-
-    <section id="s03">
-      <h3>S 03 · Autoprotolyse und Ionenprodukt</h3><p>c(OH⁻) = K<sub>W</sub>/c(H₃O⁺) und c(H₃O⁺) = K<sub>W</sub>/c(OH⁻). Neutral bedeutet gleiche Konzentrationen. Bei K<sub>W</sub> = 4,00 · 10⁻¹⁴ (mol/L)² sind das je 2,00 · 10⁻⁷ mol/L, also pH 6,70.</p><p class="print-hide"><a href="wasser.html#S03-R01">Zur passenden Übung →</a></p>
-      <p>2 H₂O ⇌ H₃O⁺ + OH⁻. Im MWG steht c(H₂O)² im Nenner. Fasse K<sub>c</sub> · c(H₂O)² bei praktisch konstanter Wasserkonzentration als K<sub>W</sub> zusammen. In verdünnter Lösung gilt K<sub>W</sub> = c(H₃O⁺) · c(OH⁻) ≈ 1,0 · 10<sup>−14</sup> (mol/L)² bei 25&nbsp;°C.</p>
-      <p>Neutral bedeutet c(H₃O⁺) = c(OH⁻) = √K<sub>W</sub>. Bei 25&nbsp;°C sind das je 1,0 · 10<sup>−7</sup>&nbsp;mol/L und pH 7,00. Beim Erwärmen steigt K<sub>W</sub>, der neutrale pH sinkt. In sauren Lösungen überwiegt H₃O⁺, in alkalischen OH⁻.</p>
-      <p class="print-hide"><a href="wasser.html#beispiel-ionenprodukt">Ionenkonzentrationen in reinem Wasser berechnen</a></p>
-    </section>
-
-    <section id="s04">
-      <h3>S 04 · pH und pOH</h3><p>Bei 25 °C ergeben 2,0 · 10⁻³ mol/L H₃O⁺ den pH 2,70, dieselbe Konzentration OH⁻ den pOH 2,70 und pH 11,30. Ein pH-Anstieg um 0,60 senkt c(H₃O⁺) um den Faktor 10<sup>0,60</sup> ≈ 3,98.</p><p class="print-hide"><a href="skala.html#S04-R01">Zur passenden Übung →</a></p>
-      <p>Für verdünnte Lösungen gilt pH ≈ −lg {c(H₃O⁺)} und pOH ≈ −lg {c(OH⁻)}. Setze den Zahlenwert in mol/L ein: 0,001 = 10<sup>−3</sup> ergibt pH 3. Rückweg: c(H₃O⁺) ≈ 10<sup>−pH</sup>&nbsp;mol/L und c(OH⁻) ≈ 10<sup>−pOH</sup>&nbsp;mol/L. Steigt der pH um eins, sinkt c(H₃O⁺) auf ein Zehntel.</p>
-      <p>Im Konzentrationsmodell gilt pH + pOH = pK<sub>W</sub>. Bei 25&nbsp;°C: pK<sub>W</sub> = 14,00. Beispiel: Aus 2,0 · 10<sup>−3</sup>&nbsp;mol/L OH⁻ folgen pOH ≈ 2,70 und pH ≈ 11,30. pH und pOH sind einheitenlos.</p>
-      <p class="print-hide"><a href="skala.html#beispiel-ph-poh">pH, pOH und Konzentrationen umrechnen</a> · <a href="skala.html#dekadischer-logarithmus">Taschenrechnerhilfe</a></p>
-    </section>
-
-    <section id="s05">
-      <h3>S 05 · Vom MWG zu K<sub>S</sub> und K<sub>B</sub></h3><p>c₀(HA) = 0,0200 mol/L und 0,00100 mol/L Umsatz ergeben 0,0190 mol/L HA im Nenner. Eine zu große Konzentration im Nenner liefert ein zu kleines Kₛ. Für die Base gilt Kᵦ = c(BH⁺) · c(OH⁻) / c(B).</p><p class="print-hide"><a href="konstanten.html#S05-R01">Zur passenden Übung →</a></p>
-      <p>HA + H₂O ⇌ A⁻ + H₃O⁺ und A⁻ + H₂O ⇌ HA + OH⁻. In verdünnter Lösung wird die praktisch konstante c(H₂O) in die jeweilige Konstante einbezogen. K<sub>S</sub> = c(A⁻) · c(H₃O⁺)/c(HA) und K<sub>B</sub> = c(HA) · c(OH⁻)/c(A⁻). Setze Gleichgewichts- statt Startwerte ein.</p>
-      <p>Für das Paar HA/A⁻ gilt K<sub>S</sub> · K<sub>B</sub> = K<sub>W</sub>. Bilde −lg der Zahlenwerte von K<sub>S</sub> und K<sub>B</sub> in mol/L, um die einheitenlosen pK-Werte zu erhalten. Bei 25&nbsp;°C gilt pK<sub>S</sub> + pK<sub>B</sub> = 14,00. Beispiel Essigsäure/Acetat nach IQB: 4,75 + 9,25 = 14,00.</p>
-      <p class="print-hide"><a href="konstanten.html#herleitung-mwg">Ausgangs-MWG und Herleitung</a> · <a href="konstanten.html#beispiel-konstante">Konstante aus einer Gleichgewichtsprobe</a></p>
-    </section>
-
-    <section id="s06">
-      <h3>S 06 · Säure- und Basenstärke</h3><p>Buchner B4 für pKₛ bzw. pKᵦ (Lernkonvention) · stark bis 1,5 einschließlich, mittelstark zwischen 1,5 und 4,75, schwach ab 4,75. Die IQB-Tabelle gibt Zahlenwerte vor. Die Klasse allein legt keine Rechennäherung fest. Bei HA + B ⇌ A⁻ + BH⁺ ist die Seite mit der schwächeren Säure und Base bevorzugt.</p><p class="print-hide"><a href="staerke.html#S06-R01">Zur passenden Übung →</a></p>
-      <p>Kleinerer pK<sub>S</sub> bedeutet größere Säurestärke. Kleinerer pK<sub>B</sub> bedeutet größere Basenstärke. Eine pK-Einheit entspricht einem Faktor zehn bei der Konstante. Das Protolysegleichgewicht begünstigt die Seite mit der schwächeren Säure und der schwächeren Base.</p>
-      <p>Ein kleiner pH zeigt viel H₃O⁺ in der Probe an. Vergleiche bei pH-Messungen c₀, Lösungsmittel und Temperatur. Bei gleichem c₀ reagieren sehr starke einprotonige Säuren in Wasser praktisch vollständig und liefern fast denselben pH. Der Protolysegrad c(A⁻)/c₀(HA) hängt auch von c₀ ab. Die pK<sub>S</sub>-Einteilung allein entscheidet daher nicht über eine pH-Näherung.</p>
-      <p class="print-hide"><a href="staerke.html#beispiel-staerkevergleich">Methansäure, Essigsäure und ihre Partner vergleichen</a> · <a href="staerke.html#n-s3">Zwei unbekannte Säuren vergleichen</a></p>
-    </section>
-  </section>
-
-  <section class="sheet lernzettel-gruppe" aria-labelledby="ph-modelle">
-    <h2 id="ph-modelle">pH berechnen</h2>
-
-    <section id="s07">
-      <h3>S 07 · Starke Säuren und Hydroxidlösungen</h3>
-      <p>Bei praktisch vollständiger Protolyse wie bei HCl liefert ein Mol einprotonige Säure ein Mol H₃O⁺. Prüfe zusätzlich den Wasserbeitrag. Bei Hydroxiden zählt die Zahl der OH⁻ pro gelöster Formeleinheit, etwa zwei bei Ca(OH)₂. Rechne beim Verdünnen zuerst n = c₀ · V, dann c = n/V<sub>Ende</sub> und schließlich pH oder pOH. Aus 0,400 mmol HCl in 250,0 mL folgt pH ≈ 2,80.</p>
-      <p>NaOH liefert ein OH⁻. Über pOH folgt pH = pK<sub>W</sub>(T) − pOH. Nahe dem Neutralpunkt pK<sub>W</sub>(T)/2 zählt der Wasserbeitrag. Prüfe die Modellreihe.</p>
-      <p class="print-hide"><a href="ph.html#beispiel-verduennung">Salzsäure verdünnen</a> · <a href="ph.html#S07-R01">Modellreihe</a></p>
-    </section>
-
-    <section id="s08">
-      <h3>S 08 · Schwache Säuren und Basen</h3>
-      <p>Bei einer zunächst reinen einprotonigen Säure oder Base und kleinem Wasserbeitrag gilt K ≈ x²/(c₀ − x), mit x ≈ c(H₃O⁺) für HA bzw. x ≈ c(OH⁻) für B. Der pK-Wert beschreibt die Stärke. Für x ≈ √(K · c₀) muss x klein gegenüber c₀ sein. Dann bleibt c(HA) bzw. c(B) nahe bei c₀. Außerdem muss x deutlich größer als √K<sub>W</sub> sein. Bei Essigsäure mit c₀ = 0,0800 mol/L ergibt die Wurzel c(HA) ≈ 0,0788 mol/L und pH ≈ 2,92.</p>
-      <p>Säure mit Kₛ ergibt direkt den pH, Base mit Kᵦ erst den pOH. Ist x/c₀ klein genug? Ist x groß gegenüber dem Neutralwert? Sonst begründe die Grenze und nutze die Daten.</p>
-      <p class="print-hide"><a href="schwach.html#beispiel-wurzelnaeherung">Wurzelnäherung und Gültigkeit</a> · <a href="schwach.html#S08-R01">Modellvergleich</a> · <a href="schwach.html#beispiel-ammoniak">Ammoniak berechnen</a></p>
-    </section>
-
-    <section id="s09">
-      <h3>S 09 · Salzlösungen</h3>
-      <p>Schreibe die Dissoziation des Salzes auf. Entscheide dann, welche Ionen mit Wasser reagieren. Na⁺, K⁺, Cl⁻ und NO₃⁻ sind in den behandelten verdünnten Lösungen Zuschauerionen. NH₄⁺ + H₂O ⇌ NH₃ + H₃O⁺ erklärt die saure Wirkung von NH₄Cl. CH₃COO⁻ + H₂O ⇌ CH₃COOH + OH⁻ erklärt die alkalische Wirkung von Natriumacetat.</p>
-      <p>Setze für das reagierende Ion die passende Partnerkonstante und seine formale Konzentration ein. Bei 0,100 mol/L Natriumacetat ergibt die Wurzelnäherung mit pK<sub>B</sub> = 9,25 den pH 8,88. Bei Ammoniumacetat wirken NH₄⁺ und Acetat bei gleichen Ausgangsmengen mit pKₛ = pKᵦ = 9,25 entgegengesetzt. Der pH liegt nahe 7.</p>
-      <p class="print-hide"><a href="salzloesungen.html#beispiel-salzloesung">Natriumacetat berechnen</a> · <a href="salzloesungen.html#gekoppelte-gleichgewichte">Ammoniumacetat beurteilen</a></p>
-    </section>
-
-    <section id="s10">
-      <h3>S 10 · Mehrprotonige Säuren</h3>
-      <p>Bilanziere jede Protonenabgabe einzeln. H₃PO₄ → H₂PO₄⁻ → HPO₄²⁻ → PO₄³⁻ hat die IQB-pK<sub>S</sub>-Werte 2,16 / 7,21 / 12,32. Für jedes benachbarte Paar gilt c(Base)/c(Säure) ≈ 10<sup>pH − pKₛ</sup>. Bei pH = pK<sub>S</sub> sind beide gleich konzentriert. Prüfe bei Zwischenformen beide Nachbarstufen.</p>
-      <p>H₂SO₄ / HSO₄⁻ / SO₄²⁻ und H₂CO₃ / HCO₃⁻ / CO₃²⁻ verlieren je Stufe ein H⁺, etwa H₂CO₃ + H₂O ⇌ HCO₃⁻ + H₃O⁺. Für 0,100 mol/L H₃PO₄ ist pH 1,64 als Modellwert gegeben. Beim Titrieren zählt jedes umgesetzte H⁺ stöchiometrisch. Für 1,00 mmol H₃PO₄ mit 0,100 mol/L NaOH liegen die ersten beiden Äquivalentvolumina bei 10,0 und insgesamt 20,0 mL. Ein erkennbarer Sprung hängt zusätzlich von Stufenabstand und Konzentration ab.</p>
-      <p class="print-hide"><a href="mehrprotonig.html#beispiel-phosphorsaeure">Stufen und Anfangs-pH</a> · <a href="mehrprotonig.html#aequivalentvolumina">Äquivalentvolumina</a> · <a href="mehrprotonig.html#n-sb2-mehrprotonig-3">Schwefelsäure bilanzieren</a></p>
-    </section>
-  </section>
-
-  <section class="sheet lernzettel-gruppe" aria-labelledby="puffer-indikatoren">
-    <h2 id="puffer-indikatoren">Puffer und Indikatoren</h2>
-
-    <section id="s11">
-      <h3>S 11 · Pufferwirkung und Pufferkapazität</h3>
-      <div class="abruf-frage print-hide" hidden><span id="frage-11">Zwei Acetatpuffer haben denselben pH. Welche Angaben fehlen, um ihre Reserven gegen Säure und Lauge zu vergleichen?</span>
-        <button type="button" aria-expanded="true" aria-controls="antwort-11" aria-describedby="frage-11">Antwort schließen</button>
-      </div>
-      <div id="antwort-11"><p>Der Arbeitsbereich liegt ungefähr bei pK<sub>S</sub> ± 1. Das Verhältnis der Partner bestimmt näherungsweise den pH, ihre Konzentrationen bestimmen die Kapazität pro Liter für eine bestimmte pH-Änderung. Für die Reserve der ganzen Portion brauchst du außerdem ihr Volumen oder direkt die Stoffmengen. Die stöchiometrische Reserve beträgt n(A⁻) gegen Säure und n(HA) gegen Lauge. Das geforderte pH-Fenster kann schon vorher verlassen werden. Auch wenn die Vorbilanz kein Acetat mehr ergibt, bildet die Protolyse der Essigsäure wieder etwas Acetat.</p></div>
-      <p>Ein Puffersystem enthält beide Formen eines korrespondierenden Paares. A⁻ + H₃O⁺ → HA + H₂O fängt Säure ab. HA + OH⁻ → A⁻ + H₂O fängt Lauge ab. Beispiel Phosphatpuffer mit H₂PO₄⁻/HPO₄²⁻ und pK<sub>S</sub> 7,21. Im offenen Hydrogencarbonatpuffer des Bluts verschiebt CO₂-Abgabe die gekoppelten Gleichgewichte. Dabei werden H₃O⁺-Ionen verbraucht.</p>
-      <p class="print-hide"><a href="puffer.html#beispiel-pufferwirkung">Säurezugabe zum Acetatpuffer</a> · <a href="puffer.html#pufferkapazitaet">Arbeitsbereich und Belastbarkeit</a> · <a href="puffer.html#n-sb2-puffer-4">CO₂-Abgabe im offenen System</a></p>
-    </section>
-
-    <section id="s12">
-      <h3>S 12 · Henderson-Hasselbalch und Auslegung</h3>
-      <div class="abruf-frage print-hide" hidden><span id="frage-12">Zu 3,00 mmol Acetat und 2,00 mmol Essigsäure kommen 0,500 mmol HCl. Welche Mengen stehen danach im Quotienten? Wann gilt die Näherung?</span>
-        <button type="button" aria-expanded="true" aria-controls="antwort-12" aria-describedby="frage-12">Antwort schließen</button>
-      </div>
-      <div id="antwort-12"><p>Bilanziere zugegebene starke Säure oder Base zuerst im Verhältnis 1 : 1. HCl setzt Acetat zu Essigsäure um. Es bleiben 2,50 mmol Acetat und es liegen nun 2,50 mmol Essigsäure vor. Aus dem MWG folgt pH ≈ pK<sub>S</sub> + lg[c(A⁻)/c(HA)]. Im gemeinsamen Endvolumen kannst du die formalen Restmengen einsetzen, wenn ein Paar dominiert und beide Mengen durch die Gleichgewichtseinstellung nur wenig verändert werden. Aus 3,00 mmol Acetat und 2,00 mmol Essigsäure in 100,0 mL folgt pH ≈ 4,93. Mit 0,500 mmol HCl in 5,00 mL ergibt sich 4,75, mit ebenso viel NaOH in einer zweiten Probe 5,12. Extreme Verdünnung oder winzige Restmengen machen die Näherung unsicher.</p></div>
-      <p>Für einen Ziel-pH gilt r = n(A⁻)/n(HA) ≈ 10<sup>pH − pKₛ</sup>. Mit n<sub>ges</sub> erhältst du n(HA) ≈ n<sub>ges</sub>/(1 + r) und n(A⁻) ≈ r · n(HA). Bei Restmenge null entfällt der Logarithmus. Prüfe die Protolyse des verbliebenen Partners (S 08/09) oder bei deutlichem Überschuss dessen Konzentration an starker Säure bzw. Lauge im Endvolumen (S 07).</p>
-      <p class="print-hide"><a href="pufferrechnung.html#beispiel-pufferrechnung">Säure- und Laugenzugabe berechnen</a> · <a href="pufferrechnung.html#puffer-modellwahl">Grenzen der Puffergleichung</a></p>
-    </section>
-
-    <section id="s13">
-      <h3>S 13 · Säure-Base-Indikatoren</h3>
-      <div class="abruf-frage print-hide" hidden><span id="frage-13">Wie prüfst du an einer Titrationskurve, ob ein Indikator geeignet ist?</span>
-        <button type="button" aria-expanded="true" aria-controls="antwort-13" aria-describedby="frage-13">Antwort schließen</button>
-      </div>
-      <div id="antwort-13"><p>pK<sub>S,Ind</sub> ± 1 beschreibt den modellhaften Umschlag. Markiere den tatsächlichen Umschlagsbereich auf der pH-Achse. Liegt er im steilen Kurvenabschnitt um den ÄP, entspricht der Farbwechsel nur einer kleinen Volumenänderung. IQB-Beispiele sind Methylorange 3,0–4,4, Bromthymolblau 6,0–7,6 und Phenolphthalein 8,2–10,0. Eigenfarbe kann den Umschlag verdecken. Liest du zu früh ab, unterschätzt du mit n = c · V den Verbrauch und damit die Konzentration der Probe.</p></div>
-      <p>HInd + H₂O ⇌ Ind⁻ + H₃O⁺. Unterschiedliche Farben der beiden Formen machen die Gleichgewichtslage sichtbar. Für r = c(Ind⁻)/c(HInd) gilt r ≈ 10<sup>pH − pKₛ,Ind</sup>. Bei pK<sub>S,Ind</sub> = 7,0 ergeben pH 6,0 / 7,0 / 8,0 die Verhältnisse 1 ∶ 10 / 1 ∶ 1 / 10 ∶ 1. Erst dominiert HInd, dann liegen gleiche Mengen vor, zuletzt dominiert Ind⁻. Freiwillige Kontrolle über den Anteil r/(1 + r).</p>
-      <p class="print-hide"><a href="indikatoren.html#beispiel-indikatoranteil">Formenverhältnis aus dem pH berechnen</a> · <a href="indikatoren.html#indikatorwahl">Empirische Umschlagsbereiche und Auswahl</a></p>
-    </section>
-
-    <section id="s14">
-      <h3>S 14 · Dünnschichtchromatografie (DC)</h3>
-      <div class="abruf-frage print-hide" hidden><span id="frage-14">Warum beweist ein einzelner Fleck auf der DC-Platte keine Reinheit?</span>
-        <button type="button" aria-expanded="true" aria-controls="antwort-14" aria-describedby="frage-14">Antwort schließen</button>
-      </div>
-      <div id="antwort-14"><p>Die Startlinie über dem Laufmittel halten, nach dem Lauf die Front sofort markieren. Probe und Referenzen auf derselben Platte unter gleichen Bedingungen vergleichen. Eine Mischspur oder ein zweites Laufmittel helfen bei der Zuordnung. Bildet jeder stabile Stoff höchstens eine Zone, zeigen drei Zonen mindestens drei Stoffe an. Gleichlauf ist ein Hinweis. Verschiedene Stoffe können zusammen wandern, farblose oder schwache Flecke können unentdeckt bleiben.</p></div>
-      <p>Ein Universalindikator ist ein Gemisch. Das Laufmittel bildet die mobile Phase, etwa Kieselgel die stationäre. Häufigerer Aufenthalt in der stationären Phase bedeutet unter gleichen Bedingungen kürzere Wanderung. R<sub>f</sub> = Strecke zur Fleckmitte / Strecke zur Laufmittelfront. Beide Strecken ab derselben Startlinie messen. R<sub>f</sub> ist dimensionslos. Beispiel bei 6,0 cm Front und 1,8/4,2 cm Fleckstrecke ergibt 0,30/0,70.</p>
-      <p class="print-hide"><a href="chromatografie.html#beispiel-rf">DC-Spur auswerten</a> · <a href="chromatografie.html#n-sb4-chromatografie">Referenz- und Mischspur beurteilen</a></p>
-    </section>
-  </section>
-
-  <section class="sheet lernzettel-gruppe" aria-labelledby="analyse">
-    <h2 id="analyse">Quantitative Analyse</h2>
-
-    <section id="s15">
-      <h3>S 15 · Neutralisation und Stoffmengenbilanz</h3>
-      <div class="abruf-frage print-hide" hidden><span id="frage-15">Wann teilst du durch das Mischvolumen, wann durch das ursprüngliche Probenvolumen?</span>
-        <button type="button" aria-expanded="true" aria-controls="antwort-15" aria-describedby="frage-15">Antwort schließen</button>
-      </div>
-      <div id="antwort-15"><p>n = c · V. Am ÄP benötigen 0,150 mmol gelöstes Ca(OH)₂ wegen der zwei OH⁻ je Formeleinheit 0,300 mmol HCl, also 6,00 mL bei 0,0500 mol/L. Teile einen deutlichen H₃O⁺- oder OH⁻-Überschuss für den pH durch das Gesamtvolumen. Für die Konzentration der ursprünglichen Probe gilt das Probenvolumen.</p></div>
-      <p>H₃O⁺ + OH⁻ → 2 H₂O und HA + OH⁻ → A⁻ + H₂O verlaufen 1 : 1. Bis zur zweiten Stufe reagiert H₂A dagegen mit zwei OH⁻ je Molekül. Leite den Faktor aus der ausgeglichenen Gleichung ab. Am ÄP stimmt die Stoffmengenbilanz. Am Neutralpunkt gilt c(H₃O⁺) = c(OH⁻). Acetat bildet mit Wasser OH⁻, daher liegt der ÄP für Essigsäure mit NaOH bei 25 °C über pH 7.</p>
-      <p class="print-hide"><a href="neutralisation.html#beispiel-stoffmengenbilanz">Calciumhydroxid vollständig umsetzen</a></p>
-    </section>
-
-    <section id="s16">
-      <h3>S 16 · Maßanalyse</h3>
-      <div class="abruf-frage print-hide" hidden><span id="frage-16">Die Bürette zeigt zuerst 1,20 mL und zuletzt 17,60 mL. Was liest du ab und wie bestimmst du den Verbrauch?</span>
-        <button type="button" aria-expanded="true" aria-controls="antwort-16" aria-describedby="frage-16">Antwort schließen</button>
-      </div>
-      <div id="antwort-16"><p>Du liest zwei Skalenstände ab. Verbrauch = Endstand − Anfangsstand, z. B. 17,60 mL − 1,20 mL = 16,40 mL. Rechne über n(Maßlösung) = c · V und das Stoffmengenverhältnis auf die Probe zurück. Bei Vorverdünnung multipliziere die Konzentration im Aliquot mit V<sub>Messkolben</sub>/V<sub>Originalaliquot</sub>. Im Essigmodell ergeben 16,40 mL Verbrauch an 0,1000-molarer NaOH 1,640 mmol und für das 10,00-mL-Aliquot 0,1640 mol/L Essigsäure. Faktor 5,000 ergibt 0,8200 mol/L in der Originalprobe. Wasser im Kolben nach der Entnahme ändert den Bedarf nicht. Kleine Streuung schließt einen systematisch zu späten Endpunkt nicht aus.</p></div>
-      <p>Wähle für die Maßlösung bekannter Konzentration eine passende Bürette. Das Aliquot ist ein abgemessener Teil der gemischten Probe. Pipettiere die Probe, fülle die Bürettenspitze luftblasenfrei, lies den Meniskus in Augenhöhe ab, mische und dosiere nahe dem Endpunkt in kleinen Schritten. Der beobachtete Endpunkt (z.&nbsp;B. bleibender Farbumschlag) liefert eine Schätzung für das stöchiometrische ÄP-Volumen.</p>
-      <p class="print-hide"><a href="massanalyse.html#beispiel-massanalyse">Bürettenstände und Verdünnung auswerten</a></p>
-    </section>
-
-    <section id="s17">
-      <h3>S 17 · Titrationskurven, ÄP und HÄP</h3>
-      <div class="abruf-frage print-hide" hidden><span id="frage-17">Wie unterscheidest du Äquivalenzpunkt, Halbäquivalenzpunkt und Endpunkt? Wo liegen die Stufenmitten bei Sprüngen nach 10,0 und 20,0 mL?</span>
-        <button type="button" aria-expanded="true" aria-controls="antwort-17" aria-describedby="frage-17">Antwort schließen</button>
-      </div>
-      <div id="antwort-17"><ul>
-        <li><strong>ÄP.</strong> Stöchiometrisch passende Stoffmenge. Der Wendebereich eines gut aufgelösten Sprungs hilft bei der Schätzung. Der pH ergibt sich aus der Lösung am ÄP, etwa aus der Protolyse von Acetat.</li>
-        <li><strong>HÄP.</strong> Halbierter Verbrauch der betrachteten Stufe. Bei einer schwachen einprotonigen Säure im Pufferbereich ist c(A⁻)/c(HA) ≈ 1 und somit pH ≈ pK<sub>S</sub>. Für eine schwache Base gilt entsprechend pOH ≈ pK<sub>B</sub> bzw. pH ≈ pK<sub>S</sub> ihrer Partnersäure. Für spätere Stufen liegt das Halbäquivalenzvolumen mittig zwischen den benachbarten ÄP-Volumina, sofern die Stufen getrennt auswertbar sind. Bei zwei getrennten Sprüngen bei 10,0 und 20,0 mL liegen die Stufenmitten bei 5,0 und 15,0 mL.</li>
-        <li><strong>Endpunkt.</strong> Beobachtetes Messkriterium. Ein zu früher Umschlag ergibt einen zu kleinen Verbrauch, ein zu später einen zu großen.</li>
-      </ul></div>
-      <p>Simulierte pH-Werte für je 20,0 mL HCl bzw. Essigsäure (je 0,100 mol/L), titriert mit 0,100-molarer NaOH bei 25&nbsp;°C. Ideales Konzentrationsmodell mit additiven Volumina und pK<sub>S</sub>(Essigsäure) = 4,75.</p>
-      <table class="data">
-        <thead><tr><th scope="col">V(NaOH) / mL</th><th scope="col">pH HCl</th><th scope="col">pH Essigsäure</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">0,0</th><td>1,00</td><td>2,88</td></tr>
-          <tr><th scope="row">10,0</th><td>1,48</td><td>4,75</td></tr>
-          <tr><th scope="row">19,9</th><td>3,60</td><td>7,05</td></tr>
-          <tr><th scope="row">20,0 (ÄP)</th><td>7,00</td><td>8,72</td></tr>
-          <tr><th scope="row">20,1</th><td>10,40</td><td>10,40</td></tr>
-        </tbody>
-      </table>
-      <p>Am Anfang gilt das Säuremodell. Vor dem ÄP rechnest du bei HCl mit dem H₃O⁺-Rest, bei Essigsäure im Pufferbereich mit dem Paar HA/A⁻. Am ÄP entscheidet das Salz, danach bei hinreichender Zugabe der OH⁻-Überschuss im Gesamtvolumen. Lies dicht am Sprung ab. Bei 22,0 mL dominiert in beiden Proben der Überschuss von 0,200 mmol OH⁻ in 42,0 mL (pH 11,68).</p>
-      <p class="print-hide"><a href="titration.html#beispiel-titrationskurven">Beide Kurven abschnittsweise rechnen</a> · <a href="titration.html#n-t4">Zweiprotonige Säure</a> · <a href="titration.html#n-sb2-titration-4">Fallende Kurve einer schwachen Base</a></p>
-    </section>
-
-    <section id="s18">
-      <h3>S 18 · Leitfähigkeitstitration</h3>
-      <div class="abruf-frage print-hide" hidden><span id="frage-18">Warum genügt der kleinste Rohmesswert allein nicht, um den Äquivalenzpunkt festzulegen?</span>
-        <button type="button" aria-expanded="true" aria-controls="antwort-18" aria-describedby="frage-18">Antwort schließen</button>
-      </div>
-      <div id="antwort-18"><p>Ein grobes Messraster kann das Minimum verfehlen. Verdünnung kann die Rohkurve krümmen. Beim bereits korrigierten relativen Signal S verlängerst du die beiden geraden Äste bis zum Schnitt. Im Beispiel liest du 12,0 mL ab. Wegen der 1 ∶ 1-Reaktion folgt für 20,0 mL Probe c(HCl) = 0,100 mol/L · 12,0 / 20,0 = 0,0600 mol/L.</p></div>
-      <p>Trage κ (z. B. in mS/cm) gegen die NaOH-Zugabe in mL auf. Halte Temperatur und Eintauchtiefe konstant. Bei HCl ersetzt Na⁺ zunächst das beweglichere H₃O⁺. Am ÄP leiten Na⁺ und Cl⁻ weiter. Danach erhöhen Na⁺ und überschüssiges OH⁻ die Leitfähigkeit.</p>
-      <p class="print-hide"><a href="leitfaehigkeit.html#beispiel-leitfaehigkeit">Messreihe auswerten</a></p>
-    </section>
-  </section>
+<div class="sheet lz-guide">
+  <h2>Welche Teilchen bestimmen den pH?</h2>
+  <p>Beim Mischen zuerst die Reaktionsgleichung aufstellen und die Stoffmengen bilanzieren. Prüfe dann, was nach der Reaktion in der Lösung vorliegt.</p>
+  <ol>
+    <li><b><a href="#s07">Starke Säure oder Lauge im Überschuss</a></b>Teile die überschüssige Stoffmenge an H₃O⁺ oder OH⁻ durch das gesamte Volumen.</li>
+    <li><b><a href="#s08">Schwache Säure oder Base</a></b>Wähle die Konstante des reagierenden Teilchens und prüfe die Wurzelnäherung.</li>
+    <li><b><a href="#s12">Beide Pufferpartner</a></b>Bleiben beide in ausreichender Menge übrig? Dann nutze ihr Verhältnis.</li>
+    <li><b><a href="#s17">Äquivalenzpunkt der Titration</a></b>Prüfe, welche Ionen des Salzes mit Wasser reagieren. Auch ein alkalischer pH ist möglich.</li>
+  </ol>
+  <p>Wir rechnen im Konzentrationsmodell für verdünnte wässrige Lösungen bei 25&nbsp;°C, sofern nichts anderes angegeben ist. Runde erst am Ende.</p>
 </div>
+<p class="print-hide" hidden id="abruf-gesamt"><button type="button" id="alles-lesen">Alle Antworten öffnen</button><button type="button" id="lz-print">Alles drucken</button><a href="paare-uebersicht.html">Säure-Base-Paare nachschlagen</a></p>
+<div class="stack course-stack">
+<section class="sheet lernzettel-gruppe" aria-labelledby="grundlagen"><h2 id="grundlagen">Protonen und Gleichgewichte</h2>
+  <section id="s01">
+    <h3>S 01 · Brønsted und Protolyse</h3>
+    <p>Eine Säure gibt ein Proton ab, eine Base nimmt es auf. Bei HCl + NH₃ → Cl⁻ + NH₄⁺ geht H⁺ auf NH₃ über. Das Bindungselektronenpaar bleibt bei Cl. Beim Gasversuch entsteht festes Ammoniumchlorid, NH₄Cl(s).</p>
+<p>In Wasser gilt HCl + H₂O → H₃O⁺ + Cl⁻. Auch Salpetersäure überträgt ein Proton auf Wasser. HNO₃ + H₂O → H₃O⁺ + NO₃⁻.</p>
+    <div class="abruf-frage"><span id="frage-1">Wie weist du Ammonium und Carbonat nach? Was können die Beobachtungen allein nicht belegen?</span>
+      <button type="button" hidden aria-expanded="true" aria-controls="antwort-1" aria-describedby="frage-1">Antwort schließen</button>
+    </div>
+    <div class="lz-answer" id="antwort-1">
+      <p><b>Ammonium.</b> Durch Zugabe von Lauge entsteht NH₃. Das Gas färbt feuchtes rotes Lackmuspapier blau, denn im Wasser auf dem Papier entstehen OH⁻-Ionen.</p>
+<p>NH₄⁺ + OH⁻ → NH₃ + H₂O<br>NH₃ + H₂O ⇌ NH₄⁺ + OH⁻</p>
+<p><b>Carbonat.</b> Beim Ansäuern entsteht CO₂. Es trübt Kalkwasser durch Bildung von Calciumcarbonat.</p>
+<p>CO₃²⁻ + 2 H₃O⁺ → CO₂ + 3 H₂O<br>CO₂ + Ca(OH)₂ → CaCO₃↓ + H₂O</p>
+<p>Vergleiche jeweils mit einer bekannten positiven Probe und Wasser als Blindprobe. Auch Laugetropfen färben das Papier blau. Auch Hydrogencarbonat setzt beim Ansäuern CO₂ frei.</p>
+    </div>
+    <nav class="print-hide lz-ways" aria-label="Weiterarbeiten zu S01"><a href="protonen.html#S01-R01">Zur passenden Übung →</a> <a href="protonen.html#beispiel-protonenuebergang">Protonenübergang in Gasphase und Wasser</a> <a href="protonen.html#n-p3">Ammonium- und Carbonatnachweis</a> <a href="#themen">↑ Themen</a></nav>
+  </section>
+  <section id="s02">
+    <h3>S 02 · Korrespondierende Paare und Ampholyte</h3>
+    <p>Korrespondierende Paare unterscheiden sich um genau ein H⁺, z. B. NH₄⁺/NH₃. Bei jeder Abgabe sinkt die Ladungszahl um eins. In der Folge H₃PO₄ → H₂PO₄⁻ → HPO₄²⁻ → PO₄³⁻ bilden nur Nachbarn ein Paar.</p>
+    <div class="abruf-frage"><span id="frage-2">Wie kannst du zeigen, dass HCO₃⁻ und H₂O beide als Ampholyte reagieren?</span>
+      <button type="button" hidden aria-expanded="true" aria-controls="antwort-2" aria-describedby="frage-2">Antwort schließen</button>
+    </div>
+    <div class="lz-answer" id="antwort-2">
+      <p>HCO₃⁻ + H₂O ⇌ H₂CO₃ + OH⁻. Hydrogencarbonat nimmt ein Proton auf, Wasser gibt eines ab.</p>
+<p>HCO₃⁻ + H₂O ⇌ CO₃²⁻ + H₃O⁺. Hier gibt Hydrogencarbonat ein Proton an Wasser ab. Beide Teilchen können also je nach Reaktionspartner beide Rollen übernehmen.</p>
+<p>Auch ein Teilchen ohne H kann eine Base sein. Beim Kontakt eines Oxid-Ions mit Wasser gilt O²⁻ + H₂O → 2 OH⁻.</p>
+    </div>
+    <nav class="print-hide lz-ways" aria-label="Weiterarbeiten zu S02"><a href="paare.html#S02-R01">Zur passenden Übung →</a> <a href="paare.html#beispiel-ampholyt">Wasser als Ampholyt</a> <a href="paare.html#beispiel-hydrogencarbonat">Hydrogencarbonat als Ampholyt</a> <a href="paare.html#n-sb2-paare-4">Oxid-Ionen und Wasser</a> <a href="#themen">↑ Themen</a></nav>
+  </section>
+</section>
 
+<section class="sheet lernzettel-gruppe lz-page" aria-labelledby="rechnen"><h2 id="rechnen">Wasser, pH und Gleichgewicht</h2>
+  <section id="s03">
+    <h3>S 03 · Autoprotolyse und Ionenprodukt</h3>
+    <p>Bei der Autoprotolyse reagieren zwei Wassermoleküle miteinander. 2 H₂O ⇌ H₃O⁺ + OH⁻. Da c(H₂O) fast konstant bleibt, fasst man K<sub>c</sub> · c(H₂O)² zu K<sub>W</sub> zusammen.</p>
+<p><b>K<sub>W</sub> = c(H₃O⁺) · c(OH⁻).</b> Bei 25 °C ist K<sub>W</sub> ≈ 1,0 · 10⁻¹⁴ (mol/L)². Neutral bedeutet c(H₃O⁺) = c(OH⁻) = √K<sub>W</sub>. Hier sind das je 1,0 · 10⁻⁷ mol/L und pH 7,00.</p>
+    <div class="abruf-frage"><span id="frage-3">Kann reines Wasser bei pH 6,70 neutral sein?</span>
+      <button type="button" hidden aria-expanded="true" aria-controls="antwort-3" aria-describedby="frage-3">Antwort schließen</button>
+    </div>
+    <div class="lz-answer" id="antwort-3">
+      <p>Ja. Bei einer höheren Temperatur sei K<sub>W</sub> = 4,00 · 10⁻¹⁴ (mol/L)². Die Wurzel ergibt für beide Ionen 2,00 · 10⁻⁷ mol/L. Damit ist pH ≈ 6,70. Erst ein Überschuss an H₃O⁺ gegenüber OH⁻ bedeutet sauer, ein Überschuss an OH⁻ alkalisch.</p>
+    </div>
+    <nav class="print-hide lz-ways" aria-label="Weiterarbeiten zu S03"><a href="wasser.html#S03-R01">Zur passenden Übung →</a> <a href="wasser.html#beispiel-ionenprodukt">Ionenkonzentrationen in reinem Wasser berechnen</a> <a href="#themen">↑ Themen</a></nav>
+  </section>
+  <section id="s04">
+    <h3>S 04 · pH und pOH</h3>
+    <p>Setze bei den Logarithmen den Zahlenwert der Konzentration in mol/L ein. pH und pOH sind einheitenlos.</p>
+<p><b>pH ≈ −lg {c(H₃O⁺)}</b> und <b>pOH ≈ −lg {c(OH⁻)}</b><br>Rückweg durch Potenzieren mit der Basis 10<br>c(H₃O⁺) ≈ 10<sup>−pH</sup> mol/L und c(OH⁻) ≈ 10<sup>−pOH</sup> mol/L.</p>
+<p>Es gilt pH + pOH = pK<sub>W</sub>. Bei 25 °C ist pK<sub>W</sub> = 14,00. Aus 2,0 · 10⁻³ mol/L H₃O⁺ folgt pH 2,70. Dieselbe Konzentration an OH⁻ ergibt pOH 2,70 und pH 11,30.</p>
+    <div class="abruf-frage"><span id="frage-4">Wie ändert sich c(H₃O⁺), wenn der pH um 0,60 steigt?</span>
+      <button type="button" hidden aria-expanded="true" aria-controls="antwort-4" aria-describedby="frage-4">Antwort schließen</button>
+    </div>
+    <div class="lz-answer" id="antwort-4">
+      <p>Bei einem Anstieg um eine Einheit sinkt die Konzentration auf ein Zehntel. Bei 0,60 Einheiten teilst du durch 10<sup>0,60</sup> ≈ 3,98. Es bleibt rund ein Viertel.</p>
+    </div>
+    <nav class="print-hide lz-ways" aria-label="Weiterarbeiten zu S04"><a href="skala.html#S04-R01">Zur passenden Übung →</a> <a href="skala.html#beispiel-ph-poh">pH, pOH und Konzentrationen umrechnen</a> <a href="skala.html#dekadischer-logarithmus">Taschenrechnerhilfe</a> <a href="#themen">↑ Themen</a></nav>
+  </section>
+  <section id="s05">
+    <h3>S 05 · Vom MWG zu K<sub>S</sub> und K<sub>B</sub></h3>
+    <p>Für HA + H₂O ⇌ A⁻ + H₃O⁺ gilt nach dem Massenwirkungsgesetz (MWG)</p>
+<p>K<sub>c</sub> = [c(A⁻) · c(H₃O⁺)] / [c(HA) · c(H₂O)].</p>
+<p>Multipliziere beide Seiten mit der praktisch konstanten Wasserkonzentration. So erhältst du die Säurekonstante.</p>
+<p><b>K<sub>S</sub> = K<sub>c</sub> · c(H₂O) = c(A⁻) · c(H₃O⁺) / c(HA)</b></p>
+<p>Für A⁻ + H₂O ⇌ HA + OH⁻ gilt entsprechend K<sub>B</sub> = c(HA) · c(OH⁻) / c(A⁻). Multiplizierst du beide Ausdrücke, kürzen sich die Konzentrationen des Paares heraus. Es bleibt K<sub>S</sub> · K<sub>B</sub> = K<sub>W</sub>.</p>
+<p>Der negative dekadische Logarithmus der Zahlenwerte von K<sub>S</sub> bzw. K<sub>B</sub> in mol/L ergibt pK<sub>S</sub> bzw. pK<sub>B</sub>. Für ein Paar gilt <b>pK<sub>S</sub> + pK<sub>B</sub> = pK<sub>W</sub></b>. Beispiel Essigsäure/Acetat bei 25 °C nach IQB mit 4,75 + 9,25 = 14,00.</p>
+    <div class="abruf-frage"><span id="frage-5">Von anfangs 0,0200 mol/L HA reagieren 0,00100 mol/L. Welcher Wert gehört in den Nenner von K<sub>S</sub>?</span>
+      <button type="button" hidden aria-expanded="true" aria-controls="antwort-5" aria-describedby="frage-5">Antwort schließen</button>
+    </div>
+    <div class="lz-answer" id="antwort-5">
+      <p>Im Gleichgewicht bleiben 0,0200 − 0,00100 = 0,0190 mol/L HA. Wer den Anfangswert einsetzt, teilt durch eine zu große Zahl und unterschätzt K<sub>S</sub>.</p>
+    </div>
+    <nav class="print-hide lz-ways" aria-label="Weiterarbeiten zu S05"><a href="konstanten.html#S05-R01">Zur passenden Übung →</a> <a href="konstanten.html#herleitung-mwg">Ausgangs-MWG und Herleitung</a> <a href="konstanten.html#beispiel-konstante">Konstante aus einer Gleichgewichtsprobe</a> <a href="#themen">↑ Themen</a></nav>
+  </section>
+</section>
+
+<section class="sheet lernzettel-gruppe lz-page" aria-labelledby="ph-modelle"><h2 id="ph-modelle">Säurestärke und pH-Berechnung</h2>
+  <section id="s06">
+    <h3>S 06 · Säure- und Basenstärke</h3>
+    <p>Je kleiner pK<sub>S</sub>, desto stärker die Säure. Je kleiner pK<sub>B</sub>, desto stärker die Base. Eine pK-Einheit entspricht dem Faktor zehn bei der jeweiligen Konstante. Bei HA + B ⇌ A⁻ + BH⁺ ist die Seite mit der schwächeren Säure und der schwächeren Base begünstigt.</p>
+<p><b>Im Kurs</b> verwenden wir die Einteilung nach Buchner (B4) für pK<sub>S</sub> bzw. pK<sub>B</sub>. Bis einschließlich 1,5 gilt „stark“, oberhalb 1,5 bis unter 4,75 „mittelstark“, ab 4,75 „schwach“. Entscheidend für die Rechnung sind die konkreten Werte und die Anfangskonzentration.</p>
+    <div class="abruf-frage"><span id="frage-6">Zwei Säurelösungen haben denselben pH. Sind die Säuren gleich stark?</span>
+      <button type="button" hidden aria-expanded="true" aria-controls="antwort-6" aria-describedby="frage-6">Antwort schließen</button>
+    </div>
+    <div class="lz-answer" id="antwort-6">
+      <p>Das lässt sich daraus allein nicht schließen. Der pH beschreibt die Probe. Vergleiche pK<sub>S</sub> bei gleichem Lösungsmittel und gleicher Temperatur. Eine schwächere, konzentriertere Säure kann denselben pH liefern wie eine verdünntere starke Säure. Bei gleichem c₀ reagieren sehr starke einprotonige Säuren in Wasser nahezu vollständig und ergeben fast denselben pH.</p>
+    </div>
+    <nav class="print-hide lz-ways" aria-label="Weiterarbeiten zu S06"><a href="staerke.html#S06-R01">Zur passenden Übung →</a> <a href="staerke.html#beispiel-staerkevergleich">Methansäure, Essigsäure und ihre Partner vergleichen</a> <a href="staerke.html#n-s3">Zwei unbekannte Säuren vergleichen</a> <a href="#themen">↑ Themen</a></nav>
+  </section>
+  <section id="s07">
+    <h3>S 07 · Starke Säuren und Hydroxidlösungen</h3>
+    <p>Bei praktisch vollständiger Protolyse setzt 1 mol HCl 1 mol H₃O⁺ frei. Bei Hydroxiden zählt die Zahl der OH⁻ je gelöster Formeleinheit. NaOH liefert eines, Ca(OH)₂ zwei. Nahe dem neutralen pH = pK<sub>W</sub>/2 musst du den Beitrag des Wassers berücksichtigen.</p>
+    <div class="abruf-frage"><span id="frage-7">Welchen pH erhältst du, wenn 0,400 mmol HCl in insgesamt 250,0 mL Lösung enthalten sind?</span>
+      <button type="button" hidden aria-expanded="true" aria-controls="antwort-7" aria-describedby="frage-7">Antwort schließen</button>
+    </div>
+    <div class="lz-answer" id="antwort-7">
+      <p>Beim Verdünnen bleibt die Stoffmenge erhalten. Rechne n = c₀ · V₀, wenn die Ausgangsmenge noch fehlt. Hier gilt c(H₃O⁺) ≈ 0,400 mmol / 250,0 mL = 1,60 · 10⁻³ mol/L. Daraus folgt <b>pH ≈ 2,80</b>.</p>
+    </div>
+    <nav class="print-hide lz-ways" aria-label="Weiterarbeiten zu S07"><a href="ph.html#beispiel-verduennung">Salzsäure verdünnen</a> <a href="ph.html#S07-R01">Modellreihe</a> <a href="#themen">↑ Themen</a></nav>
+  </section>
+  <section id="s08">
+    <h3>S 08 · Schwache Säuren und Basen</h3>
+    <p>Bei einer Lösung mit HA als einzigem zugesetztem Stoff liefert jede Protolyse ein A⁻ und ein H₃O⁺. Ist der Wasserbeitrag klein, gilt mit x ≈ c(H₃O⁺)</p>
+<p><b>K<sub>S</sub> ≈ x²/(c₀ − x)</b>. Ist x klein gegenüber c₀, darfst du c₀ − x durch c₀ ersetzen. Dann gilt <b>x ≈ √(K<sub>S</sub> · c₀)</b>.</p>
+<p>Für eine schwache Base B setzt du K<sub>B</sub> ein und erhältst x ≈ c(OH⁻). Prüfe jeweils, ob x/c₀ klein und x deutlich größer als √K<sub>W</sub> ist. Sonst nutze die genaueren Angaben oder Modellwerte der Aufgabe.</p>
+    <div class="abruf-frage"><span id="frage-8">Was liefert die Wurzel für 0,0800 mol/L Essigsäure? Wie viel HA bleibt übrig? Wie gehst du bei Ammoniak vor?</span>
+      <button type="button" hidden aria-expanded="true" aria-controls="antwort-8" aria-describedby="frage-8">Antwort schließen</button>
+    </div>
+    <div class="lz-answer" id="antwort-8">
+      <p><b>Essigsäure.</b> pK<sub>S</sub> = 4,75 ergibt K<sub>S</sub> ≈ 1,78 · 10⁻⁵ mol/L. Die Wurzel liefert c(H₃O⁺) ≈ 1,19 · 10⁻³ mol/L und damit <b>pH ≈ 2,92</b>. Der Umsatz beträgt rund 1,49 %. c(H₃O⁺) liegt weit über 10⁻⁷ mol/L. Die Näherung passt.</p>
+<p><b>Rest</b> c(HA) ≈ (0,0800 − 0,00119) mol/L ≈ 0,0788 mol/L. Beim Rückweg vom pH zur Anfangskonzentration gilt unter denselben Voraussetzungen c₀ ≈ x²/K<sub>S</sub>.</p>
+<p><b>Ammoniak.</b> NH₃ + H₂O ⇌ NH₄⁺ + OH⁻. Mit pK<sub>B</sub> = 14,00 − 9,25 = 4,75 und c₀ = 0,0200 mol/L folgt c(OH⁻) ≈ 5,96 · 10⁻⁴ mol/L. Der Umsatz beträgt knapp 3 %, der Wasserbeitrag ist klein. Aus pOH ≈ 3,22 folgt <b>pH ≈ 10,78</b>.</p>
+    </div>
+    <nav class="print-hide lz-ways" aria-label="Weiterarbeiten zu S08"><a href="schwach.html#beispiel-wurzelnaeherung">Wurzelnäherung und Gültigkeit</a> <a href="schwach.html#S08-R01">Modellvergleich</a> <a href="schwach.html#beispiel-ammoniak">Ammoniak berechnen</a> <a href="#themen">↑ Themen</a></nav>
+  </section>
+</section>
+
+<section class="sheet lernzettel-gruppe lz-page" aria-labelledby="stufen"><h2 id="stufen">Salzlösungen und mehrprotonige Säuren</h2>
+  <section id="s09">
+    <h3>S 09 · Salzlösungen</h3>
+    <p>Zerlege das Salz in seine Ionen. Prüfe für jedes Ion, wie es mit Wasser reagiert. Na⁺, K⁺, Cl⁻ und NO₃⁻ sind in diesen verdünnten Lösungen Zuschauerionen.</p>
+    <div class="abruf-frage"><span id="frage-9">Warum reagiert Ammoniumchlorid sauer, Natriumacetat dagegen alkalisch?</span>
+      <button type="button" hidden aria-expanded="true" aria-controls="antwort-9" aria-describedby="frage-9">Antwort schließen</button>
+    </div>
+    <div class="lz-answer" id="antwort-9">
+      <p>NH₄⁺ + H₂O ⇌ NH₃ + H₃O⁺. Das Ammonium-Ion überträgt ein Proton auf Wasser.</p>
+<p>CH₃COO⁻ + H₂O ⇌ CH₃COOH + OH⁻. Acetat nimmt eines auf. Mit pK<sub>B</sub> = 9,25 ergeben 0,100 mol/L Natriumacetat näherungsweise pOH ≈ 5,125 und pH ≈ 8,88, wenn du erst am Ende rundest.</p>
+<p>Bei Ammoniumacetat wirken NH₄⁺ und Acetat bei gleichen Ausgangsmengen mit pK<sub>S</sub> = pK<sub>B</sub> = 9,25 entgegengesetzt. Der pH liegt nahe 7.</p>
+    </div>
+    <nav class="print-hide lz-ways" aria-label="Weiterarbeiten zu S09"><a href="salzloesungen.html#beispiel-salzloesung">Natriumacetat berechnen</a> <a href="salzloesungen.html#gekoppelte-gleichgewichte">Ammoniumacetat beurteilen</a> <a href="#themen">↑ Themen</a></nav>
+  </section>
+  <section id="s10">
+    <h3>S 10 · Mehrprotonige Säuren</h3>
+    <p>Schreibe jede Protolyse mit Wasser einzeln auf. Zum Beispiel H₂SO₄ + H₂O → HSO₄⁻ + H₃O⁺ und HSO₄⁻ + H₂O ⇌ SO₄²⁻ + H₃O⁺. Bei Kohlensäure folgen H₂CO₃, HCO₃⁻ und CO₃²⁻ aufeinander. Zwischenformen können in beide Richtungen reagieren.</p>
+<p>Bei Phosphorsäure gehören zu H₃PO₄ → H₂PO₄⁻ → HPO₄²⁻ → PO₄³⁻ die pK<sub>S</sub>-Werte 2,16 / 7,21 / 12,32. Für jedes benachbarte Paar gilt näherungsweise c(Base)/c(Säure) = 10<sup>pH − pKₛ</sup>.</p>
+<figure class="lz-fig "><svg role="img" aria-label="Phosphorsäure mit Natronlauge. Deutliche Sprünge bei 10 und 20 mL, kein vergleichbarer dritter Sprung." viewBox="0 0 350 200" xmlns="http://www.w3.org/2000/svg"><g font-family="Arial, sans-serif" font-size="12" fill="currentColor"><text x="10" y="12" text-anchor="middle" font-weight="700" font-size="12">pH</text><text x="184" y="192" text-anchor="middle" font-weight="400" font-size="12">Zugegebene NaOH-Lösung in mL</text><path d="M32 161L332 161" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="none" opacity="0.18"/><text x="23" y="165" text-anchor="end" font-weight="400" font-size="12">0</text><path d="M32 141L332 141" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="none" opacity="0.18"/><text x="23" y="145" text-anchor="end" font-weight="400" font-size="12">2</text><path d="M32 121L332 121" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="none" opacity="0.18"/><text x="23" y="125" text-anchor="end" font-weight="400" font-size="12">4</text><path d="M32 101L332 101" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="none" opacity="0.18"/><text x="23" y="105" text-anchor="end" font-weight="400" font-size="12">6</text><path d="M32 81L332 81" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="none" opacity="0.18"/><text x="23" y="85" text-anchor="end" font-weight="400" font-size="12">8</text><path d="M32 61L332 61" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="none" opacity="0.18"/><text x="23" y="65" text-anchor="end" font-weight="400" font-size="12">10</text><path d="M32 41L332 41" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="none" opacity="0.18"/><text x="23" y="45" text-anchor="end" font-weight="400" font-size="12">12</text><path d="M32 21L332 21" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="none" opacity="0.18"/><text x="23" y="25" text-anchor="end" font-weight="400" font-size="12">14</text><path d="M32 21L32 161" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="none" opacity="0.18"/><text x="32" y="175" text-anchor="middle" font-weight="400" font-size="12">0</text><path d="M82 21L82 161" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="none" opacity="0.18"/><text x="82" y="175" text-anchor="middle" font-weight="400" font-size="12">5</text><path d="M132 21L132 161" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="none" opacity="0.18"/><text x="132" y="175" text-anchor="middle" font-weight="400" font-size="12">10</text><path d="M182 21L182 161" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="none" opacity="0.18"/><text x="182" y="175" text-anchor="middle" font-weight="400" font-size="12">15</text><path d="M232 21L232 161" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="none" opacity="0.18"/><text x="232" y="175" text-anchor="middle" font-weight="400" font-size="12">20</text><path d="M282 21L282 161" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="none" opacity="0.18"/><text x="282" y="175" text-anchor="middle" font-weight="400" font-size="12">25</text><path d="M332 21L332 161" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="none" opacity="0.18"/><text x="332" y="175" text-anchor="middle" font-weight="400" font-size="12">30</text><path d="M32 21L32 161" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="none" opacity="1"/><path d="M32 161L332 161" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="none" opacity="1"/><path d="M32.00000 144.63L34.00000 144.37L36.00000 144.11L38.00000 143.85L40.00000 143.59L42.00000 143.33L44.00000 143.07L46.00000 142.81L48.00000 142.56L50.00000 142.30L52.00000 142.04L54.00000 141.78L56.00000 141.53L58.00000 141.27L60.00000 141.01L62.00000 140.75L64.00000 140.49L66.00000 140.23L68.00000 139.97L70.00000 139.71L72.00000 139.44L74.00000 139.17L76.00000 138.90L78.00000 138.63L80.00000 138.35L82.00000 138.06L84.00000 137.78L86.00000 137.48L88.00000 137.19L90.00000 136.88L92.00000 136.57L94.00000 136.24L96.00000 135.91L98.00000 135.56L100.00000 135.21L102.00000 134.83L104.00000 134.44L106.00000 134.03L108.00000 133.59L110.00000 133.13L112.00000 132.63L114.00000 132.09L116.00000 131.50L118.00000 130.83L120.00000 130.09L122.00000 129.22L124.00000 128.17L126.00000 126.85L128.00000 125.03L130.00000 122.03L131.00000 119.26L131.20000 118.46L131.60000 116.46L131.80000 115.22L131.90000 114.55L131.92000 114.41L131.96000 114.14L131.98000 114.00L131.99000 113.94L131.99200 113.92L131.99600 113.89L131.99800 113.88L131.99900 113.87L131.99920 113.87L131.99960 113.87L131.99980 113.87L131.99990 113.87L132.00000 113.87L132.00010 113.87L132.00020 113.87L132.00040 113.86L132.00080 113.86L132.00100 113.86L132.00200 113.85L132.00400 113.84L132.00800 113.81L132.01000 113.80L132.02000 113.73L132.04000 113.59L132.08000 113.32L132.10000 113.18L132.20000 112.52L132.40000 111.28L132.80000 109.27L133.00000 108.47L134.00000 105.70L136.00000 102.67L138.00000 100.84L140.00000 99.50L142.00000 98.44L144.00000 97.55L146.00000 96.78L148.00000 96.10L150.00000 95.48L152.00000 94.92L154.00000 94.40L156.00000 93.91L158.00000 93.44L160.00000 93.00L162.00000 92.58L164.00000 92.17L166.00000 91.78L168.00000 91.40L170.00000 91.03L172.00000 90.66L174.00000 90.30L176.00000 89.95L178.00000 89.60L180.00000 89.25L182.00000 88.90L184.00000 88.55L186.00000 88.20L188.00000 87.85L190.00000 87.50L192.00000 87.14L194.00000 86.77L196.00000 86.40L198.00000 86.02L200.00000 85.63L202.00000 85.22L204.00000 84.80L206.00000 84.36L208.00000 83.89L210.00000 83.40L212.00000 82.88L214.00000 82.32L216.00000 81.70L218.00000 81.02L220.00000 80.25L222.00000 79.36L224.00000 78.30L226.00000 76.97L228.00000 75.13L230.00000 72.13L231.00000 69.41L231.20000 68.64L231.60000 66.76L231.80000 65.62L231.90000 65.02L231.92000 64.90L231.96000 64.66L231.98000 64.53L231.99000 64.47L231.99200 64.46L231.99600 64.44L231.99800 64.42L231.99900 64.42L231.99920 64.42L231.99960 64.41L231.99980 64.41L231.99990 64.41L232.00000 64.41L232.00010 64.41L232.00020 64.41L232.00040 64.41L232.00080 64.41L232.00100 64.41L232.00200 64.40L232.00400 64.39L232.00800 64.36L232.01000 64.35L232.02000 64.29L232.04000 64.17L232.08000 63.92L232.10000 63.80L232.20000 63.20L232.40000 62.07L232.80000 60.20L233.00000 59.44L234.00000 56.75L236.00000 53.82L238.00000 52.05L240.00000 50.79L242.00000 49.80L244.00000 48.99L246.00000 48.31L248.00000 47.71L250.00000 47.18L252.00000 46.70L254.00000 46.27L256.00000 45.88L258.00000 45.51L260.00000 45.18L262.00000 44.86L264.00000 44.57L266.00000 44.29L268.00000 44.02L270.00000 43.78L272.00000 43.54L274.00000 43.31L276.00000 43.10L278.00000 42.89L280.00000 42.70L282.00000 42.51L284.00000 42.33L286.00000 42.15L288.00000 41.98L290.00000 41.82L292.00000 41.66L294.00000 41.51L296.00000 41.37L298.00000 41.22L300.00000 41.09L302.00000 40.95L304.00000 40.82L306.00000 40.70L308.00000 40.58L310.00000 40.46L312.00000 40.34L314.00000 40.23L316.00000 40.12L318.00000 40.01L320.00000 39.91L322.00000 39.81L324.00000 39.71L326.00000 39.61L328.00000 39.51L330.00000 39.42L332.00000 39.33" fill="none" stroke="var(--lz-line,currentColor)" stroke-width="2.35" stroke-dasharray="none"/><circle cx="82" cy="138.06428901432628" r="3"/><path d="M82 141.06428901432628L82 161" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 3" opacity="0.6"/><circle cx="132" cy="113.86701855649235" r="3"/><path d="M132 116.86701855649235L132 161" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 3" opacity="0.6"/><circle cx="182" cy="88.90002866985031" r="3"/><path d="M182 91.90002866985031L182 161" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 3" opacity="0.6"/><circle cx="232" cy="64.41144840228236" r="3"/><path d="M232 67.41144840228236L232 161" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 3" opacity="0.6"/><text x="123" y="94" text-anchor="end" font-weight="700" font-size="12">ÄP 1</text><text x="239" y="80" text-anchor="start" font-weight="700" font-size="12">ÄP 2</text><text x="81" y="123" text-anchor="middle" font-weight="400" font-size="12">H₃PO₄</text><text x="177" y="77" text-anchor="middle" font-weight="400" font-size="12">H₂PO₄⁻</text><text x="279" y="33" text-anchor="middle" font-weight="400" font-size="12">HPO₄²⁻</text></g></svg><figcaption>Modell für 10,0 mL Phosphorsäure (0,100 mol/L) und NaOH (0,100 mol/L). Die Formeln benennen die Säure der jeweiligen Stufe.</figcaption></figure>
+    <div class="abruf-frage"><span id="frage-10">Warum zeigt die Titration von 1,00 mmol H₃PO₄ mit 0,100 mol/L NaOH nur zwei deutliche Sprünge?</span>
+      <button type="button" hidden aria-expanded="true" aria-controls="antwort-10" aria-describedby="frage-10">Antwort schließen</button>
+    </div>
+    <div class="lz-answer" id="antwort-10">
+      <p>Am Anfang liegt der Modell-pH bei 1,64. Nach 10,0 mL sind 1,00 mmol OH⁻ zugegeben. Am ersten Äquivalenzpunkt (ÄP) überwiegt H₂PO₄⁻. Bei 15,0 mL puffert H₂PO₄⁻/HPO₄²⁻ um pH 7,21. Am zweiten ÄP bei insgesamt 20,0 mL dominiert HPO₄²⁻.</p>
+<p>Für die dritte Stufe wären insgesamt 30,0 mL nötig. Die dritte Abgabe ist sehr schwach und liegt im stark alkalischen Bereich. Hier ändert sich der pH um diesen Punkt nur wenig. Sichtbare Sprünge hängen auch von Konzentration und Stufenabstand ab.</p>
+    </div>
+    <nav class="print-hide lz-ways" aria-label="Weiterarbeiten zu S10"><a href="mehrprotonig.html#beispiel-phosphorsaeure">Stufen und Anfangs-pH</a> <a href="mehrprotonig.html#aequivalentvolumina">Äquivalentvolumina</a> <a href="mehrprotonig.html#n-sb2-mehrprotonig-3">Schwefelsäure bilanzieren</a> <a href="#themen">↑ Themen</a></nav>
+  </section>
+</section>
+
+<section class="sheet lernzettel-gruppe lz-page" aria-labelledby="puffer"><h2 id="puffer">Puffersysteme</h2>
+  <section id="s11">
+    <h3>S 11 · Pufferwirkung und Pufferkapazität</h3>
+    <p>Ein Puffer enthält eine schwache Säure HA und ihre korrespondierende Base A⁻ in ausreichender Konzentration. A⁻ + H₃O⁺ → HA + H₂O fängt Säure ab. HA + OH⁻ → A⁻ + H₂O fängt Lauge ab. Der Arbeitsbereich liegt ungefähr bei pK<sub>S</sub> ± 1.</p>
+    <div class="abruf-frage"><span id="frage-11">Zwei Acetatpuffer haben denselben pH. Welche Angaben fehlen zum Vergleich der Reserven?</span>
+      <button type="button" hidden aria-expanded="true" aria-controls="antwort-11" aria-describedby="frage-11">Antwort schließen</button>
+    </div>
+    <div class="lz-answer" id="antwort-11">
+      <p>Das Verhältnis bestimmt den pH, die Konzentrationen bestimmen die Kapazität pro Liter. Für die ganze Portion brauchst du außerdem das Volumen. n(A⁻) begrenzt die Aufnahme von Säure, n(HA) die von Lauge. Das erlaubte pH-Fenster kann schon vorher verlassen werden.</p>
+<p>Im Blut bindet HCO₃⁻ zugeführte H₃O⁺-Ionen. Über Kohlensäure bilden sich CO₂ und Wasser. Durch die Abgabe von CO₂ ist dieser Puffer an die Atmung gekoppelt. Er hilft, den pH stabil zu halten.</p>
+    </div>
+    <nav class="print-hide lz-ways" aria-label="Weiterarbeiten zu S11"><a href="puffer.html#beispiel-pufferwirkung">Säurezugabe zum Acetatpuffer</a> <a href="puffer.html#pufferkapazitaet">Arbeitsbereich und Belastbarkeit</a> <a href="puffer.html#n-sb2-puffer-4">CO₂-Abgabe im offenen System</a> <a href="#themen">↑ Themen</a></nav>
+  </section>
+  <section id="s12">
+    <h3>S 12 · Henderson-Hasselbalch und Auslegung</h3>
+    <p>Bilanziere starke Säure oder Lauge zuerst. Bei einem dominierenden Paar mit zwei ausreichenden Restmengen gilt näherungsweise</p>
+<p><b>pH ≈ pK<sub>S</sub> + lg[c(A⁻)/c(HA)]</b>. Im gleichen Endvolumen kannst du die Stoffmengen nach der Vorbilanz einsetzen, wenn sich beide durch die Gleichgewichtseinstellung nur wenig ändern.</p>
+    <div class="abruf-frage"><span id="frage-12">In 100,0 mL sind 3,00 mmol Acetat und 2,00 mmol Essigsäure. Wie wirkt die Zugabe von 0,500 mmol HCl? Was bewirkt ebenso viel NaOH in einer frischen Probe?</span>
+      <button type="button" hidden aria-expanded="true" aria-controls="antwort-12" aria-describedby="frage-12">Antwort schließen</button>
+    </div>
+    <div class="lz-answer" id="antwort-12">
+      <p>Anfangs ergibt 4,75 + lg(3,00/2,00) den pH 4,93. HCl setzt Acetat zu Essigsäure um. NaOH verschiebt die Bilanz in die andere Richtung. In beiden Fällen reagiert der zugesetzte Stoff im Verhältnis 1 ∶ 1.</p>
+<table class="data"><thead><tr><th scope="col">Ansatz</th><th scope="col">Acetat in mmol</th><th scope="col">Essigsäure in mmol</th><th scope="col">pH</th></tr></thead><tbody><tr><th scope="row">Start</th><td>3,00</td><td>2,00</td><td>4,93</td></tr><tr><th scope="row">+ HCl</th><td>2,50</td><td>2,50</td><td>4,75</td></tr><tr><th scope="row">+ NaOH</th><td>3,50</td><td>1,50</td><td>5,12</td></tr></tbody></table>
+<p>Mit HCl ergibt sich 4,75 + lg(2,50/2,50) = 4,75. Mit NaOH in einer zweiten Probe erhältst du 4,75 + lg(3,50/1,50) ≈ 5,12. Vollständig verbrauchtes Acetat kann durch die Protolyse von Essigsäure in kleiner Menge neu entstehen.</p>
+<p><b>Ziel-pH.</b> Setze r ≈ 10<sup>pH − pKₛ</sup>. Aus der Summe n<sub>ges</sub> beider Mengen folgen n(HA) ≈ n<sub>ges</sub>/(1 + r) und n(A⁻) ≈ r · n(HA). Bei extremer Verdünnung oder sehr kleinen Restmengen ist die Näherung unsicher. Bei einer formalen Nullmenge prüfe S08/S09, bei starkem Überschuss S07. Der Logarithmus von null ist nicht definiert.</p>
+    </div>
+    <nav class="print-hide lz-ways" aria-label="Weiterarbeiten zu S12"><a href="pufferrechnung.html#beispiel-pufferrechnung">Säure- und Laugenzugabe berechnen</a> <a href="pufferrechnung.html#puffer-modellwahl">Grenzen der Puffergleichung</a> <a href="#themen">↑ Themen</a></nav>
+  </section>
+</section>
+
+<section class="sheet lernzettel-gruppe lz-page" aria-labelledby="puffer-indikatoren"><h2 id="puffer-indikatoren">Indikatoren und Stofftrennung</h2>
+  <section id="s13">
+    <h3>S 13 · Säure-Base-Indikatoren</h3>
+    <p>HInd + H₂O ⇌ Ind⁻ + H₃O⁺. Die beiden Indikatorformen haben unterschiedliche Farben. Je höher der pH, desto stärker überwiegt die deprotonierte Form.</p>
+<p>Für r = c(Ind⁻)/c(HInd) gilt <span class="lz-nowrap">r ≈ 10<sup>pH − pKₛ,Ind</sup></span>. Bei pK<sub>S,Ind</sub> = 7,0 ergeben pH 6,0 / 7,0 / 8,0 die Verhältnisse 1 ∶ 10 / 1 ∶ 1 / 10 ∶ 1. Das erklärt den Modellbereich pK<sub>S,Ind</sub> ± 1.</p>
+<table class="data"><thead><tr><th scope="col">Indikator</th><th scope="col">Umschlag nach IQB</th><th scope="col">Farbe bei steigendem pH</th></tr></thead><tbody><tr><th scope="row">Methyl&shy;orange</th><td>3,0–4,4</td><td>rot → gelborange</td></tr><tr><th scope="row">Brom&shy;thymol&shy;blau</th><td>6,0–7,6</td><td>gelb → blau</td></tr><tr><th scope="row">Phenol&shy;phthalein</th><td>8,2–10,0</td><td>farblos → purpur</td></tr></tbody></table>
+    <div class="abruf-frage"><span id="frage-13">Welcher Indikator passt zur Titration der Essigsäure in S17?</span>
+      <button type="button" hidden aria-expanded="true" aria-controls="antwort-13" aria-describedby="frage-13">Antwort schließen</button>
+    </div>
+    <div class="lz-answer" id="antwort-13">
+      <p>Markiere den tatsächlichen Umschlagsbereich auf der pH-Achse. Zwischen 19,9 und 20,1 mL steigt der pH von 7,05 auf 10,40. Der Bereich von Phenolphthalein liegt im steilen Abschnitt. Der Umschlag erfolgt damit nahe am ÄP. Methylorange schlägt schon deutlich vorher um. Du würdest zu wenig Lauge ablesen und den Säuregehalt unterschätzen. Eine Eigenfarbe kann den Umschlag verdecken.</p>
+    </div>
+    <nav class="print-hide lz-ways" aria-label="Weiterarbeiten zu S13"><a href="indikatoren.html#beispiel-indikatoranteil">Formenverhältnis aus dem pH berechnen</a> <a href="indikatoren.html#indikatorwahl">Empirische Umschlagsbereiche und Auswahl</a> <a href="#themen">↑ Themen</a></nav>
+  </section>
+  <section id="s14">
+    <h3>S 14 · Dünnschichtchromatografie (DC)</h3>
+    <p>Ein Universalindikator ist ein Gemisch. Trage die Probe und die Referenzen getrennt auf die Startlinie auf. Sie liegt über dem Laufmittel. Das Laufmittel ist die mobile Phase, die Beschichtung der Platte, z. B. Kieselgel, die stationäre. Je stärker ein Stoff unter diesen Bedingungen in der stationären Phase festgehalten wird, desto kürzer ist sein Weg. Markiere die Front sofort nach dem Lauf.</p>
+<figure class="lz-fig "><svg role="img" aria-label="DC-Platte. Zwei Probenflecke liegen auf Höhe der Referenzen A und B, bei 1,8 und 4,2 cm. Die Front liegt bei 6,0 cm." viewBox="0 0 330 181" xmlns="http://www.w3.org/2000/svg"><g font-family="Arial, sans-serif" font-size="12" fill="currentColor"><rect x="14" y="6" width="157" height="152" stroke="currentColor" fill="none"/><path d="M18 133L168 133" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="none" opacity="1"/><path d="M18 19L168 19" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="5 3" opacity="1"/><path d="M18 147L168 147" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="none" opacity="1"/><text x="43" y="174" text-anchor="middle" font-weight="700" font-size="12">A</text><path d="M43 130L43 136" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="none" opacity="1"/><text x="91" y="174" text-anchor="middle" font-weight="700" font-size="12">Probe</text><path d="M91 130L91 136" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="none" opacity="1"/><text x="141" y="174" text-anchor="middle" font-weight="700" font-size="12">B</text><path d="M141 130L141 136" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="none" opacity="1"/><ellipse cx="43" cy="98.8" rx="7" ry="4"/><ellipse cx="91" cy="98.8" rx="7" ry="4"/><ellipse cx="91" cy="53.2" rx="7" ry="4"/><ellipse cx="141" cy="53.2" rx="7" ry="4"/><path d="M155 19L186 19" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 2" opacity="1"/><text x="191" y="23" text-anchor="start" font-weight="400" font-size="12">Front · 6,0 cm</text><path d="M155 53L186 53" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 2" opacity="1"/><text x="191" y="57" text-anchor="start" font-weight="400" font-size="12">4,2 cm</text><path d="M155 99L186 99" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 2" opacity="1"/><text x="191" y="103" text-anchor="start" font-weight="400" font-size="12">1,8 cm</text><path d="M155 133L186 133" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 2" opacity="1"/><text x="191" y="137" text-anchor="start" font-weight="400" font-size="12">Startlinie</text><path d="M155 147L186 147" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 2" opacity="1"/><text x="191" y="151" text-anchor="start" font-weight="400" font-size="12">Laufmittel zu Beginn</text></g></svg><figcaption>Alle Strecken beginnen an der Startlinie. Miss bis zur Fleckmitte bzw. zur Laufmittelfront.</figcaption></figure>
+    <div class="abruf-frage"><span id="frage-14">Berechne die beiden R<sub>f</sub>-Werte. Beweist ein einzelner Fleck die Reinheit eines Stoffs?</span>
+      <button type="button" hidden aria-expanded="true" aria-controls="antwort-14" aria-describedby="frage-14">Antwort schließen</button>
+    </div>
+    <div class="lz-answer" id="antwort-14">
+      <p>R<sub>f</sub> = Strecke zur Fleckmitte / Strecke zur Laufmittelfront. Beide Strecken in cm ergeben 1,8 / 6,0 = <b>0,30</b> und 4,2 / 6,0 = <b>0,70</b>. Die Werte sind einheitenlos. Vergleiche nur unter gleichen Bedingungen.</p>
+<p>Die Probe passt zu A und B. Verschiedene Stoffe können aber gleich weit laufen. Schwache oder farblose Flecke können unentdeckt bleiben. Prüfe mit einer Mischspur oder einem zweiten Laufmittel. Bildet jeder stabile Stoff höchstens eine Zone, belegen drei Zonen mindestens drei Stoffe.</p>
+    </div>
+    <nav class="print-hide lz-ways" aria-label="Weiterarbeiten zu S14"><a href="chromatografie.html#beispiel-rf">DC-Spur auswerten</a> <a href="chromatografie.html#n-sb4-chromatografie">Referenz- und Mischspur beurteilen</a> <a href="#themen">↑ Themen</a></nav>
+  </section>
+</section>
+
+<section class="sheet lernzettel-gruppe lz-page" aria-labelledby="analyse"><h2 id="analyse">Quantitative Analyse</h2>
+  <section id="s15">
+    <h3>S 15 · Neutralisation und Stoffmengenbilanz</h3>
+    <p>Für H₃O⁺ + OH⁻ → 2 H₂O und HA + OH⁻ → A⁻ + H₂O ist das Stoffmengenverhältnis 1 ∶ 1. H₂A benötigt bis zur zweiten Stufe insgesamt zwei OH⁻ pro Molekül. Leite den Faktor immer aus der ausgeglichenen Gleichung ab.</p>
+<p>Am <b>Äquivalenzpunkt</b> sind die Reaktionspartner im stöchiometrischen Verhältnis eingesetzt. Am <b>Neutralpunkt</b> gilt c(H₃O⁺) = c(OH⁻). Bei der Titration von Essigsäure mit NaOH ist die Lösung am ÄP alkalisch, weil Acetat mit Wasser OH⁻ bildet.</p>
+    <div class="abruf-frage"><span id="frage-15">Wie viel Salzsäure mit 0,0500 mol/L neutralisiert 0,150 mmol gelöstes Ca(OH)₂? Wann zählt das Gesamtvolumen?</span>
+      <button type="button" hidden aria-expanded="true" aria-controls="antwort-15" aria-describedby="frage-15">Antwort schließen</button>
+    </div>
+    <div class="lz-answer" id="antwort-15">
+      <p>Eine Formeleinheit liefert zwei OH⁻. Du brauchst 2 · 0,150 mmol = 0,300 mmol HCl. Mit V = n/c folgen 0,300 mmol / (0,0500 mmol/mL) = <b>6,00 mL</b>.</p>
+<p>Für den pH nach dem Mischen teilst du einen deutlichen H₃O⁺- oder OH⁻-Überschuss durch das Gesamtvolumen. Für die Konzentration der ursprünglichen Probe verwendest du das zugehörige Probenvolumen.</p>
+    </div>
+    <nav class="print-hide lz-ways" aria-label="Weiterarbeiten zu S15"><a href="neutralisation.html#beispiel-stoffmengenbilanz">Calciumhydroxid vollständig umsetzen</a> <a href="#themen">↑ Themen</a></nav>
+  </section>
+  <section id="s16">
+    <h3>S 16 · Maßanalyse</h3>
+    <p>Pipettiere ein genaues Teilvolumen (Aliquot) der durchmischten Probe in den Kolben. Fülle die Bürette mit Maßlösung bekannter Konzentration. Achte auf eine luftblasenfreie Spitze. Lies den Meniskus in Augenhöhe ab. Mische während der Zugabe und dosiere nahe dem Endpunkt tropfenweise.</p>
+<figure class="lz-fig "><svg role="img" aria-label="Am Stativ hält eine Bürette die Maßlösung über der pipettierten Probe mit Indikator im Erlenmeyerkolben." viewBox="0 0 330 196" xmlns="http://www.w3.org/2000/svg"><g font-family="Arial, sans-serif" font-size="12" fill="currentColor"><g stroke="currentColor" fill="none" stroke-width="1.7"><path d="M82 8V101H96V8M89 101V118M80 109H98M64 123V141L40 182Q38 187 45 187H133Q140 187 138 182L114 141V123M58 123H69M109 123H120M46 169H132"/><path d="M15 5V189H145M15 42H82M15 47H82M82 22Q89 27 96 22"/></g><path d="M82 13L90 13" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="none" opacity="1"/><path d="M82 20L87 20" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="none" opacity="1"/><path d="M82 27L87 27" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="none" opacity="1"/><path d="M82 34L90 34" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="none" opacity="1"/><path d="M82 41L87 41" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="none" opacity="1"/><path d="M82 48L87 48" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="none" opacity="1"/><path d="M82 55L90 55" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="none" opacity="1"/><path d="M82 62L87 62" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="none" opacity="1"/><path d="M82 69L87 69" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="none" opacity="1"/><path d="M82 76L90 76" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="none" opacity="1"/><path d="M82 83L87 83" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="none" opacity="1"/><path d="M82 90L87 90" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="none" opacity="1"/><path d="M82 97L90 97" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="none" opacity="1"/><path d="M99 15L159 15" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 2" opacity="1"/><text x="165" y="19" text-anchor="start" font-weight="400" font-size="12">Bürette mit Maßlösung</text><path d="M99 24L159 38" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 2" opacity="1"/><text x="165" y="42" text-anchor="start" font-weight="400" font-size="12">Meniskus auf Augenhöhe</text><path d="M101 109L159 109" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 2" opacity="1"/><text x="165" y="113" text-anchor="start" font-weight="400" font-size="12">Hahn</text><path d="M121 144L159 144" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 2" opacity="1"/><text x="165" y="148" text-anchor="start" font-weight="400" font-size="12">Erlenmeyerkolben</text><path d="M138 173L159 173" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 2" opacity="1"/><text x="165" y="177" text-anchor="start" font-weight="400" font-size="12">Probe mit Indikator</text></g></svg><figcaption>Bei gut erkennbarem Farbumschlag eignet sich ein Indikator. Alternativ misst du den pH mit einer Elektrode.</figcaption></figure>
+<p>Der beobachtete Endpunkt, etwa ein bleibender Farbumschlag, dient zur Schätzung des ÄP-Volumens. Wiederhole die Messung. Auch bei kleiner Streuung kann ein systematisch zu spät erkannter Endpunkt das Ergebnis verfälschen.</p>
+    <div class="abruf-frage"><span id="frage-16">20,00 mL Essig werden auf 100,0 mL verdünnt. Für 10,00 mL davon zeigt die Bürette zuerst 1,20 mL und zuletzt 17,60 mL. Die NaOH hat 0,1000 mol/L. Wie konzentriert war der ursprüngliche Essig?</span>
+      <button type="button" hidden aria-expanded="true" aria-controls="antwort-16" aria-describedby="frage-16">Antwort schließen</button>
+    </div>
+    <div class="lz-answer" id="antwort-16">
+      <p><b>Verbrauch.</b> 17,60 − 1,20 = 16,40 mL. Die Lauge liefert 0,1000 mmol/mL · 16,40 mL = 1,640 mmol OH⁻. Wegen der 1 ∶ 1-Reaktion enthält das Aliquot 1,640 mmol Essigsäure.</p>
+<p><b>Verdünnte Probe.</b> 1,640 mmol / 10,00 mL = 0,1640 mol/L.</p>
+<p><b>Originalprobe.</b> Der Verdünnungsfaktor ist 100,0 mL / 20,00 mL = 5,000. Daraus folgen 5,000 · 0,1640 mol/L = <b>0,8200 mol/L</b>. Zusätzliches Wasser im Kolben nach Entnahme des Aliquots ändert die Stoffmenge und damit den Bedarf an Lauge nicht.</p>
+    </div>
+    <nav class="print-hide lz-ways" aria-label="Weiterarbeiten zu S16"><a href="massanalyse.html#beispiel-massanalyse">Bürettenstände und Verdünnung auswerten</a> <a href="#themen">↑ Themen</a></nav>
+  </section>
+</section>
+
+<section class="sheet lernzettel-gruppe lz-page" aria-labelledby="kurven"><h2 id="kurven">Titrationskurven auswerten</h2>
+  <section id="s17">
+    <h3>S 17 · Titrationskurven, ÄP und HÄP</h3>
+    <p>Je 20,0 mL Salzsäure und Essigsäure mit je 0,100 mol/L werden getrennt mit 0,100-molarer NaOH titriert. Ideales Modell bei 25 °C mit additiven Volumina und pK<sub>S</sub>(Essigsäure) = 4,75.</p>
+<figure class="lz-fig "><svg role="img" aria-label="pH gegen Laugenvolumen. Essigsäure durchgezogen, Salzsäure gestrichelt. Beide Äquivalenzpunkte liegen bei 20 mL." viewBox="0 0 350 200" xmlns="http://www.w3.org/2000/svg"><g font-family="Arial, sans-serif" font-size="12" fill="currentColor"><text x="10" y="12" text-anchor="middle" font-weight="700" font-size="12">pH</text><text x="184" y="192" text-anchor="middle" font-weight="400" font-size="12">Zugegebene NaOH-Lösung in mL</text><path d="M32 161L332 161" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="none" opacity="0.18"/><text x="23" y="165" text-anchor="end" font-weight="400" font-size="12">0</text><path d="M32 141L332 141" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="none" opacity="0.18"/><text x="23" y="145" text-anchor="end" font-weight="400" font-size="12">2</text><path d="M32 121L332 121" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="none" opacity="0.18"/><text x="23" y="125" text-anchor="end" font-weight="400" font-size="12">4</text><path d="M32 101L332 101" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="none" opacity="0.18"/><text x="23" y="105" text-anchor="end" font-weight="400" font-size="12">6</text><path d="M32 81L332 81" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="none" opacity="0.18"/><text x="23" y="85" text-anchor="end" font-weight="400" font-size="12">8</text><path d="M32 61L332 61" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="none" opacity="0.18"/><text x="23" y="65" text-anchor="end" font-weight="400" font-size="12">10</text><path d="M32 41L332 41" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="none" opacity="0.18"/><text x="23" y="45" text-anchor="end" font-weight="400" font-size="12">12</text><path d="M32 21L332 21" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="none" opacity="0.18"/><text x="23" y="25" text-anchor="end" font-weight="400" font-size="12">14</text><path d="M32 21L32 161" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="none" opacity="0.18"/><text x="32" y="175" text-anchor="middle" font-weight="400" font-size="12">0</text><path d="M82 21L82 161" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="none" opacity="0.18"/><text x="82" y="175" text-anchor="middle" font-weight="400" font-size="12">5</text><path d="M132 21L132 161" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="none" opacity="0.18"/><text x="132" y="175" text-anchor="middle" font-weight="400" font-size="12">10</text><path d="M182 21L182 161" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="none" opacity="0.18"/><text x="182" y="175" text-anchor="middle" font-weight="400" font-size="12">15</text><path d="M232 21L232 161" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="none" opacity="0.18"/><text x="232" y="175" text-anchor="middle" font-weight="400" font-size="12">20</text><path d="M282 21L282 161" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="none" opacity="0.18"/><text x="282" y="175" text-anchor="middle" font-weight="400" font-size="12">25</text><path d="M332 21L332 161" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="none" opacity="0.18"/><text x="332" y="175" text-anchor="middle" font-weight="400" font-size="12">30</text><path d="M32 21L32 161" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="none" opacity="1"/><path d="M32 161L332 161" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="none" opacity="1"/><path d="M32.00000 132.22L34.00000 130.59L36.00000 129.13L38.00000 127.90L40.00000 126.87L42.00000 125.99L44.00000 125.24L46.00000 124.57L48.00000 123.98L50.00000 123.45L52.00000 122.96L54.00000 122.51L56.00000 122.09L58.00000 121.70L60.00000 121.34L62.00000 120.99L64.00000 120.67L66.00000 120.36L68.00000 120.06L70.00000 119.77L72.00000 119.50L74.00000 119.23L76.00000 118.98L78.00000 118.73L80.00000 118.49L82.00000 118.26L84.00000 118.03L86.00000 117.81L88.00000 117.59L90.00000 117.38L92.00000 117.17L94.00000 116.96L96.00000 116.76L98.00000 116.57L100.00000 116.37L102.00000 116.18L104.00000 115.99L106.00000 115.80L108.00000 115.62L110.00000 115.44L112.00000 115.25L114.00000 115.07L116.00000 114.90L118.00000 114.72L120.00000 114.54L122.00000 114.37L124.00000 114.19L126.00000 114.02L128.00000 113.84L130.00000 113.67L131.00000 113.58L131.20000 113.56L131.60000 113.53L131.80000 113.51L131.90000 113.50L131.92000 113.50L131.96000 113.50L131.98000 113.50L131.99000 113.50L131.99200 113.50L131.99600 113.50L131.99800 113.50L131.99900 113.50L131.99920 113.50L131.99960 113.50L131.99980 113.50L131.99990 113.50L132.00000 113.50L132.00010 113.50L132.00020 113.50L132.00040 113.50L132.00080 113.50L132.00100 113.50L132.00200 113.50L132.00400 113.50L132.00800 113.49L132.01000 113.49L132.02000 113.49L132.04000 113.49L132.08000 113.49L132.10000 113.49L132.20000 113.48L132.40000 113.46L132.80000 113.43L133.00000 113.41L134.00000 113.32L136.00000 113.15L138.00000 112.97L140.00000 112.80L142.00000 112.62L144.00000 112.45L146.00000 112.27L148.00000 112.09L150.00000 111.92L152.00000 111.74L154.00000 111.55L156.00000 111.37L158.00000 111.19L160.00000 111.00L162.00000 110.81L164.00000 110.62L166.00000 110.42L168.00000 110.22L170.00000 110.02L172.00000 109.82L174.00000 109.61L176.00000 109.40L178.00000 109.18L180.00000 108.95L182.00000 108.73L184.00000 108.49L186.00000 108.25L188.00000 108.00L190.00000 107.74L192.00000 107.48L194.00000 107.20L196.00000 106.91L198.00000 106.61L200.00000 106.30L202.00000 105.96L204.00000 105.61L206.00000 105.24L208.00000 104.85L210.00000 104.42L212.00000 103.96L214.00000 103.45L216.00000 102.89L218.00000 102.26L220.00000 101.55L222.00000 100.71L224.00000 99.70L226.00000 98.40L228.00000 96.60L230.00000 93.54L231.00000 90.51L231.20000 89.54L231.60000 86.53L231.80000 83.55L231.90000 80.67L231.92000 79.80L231.96000 77.40L231.98000 75.73L231.99000 74.77L231.99200 74.57L231.99600 74.16L231.99800 73.96L231.99900 73.86L231.99920 73.84L231.99960 73.80L231.99980 73.78L231.99990 73.76L232.00000 73.75L232.00010 73.74L232.00020 73.73L232.00040 73.71L232.00080 73.67L232.00100 73.65L232.00200 73.55L232.00400 73.35L232.00800 72.94L232.01000 72.74L232.02000 71.78L232.04000 70.11L232.08000 67.71L232.10000 66.84L232.20000 63.96L232.40000 60.99L232.80000 58.00L233.00000 57.03L234.00000 54.03L236.00000 51.04L238.00000 49.30L240.00000 48.08L242.00000 47.13L244.00000 46.36L246.00000 45.71L248.00000 45.15L250.00000 44.66L252.00000 44.22L254.00000 43.83L256.00000 43.47L258.00000 43.14L260.00000 42.84L262.00000 42.56L264.00000 42.30L266.00000 42.06L268.00000 41.83L270.00000 41.62L272.00000 41.41L274.00000 41.22L276.00000 41.04L278.00000 40.87L280.00000 40.70L282.00000 40.54L284.00000 40.39L286.00000 40.25L288.00000 40.11L290.00000 39.97L292.00000 39.85L294.00000 39.72L296.00000 39.60L298.00000 39.49L300.00000 39.38L302.00000 39.27L304.00000 39.17L306.00000 39.07L308.00000 38.97L310.00000 38.87L312.00000 38.78L314.00000 38.69L316.00000 38.61L318.00000 38.52L320.00000 38.44L322.00000 38.36L324.00000 38.28L326.00000 38.21L328.00000 38.13L330.00000 38.06L332.00000 37.99" fill="none" stroke="var(--lz-line,currentColor)" stroke-width="2.35" stroke-dasharray="none"/><path d="M32.00000 151.00L34.00000 150.91L36.00000 150.83L38.00000 150.74L40.00000 150.65L42.00000 150.57L44.00000 150.48L46.00000 150.39L48.00000 150.30L50.00000 150.22L52.00000 150.13L54.00000 150.04L56.00000 149.95L58.00000 149.86L60.00000 149.78L62.00000 149.69L64.00000 149.60L66.00000 149.51L68.00000 149.42L70.00000 149.33L72.00000 149.24L74.00000 149.15L76.00000 149.06L78.00000 148.97L80.00000 148.87L82.00000 148.78L84.00000 148.69L86.00000 148.60L88.00000 148.50L90.00000 148.41L92.00000 148.31L94.00000 148.22L96.00000 148.12L98.00000 148.02L100.00000 147.92L102.00000 147.83L104.00000 147.73L106.00000 147.63L108.00000 147.53L110.00000 147.42L112.00000 147.32L114.00000 147.22L116.00000 147.11L118.00000 147.01L120.00000 146.90L122.00000 146.79L124.00000 146.68L126.00000 146.57L128.00000 146.46L130.00000 146.34L131.00000 146.29L131.20000 146.27L131.60000 146.25L131.80000 146.24L131.90000 146.23L131.92000 146.23L131.96000 146.23L131.98000 146.23L131.99000 146.23L131.99200 146.23L131.99600 146.23L131.99800 146.23L131.99900 146.23L131.99920 146.23L131.99960 146.23L131.99980 146.23L131.99990 146.23L132.00000 146.23L132.00010 146.23L132.00020 146.23L132.00040 146.23L132.00080 146.23L132.00100 146.23L132.00200 146.23L132.00400 146.23L132.00800 146.23L132.01000 146.23L132.02000 146.23L132.04000 146.23L132.08000 146.22L132.10000 146.22L132.20000 146.22L132.40000 146.21L132.80000 146.18L133.00000 146.17L134.00000 146.11L136.00000 145.99L138.00000 145.87L140.00000 145.75L142.00000 145.63L144.00000 145.50L146.00000 145.38L148.00000 145.25L150.00000 145.11L152.00000 144.98L154.00000 144.84L156.00000 144.70L158.00000 144.56L160.00000 144.41L162.00000 144.27L164.00000 144.11L166.00000 143.96L168.00000 143.80L170.00000 143.63L172.00000 143.47L174.00000 143.29L176.00000 143.12L178.00000 142.93L180.00000 142.74L182.00000 142.55L184.00000 142.35L186.00000 142.14L188.00000 141.92L190.00000 141.69L192.00000 141.46L194.00000 141.21L196.00000 140.95L198.00000 140.68L200.00000 140.39L202.00000 140.09L204.00000 139.77L206.00000 139.42L208.00000 139.05L210.00000 138.65L212.00000 138.21L214.00000 137.73L216.00000 137.20L218.00000 136.60L220.00000 135.90L222.00000 135.09L224.00000 134.10L226.00000 132.83L228.00000 131.04L230.00000 128.01L231.00000 124.99L231.20000 124.02L231.60000 121.00L231.80000 117.99L231.90000 114.98L231.92000 114.01L231.96000 111.00L231.98000 107.99L231.99000 104.99L231.99200 104.02L231.99600 101.04L231.99800 98.15L231.99900 95.55L231.99920 94.83L231.99960 93.09L231.99980 92.07L231.99990 91.54L232.00000 91.00L232.00010 90.46L232.00020 89.93L232.00040 88.91L232.00080 87.17L232.00100 86.45L232.00200 83.85L232.00400 80.96L232.00800 77.98L232.01000 77.01L232.02000 74.01L232.04000 71.00L232.08000 67.99L232.10000 67.02L232.20000 64.01L232.40000 61.00L232.80000 58.00L233.00000 57.03L234.00000 54.03L236.00000 51.04L238.00000 49.30L240.00000 48.08L242.00000 47.13L244.00000 46.36L246.00000 45.71L248.00000 45.15L250.00000 44.66L252.00000 44.22L254.00000 43.83L256.00000 43.47L258.00000 43.14L260.00000 42.84L262.00000 42.56L264.00000 42.30L266.00000 42.06L268.00000 41.83L270.00000 41.62L272.00000 41.41L274.00000 41.22L276.00000 41.04L278.00000 40.87L280.00000 40.70L282.00000 40.54L284.00000 40.39L286.00000 40.25L288.00000 40.11L290.00000 39.97L292.00000 39.85L294.00000 39.72L296.00000 39.60L298.00000 39.49L300.00000 39.38L302.00000 39.27L304.00000 39.17L306.00000 39.07L308.00000 38.97L310.00000 38.87L312.00000 38.78L314.00000 38.69L316.00000 38.61L318.00000 38.52L320.00000 38.44L322.00000 38.36L324.00000 38.28L326.00000 38.21L328.00000 38.13L330.00000 38.06L332.00000 37.99" fill="none" stroke="currentColor" stroke-width="2.35" stroke-dasharray="5 3"/><text x="55" y="96" text-anchor="start" font-weight="700" font-size="12">Essigsäure</text><text x="52" y="137" text-anchor="start" font-weight="700" font-size="12">Salzsäure</text><circle cx="132" cy="113.5" r="3"/><text x="137" y="106.5" text-anchor="start" font-weight="700" font-size="12">HÄP</text><circle cx="232" cy="91" r="3"/><text x="239" y="100" text-anchor="start" font-weight="700" font-size="12">7,00</text><circle cx="232" cy="73.75460000000001" r="3"/><text x="239" y="73.75460000000001" text-anchor="start" font-weight="700" font-size="12">8,72</text><text x="225" y="53" text-anchor="end" font-weight="700" font-size="12">ÄP</text></g></svg><figcaption>Essigsäure (durchgezogen) und Salzsäure (gestrichelt). Bei 20,0 mL erreicht jede Probe ihren ÄP. Danach nähern sich die Kurven an.</figcaption></figure>
+<table class="data"><thead><tr><th scope="col">V(NaOH) in mL</th><th scope="col">pH Salzsäure</th><th scope="col">pH Essigsäure</th></tr></thead><tbody><tr><th scope="row">0,0</th><td>1,00</td><td>2,88</td></tr><tr><th scope="row">10,0</th><td>1,48</td><td>4,75</td></tr><tr><th scope="row">19,9</th><td>3,60</td><td>7,05</td></tr><tr><th scope="row">20,0 (ÄP)</th><td>7,00</td><td>8,72</td></tr><tr><th scope="row">20,1</th><td>10,40</td><td>10,40</td></tr></tbody></table>
+    <div class="abruf-frage"><span id="frage-17">Warum ist der ÄP bei beiden Proben bei 20,0 mL, aber nur einmal bei pH 7? Was bedeutet das halbe Volumen?</span>
+      <button type="button" hidden aria-expanded="true" aria-controls="antwort-17" aria-describedby="frage-17">Antwort schließen</button>
+    </div>
+    <div class="lz-answer" id="antwort-17">
+      <p>Beide Proben enthalten 2,00 mmol einprotonige Säure. Anfangs ist HCl praktisch vollständig protolysiert, Essigsäure nur teilweise.</p>
+<p><b>10,0 mL.</b> Bei HCl verbleiben 1,00 mmol H₃O⁺ in 30,0 mL. Bei Essigsäure stehen formal je 1,00 mmol HA und A⁻ im Puffer. Am Halbäquivalenzpunkt (HÄP) gilt hier pH ≈ pK<sub>S</sub>. Für eine schwache Base gilt entsprechend pOH ≈ pK<sub>B</sub>. Bei getrennten Stufen mit ÄP bei 10,0 und 20,0 mL liegen die Stufenmitten bei 5,0 und 15,0 mL.</p>
+<p><b>20,0 mL.</b> Der ÄP liegt im steilen Wendebereich. Bei HCl bleiben Na⁺ und Cl⁻ zurück. Bei Essigsäure liegen formal 2,00 mmol Acetat in 40,0 mL vor, also 0,0500 mol/L. Aus pK<sub>B</sub> = 9,25 folgt über die Wurzelnäherung pOH ≈ 5,28 und <b>pH ≈ 8,72</b>.</p>
+<p><b>22,0 mL.</b> In beiden Fällen bestimmen 0,200 mmol überschüssige OH⁻ in 42,0 mL den pH von 11,68.</p>
+    </div>
+    <nav class="print-hide lz-ways" aria-label="Weiterarbeiten zu S17"><a href="titration.html#beispiel-titrationskurven">Beide Kurven abschnittsweise rechnen</a> <a href="titration.html#n-t4">Zweiprotonige Säure</a> <a href="titration.html#n-sb2-titration-4">Fallende Kurve einer schwachen Base</a> <a href="#themen">↑ Themen</a></nav>
+  </section>
+</section>
+
+<section class="sheet lernzettel-gruppe lz-page" aria-labelledby="leitwert"><h2 id="leitwert">Leitfähigkeit und Konzentration</h2>
+  <section id="s18">
+    <h3>S 18 · Leitfähigkeitstitration</h3>
+    <p>Miss die Leitfähigkeit κ (z. B. in mS/cm) bei konstanter Temperatur und Eintauchtiefe nach jeder NaOH-Zugabe. Bei Salzsäure ersetzt Na⁺ das beweglichere H₃O⁺. Am ÄP leiten Na⁺ und Cl⁻ weiter. Danach erhöhen Na⁺ und überschüssiges OH⁻ die Leitfähigkeit.</p>
+<figure class="lz-fig "><svg role="img" aria-label="Zwei Geraden schneiden sich im korrigierten Leitfähigkeitssignal bei 12,0 mL und 2,2 relativen Einheiten." viewBox="0 0 340 165" xmlns="http://www.w3.org/2000/svg"><g font-family="Arial, sans-serif" font-size="12" fill="currentColor"><text x="11" y="14" text-anchor="start" font-weight="700" font-size="12">S in relativen Einheiten</text><text x="180" y="157" text-anchor="middle" font-weight="400" font-size="12">Zugegebene NaOH-Lösung in mL</text><path d="M34 109.4L316 109.4" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="none" opacity="0.23"/><text x="23" y="113.4" text-anchor="middle" font-weight="400" font-size="12">2</text><path d="M34 70.4L316 70.4" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="none" opacity="0.23"/><text x="23" y="74.4" text-anchor="middle" font-weight="400" font-size="12">3</text><path d="M34 31.400000000000006L316 31.400000000000006" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="none" opacity="0.23"/><text x="23" y="35.400000000000006" text-anchor="middle" font-weight="400" font-size="12">4</text><path d="M34.0 24L34.0 125" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="none" opacity="0.19"/><text x="34.0" y="139" text-anchor="middle" font-weight="400" font-size="12">0</text><path d="M80.8 24L80.8 125" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="none" opacity="0.19"/><text x="80.8" y="139" text-anchor="middle" font-weight="400" font-size="12">4</text><path d="M127.6 24L127.6 125" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="none" opacity="0.19"/><text x="127.6" y="139" text-anchor="middle" font-weight="400" font-size="12">8</text><path d="M174.39999999999998 24L174.39999999999998 125" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="none" opacity="0.19"/><text x="174.39999999999998" y="139" text-anchor="middle" font-weight="400" font-size="12">12</text><path d="M221.2 24L221.2 125" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="none" opacity="0.19"/><text x="221.2" y="139" text-anchor="middle" font-weight="400" font-size="12">16</text><path d="M268.0 24L268.0 125" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="none" opacity="0.19"/><text x="268.0" y="139" text-anchor="middle" font-weight="400" font-size="12">20</text><path d="M314.79999999999995 24L314.79999999999995 125" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="none" opacity="0.19"/><text x="314.79999999999995" y="139" text-anchor="middle" font-weight="400" font-size="12">24</text><path d="M34 24L34 125" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="none" opacity="1"/><path d="M34 125L316 125" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="none" opacity="1"/><path d="M174.39999999999998 101.6L174.39999999999998 125" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 2" opacity="1"/><path d="M34.0 31.400000000000006L174.39999999999998 101.6" fill="none" stroke="var(--lz-line,currentColor)" stroke-width="2.3" stroke-dasharray="none" opacity="1"/><circle cx="57.4" cy="43.099999999999994" r="3"/><circle cx="104.19999999999999" cy="66.5" r="3"/><circle cx="151.0" cy="89.9" r="3"/><path d="M174.39999999999998 101.6L314.79999999999995 54.79999999999998" fill="none" stroke="var(--lz-line,currentColor)" stroke-width="2.3" stroke-dasharray="none" opacity="1"/><circle cx="197.79999999999998" cy="93.79999999999998" r="3"/><circle cx="244.6" cy="78.20000000000002" r="3"/><circle cx="291.4" cy="62.599999999999994" r="3"/><text x="174" y="49" text-anchor="middle" font-weight="700" font-size="12">Schnittpunkt</text><path d="M174 54L174 94" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="none" opacity="1"/><text x="151" y="74" text-anchor="middle" font-weight="700" font-size="12">2,50</text><text x="198" y="78" text-anchor="middle" font-weight="700" font-size="12">2,40</text></g></svg><figcaption>Modellsignal S nach Verdünnungskorrektur. Die Steigungen sind frei gewählt. Die markierten Messpunkte liegen jeweils 4 mL auseinander.</figcaption></figure>
+    <div class="abruf-frage"><span id="frage-18">Warum genügt der kleinste Messwert nicht? Lies den Schnittpunkt ab und bestimme c(HCl) für 20,0 mL Probe mit 0,100-molarer NaOH.</span>
+      <button type="button" hidden aria-expanded="true" aria-controls="antwort-18" aria-describedby="frage-18">Antwort schließen</button>
+    </div>
+    <div class="lz-answer" id="antwort-18">
+      <p>Bei 14 mL ist das Signal mit 2,40 kleiner als bei 10 mL mit 2,50. Würdest du 14 mL als ÄP wählen, lägst du um 2 mL zu hoch. Das Messraster verfehlt das Minimum. Verdünnung kann die Rohkurve krümmen. Beim korrigierten Signal schneiden sich die beiden Geraden bei 12,0 mL. Wegen der 1 ∶ 1-Reaktion gilt c(HCl) = 0,100 mol/L · 12,0 mL / 20,0 mL = <b>0,0600 mol/L</b>. Bei anderen Systemen kann ein Knick ohne Minimum auftreten.</p>
+<p><b>Gegenprobe.</b> Dem Schnittpunkt entsprechen 1,20 mmol NaOH und damit 1,20 mmol HCl in der Ausgangsprobe. Das Probenvolumen beträgt 20,0 mL. Die 32,0 mL Gesamtvolumen am ÄP wären für die Konzentration im Gemisch relevant.</p>
+<p><b>Übertragen.</b> Bei der Titration von Essigsäure entsteht Natriumacetat. Vor dem ÄP kommen Na⁺ und Acetat hinzu. Die Leitfähigkeit kann schon hier zunehmen. Hinter dem ÄP bewirken die besonders beweglichen OH⁻-Ionen einen steileren Anstieg. Entscheidend ist der Wechsel der Steigung.</p>
+    </div>
+    <nav class="print-hide lz-ways" aria-label="Weiterarbeiten zu S18"><a href="leitfaehigkeit.html#beispiel-leitfaehigkeit">Messreihe auswerten</a> <a href="#themen">↑ Themen</a></nav>
+  </section>
+</section>
+</div>
+<p class="lz-source">IQB · Mathematisch-naturwissenschaftliche Formelsammlung, S. 10–12 und 63. Kurven und Messreihen sind Modellbeispiele.</p>
 <p class="print-hide"><a href="#themen">Zum Inhaltsverzeichnis ↑</a> · <a href="index.html">Zur Modulübersicht</a></p>
-<p><small>Formeln und Tabellenwerte nach IQB, Mathematisch-naturwissenschaftliche Formelsammlung, Stand 14.02.2024, S. 10–12 und 63. <a class="print-hide" href="https://km.baden-wuerttemberg.de/fileadmin/redaktion/m-km/intern/PDF/Dateien/Gymnasium/Dokumente_Abitur/Abitur_2027/M_Mathematisch-naturwissenschaftliche_Formelsammlung.pdf#page=63" target="_blank" rel="noopener noreferrer">IQB-Tabelle öffnen ↗</a></small></p>
 </main><div class="wrap"><footer class="foot"><span>Chemie · Leistungsfach · Abitur 2028</span><a href="../index.html" class="">Zur Themenauswahl ↑</a></footer></div><script>
 (() => {
   const alle = document.getElementById('alles-lesen');
@@ -270,10 +409,10 @@
   }
   const komplett = () => fragen.every(k => k.getAttribute('aria-expanded') === 'true');
   function beschriften() {
-    alle.textContent = komplett() ? 'S11–S18 Antworten schließen' : 'S11–S18 vollständig lesen';
+    alle.textContent = komplett() ? 'Alle Antworten schließen' : 'Alle Antworten öffnen';
   }
   fragen.forEach(k => {
-    k.parentElement.hidden = false;
+    k.hidden = false;
     zeige(k, false);
     k.addEventListener('click', () => {
       zeige(k, k.getAttribute('aria-expanded') !== 'true');
@@ -281,6 +420,7 @@
     });
   });
   alle.parentElement.hidden = false;
+  document.getElementById('lz-print').addEventListener('click', () => window.print());
   alle.addEventListener('click', () => {
     const offen = !komplett();
     fragen.forEach(k => zeige(k, offen));
