@@ -105,7 +105,7 @@
         this.removed=0;this.draw('#'+f.id);
       };
     }
-    reset(){this.removed=0;this.mode='make';this.step=0;this.arrows=true;this.seq=['Gly','Ala'];this.ph=6;this.draw();}
+    reset(){this.removed=0;this.mode=this.hasAttribute('mesomerie')?'res':'make';this.step=0;this.arrows=true;this.seq=['Gly','Ala'];this.ph=6;this.draw();}
     test(question,choices,correct,tip,why){
       this.answer=String(correct);this.tip=tip;this.why=why;
       return `<div class="pep-test"><label for="pep-answer">${question}</label><select id="pep-answer"><option value="">Bitte wählen</option>${opts(choices)}</select>${key('check','Antwort prüfen')}<div role="status"></div></div><details><summary>Hilfe</summary><p>${tip}</p></details>`;

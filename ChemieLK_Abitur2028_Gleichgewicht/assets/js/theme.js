@@ -113,6 +113,13 @@
         const path = location.pathname;
         const file = path.split('/').pop().replace(/\.html$/, '');
         const [section, chapter] = location.hash.slice(1).split('/');
+        if (/\/Labor\/(index\.html)?$/.test(path)) {
+            if (section === 'denaturierung') return ids[16];
+            if (section === 'protonierung') return ids[10];
+            if (section === 'elektrophorese') return ids[11];
+            if (section === 'loeslichkeit') return equilibrium.loeslichkeit;
+            return ['titration','puffer'].includes(section) ? ids[(acid.indexOf(section) * 7 + 11) % 22] : equilibrium['le-chatelier'];
+        }
         if (/\/Grundlagen\/[^/]*$/.test(path)) {
             return /^b(0[1-9]|1\d|2[01])$/.test(file) ? ids[Number(file.slice(1))] : 'tafel';
         }

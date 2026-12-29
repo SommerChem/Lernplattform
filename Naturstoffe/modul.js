@@ -143,6 +143,36 @@
       </section>`;
   }
 
+  function aminosaeureLabor(von) {
+    if (modul.nummer !== '03') return '';
+    const denat = zugang.erlaubt('A11');
+    const gly = zugang.erlaubt('A05');
+    const feld = zugang.erlaubt('A06');
+    const link = (ziel, titel) => `<a class="btn" href="../../Labor/index.html?aus=${von}#${ziel}">${titel} →</a>`;
+    if (von === 'modul03') {
+      if (!gly && !feld && !denat) return '';
+      return `<section class="sheet"><div class="over">Virtuelles Labor</div>
+        <h2>${denat ? (gly || feld ? 'Aminosäuren und Proteine' : 'Denaturierung') : gly && feld ? 'Von der Ladung zur Wanderung' : gly ? 'Protonierung von Glycin' : 'Elektrophorese'}</h2>
+        ${gly ? '<p>'+link('protonierung','A05 · Protonierung')+'</p>' : ''}
+        ${feld ? '<p>'+link('elektrophorese','A06 · Elektrophorese')+'</p>' : ''}
+        ${denat ? '<p>'+link('denaturierung','A11 · Denaturierung')+'</p>' : ''}
+      </section>`;
+    }
+    if (denat && (von === 'a11' || von === 'faltung')) return '<section class="sheet"><div class="over">Virtuelles Labor · A11</div>'+
+      '<h2>Gleich klar, gleich aktiv?</h2><p>Vergleiche die drei Enzymlösungen, bevor du die Auswertung liest. Prüfe deine Vermutung im Aktivitätstest und erkläre die Ergebnisse mit dem 3D-Modell.</p>'+
+      link('denaturierung','Leitversuch starten')+'</section>';
+    if (von === 'glycin' && gly) return '<p>'+link('protonierung','Protonierung von Glycin untersuchen')+'</p>' +
+      (feld ? '<p>'+link('elektrophorese','Glycin im elektrischen Feld untersuchen')+'</p>' : '');
+    if (von === 'richtung' && feld) return '<p>'+link('elektrophorese','Gemisch im Labor trennen')+'</p>';
+    if (von === 'a05' && gly) return `<section class="sheet"><div class="over">Virtuelles Labor · A05</div>
+      <h2>Bleibt Glycin bei pH 7 am Start?</h2><p>Untersuche, wie ein Zwitterion Protonen aufnimmt und abgibt. Vergleiche dann zwei Proben, die im Teilchenbild gleich aussehen.</p>
+      ${link('protonierung','Protonierungsmodell öffnen')}</section>`;
+    if (von === 'a06' && feld) return `<section class="sheet"><div class="over">Virtuelles Labor · A06</div>
+      <h2>Elektrophorese</h2><p>Wie wählst du den pH-Wert, damit eine Aminosäure am Start bleibt und die anderen beiden zu entgegengesetzten Polen wandern?</p>
+      ${link('elektrophorese','Leitversuch starten')}</section>`;
+    return '';
+  }
+
   function uebersicht(unbekannt) {
     return `
       <section class="cover">
@@ -156,6 +186,7 @@
       ${zugang.einzeln ? `<p class="freigabe-info">${freieKapitel.length
         ? `<strong>${freieKapitel.length} von ${kapitel.length} Kapiteln freigegeben</strong> · Die Kapitel mit Schloss folgen im Unterricht.`
         : 'Noch kein Kapitel freigegeben. Hier siehst du schon den Ablauf der Unterrichtsreihe.'}</p>` : ''}
+      ${aminosaeureLabor('modul03')}
       ${frei(modul.lernzettel) ? `<section class="sheet">
         <h2>Lernzettel</h2>
         <p>${modul.lernzettel.inhalte ? text(modul.lernzettel.thema) : 'In Vorbereitung'}</p>
@@ -277,11 +308,14 @@
           ${seite.inhalte.filter(teil => teil.imMenue !== false).map(teil => `<a href="${route(seite, teil)}"${teil === inhalt ? ' aria-current="page"' : ''}>${text(teil.titel)}</a>`).join('')}
         </nav>` : ''}
       <div class="stack course-stack${inhalt ? '' : ' section'}">
+        ${seite.id==='A11' && inhalt?.id==='modell' ? aminosaeureLabor('faltung') :
+          ['A05','A06','A11'].includes(seite.id) && inhalt?.id==='information' ? aminosaeureLabor(seite.id.toLowerCase()) : ''}
         ${seite.training ? seite.training.html(inhalt, lesen, aufgabenfeld) : inhalt
           ? (inhalt.text ?? '') + (inhalt.abbildungen ?? []).map(bild => fachgrafik(bild)).join('') +
             (inhalt.darstellung?.(fachgrafik, modellkarte) ?? '') + (inhalt.modelle ?? []).map(modellkarte).join('') +
             (inhalt.anzeigefolge ?? inhalt.aufgaben ?? []).map(aufgabe).join('')
           : '<section class="sheet"><h2>In Vorbereitung</h2><p>Dieser Bereich wird noch ausgearbeitet.</p></section>'}
+        ${inhalt?.id==='modell' && ['A05','A06'].includes(seite.id) ? aminosaeureLabor(seite.id==='A05'?'glycin':'richtung') : ''}
         <nav class="next" aria-label="Seitennavigation">
           ${vorher ? `<a href="${route(vorher)}">← ${vorher.id}</a>` : ''}
           <a href="#start">Modulübersicht</a>

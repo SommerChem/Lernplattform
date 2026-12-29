@@ -214,7 +214,7 @@ const AcidModels = (() => {
       if(btn.hasAttribute('data-reset')){acid=0;base=0}else if(acid+base<40&&btn.dataset.share==='acid')acid++;else if(acid+base<40&&btn.dataset.share==='base')base++;else return;update()});
     update();
   }
-  return {equilibrium,titration,buffer,initTitration,initBuffer};
+  return {equilibrium,titration,buffer,indicators,initTitration,initBuffer};
 })();
 document.querySelectorAll('[data-lab=titration]').forEach(AcidModels.initTitration);
 document.querySelectorAll('[data-lab=puffer]').forEach(AcidModels.initBuffer);

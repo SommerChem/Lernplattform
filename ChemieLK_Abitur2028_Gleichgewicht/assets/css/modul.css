@@ -443,3 +443,34 @@ html body.equilibrium .reading-stack > .example { border-left: 4px solid var(--e
   .equilibrium .task-marks, .equilibrium .lightline .picker { display: none; }
 }
 
+
+/* G04 · Mehr Platz für den Kreislauf, unveränderte Breite der Lesespalte. */
+@media screen {
+  .equilibrium .reading-stack > #anlage {
+    justify-self: center; width: 100%; scroll-margin-top: 12px;
+    padding: clamp(10px, 1.8vw, 22px);
+  }
+  @media (min-width: 930px) {
+    .equilibrium .reading-stack > #anlage { width: min(1150px, 100vw - 64px); max-width:none; }
+  }
+  .equilibrium #anlage .hb-compact summary {cursor:pointer;color:var(--kurs-akzent);font-weight:650;padding:9px 0}
+  .equilibrium #anlage > p {max-width:78ch}
+}
+@media print {
+  #anlage sc-haber-bosch, #anlage .hb-compact summary {display:none}
+  #anlage .hb-compact > :not(summary) {display:block}
+}
+
+/* G02 · Die Konzentrationstabelle nutzt auf großen Bildschirmen die volle Modulbreite. */
+@media screen {
+  .equilibrium .reading-stack > #konzentration {display:block; justify-self:center; width:100%; scroll-margin-top:12px}
+  @media (min-width:941px) {
+    .equilibrium .reading-stack > #konzentration {width:min(1150px, 100vw - 64px);max-width:none}
+  }
+  .equilibrium .mwg-beispiel > summary {cursor:pointer;color:var(--kurs-akzent);font-weight:650;padding:9px 0}
+  .equilibrium .mwg-beispiel .example {padding:16px;border-left:4px solid var(--example-accent);background:var(--kurs-karte)}
+}
+@media print {
+  #konzentration,.mwg-beispiel > summary{display:none!important}
+  .mwg-beispiel > .example{display:block}
+}

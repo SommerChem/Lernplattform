@@ -61,6 +61,8 @@ const peptidKapitel=(()=>{
   <p class="pep-math">H₃N⁺–CH₂–C(=O)–NH–CH(CH₃)–C(=O)–NH–CH[(CH₂)₄–NH₃⁺]–COO⁻</p>
   <p>Die Endgruppen liefern wie zuvor +1 und −1. Weil 6,00 kleiner als 10,40 ist, liegt die freie Aminogruppe der Lys-Seite überwiegend protoniert vor. Also z = +1 − 1 + 1 = +1.</p></details>
   <a href="#A09/ueben">Jetzt an einer gedrehten Struktur selbst prüfen →</a></article>`;
+  const mechanismus=`<details class="sheet peptid-zusatz"><summary><strong>Freiwillige Vertiefung · Mechanismus der Peptidbildung</strong></summary>
+    <peptid-mechanismus></peptid-mechanismus></details>`;
   function chapter(id,info,examples,model,tasks,n){
     const material=`<article class="sheet"><h2>Arbeitsgrundlage</h2><p>Verwende freie Enden und lineare, unverzweigte α-Peptide, sofern die Aufgabe nichts anderes angibt. Formeln ohne Ladungen dienen der Stoffbilanz. Rechne mit den angegebenen Modelldaten. Gib nur den gerundeten Zahlenwert ohne Einheit ein. Begründe deine weiteren Entscheidungen in den Notizen.</p><a href="#${id}/modell">Zum Modell →</a></article>`+(id==='A09'?daten:'');
     return [{id:'information',titel:'Information & Wiederholung',text:info},{id:'beispiele',titel:'Beispiele',text:examples},
@@ -69,10 +71,15 @@ const peptidKapitel=(()=>{
         // Nur die Darstellung ordnen. Der Lernstand und die Gruppenfolge verwenden weiter aufgaben.
         anzeigefolge:id==='A08'?[0,2,4,1,3,5].map(i=>tasks[i]):undefined,
         text:material+(id==='A08'?`<article class="sheet"><h2>Erst zeichnen, dann wählen</h2><p>Markiere die Peptidbindung. Zeichne dann <a href="#A08/ueben/A08-03">beide Hydrolyseprodukte</a> und prüfe <a href="#A08/ueben/A08-05">die Wasserbilanz</a>.</p><p>Danach kannst du unabhängig wählen. Verfolge <a href="#A08/ueben/A08-02">ein Atom</a> oder ermittle <a href="#A08/ueben/A08-04">die Produktmengen</a>. Für die Mesomerie gibt es die <a href="#A08/ueben/A08-06">Oktettprüfung</a>, für die Synthese den <a href="#A08/vertiefung/A08-09">Estervergleich</a>.</p></article>`:'')},
-      {id:'vertiefung',titel:'Vertiefung',text:`<fruehere-antworten gruppe="${id}/vertiefung"></fruehere-antworten>`+material,aufgaben:tasks.slice(n)}];
+      {id:'vertiefung',titel:'Vertiefung',text:`<fruehere-antworten gruppe="${id}/vertiefung"></fruehere-antworten>`+material+(id==='A08'?mechanismus:''),aufgaben:tasks.slice(n)}];
   }
   return {
-    A08:chapter('A08',info8,ex8,`<article class="sheet"><div class="over">Glycin und Alanin</div><h2>Welche Atome wechseln ihren Bindungspartner?</h2><peptid-labor></peptid-labor><a href="#A08/ueben/A08-03">Zur Zeichnung der Hydrolyseprodukte →</a></article>${weg}`,peptidAufgaben.slice(0,9),6),
+    A08:chapter('A08',info8,ex8,`<peptid-animation></peptid-animation>
+    ${mechanismus}
+    <article class="sheet"><details><summary>Mesomerie und schrittweise Strukturformeln</summary>
+    <p>Vergleiche die beiden Grenzformeln der Peptidgruppe. Mit „Bildung“ und „Hydrolyse“ kannst du die Reaktionsbilanz noch einmal in Einzelbildern untersuchen.</p>
+    <peptid-labor mesomerie></peptid-labor></details>
+    <p><a href="#A08/ueben/A08-03">Zur Zeichnung der Hydrolyseprodukte →</a></p></article>${weg}`,peptidAufgaben.slice(0,9),6),
     A09:chapter('A09',info9,ex9,`<article class="sheet"><div class="over">Peptidbaukasten</div><h2>Was ändert sich beim Vertauschen der Reste?</h2><p>Vergleiche Gly–Ala mit Ala–Gly. Ersetze Ala durch Lys. Sage z bei pH 6,00 voraus. Wähle anschließend pH 8,00 und wechsle zwischen den beiden Formen des N-Endes. Welche Gruppe ändert sich?</p><peptid-labor bau></peptid-labor></article>${daten}`,peptidAufgaben.slice(9),6)
   };
 })();

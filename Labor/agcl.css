@@ -1,0 +1,193 @@
+#agcl canvas{display:block;width:100%;height:auto;background:#103035}
+#agcl .controls,#agcl .side{display:grid;gap:12px}
+#ag-stage{background:var(--soft);border-block:1px solid var(--line);padding:11px 17px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;font-size:14px}
+#ag-progress{height:4px;background:var(--line)}
+#ag-progress div{height:100%;background:var(--a)}
+#ag-stage button{padding:5px 11px;min-height:36px;font-size:13px}
+#ag-stage strong{font-weight:680;display:block}
+#ag-stage p{color:var(--sub);font-size:13px}
+#agcl .adds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+#agcl .adds button{line-height:1.35;min-width:0}
+#ag-mixBtn{font-size:16px;min-height:46px}
+#agcl .toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:9px 16px}
+#agcl .toolbar label{display:flex;align-items:center;gap:6px;cursor:pointer;font-size:13px}
+#agcl input[type=checkbox]{margin:0;width:16px;height:16px}
+#ag-exp{min-width:0;width:100%;background-color:var(--soft);font-size:14px;min-height:42px}
+#ag-plan{display:grid;gap:5px;padding:0 18px 14px}
+#ag-plan p{font-size:14px;color:var(--sub)}
+#agcl .panel .bar{gap:7px}
+#agcl .side .bar h2{font-size:22px}
+#agcl .scores{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:0 18px 12px}
+#agcl .scores div{border-left:3px solid var(--a);padding-left:12px}
+#agcl .scores div+div{border-color:var(--blue)}
+#agcl .scores span{display:block;font-size:13px}
+#agcl .scores b{display:block;font:normal 30px Georgia,serif;color:var(--a);letter-spacing:-.03em}
+#agcl .scores div+div b{color:var(--blue)}
+#ag-scale{padding:0 18px 12px}
+#agcl .scaleText{display:flex;gap:10px;justify-content:space-between;font-size:13px;color:var(--sub);margin-top:7px}
+#agcl .track{height:11px;border-radius:20px;position:relative;background:linear-gradient(to right,#328ab73b 0 50%,#cb6b373b 50%);margin-top:12px}
+#agcl .track:after{content:'';position:absolute;left:50%;width:2px;top:-5px;height:21px;background:var(--ink)}
+#ag-pointer{position:absolute;height:17px;width:17px;top:-3px;margin-left:-8.5px;border-radius:50%;background:var(--a);border:2px solid var(--bg);z-index:1;box-shadow:0 0 0 1px var(--a)}
+#agcl .unit{font-size:13px;color:var(--sub);font-weight:520}
+#ag-ratio{font-weight:700;color:var(--ink);text-align:center}
+#agcl .foot{padding:10px 18px}
+#agcl .measurements{padding:0 18px 14px}
+#agcl table{width:100%;font-size:13px;border-collapse:collapse;font-variant-numeric:tabular-nums;line-height:1.4}
+#agcl td,#agcl th{text-align:right;border-bottom:1px solid var(--line);padding:7px 2px}
+#agcl th:first-child,#agcl td:first-child{text-align:left}
+#agcl thead th{font-weight:600;color:var(--sub)}
+#agcl tr:last-child td{border-bottom:0}
+#agcl .measurements td:last-child{font-weight:700}
+#agcl .output{padding:0 18px 15px}
+#agcl .output h2{margin:4px 0 7px;font-size:21px}
+#agcl .output p{font-size:14px;margin:6px 0}
+#ag-why{font-size:14px}
+#ag-log{padding:0 14px 14px;overflow:auto;max-height:300px}
+#ag-log table{min-width:505px}
+#ag-log thead{position:sticky;top:0;background:var(--bg)}
+#ag-equation{font-size:15px;font-weight:600;white-space:nowrap;margin:5px 0}
+#ag-tag{max-width:100%}
+#ag-skip{font-weight:500}
+
+@media(min-width:1050px){#agcl .workspace{grid-template-columns:1.21fr 1fr}
+}
+@media(max-width:980px){#ag-plan,#agcl .measurements,#agcl .scores,#agcl .output,#ag-scale{padding-inline:12px}
+#agcl .adds button{font-size:13px;padding:6px}
+#agcl .adds{grid-template-columns:1fr 1fr}
+#agcl .adds button:last-child{grid-column:span 2}
+}
+@media(max-width:770px){#agcl .workspace{grid-template-columns:minmax(0,1fr)}
+#agcl .adds{grid-template-columns:repeat(3,1fr)}
+#agcl .adds button:last-child{grid-column:auto}
+#agcl .side{gap:12px}
+#ag-stage{padding:10px 12px}
+#agcl .panel .bar{padding:11px 12px}
+#agcl .toolbar{gap:8px 13px}
+#agcl .scores b{font-size:26px}
+}
+@media(max-width:490px){#agcl .adds button{padding:6px 3px;font-size:12px}
+#agcl .toolbar label{font-size:12px}
+#ag-exp,#ag-plan p{font-size:13px}
+#ag-stage{grid-template-columns:1fr}
+#ag-stage button{width:auto}
+#ag-stage .row{justify-content:flex-start}
+#agcl .scaleText{font-size:12px}
+#agcl .measurements table{font-size:12px}
+#agcl .scores span{font-size:12px}
+#agcl .scores{gap:5px}
+#agcl .scores div{padding-left:8px}
+#agcl .side .bar h2{font-size:21px}
+#ag-mixBtn{font-size:15px}
+#agcl .bar h2{font-size:19px}
+}
+@media(max-width:370px){#agcl .measurements table{font-size:11px}
+#agcl .adds button{overflow-wrap:anywhere}
+#agcl .scaleText{font-size:11px}
+#agcl .scores b{font-size:23px}
+#agcl .scores span{font-size:11px}
+#agcl .kicker{letter-spacing:.085em}
+}#ag-case{max-width:1190px;margin:auto}
+#ag-case .workspace{grid-template-columns:1.18fr 1fr}
+#ag-trail{display:flex;padding:0;gap:12px;list-style:none;margin:0 0 17px}
+#ag-trail li{flex:1;display:flex;align-items:center;gap:9px;color:var(--sub);padding:9px 0;border-bottom:3px solid var(--line);font-size:14px;font-weight:600}
+#ag-trail b{display:grid;place-items:center;width:25px;height:25px;border-radius:50%;background:var(--line);color:var(--ink);font-size:13px}
+#ag-trail [aria-current]{color:var(--a);border-color:var(--a)}
+#ag-trail [aria-current] b{background:var(--a);color:var(--bg)}
+#ag-trail .past b{color:var(--a);background:var(--pill)}
+#ag-case .intro{padding-bottom:10px}
+#ag-case .bar h2{font-size:22px}
+#ag-case .foot label{display:flex;align-items:center;gap:6px}
+#ag-case .foot small{font-size:12px}
+#ag-labels{display:grid;grid-template-columns:1fr 1fr;font-size:14px;background:var(--soft);border-bottom:1px solid var(--line);padding:12px 0;text-align:center;align-items:stretch}
+#ag-labels>div{padding-inline:10px}
+#ag-labels>div+div{border-left:1px solid var(--line)}
+#ag-labels b{display:block;color:var(--a)}
+#ag-labels span{font-size:13px;color:var(--sub)}
+#agcl .watch{padding:15px 19px}
+#ag-observe{margin-top:5px;font-size:15px}
+#ag-lesson{padding:23px}
+#ag-lesson h2{font-size:clamp(23px,2.1vw,30px);margin:8px 0 10px;line-height:1.18}
+#ag-lesson p{margin:8px 0}
+#ag-direction{color:var(--sub)}
+#ag-activity{margin:17px 0}
+#ag-activity fieldset{margin:0;padding:0;border:0;display:grid;gap:8px;min-width:0}
+#agcl .pick{border:1px solid var(--line);border-radius:11px;display:flex;align-items:center;gap:12px;line-height:1.45;min-height:51px;cursor:pointer;padding:11px 14px;font-size:15px;font-weight:500}
+#agcl .pick input{margin:0;min-width:17px;height:17px}
+#agcl .pick:hover,#agcl .pick:has(input:checked){border-color:var(--a);background:var(--pill)}
+#agcl .pick:has(input:checked){outline:1px solid var(--a);color:var(--a);font-weight:620}
+#ag-case .move{display:flex;gap:9px;margin-top:16px;flex-wrap:wrap}
+#ag-next{flex:1;font-size:15px;min-height:45px;padding:10px 12px}
+#ag-result{padding:12px 15px;border-left:3px solid var(--a);background:var(--soft);font-size:15px}
+#ag-lesson .recall{color:var(--sub);font-size:14px}
+#ag-lesson .evidence{font-size:15px;margin-top:12px}
+#ag-lesson .evidence td{padding:9px 2px}
+#ag-lesson .evidence th{font-weight:600}
+#ag-lesson .evidence td:nth-child(2){color:var(--a);font-weight:650}
+#ag-lesson .evidence td:last-child{color:var(--blue)}
+#ag-lesson .evidence td:first-child{font-size:13px}
+#ag-case textarea{width:100%;margin-top:6px;resize:vertical;font:inherit;min-height:100px;border:1px solid var(--line);border-radius:8px;background:var(--soft);padding:12px;color:var(--ink)}
+#ag-notes{padding-bottom:13px}
+#ag-notes p{padding:6px 19px;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+#ag-notes strong{color:var(--ink)}
+#ag-activity .sub{font-size:13px;color:var(--sub)}
+#ag-case #ag-lesson details p{font-size:14px}
+#ag-focusTitle:focus{outline:none}
+#ag-lesson .formula{background:var(--soft);text-align:center;padding:11px;border-block:1px solid var(--line);font-weight:550;margin-bottom:15px}
+#ag-lesson .switches{display:flex;gap:5px;margin:12px 0}
+#ag-lesson .switches button{flex:1;padding:6px;font-size:13px}
+#ag-lesson .switches button[aria-pressed=true]{background:var(--pill);color:var(--a);border:1px solid var(--a)}
+#ag-case .fold{font-size:13px;margin:10px 0 0}
+
+@media(max-width:980px){#ag-lesson{padding:16px}
+#ag-case .workspace{grid-template-columns:1.04fr 1fr}
+#ag-case .bar h2{font-size:20px}
+#ag-case .bar{padding:12px}
+#ag-labels{font-size:13px}
+}
+@media(max-width:770px){#ag-case .workspace{grid-template-columns:minmax(0,1fr)}
+#ag-trail{gap:7px;margin-bottom:10px}
+#ag-trail li{gap:5px;font-size:12px}
+#ag-trail b{width:20px;height:20px;font-size:11px}
+#ag-case .intro h1{font-size:28px}
+#ag-case .intro p{font-size:14px}
+#agcl .watch{padding:12px}
+#ag-observe{font-size:14px}
+#ag-labels span{font-size:12px}
+#agcl .pick{min-height:44px;font-size:14px;padding:9px 10px;gap:8px}
+#ag-lesson{padding:15px}
+#ag-lesson h2{font-size:23px}
+#ag-case .foot{padding:8px 12px}
+#ag-case .foot label{font-size:12px}
+#ag-case .intro{padding-bottom:3px}
+}
+@media(max-width:380px){#ag-trail li{font-size:11px;gap:3px}
+#ag-trail b{width:16px;height:16px}
+#ag-trail{gap:4px}
+#ag-labels>div{padding-inline:4px}
+#ag-case .bar h2{font-size:19px}
+#ag-case .unit{font-size:12px}
+#ag-lesson .evidence td{font-size:12px}
+#ag-lesson .evidence td:first-child{font-size:11px}
+#ag-case .foot small{font-size:11px}
+}
+
+
+#agcl .agHeader{margin:15px 0 0;gap:8px}
+#agcl .agHeader .modes{flex-wrap:wrap}
+#agcl .agHeader .modes button{white-space:nowrap;flex:auto}
+#agcl .pick{cursor:pointer}
+#agcl .pick input{width:17px}
+#agcl #ag-case textarea{font-size:16px}
+#agcl .pick:focus-within{outline:2px solid var(--a);outline-offset:1px}
+#agcl .bar{flex-wrap:wrap}
+#agcl .agHeader .modes button[aria-pressed=true]{color:var(--a);background:var(--bg)}
+@media(max-width:770px){
+  #agcl .agHeader .kicker{display:none}
+  #agcl .agHeader{margin-top:8px}
+  .labnav .modes button{white-space:nowrap;min-width:0;padding:6px 3px}
+}
+@media(max-width:370px){
+  .labnav .modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  #agcl .agHeader .modes button{font-size:12px;padding-inline:4px}
+}
+@media print{#agcl .move,#agcl .agHeader,#agcl .toolbar{display:none}}

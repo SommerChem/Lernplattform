@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Virtuelles Labor · SommerChem</title>
+  <link rel="icon" href="../ChemieLK_Abitur2028_Gleichgewicht/assets/zeichen.svg">
+  <script src="../ChemieLK_Abitur2028_Gleichgewicht/assets/js/theme.js?v=6.19g"></script>
+  <link rel="stylesheet" href="labor.css?v=6.19g">
+  <script src="../kurszugang.js?v=6.9b"></script>
+  <link rel="stylesheet" href="elektrophorese.css?v=6.19g">
+  <script defer src="elektrophorese.js?v=6.19g"></script>
+  <link rel="stylesheet" href="agcl.css?v=6.19g">
+  <link rel="stylesheet" href="protonierung.css?v=6.19g">
+  <script defer src="protonierung.js?v=6.19g"></script>
+  <link rel="stylesheet" href="denaturierung.css?v=6.19g">
+  <script defer src="denaturierung.js?v=6.19g"></script>
+  <link rel="stylesheet" href="../kursdesign.css?v=6.14e.2">
+  <script defer src="../SaeureBase/modelle.js?v=6.19g"></script>
+  <script defer src="agcl.js?v=6.19g"></script>
+  <script defer src="labor.js?v=6.19g"></script>
+</head>
+<body class="labor">
+<a class="sprung" href="#inhalt">Zum Versuch</a>
+<header class="kurskopf"><div class="wrap kurskopf-innen"><a class="brand" href="../index.html"><img alt="" src="../ChemieLK_Abitur2028_Gleichgewicht/assets/zeichen.svg"><span><span class="brand-line"><span>Chemie LK</span><span class="course-school">Kepler-Gymnasium Pforzheim</span><span class="course-teacher">Sommer</span></span><small>Abitur 2028 · Baden-Württemberg</small></span></a>
+<nav aria-label="Hauptnavigation">
+<a href="../index.html">Themen</a>
+<a id="modul" href="../ChemieLK_Abitur2028_Gleichgewicht/index.html#start">Modulübersicht</a>
+<a href="https://km.baden-wuerttemberg.de/fileadmin/redaktion/m-km/intern/PDF/Dateien/Gymnasium/Dokumente_Abitur/Abitur_2027/M_Mathematisch-naturwissenschaftliche_Formelsammlung.pdf#page=10" title="IQB-Formelsammlung · Gleichgewichte und Protonenübergänge, S. 10" target="_blank" rel="noopener noreferrer">IQB-Formelsammlung ↗</a>
+<button type="button" data-theme-button>Farbmodus</button>
+<button id="full" class="icon" aria-label="Vollbild umschalten" title="Vollbild"><svg viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg></button>
+</nav></div></header>
+<main id="inhalt" tabindex="-1">
+<div class="labnav">
+<a id="back" href="../ChemieLK_Abitur2028_Gleichgewicht/index.html#kapitel/le-chatelier/wiederholen">← Zum Kapitel</a>
+<div class="modes" role="group" aria-label="Versuch wählen">
+<button id="gasTab" aria-pressed="true">Le Chatelier</button><button id="agclTab" aria-pressed="false">Löslichkeit</button><button id="acidTab" aria-pressed="false">Titration</button><button id="bufferTab" aria-pressed="false">Puffer</button><button id="glyTab" aria-pressed="false" hidden>Protonierung</button><button id="electroTab" aria-pressed="false" hidden>Elektrophorese</button><button id="dnTab" aria-pressed="false" hidden>Denaturierung</button>
+</div></div>
+<noscript>Bitte aktiviere JavaScript für die Versuche.</noscript>
+<section id="gas">
+<div class="row intro"><div><div class="kicker">01 &nbsp; / &nbsp; Chemisches Gleichgewicht</div><h1>Ein Gas unter Druck</h1><p>Ziehe den Kolben nach links. Was passiert sofort, was erst im Lauf der Reaktion?</p></div><button id="greset">↺ &nbsp;Neuer Versuch</button></div>
+<div class="workspace"><article class="panel"><div class="bar"><h2>2 NO₂ ⇌ N₂O₄</h2><span class="badge" id="state"></span></div>
+<div class="scene" id="chamber"></div>
+<div class="volumeRow"><label for="vol">Volumen</label><input type="range" min="1" max="3" step="0.05" id="vol" value="2"><output id="vtext" for="vol">2,00 L</output></div>
+<div class="mic" id="micro"><div class="microbar"><strong>Teilchenmodell</strong><span><i class="dot"></i> NO₂ &nbsp; <b id="single"></b></span><span><i class="dot double"></i> N₂O₄ &nbsp; <b id="pair"></b></span></div><canvas id="particles" width="1200" height="344" aria-label="Teilchenmodell mit frei beweglichen NO₂-Symbolen und N₂O₄-Paaren"></canvas>
+<div id="events"><span>Letzte 5 Sekunden</span><span style="color:#92dcff">↗ Bildung &nbsp;<b id="ff">0</b></span><span style="color:#ffb387">↙ Zerfall &nbsp;<b id="rr">0</b></span></div></div>
+<div class="controls">
+<div class="actions"><button id="half" class="primary">Auf 1 L drücken</button><button id="expand">Auf 3 L ziehen</button><select aria-label="Temperatur" id="temp"><option value="5">Temperatur · normal</option><option value="2">Erwärmen</option><option value="9">Abkühlen</option></select></div>
+<div class="stepbar"><button id="go">Ⅱ &nbsp;Pause</button><button id="step">Ein Schritt</button><label><input type="checkbox" id="slow"> Zeitlupe</label><label><input type="checkbox" id="auto"> Stopp nach Eingriff</label></div>
+<div class="check"><label><input id="cat" type="checkbox"> Katalysator</label><label><input id="lens" type="checkbox" checked> Teilchen zeigen</label><label><input id="motion" type="checkbox" checked> Bewegung</label></div></div></article>
+<div class="side"><article class="panel"><div class="bar"><h2 id="gt">Konzentrationen</h2><select aria-label="Diagramm" id="graph"><option value="c">Konzentrationen</option><option value="v">Reaktionsraten</option></select></div>
+<div class="stats" id="gstats"></div><div id="gplot" class="plot"></div>
+<div class="foot row"><span id="time"></span><span id="kval"></span><span id="pressure"></span></div></article>
+<article class="panel prompt"><div class="kicker" id="gphase"></div><h2 id="ask"></h2><div id="historyBox"></div><p id="guide"></p><button id="explain">Erklärung einblenden</button><div class="answer" hidden id="because"></div></article>
+</div></div>
+<details><summary>Wie liest man das Modell?</summary>
+<p>Die Gasfarbe zeigt die Konzentration des braunen NO₂ bei konstanter Blicktiefe. N₂O₄ ist farblos. Im vergrößerten Ausschnitt steht ein orangefarbenes Symbol für NO₂, ein blaues Paar für N₂O₄. Die Punkte sind Zählsymbole für Moleküle. Die Lupe zeigt die gesamte Modellmenge in einer Fläche, die sich mit dem Volumen ändert.</p>
+<p>Bei jeder Umsetzung verbinden sich zwei NO₂-Symbole oder ein N₂O₄-Paar trennt sich. Auch bei gleichbleibenden Konzentrationen laufen beide Vorgänge weiter. Die Ereigniszähler beziehen sich auf fünf Sekunden laufender Simulation. Die Kurven zeigen kontinuierliche Konzentrationen. Die Zählung in Schritten von 0,010 mol kann davon geringfügig abweichen. Die Beträge der Modellraten steuern, wann Ereignisse ausgelöst werden. Benachbarte Partner veranschaulichen den Umsatz. Die vereinfachten zweidimensionalen Stöße zeigen keinen Mechanismus.</p>
+<p>Ausgangszustand mit je 0,200 mol/L bei 2,00 L. Die Dimerbildung ist exotherm. Der Eingriff ändert das Volumen oder die Temperatur unmittelbar. Während des Ziehens bleibt die Zusammensetzung erhalten. Ein gesetzter Stopp hält die Zeit danach an. Eine senkrechte Hilfslinie markiert den Eingriff. „Ein Schritt“ bewegt die pausierte Simulation um 0,10 Zeiteinheiten (ZE) vorwärts.</p>
+<p>Im Modell gilt v<sub>hin</sub> = k₁ · c²(NO₂) und v<sub>rück</sub> = k₂ · c(N₂O₄). K<sub>c</sub> = k₁/k₂. Die Temperaturstufen verwenden vorgegebene Modellwerte. Der Katalysator erhöht beide Geschwindigkeitskonstanten im selben Verhältnis. Der relative Druck folgt der idealen Gasgleichung mit angenommenen Temperaturverhältnissen von 0,95, 1 und 1,08. p₀ ist der Anfangsdruck. Die Werte sind keine Messdaten.</p></details></section>
+<section id="acid" hidden><div class="row intro"><div><div class="kicker">02 &nbsp; / &nbsp; Säure-Base-Gleichgewichte</div><h1>Tropfen für Tropfen</h1><p>Wann bleibt die Farbe nach dem Rühren bestehen?</p></div>
+<div class="modes" id="modes" role="group" aria-label="Arbeitsweise"><button aria-pressed="true">Entdecken</button><button aria-pressed="false">Verstehen</button><button aria-pressed="false">Experimentieren</button></div></div>
+<div class="workspace"><article class="panel"><div class="bar"><h2>Titration mit NaOH</h2><span class="badge">0,100 mol/L &nbsp;·&nbsp; 25 °C</span></div>
+<div class="scene" id="apparatus"></div><div class="mix"><label for="rpm">Magnetrührer</label><input id="rpm" type="range" min="0" max="800" value="450" step="50"><output id="rpmOut"></output></div>
+<div class="controls"><div class="fields"><label class="stack">Probe<select id="sample"><option value="weak">Essigsäure</option><option value="hcl">Salzsäure</option></select></label><label class="stack">Indikator<select id="ind"><option value="pp">Phenolphthalein</option><option value="btb">Bromthymolblau</option><option value="mr">Methylrot</option><option value="none">Ohne Indikator</option></select></label></div>
+<div class="row hint"><span id="conc"></span><span id="colour"></span></div>
+<div class="actions" id="doses"><button data-dose="5">+ 5 mL</button><button data-dose="1">+ 1 mL</button><button data-dose="0.1">+ 0,1 mL</button><button data-dose="0.05" class="primary">+ 1 Tropfen</button></div>
+<div class="row"><button id="flow">▶ &nbsp;Hahn öffnen</button><span class="hint">1 Tropfen ≙ 0,05 mL</span><button id="areset">↺ Neustart</button></div>
+</div></article>
+<div class="side"><article class="panel"><div class="bar"><h2>Kurve nach Durchmischung</h2><label id="compareWrap"><input id="compare" type="checkbox"> Säuren vergleichen</label></div>
+<div class="stats" id="astats"></div><div id="aplot" class="plot"></div>
+<div class="foot row"><div class="row" id="afoot"></div><label><input id="zoom" type="checkbox"> 1-mL-Ausschnitt</label></div></article>
+<article class="panel prompt"><div id="mixInfo" class="reader" aria-live="polite"></div><button id="near" type="button">Zu 19,90 mL springen</button><div class="kicker" id="akick"></div><h2 id="atitle"></h2><div id="atext"></div><div id="challenge" hidden><div class="actions"><input id="guess" type="text" inputmode="decimal" aria-label="Konzentration in mol pro Liter" placeholder="c in mol/L"><button id="check" class="primary">Prüfen</button><button id="new">Neue Probe</button></div><p id="result" aria-live="polite" class="toast"></p></div></article>
+</div></div>
+<details><summary>Modellannahmen und Grenzen</summary><p>Einprotonige Säuren in ideal verdünnter Lösung bei 25 °C. Berechnet werden Gleichgewichtswerte nach vollständigem Durchmischen unter Berücksichtigung der Verdünnung und der Autoprotolyse. Für Essigsäure gilt pKₛ = 4,75. Die Kurve enthält berechnete Zwischenwerte, keine Messdaten.</p><p>Große Dosierschritte sind verkürzt dargestellt. Die Bürette zeigt den Verbrauch ab 0,00 mL. Bei der Zugabe bildet sich eine lokale alkalische Zone. Das Modell trennt noch nicht vermischte Lauge von der durchmischten Lösung. Rühren beschleunigt den Austausch, ohne Rühren verteilt sich die Lauge langsam. Das Messgerät zeigt einen modellierten lokalen Wert. Die Kurve zeigt zum Vergleich die vollständig gemischte Lösung. Strömung, Geräte und Füllstände sind schematisch. Der Ausschnitt rechts zeigt den Bürettenstand vergrößert. Die Skala läuft nach unten. Die Tropfengröße ist fest vorgegeben. Farbverläufe sind angenähert. Der Indikatorendpunkt kann vom Äquivalenzpunkt abweichen. Bei der unbekannten Probe bleiben die Hilfsmarkierungen verborgen.</p></details></section>
+
+<section id="buffer" hidden>
+<div class="row intro"><div><div class="kicker">02 &nbsp; / &nbsp; Säure-Base-Gleichgewichte</div>
+<h1>Wie lange hält der Puffer stand?</h1>
+<p>Gib in beide Gefäße dieselbe Menge Salzsäure. Wie stark ändert sich jeweils der pH-Wert?</p></div>
+<button id="p-reset">↺ &nbsp;Neuer Versuch</button></div>
+<div class="workspace"><article class="panel">
+<div class="bar"><h2>Zwei Proben, eine Dosis</h2><strong id="p-level" class="kicker"></strong></div>
+<div id="p-bench"></div><div id="p-readings" aria-live="polite"></div>
+<div class="controls">
+<div id="p-dosing" class="actions"><button id="p-hcl">+ 1 mL Salzsäure</button><button id="p-naoh">+ 1 mL Natronlauge</button></div>
+<div class="row"><small>Je Probe 0,100 mmol pro Zugabe</small><button id="p-undo">↶ Letzte zurück</button></div>
+</div>
+<div class="foot" id="p-totals"></div></article>
+<div class="side"><article class="panel">
+<div class="bar"><h2>Messreihe</h2><div class="modes" role="group" aria-label="Messgröße"><button id="p-abs" aria-pressed="true">pH</button><button id="p-diff" aria-pressed="false">ΔpH</button></div></div>
+<div class="legend"><span style="color:var(--blue)">● Wasser</span><span style="color:var(--rust)">┄○ Acetatpuffer</span></div>
+<div id="p-chart" class="plot"></div>
+<div class="foot" id="p-feedback"></div></article>
+<article class="panel prompt">
+<div class="kicker">Im Acetatpuffer</div>
+<h2>Welcher Partner reagiert?</h2>
+<div id="p-composition"><div id="p-part"></div></div><div id="p-amounts"></div>
+<p class="hint">Gleichgewichtsmengen · zusammen 2,00 mmol</p>
+<button id="p-explain" aria-expanded="false" aria-controls="p-why">Erklärung einblenden</button><div class="answer" id="p-why" hidden></div></article></div></div>
+<details><summary>Messprotokoll öffnen</summary><div id="p-log" tabindex="0" role="region" aria-label="Messprotokoll"></div></details>
+<details><summary>Versuchsaufbau und Modellgrenzen</summary>
+<p>Links stehen 100,0 mL reines, CO₂-freies Wasser. Rechts sind in 100,0 mL Lösung je 1,00 mmol Essigsäure und Natriumacetat angesetzt. Beide Proben sind farblos. Die Farben an den Geräten kennzeichnen die Messreihen.</p>
+<p>Jeder Klick dosiert pro Gefäß 1,00 mL Salzsäure oder Natronlauge mit 0,100 mol/L. Die Geräte zeigen die Werte nach vollständigem Mischen bei 25 °C. Tropfen und Rührbewegung veranschaulichen die Zugabe. Die Zeit bis zum stabilen Messwert wird nicht simuliert.</p>
+<p>Die Berechnung nutzt Stoff- und Ladungsbilanzen, pKₛ = 4,75 und pK<sub>W</sub> = 14,00. Sie setzt ideale Lösungen und additive Volumina voraus. ΔpH bezieht sich jeweils auf den Startwert der eigenen Probe. Die Linien verbinden Messpunkte in der Reihenfolge der Zugaben. Nach 40 Zugaben beginnt eine neue Reihe erst mit „Neuer Versuch“.</p>
+</details></section>
+<section id="agcl" hidden>
+<div class="row agHeader"><div class="kicker">01 &nbsp; / &nbsp; Löslichkeitsgleichgewichte</div>
+<div class="modes" role="group" aria-label="Arbeitsweise im AgCl-Labor">
+<button id="ag-guided" aria-pressed="true" aria-controls="ag-case">Leitversuch</button><button id="ag-free" aria-pressed="false" aria-controls="ag-openLab">Frei experimentieren</button>
+</div></div>
+<section id="ag-case">
+<div class="row intro"><div>
+<h1>Kann eine klare Lösung gesättigt sein?</h1>
+<p>Finde heraus, ob ein klares Filtrat noch Silberchlorid lösen kann.</p></div>
+<button id="ag-restart">↺ &nbsp; Neu beginnen</button></div>
+<ol id="ag-trail" aria-label="Versuchsablauf">
+<li><b>1</b><span>Filtrieren</span></li>
+<li><b>2</b><span>Vergleichen</span></li>
+<li><b>3</b><span>Erklären</span></li></ol>
+<div class="workspace">
+<article class="panel" id="ag-sample">
+<div class="bar"><h2 id="ag-sceneTitle"></h2><span class="unit">AgCl &nbsp; · &nbsp; 25 °C</span></div>
+<canvas id="ag-pair" width="1360" height="760" role="img"></canvas>
+<div id="ag-labels"></div>
+<div class="watch"><div class="kicker" id="ag-watchTitle"></div><p id="ag-observe" role="status"></p></div>
+<div class="foot row"><small>Feststoff stark vergrößert</small><label><input id="ag-animatePair" type="checkbox"> Bewegung</label></div>
+</article>
+<article class="panel" id="ag-lesson">
+<div id="ag-lessonTop"><div class="kicker" id="ag-kind"></div><h2 id="ag-focusTitle" tabindex="-1"></h2><p id="ag-direction"></p></div>
+<div id="ag-activity"></div>
+<div id="ag-result" aria-live="polite" hidden></div>
+<div class="move"><button class="primary" id="ag-next"></button><button id="ag-again" hidden>↻ Wiederholen</button></div>
+</article>
+</div>
+<details id="ag-record" hidden><summary>Mein Versuchsprotokoll</summary><div id="ag-notes"></div></details>
+<details><summary>Modellannahmen und Rechenweg</summary>
+<p>Die Ausgangsprobe enthält 40,0 mL einer gesättigten Lösung über festem AgCl. Für diese Modellrechnung gilt bei 25 °C K<sub>L</sub> = 1,70 · 10⁻¹⁰ (mol/L)². Es sind keine weiteren Silber- oder Chloridquellen vorhanden. Wir vernachlässigen Komplexbildung, Lichteinwirkung und Flüssigkeitsverluste beim Filtrieren.</p>
+<p>Aus dem Filtrat werden insgesamt 30,0 mL entnommen. Davon kommen 20,0 mL in A und 10,0 mL in B. In B kommen 10,0 mL reines Wasser hinzu. Beide Proben haben somit das gleiche Volumen. Die restlichen 10,0 mL Filtrat werden nicht benötigt.</p>
+<p>Je gelöster Formeleinheit AgCl entstehen ein Ag⁺- und ein Cl⁻-Ion. Bei gleichen Konzentrationen gilt für die gesättigte Lösung c = √K<sub>L</sub> ≈ 13,04 µmol/L. 1 µmol entspricht 10⁻⁶ mol. Die Rechnung verwendet ungerundete Werte. Bei der Zugabe von festem AgCl bleibt das Flüssigkeitsvolumen im Modell gleich.</p>
+<p>Tropfen, Kristalle und Reaktionszeiten dienen der Veranschaulichung. Gezeigt wird die Veränderung der gesamten Feststoffmenge. Einzelne Ionen können sich auch im Gleichgewicht weiter lösen und anlagern. Im freien Labor lassen sich Fällung, Filtration und Wiederauflösen mit anderen Ansätzen untersuchen.</p>
+</details></section>
+<section id="ag-openLab" hidden>
+<div class="row intro"><div>
+<h1>Wann fällt Silberchlorid aus?</h1>
+<p>Mische zwei klare Lösungen. Wann entsteht ein Niederschlag und wie verschwindet er wieder?</p></div>
+<button id="ag-reset">↺ &nbsp; Neuer Versuch</button></div>
+<div class="workspace"><article class="panel">
+<div class="bar"><h2>AgCl(s) ⇌ Ag⁺(aq) + Cl⁻(aq)</h2><span class="badge" id="ag-tag"></span></div>
+<div id="ag-plan"><label class="kicker" for="ag-exp">Versuch wählen</label>
+<select id="ag-exp"><option value="0">1 · Gleiche Konzentrationen</option><option value="1">2 · Unterschiedliche Volumina</option><option value="2">3 · Verdünnte Lösungen</option><option value="3">4 · Gesättigt mit Bodensatz</option></select>
+<p id="ag-recipe"></p></div>
+<canvas id="ag-glass" width="1360" height="750" role="img" aria-label="Becherglas mit Dosiervorrichtung und schematischem Teilchenausschnitt"></canvas>
+<div id="ag-progress"><div id="ag-fill"></div></div>
+<div id="ag-stage"><div role="status"><strong id="ag-phase"></strong><p id="ag-observation"></p></div>
+<div class="row" id="ag-transport" hidden><button id="ag-pause">Ⅱ Pause</button><button id="ag-skip">Zum Ende</button></div></div>
+<div class="controls">
+<button class="primary" id="ag-mixBtn">Lösungen mischen</button>
+<div class="adds" id="ag-adds" hidden><button id="ag-water">+ 20 mL Wasser</button><button id="ag-salt">+ 1 mL NaCl-Lösung</button><button id="ag-filter">Filtrieren</button></div>
+<div class="toolbar"><label><input id="ag-stop" type="checkbox">Stopp nach Zugabe</label><label><input type="checkbox" id="ag-lens" checked>Teilchenbild</label><label><input type="checkbox" id="ag-motion" checked>Bewegung</label></div>
+</div>
+<div class="foot">25 °C &nbsp; · &nbsp; Trübung und Bodensatz optisch verstärkt. Der Teilchenausschnitt ist schematisch.</div>
+</article>
+<div class="side"><article class="panel">
+<div class="bar"><h2>Ionenprodukt und Löslichkeitsprodukt</h2><span class="unit">Werte in 10⁻¹⁰ (mol/L)²</span></div>
+<div class="scores"><div><span>Ionenprodukt Q</span><b id="ag-q">0,00</b></div><div><span>Löslichkeitsprodukt K<sub>L</sub></span><b>1,70</b></div></div>
+<div id="ag-scale"><div class="track"><span id="ag-pointer"></span></div>
+<div class="scaleText"><span>ungesättigt</span><span id="ag-ratio"></span><span>übersättigt</span></div></div>
+<div class="foot" id="ag-formula"></div>
+</article>
+<article class="panel">
+<div class="bar"><h2 id="ag-tableTitle">Was ändert sich?</h2><span class="badge" id="ag-volume"></span></div>
+<div class="measurements"><table><thead><tr><th>Messgröße</th><th>Vorher</th><th title="Nach dem Mischen, vor der Gleichgewichtseinstellung">Sofort</th><th>Jetzt</th></tr></thead><tbody id="ag-balance"></tbody></table>
+<p class="hint" id="ag-atOnce"></p></div>
+<div class="foot" id="ag-separated" hidden></div></article>
+<article class="panel prompt"><div class="kicker">Deine Beobachtung</div>
+<h2 id="ag-question"></h2><p id="ag-cue"></p>
+<button id="ag-explain" aria-controls="ag-why" aria-expanded="false">Erklärung einblenden</button><div class="answer" id="ag-why" hidden></div>
+</article></div></div>
+<details><summary>Versuchsprotokoll</summary><div id="ag-log" tabindex="0" role="region" aria-label="Versuchsprotokoll"></div></details>
+<details><summary>Rechenmodell und Grenzen der Darstellung</summary>
+<p>Für Silberchlorid gilt in diesen Versuchen bei 25 °C der Modellwert K<sub>L</sub> = 1,70 · 10⁻¹⁰ (mol/L)² aus dem Kapitel „Löslichkeitsgleichgewichte“. Das Ionenprodukt ist Q = c(Ag⁺) · c(Cl⁻). Die Skala zeigt die Lage relativ zur Sättigung. Ihr Mittelpunkt entspricht Q = K<sub>L</sub>. Sie ist nicht linear.</p>
+<p>1 µmol sind 10⁻⁶ mol. Bei Konzentrationen in µmol/L wird das Produkt für die Anzeige in 10⁻¹⁰ (mol/L)² durch 100 geteilt. Die Berechnung verwendet ungerundete Werte, additive Volumina und vollständig dissoziierte Ausgangssalze. Komplexbildung, Lichteinwirkung und weitere Nebenreaktionen bleiben unberücksichtigt.</p>
+<p>Je 1 µmol AgCl bindet 1 µmol Ag⁺ und 1 µmol Cl⁻. Das Modell bestimmt aus beiden Stoffbilanzen, wie viel AgCl im Gleichgewicht fest vorliegt. Es kann sich höchstens der vorhandene Feststoff lösen. Beim Filtrieren wird nur der Feststoff entfernt. Volumen und gelöste Stoffmengen bleiben dabei gleich.</p>
+<p>„Sofort“ bezeichnet den rechnerischen Moment nach vollständiger Durchmischung vor einer möglichen Fällung oder Auflösung. Der gezeichnete Zulauf steht für die gesamte Dosis. Eine weitere Dosis von 1,00 mL NaCl-Lösung mit 400 µmol/L liefert 0,400 µmol Cl⁻. Nach jeder Zugabe wartet das Modell die Neueinstellung ab. Das Becherglas fasst hier höchstens 100 mL.</p>
+<p>Die Animation trennt Mischen, Kristallbildung und Absinken zeitlich, damit du sie unterscheiden kannst. Die Zeiten sind frei gewählt. Die weißen Flocken und die Dicke des Bodensatzes sind stark vergrößert. Die feste Stoffmenge umfasst schwebende und abgesetzte Kristalle.</p>
+<p>Im Teilchenbild stehen blaue Kugeln für Ag⁺ und orange Kugeln für Cl⁻. Das Gitter ist ein zweidimensionaler Ausschnitt. Bei Sättigung mit Feststoff zeigt es beispielhaft den ständigen Austausch. Anzahl und Geschwindigkeit der Symbole geben keine Messwerte wieder. Wasser, Na⁺ und NO₃⁻ sind ausgeblendet.</p>
+</details></section>
+</section>
+<section id="gly" hidden><div class="intro"><div class="over">03 &nbsp; / &nbsp; Aminosäuren &nbsp; · &nbsp; A05 &nbsp; / &nbsp; Protonierung</div>
+<h1 id="gly-title">Bleibt Glycin bei pH 7 am Start?</h1>
+<p id="gly-lead">Zwei Glycinproben im elektrischen Feld. Bei pH 5,97 bleibt die Mitte der Spur am Start. Was erwartest du bei pH 7,00?</p></div>
+<div class="modes" role="group" aria-label="Arbeitsweise"><button id="gly-guided" aria-pressed="true">Geführt</button><button id="gly-free" aria-pressed="false">Frei erkunden</button></div>
+<div class="layout" id="gly-layout"><section id="gly-left" class="card" aria-label="Modell"></section>
+<section class="card" id="gly-right" aria-label="Arbeitsauftrag"></section></div>
+<div id="gly-extra"></div>
+<div class="info"><details><summary>Grundbegriffe und Leseregeln</summary><div><p>Ein Zwitterion trägt gleichzeitig positive und negative Gruppen. Bei Glycin gleichen sich diese im Zwitterion aus. Seine Ladungszahl ist null.</p><p>Am isoelektrischen Punkt (pI) ist die mittlere Ladung der Glycinteilchen null. Bei pH 7 ist eine wässrige Lösung bei 25 °C neutral. Das sind zwei verschiedene Aussagen.</p><p>In der Elektrophoresekammer ist die Kathode der Minuspol und die Anode der Pluspol. Die Wanderrichtung hängt vom Vorzeichen der mittleren Ladung der Glycinteilchen ab.</p></div></details>
+<details><summary>Modellgrenzen und Daten</summary><div><p>Freies Glycin in ideal verdünnter wässriger Lösung bei 25 °C. Die beiden pKₛ-Werte 2,34 und 9,60 ergeben den Modell-pI 5,97. Daten wie in A05, nach Qing et al., <i>Chemical Reviews</i> (2022), Tabelle 1, DOI 10.1021/acs.chemrev.1c00757.</p>
+<p>Im Modell stehen die Anteile von Kation, Zwitterion und Anion im Verhältnis 10<sup>2,34 − pH</sup> zu 1 zu 10<sup>pH − 9,60</sup>. Die Rechnung läuft im Hintergrund. Für deinen Vergleich genügen die Anteile und die Ladungen.</p>
+<p>Die Teilchenbilder zeigen gerundete Verteilungen. Die Plätze sind schematisch. Wasser, Puffer und Gegenionen fehlen im Zählbild. Die gesamte Lösung bleibt elektrisch neutral. Die Strukturformeln zeigen die Bindungsfolge. Die negative Ladung der Carboxylatgruppe verteilt sich über beide O-Atome.</p>
+<p>Die Animation kennzeichnet das übertragene Proton in einer vereinfachten Reaktionsbilanz. Sie zeigt weder freie Protonen in Wasser noch einen zeitaufgelösten Reaktionsmechanismus. Der pH-Regler vergleicht Gleichgewichtszustände. Für die Wanderung nehmen wir wie in A06 schnellen Protonenaustausch, gleiche Beweglichkeit pro Ladungseinheit und keine Strömung an.</p></div></details></div>
+</section>
+<section id="electro" hidden>
+<section class="intro">
+<div class="kicker">03 &nbsp; / &nbsp; Aminosäuren &nbsp; · &nbsp; A05 &amp; A06</div>
+<h1>Eine Probe, drei Aminosäuren</h1>
+<p>Bei welchem pH-Wert bleibt eine Aminosäure am Start und die anderen beiden wandern zu entgegengesetzten Polen?</p>
+</section>
+<div class="modes" role="group" aria-label="Arbeitsweise"><button id="el-guided" aria-pressed="true">Leitversuch</button><button id="el-free" aria-pressed="false">Frei experimentieren</button></div>
+<div class="workspace">
+<article class="panel" id="el-bench"><div class="bar"><h2>Elektrophorese</h2><span class="badge" id="el-state"></span></div>
+<div class="scene">
+<svg viewBox="0 0 620 369" role="img" aria-labelledby="el-picture">
+<title id="el-picture">Elektrophoresekammer mit drei Vergleichsspuren und einer Gemischspur</title>
+<defs>
+<linearGradient id="el-frame" x2="0.14" y2="1"><stop stop-color="#f8ffff"/><stop offset=".18" stop-color="#b4caca"/><stop offset=".93" stop-color="#8ba3ab"/><stop offset="1" stop-color="#e0efed"/></linearGradient>
+<linearGradient id="el-unit" x2="0" y2="1"><stop stop-color="#426366"/><stop offset="1" stop-color="#173a40"/></linearGradient>
+<linearGradient id="el-paper" x2="0" y2="1"><stop stop-color="#dfe4da"/><stop offset=".045" stop-color="#fffef0"/><stop offset=".92" stop-color="#fffdf3"/><stop offset="1" stop-color="#dbded1"/></linearGradient>
+<linearGradient id="el-pool"><stop stop-color="#236172"/><stop offset=".2" stop-color="#4ea6ab"/><stop offset=".48" stop-color="#b1ece2"/><stop offset=".84" stop-color="#68b5bb"/><stop offset="1" stop-color="#367e8f"/></linearGradient>
+<linearGradient id="el-metal"><stop stop-color="#345561"/><stop offset=".35" stop-color="#f7ffff"/><stop offset=".55" stop-color="#adbec7"/><stop offset=".9" stop-color="#567078"/></linearGradient>
+<radialGradient id="el-stain"><stop stop-color="#46206d"/><stop offset=".5" stop-color="#6e3ba1" stop-opacity=".93"/><stop offset=".81" stop-color="#8961ab" stop-opacity=".6"/><stop offset="1" stop-color="#9374b7" stop-opacity="0"/></radialGradient>
+<pattern id="el-grain" width="17" height="13" patternUnits="userSpaceOnUse"><path d="M1 4l4 1m5 5l3 -2m-5 -7l1 2" stroke="#847865" stroke-width=".7" opacity=".16"/></pattern>
+<filter id="el-shadow" x="-30%" y="-40%" width="160%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+<g id="el-well"><rect x="-19" y="130" width="38" height="176" rx="8" fill="url(#el-pool)" stroke="#497b85" stroke-width="2"/><rect x="-5" y="116" width="10" height="180" rx="4" fill="url(#el-metal)"/><path d="M-15 145v134m29 -124v123" stroke="#e8ffff" stroke-width="3" opacity=".5"/><circle cy="114" r="13" fill="#20464d"/><circle cy="114" r="9" fill="currentColor"/><circle cx="-3" cy="111" r="3" fill="white" opacity=".6"/></g>
+</defs>
+<g text-anchor="middle">
+<rect x="76" y="102" width="526" height="222" rx="20" fill="#0b323e" filter="url(#el-shadow)" opacity=".26"/>
+<rect x="19" y="108" width="582" height="211" rx="20" fill="#64818b" stroke="#486870" stroke-width="2"/>
+<rect x="19" y="99" width="582" height="213" rx="19" fill="url(#el-frame)" stroke="#65858b"/>
+<rect x="25" y="104" width="570" height="202" rx="15" fill="#99c5cb" fill-opacity=".72" stroke="#f6fffe" stroke-width="3"/>
+<rect x="95" y="112" width="430" height="185" rx="5" fill="#41636b"/>
+<rect x="87" y="110" width="446" height="184" rx="3" fill="url(#el-paper)"/><rect x="87" y="110" width="446" height="184" fill="url(#el-grain)"/>
+<path d="M87 111h446M87 292h446" stroke="#fff" stroke-width="2"/>
+<path d="M96 155H524M96 197H524" stroke="#a9b5b0" stroke-dasharray="4 5"/><path d="M96 239H524" stroke="#a9b5b0" stroke-width="2"/>
+<path d="M310 110V294" stroke="#896a4a" stroke-dasharray="5 4" stroke-width="2"/>
+<path d="M56 126H92V283H56M564 126H528V283H564" fill="#ecf1dc" opacity=".8" stroke="#fff"/><path d="M56 126V283M564 126V283" stroke="#6bacae" stroke-width="9"/><g id="el-wires" fill="none" stroke-width="6"><path id="el-wireL" d="M220 36H105Q47 36 47 89V114"/><path id="el-wireR" d="M400 36H515Q573 36 573 89V114"/></g>
+<rect x="182" y="10" width="256" height="64" rx="12" fill="#112d35" opacity=".3" filter="url(#el-shadow)"/>
+<rect x="183" y="6" width="254" height="63" rx="12" fill="#16353d"/><rect x="183" y="3" width="254" height="61" rx="12" fill="url(#el-unit)" stroke="#799498" stroke-width="2"/>
+<rect x="235" y="14" width="150" height="38" rx="6" fill="#0c282d" stroke="#66858a"/><text id="el-display" x="310" y="40" class="mono" style="fill:#a3f6d2"></text>
+<g id="el-poleL"><use href="#el-well" x="47"/><circle cx="210" cy="34" r="16" stroke="#102d35" stroke-width="4" fill="currentColor"/></g>
+<g id="el-poleR"><use href="#el-well" x="573"/><circle cx="410" cy="34" r="16" stroke="#102d35" stroke-width="4" fill="currentColor"/></g>
+<g style="color:white"><text x="210" y="41" id="el-signL" style="font-size:23px"/><text x="410" y="41" id="el-signR" style="font-size:23px"/></g>
+<text x="115" y="84" id="el-nameL"/><text x="505" y="84" id="el-nameR"/><text x="310" y="93">Start</text>
+<g id="el-lanes"></g><g id="el-dots"></g>
+<g transform="translate(0 351)"><circle id="el-led" cx="52" cy="-6" r="6"/><text x="67" text-anchor="start" id="el-power"/><text x="574" text-anchor="end" id="el-stage"/></g>
+</g></svg></div>
+<div class="phase"><div id="el-progress"></div></div>
+<div class="controls">
+<div class="row small"><span><strong>Mix</strong> · alle drei Aminosäuren</span><label><input id="el-ghost" type="checkbox" checked>Modellspur beim Lauf</label></div>
+<p class="small" id="el-caption" role="status"></p>
+<div class="actions" id="el-actions"></div>
+</div></article>
+<article class="panel" id="el-task"><div class="steps" id="el-steps"></div><div class="content" id="el-work"></div></article>
+</div>
+<div class="below">
+<details open id="el-book"><summary>Versuchsprotokoll <span id="el-count"></span></summary><div id="el-log"></div></details>
+<details><summary>Was zeigt das Modell?</summary><div>
+<p>Der Papierstreifen liegt in Kontakt mit zwei Pufferreservoirs. Die drei Einzelproben dienen als Referenzen für das Gemisch. Der pH-Wert ist auf dem gesamten Streifen gleich. Die Elektroden sind mit einer Gleichspannungsquelle verbunden.</p>
+<p>Während des Laufs sind die Aminosäuren farblos. Die optionalen türkisen Kreise zeigen berechnete Positionen. Erst nach Abschalten, Entnahme und Entwicklung mit Ninhydrin erscheinen violette Flecken. Diese Schritte sind hier zusammengefasst.</p>
+<p>Das Modell nimmt schnellen Protonenaustausch, gleiche Beweglichkeit pro Ladungseinheit und keine Strömung an. Die Verschiebung ist proportional zur mittleren Ladungszahl. Wege, Laufdauer und Fleckbreiten sind schematisch. Reale Trennungen hängen auch vom Trägermaterial, der Beweglichkeit und der Diffusion ab.</p>
+<p>Verwendete pKₛ-Werte bei 25 °C wie in A06<br>Glu 2,19 · 4,25 · 9,67<br>Gly 2,34 · 9,60<br>Lys 2,18 · 8,95 · 10,53</p>
+<p>Die Anteile benachbarter Formen folgen dem Verhältnis 10<sup>pH − pKₛ</sup> für deprotonierte zu protonierter Form. Am gerundeten Modell-pI gilt die mittlere Ladung als null. Die Entfernung ist keine experimentelle Messgröße.</p>
+</div></details></div>
+</section>
+<section id="dn" hidden><div class="intro"><div class="over">03 &nbsp; / &nbsp; Proteine &nbsp; · &nbsp; A11 &nbsp; / &nbsp; Denaturierung</div>
+<h1>Gleich klar, gleich aktiv?</h1>
+<p>Kann ein Enzym einen Teil seiner Aktivität verlieren, obwohl seine Lösung genauso klar aussieht wie die Kontrolle?</p></div>
+<div class="modes" role="group" aria-label="Arbeitsweise"><button id="dn-guided" aria-pressed="true">Leitversuch</button><button id="dn-free" aria-pressed="false">Frei vergleichen</button></div>
+<div class="layout" id="dn-layout"><section id="dn-left" class="panel" aria-label="Versuch"></section>
+<section class="panel" id="dn-right" aria-label="Arbeitsauftrag"></section></div>
+<details open id="dn-log"><summary>Messprotokoll</summary><div id="dn-data"></div></details>
+<div class="info"><details><summary>Was bleibt im Versuch gleich?</summary><div><p>Drei gleich große Portionen enthalten anfangs dieselbe Menge des fiktiven Enzyms E. Nach zehn Minuten Vorbehandlung werden alle wieder auf 25 °C und pH 7 gebracht. Die Kontrolle durchläuft dieselben Überführungsschritte. Endvolumen, Salzgehalt und Substratkonzentration sind gleich.</p><p>Für die Messungen sofort nach der Rückkehr und 30 Minuten später werden frische Parallelportionen verwendet. Die Zeit bezieht sich auf die Wartezeit vor dem jeweiligen Test.</p></div></details>
+<details><summary>Messprinzip und Modellgrenzen</summary><div><p>Die Transmission T gibt an, wie viel Licht im Vergleich zu einer passenden Blindprobe durch die Probe gelangt. Messung bei 600 nm und 1 cm Schichtdicke vor der Substratzugabe. Die schwarze Linie ist eine Sehhilfe. Die Messung erfolgt ohne diese Linie.</p><p>Alle Proben sind farblos. Im Modell gibt es keine Blasen und keine zusätzliche Absorption. Bei stärkerer Streuung erreicht weniger Licht den Detektor.</p><p>Die Anfangsrate v beschreibt, wie viel Produkt zu Beginn pro Zeit entsteht. Sie wird unabhängig von der Trübung ermittelt und um die jeweilige enzymfreie Blindprobe korrigiert.</p><p>Die Werte stammen aus dem Modellfall in A11. Zeitabläufe und molekulare Darstellungen sind schematisch. Es liegen keine Messdaten zur räumlichen Struktur vor.</p></div></details></div>
+</section>
+<footer class="lablinks">
+  <a id="chapter" href="../ChemieLK_Abitur2028_Gleichgewicht/index.html#kapitel/le-chatelier/wiederholen">Kapitel lesen</a>
+  <a id="comparison" href="../ChemieLK_Abitur2028_Gleichgewicht/index.html#kapitel/le-chatelier/wiederholen/modell">Weitere Eingriffe</a>
+  <a id="partner" hidden></a>
+  <a id="practice" href="../ChemieLK_Abitur2028_Gleichgewicht/index.html#kapitel/le-chatelier/ueben">Zum Üben →</a>
+</footer></main>
+</body></html>

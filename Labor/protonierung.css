@@ -1,0 +1,187 @@
+#gly [hidden]{display:none!important}
+#gly .intro{padding:24px 0 19px}
+#gly .intro p{font-size:16px;color:var(--sub);max-width:900px}
+#gly .over{font-size:11px;letter-spacing:.13em;text-transform:uppercase;font-weight:750;color:var(--a)}
+#gly .row{justify-content:space-between;flex-wrap:wrap}
+#gly .layout{display:grid;grid-template-columns:1.32fr 1fr;gap:18px;align-items:start}
+#gly .layout>*{min-width:0}
+#gly .card, #gly details{border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden;background:var(--bg)}
+#gly .padded{padding:19px 21px}
+#gly .bar{padding:15px 20px}
+#gly .tag{display:inline-flex;align-items:center;font-size:12px;padding:5px 10px;color:var(--a);background:var(--pill);font-weight:650;border-radius:20px}
+#gly .muted, #gly small{font-size:13px;color:var(--sub)}
+#gly .stack{display:grid;gap:14px}
+#gly .stack>*{min-width:0}
+#gly .scene{color:#f5fff8;background:radial-gradient(ellipse at 42% 52%,#214d52,#102f36);position:relative;overflow:hidden}
+#gly .scene:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#94d0c529 1px,transparent 1px);background-size:16px 16px}
+#gly .scene svg, #gly svg.chart{display:block;width:100%;position:relative}
+#gly .scene svg{max-height:236px}
+#gly .scene svg text{font-family:inherit;text-anchor:middle;dominant-baseline:central;font-weight:600}
+#gly .scene .chem{font-size:28px;fill:#fff}
+#gly .scene .tiny{font-size:16px;fill:#bdd7d6}
+#gly .scene .charge{font-size:20px}
+#gly .caption{font-size:13px;color:var(--sub);padding:11px 20px;border-bottom:1px solid var(--line);background:var(--soft)}
+#gly .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;border-bottom:1px solid var(--line);padding:17px 19px 0}
+#gly .tabs span{font-size:12px;padding:0 0 10px;text-align:center;border-bottom:3px solid transparent;color:var(--sub);font-weight:600}
+#gly .tabs .now{border-color:var(--a);color:var(--a)}
+#gly .tabs .done{border-color:#88bda9}
+#gly #gly-right h2{font-size:clamp(23px,2.1vw,28px)}
+#gly .answers{display:grid;gap:8px}
+#gly .answers button{display:flex;align-items:center;text-align:left;gap:12px;font-weight:500;line-height:1.42;padding:12px 13px}
+#gly .answers b{display:grid;place-items:center;min-width:26px;height:26px;border-radius:50%;background:var(--soft);font-size:12px;color:var(--sub);border:1px solid var(--line)}
+#gly button[aria-pressed=true]{color:var(--a);border-color:var(--a);background:var(--pill);box-shadow:inset 0 0 0 1px var(--a)}
+#gly .answers button[aria-pressed=true] b{color:var(--bg);background:var(--a);border-color:var(--a)}
+#gly .next{width:100%;min-height:44px}
+#gly .actions{gap:7px;flex-wrap:wrap}
+#gly .actions>button{flex:1;padding-inline:8px}
+#gly .subtle{padding:5px 0;min-height:27px;background:transparent;border:0;color:var(--sub);font-size:13px}
+#gly .foot{border-top:1px solid var(--line);padding:11px 21px}
+#gly .feedback, #gly .notice{border-radius:11px;background:var(--soft);padding:12px 14px;font-size:14px}
+#gly .feedback:empty{display:none}
+#gly .good{color:var(--a);background:var(--pill)}
+#gly .warn{color:var(--rust)}
+#gly .feedback strong{display:block;margin-bottom:4px}
+#gly .duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#gly .sample{border:1px solid var(--line);padding:10px 12px;border-radius:12px;background:var(--soft);min-width:0}
+#gly .sample.stack{gap:4px}
+#gly .sample svg{display:block;margin:7px auto;width:100%;max-height:165px}
+#gly .sample .row{gap:4px}
+#gly .sample b{font-size:15px}
+#gly .sample small{font-size:12px}
+#gly .sample .letter{display:inline-block;font-size:12px;padding:3px 8px;border-radius:6px;background:var(--bg);color:var(--sub)}
+#gly .legend{font-size:12px;color:var(--sub);flex-wrap:wrap;justify-content:center;gap:6px 16px}
+#gly .legend span{display:inline-flex;gap:5px;align-items:center}
+#gly .key{display:inline-flex;align-items:center;justify-content:center;height:19px;width:19px;background:#ffbc77;border-radius:50%;font-weight:800;color:#52331b;font-size:14px;line-height:1;font-style:normal}
+#gly .k1{width:29px;border-radius:7px;background:#a5dfc8;color:#19443e}
+#gly .k2{background:#99d9fc;border-radius:4px;color:#0f415e}
+#gly .summary{display:grid;gap:9px}
+#gly .scale{display:flex;height:12px;border-radius:5px;overflow:hidden;background:var(--line)}
+#gly .scale i{height:100%;display:block}
+#gly .c0{background:#e69647}
+#gly .c1{background:#62bc9f}
+#gly .c2{background:#57aadd}
+#gly .mini{font-size:12px;color:var(--sub)}
+#gly .line{display:grid;align-items:center;grid-template-columns:1fr auto;gap:4px}
+#gly .line .scale{grid-column:1/-1}
+#gly .line strong{font-size:17px}
+#gly .num{font-size:31px}
+#gly .formula{font-size:16px;font-weight:650}
+#gly .equation{display:grid;gap:3px;text-align:center;font-size:17px;font-weight:600;line-height:1.45;color:var(--a);padding:10px;background:var(--pill);border-radius:12px}
+#gly .reaction{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#gly .reaction button{padding:10px}
+#gly .reaction button span{display:block;font-weight:500;font-size:13px}
+#gly #gly-extra{margin-top:16px}
+#gly .info{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start;margin-top:18px}
+#gly details{box-shadow:none;border-radius:13px}
+#gly summary{cursor:pointer;font-size:14px;color:var(--a);font-weight:650;padding:13px 18px}
+#gly details>div{font-size:14px;padding:0 18px 16px}
+#gly details p+p{margin-top:9px}
+#gly .slider{display:grid;grid-template-columns:auto 1fr auto;gap:9px;align-items:center}
+#gly .slider button{padding:4px;width:35px;min-height:35px}
+#gly input[type=range]{width:100%;min-width:0;margin:0;height:26px;cursor:pointer}
+#gly .preset{display:flex;flex-wrap:wrap;gap:5px}
+#gly .preset button{min-height:34px;padding:5px 8px;flex:1;font-size:13px}
+#gly .formlist{display:grid;gap:8px}
+#gly .formlist button{display:grid;gap:6px;text-align:left;grid-template-columns:1fr auto;align-items:center;padding:11px 13px}
+#gly .formlist .scale{grid-column:1/-1;height:7px}
+#gly .formlist i{vertical-align:middle}
+#gly .formlist small{display:block;margin-top:4px}
+#gly .chart{touch-action:pan-y;cursor:crosshair;color:var(--ink)}
+#gly .chart text{fill:currentColor;font:13px inherit}
+#gly .chartbox{margin:0 auto;width:100%;max-width:690px}
+#gly .pol{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--sub);font-weight:650;font-size:13px;padding:10px 0}
+#gly .pol span:nth-child(2){font-size:22px;color:var(--a);flex:1;text-align:center;background:var(--soft);border-radius:8px}
+#gly .pol b{color:var(--ink)}
+#gly .high{font-weight:650;color:var(--a)}
+@media(max-width:980px){
+#gly .layout{grid-template-columns:1.1fr 1fr}
+#gly .padded, #gly .bar{padding:15px}
+#gly .tabs{padding-inline:10px}
+#gly .tabs span{font-size:11px}
+}
+@media(max-width:800px){
+#gly .layout, #gly .info{grid-template-columns:1fr;gap:14px}
+#gly .intro{padding:18px 0}
+#gly .intro p{font-size:15px}
+#gly .scene svg{max-height:218px}
+#gly .tabs span{font-size:12px}
+#gly .duo{gap:10px}
+}
+@media(max-width:500px){
+#gly h1{font-size:28px}
+#gly h2{font-size:21px}
+#gly .bar{padding:12px}
+#gly .sample{padding:9px 7px}
+#gly .sample b{font-size:14px}
+#gly .tabs span{font-size:11px}
+#gly .tabs{gap:3px}
+#gly .card{border-radius:15px}
+#gly .padded{padding:13px}
+#gly .duo{gap:7px}
+#gly .stack{gap:11px}
+#gly .sample .letter{padding:3px 5px}
+#gly .legend{gap:6px 9px}
+#gly .scene .tiny{font-size:19px}
+#gly .tag{font-size:11px}
+#gly .actions button{font-size:13px}
+#gly .caption{padding:10px 13px}
+#gly .formlist button{padding:9px}
+#gly .formlist small{font-size:12px}
+#gly .line strong{font-size:15px}
+#gly .equation{font-size:15px}
+#gly .sample small{font-size:11px}
+#gly .pol{font-size:12px}
+}
+@media(max-width:365px){
+#gly .sample .letter{display:inline-block;font-size:10px;padding:2px 4px}
+#gly .tag{padding:5px 6px}
+#gly .reaction button{font-size:13px}
+#gly .legend{font-size:11px}
+#gly .tabs span{font-size:10px}
+#gly .mini{font-size:11px}
+#gly .actions button{flex-basis:40%}
+}
+@media(max-width:500px){
+#gly .preset{display:grid;grid-template-columns:repeat(4,1fr)}
+#gly .preset button:last-child{grid-column:span 2}
+#gly .line{display:flex;flex-wrap:wrap;justify-content:space-between}
+#gly .line .scale{flex:1 0 100%}
+#gly .scene .tiny{font-size:18px}
+}
+@media(max-width:365px){
+#gly .line small, #gly .line strong{width:100%}
+#gly .line strong{padding-left:2px}
+}
+
+
+#gly .intro {padding-bottom:12px}
+#gly .intro h1 {margin:5px 0}
+#gly .modes {width:fit-content;margin:0 0 15px;max-width:100%}
+#gly .modes button {flex:1 0 auto}
+#gly .modes button[aria-pressed=true] {background:var(--bg);color:var(--a);box-shadow:none}
+#gly details {margin:0}
+#gly details p {padding:0}
+#gly .legend {padding:0;background:transparent}
+#gly .scene:before {display:block}
+#gly .chart text {font-family:inherit;font-size:15px}
+#gly .scene .chem {font-size:28px}
+#gly .scene .charge {font-size:20px}
+#gly .card .stack {min-width:0}
+#gly .intro p {max-width:100%}
+#gly .bar h2 {font-size:23px}
+#gly .scene svg {max-height:236px}
+#gly .bar {padding:15px 20px}
+#gly .formlist button {white-space:normal}
+.labnav .modes:has(#glyTab:not([hidden])):has(#electroTab:not([hidden])) #electroTab {grid-column:auto}
+@media(max-width:770px) {
+  .labnav .modes:has(#glyTab:not([hidden])) {display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .labnav .modes:has(#electroTab[hidden]) #glyTab {grid-column:span 2}
+  #gly .modes {width:100%}
+  #gly .modes button {font-size:13px;padding:7px 4px;flex:1 1 auto}
+}
+@media(max-width:410px) {
+  .labnav .modes:has(#glyTab:not([hidden])) {grid-template-columns:repeat(2,minmax(0,1fr))}
+  #gly .bar {padding:12px}
+  #gly .bar h2 {font-size:20px}
+  #gly .scene .tiny {font-size:18px}
+}

@@ -19,7 +19,7 @@ function chapterHeader(number, title, description = '') {
         </nav><header class="chapter-head"><div class="lightline">
         <span class="kicker">Themenmodul 01 · Kapitel ${number} von ${destinations.length}</span>
         <label class="picker">Kapitel wechseln <select id="jump"><option value="">Kapitel wählen …</option>${options}</select></label>
-        </div><h1>${esc(title)}</h1>${description ? '<p class="lede">' + esc(description) + '</p>' : ''}</header>`;
+        </div><h1>${esc(title).replace('Löslichkeitsgleichgewichte', 'Löslichkeits&shy;gleichgewichte')}</h1>${description ? '<p class="lede">' + esc(description) + '</p>' : ''}</header>`;
 }
 function stat(n, label) {
     return '<div class="stat"><strong>' + n + '</strong><span>' + label + '</span></div>';
@@ -49,6 +49,12 @@ function home() {
     <div class="chapter-list">${cards.slice(3).join('')}</div>
     <h3 class="home-group">Abiturvorbereitung</h3>
     <div class="chapter-list">${exams}</div>
+    <h2 class="section-h home-section hideprint">Direkt ins Labor</h2>
+    <div class="button-row hideprint">
+        <a class="btn" href="labor/ester.html">Veresterung →</a>
+        <a class="btn" href="../Labor/index.html?aus=modul01#le-chatelier">Le Chatelier →</a>
+        <a class="btn" href="../Labor/index.html?aus=modul01#loeslichkeit">Löslichkeitslabor →</a>
+    </div>
     <h2 class="section-h home-section">Dein Lernstand</h2>
         <div class="home-side">
             <section class="sheet manual" aria-label="Dein Lernstand">
@@ -85,12 +91,21 @@ function chapter(c, tab) {
     const head = chapterHeader(i + 1, c.title) + '<nav class="tabs" aria-label="Lernphase">' +
         [['wiederholen', 'Wiederholen'], ['ueben', 'Üben'], ['vertiefen', 'Vertiefen']].map(([key, title]) =>
             `<a href="${chapterUrl(c, key)}" ${tab === key ? 'aria-current="page"' : ''}>${title}</a>`
-        ).join('') + '</nav>';
+        ).join('') + (c.id === 'le-chatelier'
+            ? link('../Labor/index.html?aus=' + tab + '#le-chatelier', 'Gaslabor →', 'hideprint')
+            : c.id === 'loeslichkeit' && tab !== 'wiederholen'
+            ? link('../Labor/index.html?aus=' + tab + '#loeslichkeit', 'AgCl-Labor →', 'hideprint')
+            : '') + '</nav>';
     const resources = `<nav class="chapter-resources hideprint" aria-label="Zum Kapitel">${sheetLink} ${originalsLink}</nav>`;
     const chapterEnd = next => `${resources}<div class="pager"><a class="return-link" href="#start">← Modulübersicht</a>${next}</div>`;
+    const leadExperiment = c.id === 'loeslichkeit'
+        ? '<div class="hideprint"><a class="btn primary" href="../Labor/index.html?aus=wiederholen#loeslichkeit">Vor dem Lesen ausprobieren · Kann eine klare Lösung gesättigt sein? →</a></div>' : '';
+    const gasLink = c.id === 'le-chatelier' 
+        ? '<a class="btn primary hideprint" href="../Labor/index.html?aus=modell#le-chatelier">Mit der Gasspritze experimentieren →</a><p class="caption">Im Gaslabor kannst du den Kolben bewegen und Reaktionen verfolgen. Hier kannst du zusätzlich einzelne Stoffe zugeben und entnehmen.</p>' : '';
     if (tab === 'wiederholen')
-        return head + `<div class="course-stack reading-stack">${c.reading}
-            <aside class="lab" id="modell" tabindex="-1" aria-label="Modelllabor">${labMarkup(c.lab)}</aside>
+        return head + `<div class="course-stack reading-stack">${leadExperiment}${c.reading}
+            <aside class="lab" id="modell" tabindex="-1" aria-label="Modelllabor">${gasLink}${labMarkup(c.lab)}
+            ${c.id === 'loeslichkeit' ? '<a class="btn hideprint" href="../Labor/index.html?aus=teilchen#loeslichkeit">Fällung und Wiederauflösen im Becherglas untersuchen →</a>' : ''}</aside>
             ${chapterEnd(link(chapterUrl(c, 'ueben'), 'Üben →'))}</div>`;
     const tasks = tab === 'ueben' ? c.tasks.slice(0, c.practiceCount) : c.tasks.slice(c.practiceCount);
     const next = tab === 'ueben' ? link(chapterUrl(c, 'vertiefen'), 'Zur Vertiefung →')
@@ -125,6 +140,7 @@ function taskForm(t, r) {
         <label for="${t.id}-notes">${fields.length ? 'Deine Notizen und Begründung' : 'Deine Antwort und Begründung'}</label>
         <textarea id="${t.id}-notes" data-action="written" maxlength="16000">${esc(r.answer)}</textarea>
         ${hints}<div class="task-solutions">${t.worked}</div>
+        ${t.id === 'salz-mischen' ? '<p class="hideprint"><a class="btn" href="../Labor/index.html?aus=mischen#loeslichkeit">Eigene Prognose im AgCl-Labor prüfen →</a></p>' : ''}
         <button data-action="show-task" aria-expanded="false" aria-controls="${t.id}-self-box">Selbsteinschätzung</button>
         <div data-action="solution-box" id="${t.id}-self-box"></div>
         <div class="task-marks"><label><input type="checkbox" data-action="done" ${r.done ? 'checked' : ''}> Als bearbeitet markieren</label>
@@ -610,6 +626,28 @@ function render(move = false) {
             const flow = document.getElementById('flow-diagram');
             if (flow)
                 flow.innerHTML = flowDiagram();
+            const plant = main.querySelector('sc-haber-bosch');
+            if (plant) {
+                if (!customElements.get('sc-haber-bosch') && !document.getElementById('hb-module')) {
+                    const script = document.createElement('script');
+                    script.id = 'hb-module';
+                    script.src = 'assets/js/haber-bosch.js?v=1';
+                    script.onerror = () => script.remove();
+                    document.head.appendChild(script);
+                }
+                if (id === 'anlage') target = document.getElementById('anlage');
+            }
+            const balance = main.querySelector('sc-konzentration');
+            if (balance) {
+                if (!customElements.get('sc-konzentration') && !document.getElementById('mwg-module')) {
+                    const script = document.createElement('script');
+                    script.id = 'mwg-module';
+                    script.src = 'assets/js/konzentration.js?v=g02-1';
+                    script.onerror = () => script.remove();
+                    document.head.appendChild(script);
+                }
+                if (id === 'konzentration') target = balance;
+            }
             initLab(c.lab);
             if (id === 'modell')
                 target = document.getElementById('modell');

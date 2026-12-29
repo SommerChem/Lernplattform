@@ -217,6 +217,8 @@
     const anchored=document.getElementById(fragment)?.closest('[data-pane]');
     const pane=anchored||panes.find(p=>fragment===p.dataset.pane||fragment.startsWith(p.dataset.pane+'-'))||panes[0];
     for(const p of panes)p.hidden=p!==pane;
+    const versuch=document.getElementById('versuch-link');
+    if(versuch)versuch.search='?aus='+pane.dataset.pane;
     nav.querySelectorAll('a').forEach(a=>{if(a.hash==='#'+pane.dataset.pane)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
     if(Object.hasOwn(chapters,chapterKey))set('last',file+'#'+(anchored ? fragment : pane.dataset.pane));
     const target=document.getElementById(fragment);

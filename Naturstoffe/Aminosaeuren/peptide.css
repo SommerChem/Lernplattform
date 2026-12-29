@@ -55,3 +55,8 @@ peptid-labor {display:block;min-width:0;font-variant-numeric:tabular-nums}
   #modulansicht:has(.tabs :is([href^="#A08/"],[href^="#A09/"],[href^="#A10/"],[href^="#A11/"])) faltungs-vergleich .dn-choice label {min-height:0;margin:0;padding:0.6mm}
   #modulansicht:has(.tabs :is([href^="#A08/"],[href^="#A09/"],[href^="#A10/"],[href^="#A11/"])) faltungs-vergleich .dn-frame svg{max-width:60mm}
 }
+
+.peptid-zusatz>summary{cursor:pointer;color:var(--kurs-akzent);line-height:1.45;overflow-wrap:anywhere}
+.peptid-zusatz[open]>summary{padding-bottom:.5rem;border-bottom:1px solid var(--kurs-linie)}
+@media(max-width:600px){details.sheet.peptid-zusatz{padding:12px}}
+@media print{.peptid-zusatz{display:none!important}}
