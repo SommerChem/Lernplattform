@@ -3,7 +3,8 @@
 const abiturTraining = (() => {
   // Eigene Liste statt inhalte.aufgaben. Der Fachzähler bleibt auf A01 bis A13 begrenzt.
   const faelle = abiturKomplexe, themen = abiturThemen;
-  const ansichten = [{ id: 'auswahl', titel: 'Auswahl' }, { id: 'themen', titel: 'Themenaufgaben' }, ...[...faelle, ...themen].map(fall => ({
+  const ansichten = [{id:'start',titel:'Abiturtraining',neu:true},...proteinTraining.views,
+    { id: 'auswahl', titel: 'Weitere Aufgaben · K01–K06' }, { id: 'themen', titel: 'Kurzaufgaben · T01–T18' }, ...[...faelle, ...themen].map(fall => ({
     id: fall.id, titel: fall.id, fall
   }))];
   const summe = fall => fall.teile.reduce((sum, teil) => sum + teil.be, 0);
@@ -13,7 +14,7 @@ const abiturTraining = (() => {
     const teile = faelle.flatMap(k => k.teile);
     const komplett = themen.filter(t => anzahl(t, lesen) === t.teile.length).length;
     const auftraege = themen.flatMap(t => t.teile);
-    return `<p>${verlinkt ? '<a href="#A14">Abiturtraining</a>' : 'Dein Stand'} · ${fertig} von ${faelle.length} Komplexen vollständig bearbeitet.
+    return (verlinkt?proteinTraining.stand(lesen):"")+`<p>${verlinkt ? '<a href="#A14/auswahl">Weitere Aufgaben</a>' : 'Dein Stand'} · ${fertig} von ${faelle.length} Komplexen vollständig bearbeitet.
       ${anzahl({teile}, lesen)} von ${teile.length} Teilaufträgen markiert.</p>
       <p><a href="#A14/themen">Themenaufgaben</a> · ${komplett} von ${themen.length} vollständig bearbeitet.
       ${anzahl({teile:auftraege}, lesen)} von ${auftraege.length} Themen-Teilaufträgen markiert.</p>`;
@@ -22,8 +23,8 @@ const abiturTraining = (() => {
     return `<section class="sheet a14">
       <div class="over">Leistungsfach · Baden-Württemberg 2028</div>
       <h2>Wähle deinen Prüfungsfall</h2>
-      <div class="a14-wege"><a href="#A14/themen">Gezielt üben · 18 Themenaufgaben →</a></div>
-      <p><strong>Für den ersten vollständigen Prüfungssatz</strong> empfehlen wir dir einen dieser beiden Fälle.</p>
+      <div class="a14-wege"><a href="#A14/themen">Gezielt üben · 18 Kurzaufgaben →</a></div>
+      <p><strong>Für den Einstieg in die weiteren Aufgaben</strong> empfehlen wir dir einen dieser beiden Fälle.</p>
       <ul class="a14-start">
         <li><a href="#A14/K04">K04 · Die zweite Fraktion</a>Du vergleichst Proteinmenge und Enzymaktivität und erklärst deine Befunde mit der Proteinstruktur.</li>
         <li><a href="#A14/K05">K05 · Der violette Extrakt</a>Du wertest Farbtests und Kontrollproben aus und prüfst, wie weit die Belege für eine Produktangabe reichen.</li>
@@ -47,7 +48,7 @@ const abiturTraining = (() => {
     return `<section class="sheet a14">
       <div class="over">A14 · Gezieltes Training</div>
       <h2>Themenaufgaben</h2>
-      <p>Wähle eine Frage für 20 bis 25 Minuten. Jede Aufgabe enthält ein Material und drei Aufträge. Zeiten und Bewertungseinheiten sind Richtwerte für dein Training. Die Prüfungsregeln findest du unter <a href="#A14/auswahl">Auswahl</a>.</p>
+      <p>Wähle eine Frage für 20 bis 25 Minuten. Jede Aufgabe enthält ein Material und drei Aufträge. Zeiten und Bewertungseinheiten sind Richtwerte für dein Training. Die Prüfungsregeln findest du unter <a href="#A14/auswahl">Weitere Aufgaben</a>.</p>
       ${stand(lesen,false)}
       <div class="a14-wege">${gruppen.map((g,i)=>ziel('gruppe-'+i,g)).join('')}</div>
     </section>
@@ -202,6 +203,7 @@ const abiturTraining = (() => {
     </article>`;
   }
   function html(inhalt, lesen, feld) {
+    if(inhalt.neu)return '<div id="as-root"></div><p class="status" data-status role="status"></p>';
     if (inhalt.id === 'themen') return themenListe(lesen);
     if (!inhalt.fall) return auswahl(lesen);
     const k=inhalt.fall;
@@ -224,7 +226,12 @@ const abiturTraining = (() => {
       <div class="a14-wege">${ziel('fall','Zum Anfang ↑')}${k.gruppe ? themenWege(k) : '<a href="#A14">Alle Komplexe</a>'}</div>
     </div>`;
   }
-  function binden(inhalt, ansicht, lesen, bindeAufgabe) {
+  function binden(inhalt, ansicht, lesen, bindeAufgabe, speichern) {
+    if(inhalt.neu){
+      ansicht.querySelectorAll('.tabs a[href^="#A14/T"],.tabs a[href^="#A14/K"]').forEach(a=>a.remove());
+      ansicht.querySelector('.tabs a[href="#A14/start"]').setAttribute('aria-current','page');
+      return proteinTraining.mount(ansicht.querySelector('#as-root'),lesen,speichern);
+    }
     const k = inhalt.fall;
     // Die Themenliste übernimmt die Einzelnavigation, die Kapitelzeile bleibt kurz.
     ansicht.querySelectorAll('.tabs a[href^="#A14/T"]').forEach(a=>a.remove());

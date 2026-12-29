@@ -152,6 +152,11 @@ function sampleC(){return mode===2?unknown:.1}
 function ph(v,kind=$('sample').value){return AcidModels.titration(kind,v,{sampleC:sampleC(),volume:20,titrantC:.1})}
 function colour(p){
 let key=$('ind').value,def=AcidModels.indicators[key],clear=[201,226,228];
+if(key==='universal'){
+    const scale=window.SommerChemTitration;
+    const hex=scale.color(key,p);
+    return [scale.colorName(key,p).toLowerCase(),[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16))];
+}
 if(!def)return ['farblos',clear];
 let t=Math.min(1,Math.max(0,(p-def.low)/(def.high-def.low))),points={
 pp:[['farblos',clear],['rosa',[250,173,211]],['pink',[219,40,130]]],
@@ -437,7 +442,7 @@ const labRoutes = [
      alt:'wiederholen/modell', label:'Stoffe zugeben und entnehmen', origins:{modell:['wiederholen/modell','Zum Diagramm']}},
     {id:'acid', hash:'titration', title:'Titration', module:'modul02',
      root:'../SaeureBase/titration.html#', alt:'titrationslabor', label:'Kurvenvergleich und Protokoll',
-     origins:{kurven:['titrationslabor','Zum Kurvenvergleich']}},
+     origins:{kurven:['titrationslabor','Zum Kurvenvergleich'],'labor-3d':['labor-3d','Zum 3D-Titrationslabor']}},
     {id:'buffer', hash:'puffer', title:'Pufferwirkung', module:'modul02',
      root:'../SaeureBase/puffer.html#', alt:'puffer-kurz', label:'Kurzversuch im Kapitel',
      origins:{b1:['versuch-b1','Zur Aufgabe b1'], b3:['versuch-b3','Zur Aufgabe b3'], reserve:['reserve-labor','Zu den drei Messpunkten']}}

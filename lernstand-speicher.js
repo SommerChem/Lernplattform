@@ -63,8 +63,19 @@ window.LKTransfer = (() => {
       }
     }
     for(const [k,v] of Object.entries(doc.fields)){
+      if(k.startsWith('03/exam/')){
+        const prefix='03/exam/'+k.split('/')[2]+'/';
+        const done=doc.fields[prefix+'done']===true;
+        if(k.includes('/score/')&&v!==null)assert(done,'Bewertung ohne Abgabe in Modul 03.');
+        if(k.endsWith('/timer')&&v===true)assert(!done,'Laufende Uhr nach Abgabe in Modul 03.');
+        if(k.endsWith('/done')&&done)assert(Object.keys(doc.fields).some(f=>f.startsWith(prefix)&&f.endsWith('/answer')&&doc.fields[f].trim()),'Abgabe ohne Antwort in Modul 03.');
+      }
+      if(k.startsWith('02/exam/')&&k.includes('/score/')&&v!==null)
+        assert(doc.fields['02/submitted/'+k.split('/')[2]]===true,'Bewertung ohne Abgabe in Modul 02.');
+      if(k.startsWith('02/exam/')&&k.endsWith('/timer')&&v===true)
+        assert(!doc.fields['02/submitted/'+k.split('/')[2]],'Laufende Uhr bei abgegebenem Fall.');
       if(v===true&&k.startsWith('02/submitted/'))
-        assert(Object.keys(doc.fields).some(f=>f.startsWith('02/exam/'+k.at(-1))&&doc.fields[f].trim()),'Abgabe ohne Antwort in Modul 02.');
+        assert(Object.keys(doc.fields).some(f=>f.startsWith('02/exam/'+k.at(-1))&&typeof doc.fields[f]==='string'&&doc.fields[f].trim()),'Abgabe ohne Antwort in Modul 02.');
       if(v===true&&/^01\/exam\/[^/]+\/timer$/.test(k))
         assert(!doc.fields[k.slice(0,-5)+'done'],'Laufende Uhr bei abgegebenem Fall.');
     }

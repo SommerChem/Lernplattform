@@ -6,10 +6,10 @@ window.LKVergleich=(()=>{
   const design=k=>k===choice||k.startsWith('design/');
   const group=k=>/^extras\/L\d\d$/.test(k);
   const proof=k=>/\/(checked|result|binding|self|proof\/[^/]+)$/.test(k);
-  const exam=k=>/^(01\/exam|02\/(exam|submitted))\//.test(k);
+  const exam=k=>/^(01\/exam|03\/exam|02\/(exam|submitted))\//.test(k);
   function unit(k){
     const [m,id,f,p]=k.split('/');
-    if(exam(k))return m+'/exam/'+(m==='01'?f:f[0]);
+    if(exam(k))return m+'/exam/'+(m==='02'?f[0]:f);
     if(m==='00'&&f&&f!=='fieldWeg'&&/^(field|proof)/.test(f))
       return m+'/'+id+'/'+(p||f.split('_')[1]||f);
     if(m==='01'&&['values','checked','result'].includes(f))return m+'/'+id+'/values';
@@ -23,7 +23,7 @@ window.LKVergleich=(()=>{
     const [m,id]=k.split('/'),rule=access[m];
     if(m==='la' && rule)return !rule.has(id);
     if(!['00','03'].includes(m))return false;
-    return !rule||(!rule.alle&&!(id==='path'?rule.aktiv:rule.erlaubt(id.slice(0,3))));
+    return !rule||(!rule.alle&&!(id==='path'?rule.aktiv:rule.erlaubt(m==='03'&&id==='exam'?'A14':id.slice(0,3))));
   }
   function compare(dst,doc,legacy,access){
     const a=dst.fields,b=doc.fields,deleted=new Set(doc.deleted);

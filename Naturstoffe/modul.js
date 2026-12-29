@@ -7,8 +7,8 @@
   }
   window.addEventListener('beforeprint', () => {
     drucktexteEntfernen();
-    for (const feld of document.querySelectorAll('.task.a14 textarea[data-notiz]')) {
-      if (feld.closest('.task').querySelector('details[open]')) continue;
+    for (const feld of document.querySelectorAll('.task.a14 textarea[data-notiz], #as-root textarea[data-part]')) {
+      if (feld.closest('.task')?.querySelector('details[open]')) continue;
       if (!feld.value.trim() || feld.closest('[hidden], details:not([open])')) continue;
       const absatz = document.createElement('div');
       absatz.setAttribute('data-drucktext', '');
@@ -443,7 +443,9 @@
     });
   }
 
+  let trainingEnde;
   function anzeigen(navigation = false) {
+    trainingEnde?.();trainingEnde=undefined;
     const fragment = location.hash.slice(1);
     const [id, bereich] = fragment.split('/');
     const seite = seitenNachId.get(id);
@@ -471,7 +473,7 @@
       location.hash = event.currentTarget.querySelector('select').value;
     });
     inhalt?.aufgaben?.forEach(bindeAufgabe);
-    seite?.training?.binden(inhalt, ansicht, lesen, bindeAufgabe);
+    trainingEnde=seite?.training?.binden(inhalt, ansicht, lesen, bindeAufgabe, speichern);
     speicherhinweis();
 
     const lk=window.lernabschluss;

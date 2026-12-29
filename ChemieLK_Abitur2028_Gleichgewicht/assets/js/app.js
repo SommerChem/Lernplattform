@@ -34,7 +34,7 @@ function home() {
             ${heroDiagram()}
         </section>`;
     const cards = chapters.map((c, i) => chapterCard(i, c.title, c.topic, chapterUrl(c)));
-    const exams = chapterCard(5, 'Abiturtraining', cases.length + ' materialgestützte Aufgabenkomplexe', '#training') +
+    const exams = chapterCard(5, 'Abiturtraining', '6 Themenaufgaben und 4 Abituraufgaben', '#training') +
         chapterCard(6, 'Abituraufgaben', 'Aufgabenregister zu Haupt- und Nachterminen 2019–2024', '#originale');
     const visited = chapters.filter(c => c.tasks.some(t => isTouched(progress.records[t.id]))).length;
     return cover + `<section class="sheet lernzettel-einstieg" id="lernzettel" aria-labelledby="lernzettel-titel">
@@ -247,7 +247,7 @@ function review() {
 }
 function dashboard() {
     const s = stats();
-    return '<header class="chapter-head"><span class="kicker">Chemie LK · Abitur 2028</span><h1>Dein Lernstand</h1><p>Deine Antworten bleiben in diesem Browser. Sichere sie beim Gerätewechsel oder vor dem Löschen der Browserdaten über den Export.</p></header><div class="panel"><div class="stats wide">' + stat(s.touched + ' / ' + s.total, 'Fachaufgaben bearbeitet') + stat(s.total - s.touched, 'noch offen') + stat(s.correct + ' / ' + s.checked, 'aktuell richtig / automatisch geprüft') + stat(s.self, 'offene Aufgaben selbst bewertet') + stat(s.marked, 'zur Wiederholung markiert') + stat(s.hints, 'Hilfestufen genutzt') + stat(s.seen, 'Selbstkontrollen geöffnet') + stat(Object.values(progress.exams).filter(e => e.done).length + ' / ' + cases.length, 'Abiturkomplexe abgegeben') + '</div><p class="tiny">„Bearbeitet“ zählt Aufgaben mit eigenen Eingaben oder gesetzter Bearbeitungsmarkierung. Automatische Ergebnisse beziehen sich auf die zuletzt geprüfte, seither unveränderte Antwort. Hilfen und aufgerufene Selbstkontrollen werden gesondert gezählt.</p>' + link('#wiederholen', 'Wiedervorlage öffnen (' + s.review + ')') + '</div><section class="panel chapter-progress"><h2>Nach Kapiteln</h2>' + table(['Kapitel', 'Geöffnet', 'Bearbeitet', 'Richtig / geprüft', 'Selbst bewertet'], chapters.map(c => {
+    return '<header class="chapter-head"><span class="kicker">Chemie LK · Abitur 2028</span><h1>Dein Lernstand</h1><p>Deine Antworten bleiben in diesem Browser. Sichere sie beim Gerätewechsel oder vor dem Löschen der Browserdaten über den Export.</p></header><div class="panel"><div class="stats wide">' + stat(s.touched + ' / ' + s.total, 'Fachaufgaben bearbeitet') + stat(s.total - s.touched, 'noch offen') + stat(s.correct + ' / ' + s.checked, 'aktuell richtig / automatisch geprüft') + stat(s.self, 'offene Aufgaben selbst bewertet') + stat(s.marked, 'zur Wiederholung markiert') + stat(s.hints, 'Hilfestufen genutzt') + stat(s.seen, 'Selbstkontrollen geöffnet') + stat(cases.filter(e => progress.exams[e.id]?.done).length + ' / ' + cases.length, 'Abiturkomplexe abgegeben') + '</div><p class="tiny">„Bearbeitet“ zählt Aufgaben mit eigenen Eingaben oder gesetzter Bearbeitungsmarkierung. Automatische Ergebnisse beziehen sich auf die zuletzt geprüfte, seither unveränderte Antwort. Hilfen und aufgerufene Selbstkontrollen werden gesondert gezählt.</p>' + link('#wiederholen', 'Wiedervorlage öffnen (' + s.review + ')') + '</div><section class="panel chapter-progress"><h2>Nach Kapiteln</h2>' + table(['Kapitel', 'Geöffnet', 'Bearbeitet', 'Richtig / geprüft', 'Selbst bewertet'], chapters.map(c => {
         const rr = c.tasks.map(t => progress.records[t.id]);
         return ['<a href="' + chapterUrl(c) + '">' + c.short + '</a>', progress.visited.includes(c.id) ? 'ja' : '–', rr.filter(isTouched).length + ' / ' + rr.length, rr.filter(r => currentResult(r) === 'right').length + ' / ' + rr.filter(r => currentResult(r)).length, rr.filter(r => r?.self).length];
     })) + '<h2>Abiturtraining</h2>' + table(['Komplex', 'Bearbeitung', 'Selbstbewertung'], cases.map(e => {
@@ -277,7 +277,7 @@ function wireDashboard() {
         const isCurrentSelection = () => upload.isConnected && upload.files[0] === file;
         message.textContent = '';
         try {
-            if (file.size > 4e6)
+            if (file.size > 8 * 1024 * 1024)
                 throw Error();
             const candidate = cleanProgress(JSON.parse(await file.text()));
             if (!isCurrentSelection() || !confirm('Nur Modul 01 einschließlich Training ersetzen und seine Gruppenbestätigungen zurücksetzen? Hier gibt es keine Rücknahme. Die Themenübersicht bietet Vorschau und Sicherung.'))
@@ -309,14 +309,28 @@ function wireDashboard() {
     };
 }
 function examDirectory() {
-    return '<details class="exam-directory"><summary>Alle Aufgabenkomplexe im Überblick</summary>' +
-        '<div class="case-grid">' + cases.map((e, i) => '<section class="panel case-card"><span class="kicker">Komplex ' + nn(i + 1) + ' · ' + e.time + ' min · ' + examMax(e) + ' BE</span><h2>' + e.title + '</h2><strong class="tiny">' + e.focus + '</strong><p>' + e.intro + '</p>' + link('#pruefung/' + e.id, progress.exams[e.id]?.done ? 'Zur Auswertung →' : progress.exams[e.id] ? 'Komplex fortsetzen →' : 'Abiturmodus öffnen →') + '</section>').join('') + '</div>' + '</details>';
+    const card = e => {
+        const r = progress.exams[e.id], s = scoreSummary(e,r);
+        const status = s.complete ? s.sum+' / '+examMax(e)+' BE' : r?.done ? 'Zur Auswertung' :
+            r && Object.values(r.answers).some(a => a.trim()) ? 'Fortsetzen' : 'Öffnen';
+        return `<a class="gg-card panel" href="#pruefung/${e.id}">
+            <span class="kicker">${e.code} · ${examMax(e)} BE · ca. ${e.time} min</span>
+            <strong>${e.title}</strong><span>${e.focus}</span><b>${status} →</b></a>`;
+    };
+    const grid = prefix => '<div class="gg-grid">'+cases.filter(e=>e.code.startsWith(prefix)).map(card).join('')+'</div>';
+    const earlier = archivedCases.filter(e=>progress.exams[e.id]);
+    return chapterHeader(6,'Abiturtraining','Wähle ein Thema zum Üben oder bearbeite eine vollständige Aufgabe mit 40 BE.') +
+        `<div class="gg-hub"><nav class="chapter-resources"><a href="#training/themen">Themenaufgaben ↓</a>
+        <a href="#training/abi">Abituraufgaben ↓</a>
+        <a href="#fortschritt">Dein Lernstand</a></nav>
+        <section id="gg-themen" tabindex="-1"><h2>Gezielt üben</h2>
+        <p>Bearbeite die Aufgaben mit den Materialien. Bei Bedarf kannst du jeden Lösungsweg einzeln öffnen.</p>${grid('T')}</section>
+        <section id="gg-abi" tabindex="-1"><h2>Abituraufgaben</h2>
+        <p>Vier eigene Aufgaben im Abiturformat. Im Prüfungsmodus werden die Lösungen erst nach der Abgabe sichtbar. Halte Papier, Stift, IQB-Formelsammlung und Taschenrechner bereit.</p>${grid('A')}</section>
+        ${earlier.length ? '<details class="panel"><summary>Frühere Bearbeitungen ('+earlier.length+')</summary><p>Diese Ergebnisse bleiben getrennt von den aktuellen Aufgaben.</p>'+earlier.map(e=>'<p>'+link('#pruefung/'+e.id,e.title)+'</p>').join('')+'</details>' : ''}
+        <nav class="chapter-resources">${link('#start','Zur Modulübersicht')}${link('#originale','Zum Register der Originalaufgaben →')}</nav></div>`;
 }
-function trainingTabs(current) {
-    return `<nav class="tabs" aria-label="Aufgabenkomplex">${cases.map((e, i) =>
-        `<a href="#pruefung/${e.id}" ${e === current ? 'aria-current="page"' : ''}>${i + 1} · ${esc(e.focus.split(' · ')[0])}</a>`
-    ).join('')}</nav>`;
-}
+
 function scoreSummary(e, r) {
     const vals = e.parts.flatMap(p => p.rubric.map((_, i) => r?.scores?.[p.id]?.[i]));
     return { sum: vals.reduce((s, v) => s + (v ?? 0), 0), complete: !!r?.done && vals.every(Number.isInteger), count: vals.filter(Number.isInteger).length, total: vals.length };
@@ -332,48 +346,56 @@ function examSolution(p, r) {
     }).join('') : '<ul>' + p.rubric.map(([max, text]) => `<li>${text} (${max} BE)</li>`).join('') + '</ul>';
     return p.worked.replace(/<\/details>$/, `<div><h4>${r.done ? 'Deine Teilpunkte' : 'Bewertungskriterien'}</h4>${criteria}</div></details>`);
 }
-function examPart(p, r) {
+function examPart(p, r, route) {
     const response = r.done
         ? `<h4>Deine Antwort</h4><div class="exam-answer">${esc(r.answers[p.id]) || 'Ohne Antwort abgegeben.'}</div>`
         : `<label for="${p.id}">Deine Ausarbeitung</label><textarea maxlength="16000" data-part="${p.id}" id="${p.id}">${esc(r.answers[p.id])}</textarea>`;
+    const locked = !r.done && r.simulation;
+    const refs = (p.refs || []).map(k=>link(route+k,k,'gg-ref')).join(' ');
     return `<section class="panel exam-part" id="teil-${p.id}" tabindex="-1">
-        <span class="kicker">${maxPoints(p)} BE · AFB ${['', 'I', 'II', 'III'][p.afb]}</span>
+        <span class="kicker">${maxPoints(p)} BE${locked?'':' · AFB '+['','I','II','III'][p.afb]}</span>
         <h3>${p.title}</h3><p>${p.prompt}</p>
-        ${response}${examSolution(p, r)}</section>`;
+        ${refs ? '<nav class="gg-links" aria-label="Material zu '+p.title.slice(0,1)+'">Zum Material '+refs+'</nav>':''}
+        ${response}${locked?'':examSolution(p,r)}</section>`;
 }
 function examView(e) {
-    const r = currentExam(e), s = scoreSummary(e, r);
-    const route = '#pruefung/' + e.id + '/';
-    const materialsNav = '<nav class="training-materials" aria-label="Materialien">' +
-        e.materials.map(([id, title]) => link(route + id, esc(id + ' · ' + title))).join('') + '</nav>';
-    const tasksNav = '<nav class="chapter-resources exam-jump" aria-label="Arbeitsaufträge">' +
-        e.parts.map(p => link(route + p.id, 'Aufgabe ' + p.title.split(')')[0] + ')', '')).join('') + '</nav>';
-    const references = (e.chapters || []).map(id => {
-        const i = chapters.findIndex(c => c.id === id);
-        return link('lernzettel.html#' + id, 'Lernzettel · G ' + nn(i + 1), 'hideprint');
+    const r = currentExam(e), s = scoreSummary(e,r);
+    const route = '#pruefung/'+e.id+'/';
+    const locked = !r.done && r.simulation;
+    const full = e.code?.startsWith('A');
+    const materialLinks = e.materials.map(([id,title])=>link(route+id,esc(id+' · '+title),'gg-ref')).join(' ');
+    const taskLinks = list => list.map(p=>link(route+p.id,'Aufgabe '+p.title.split(')')[0]+')','gg-ref')).join(' ');
+    const references = (e.chapters || []).map(id=>link('lernzettel.html#'+id,'Lernzettel · G '+nn(chapters.findIndex(c=>c.id===id)+1),'hideprint')).join(' ');
+    const materials = e.materials.map(([id,title,body])=>{
+        const parts = e.parts.filter(p=>!p.refs || p.refs.includes(id));
+        return `<section class="exam-material panel" id="material-${id}" tabindex="-1">
+            <span class="kicker">Material ${id}</span><h3>${title}</h3>${body}
+            <nav aria-label="Aufgaben zu ${id}" class="gg-links">${taskLinks(parts)}</nav></section>`;
     }).join('');
-    const materials = e.materials.map(([id, title, html]) =>
-        `<section class="exam-material" id="material-${id}" tabindex="-1">
-            <span class="kicker">Material ${id}</span><h3>${title}</h3>${html}</section>`
-    ).join('');
-    const timeButton = r.done ? '' : `<button class="soft" id="timer">
-        ${r.timer ? 'Zeitmessung pausieren' : 'Zeitmessung starten'}</button>`;
     const actions = r.done ? `<section class="panel"><h2>Deine Bewertung</h2>
-        <p>Öffne den Lösungsweg der jeweiligen Teilaufgabe, um die BE zu vergeben. Fachlich gleichwertige Lösungswege und richtige Folgerechnungen zählen ebenfalls.</p>
-        <p id="exam-total" role="status">${scoreLabel(e, s)}</p>
-        <button class="soft" id="exam-restart">Komplex erneut bearbeiten</button></section>`
+        <p>Öffne die Lösungswege und vergib Teilpunkte. Berücksichtige auch deine Zeichnungen auf Papier. Fachlich gleichwertige Wege zählen. Ziehe für einen Folgefehler bei richtiger Weiterrechnung keine weiteren Punkte ab.</p>
+        <p id="exam-total" role="status">${scoreLabel(e,s)}</p>
+        <button class="soft" id="exam-restart">Aufgabe erneut bearbeiten</button></section>`
         : '<div class="button-row"><button class="primary" id="submit-exam">Abgeben und auswerten</button></div>';
-    return chapterHeader(6, 'Abiturtraining', 'Wähle einen Aufgabenkomplex. Bearbeite die Teilaufgaben mit den zugehörigen Materialien. Deine Entwürfe bleiben im Browser gespeichert. Nach der Abgabe kannst du mithilfe der Bewertungskriterien deine BE vergeben.') + trainingTabs(e) + `
-        <div class="exam-lead"><span class="kicker">Aufgabenkomplex ${cases.indexOf(e) + 1} · ${examMax(e)} BE · ${e.time} min</span>
-        <h2>${e.title}</h2><p>${e.intro}</p></div>
-        ${materialsNav}<div class="exam-workspace">
-        <section class="sheet"><h2>Arbeitsaufträge</h2>
-        <div class="statusline exam-status"><b>${r.done ? 'Auswertung · Selbstbewertung' : 'In Bearbeitung'}</b><span id="clock"></span>${timeButton}</div>
-        ${tasksNav}${e.parts.map(p => examPart(p, r)).join('')}${actions}</section>
-        ${materials}<p class="tiny">Die optionale Uhr zählt die Zeit im geöffneten, sichtbaren Komplex. Es gibt kein Zeitlimit.</p>
-        <nav class="chapter-resources">${link('lernzettel.html#themen', 'Lernzettel', 'hideprint')} ${references}</nav>
-        ${examDirectory()}<div class="pager"><span></span>${link('#originale', 'Zu den Abituraufgaben →')}</div></div>`;
+    const mode = !full || r.done ? '' : locked ?
+        '<p><b>Prüfungsmodus</b> · Lösungen und Bewertung siehst du nach der Abgabe.</p>' :
+        '<div class="gg-mode"><p><b>Übungsmodus</b> · Du kannst die Lösungswege einzeln öffnen. Im Prüfungsmodus bleiben sie bis zur Abgabe geschlossen. Deine bisherigen Eingaben bleiben erhalten.</p><button class="soft" id="gg-sim">Prüfungsmodus starten</button></div>';
+    const timer = r.done ? '' : `<button class="soft" id="timer">${r.timer?'Zeitmessung pausieren':r.seconds?'Zeitmessung fortsetzen':'Zeitmessung starten'}</button>`;
+    return chapterHeader(6,'Abiturtraining') + `<div class="gg-view">
+      <nav class="chapter-resources">${link('#training'+(full?'/abi':''),'← Aufgabenauswahl')}</nav>
+      <div class="exam-lead"><span class="kicker">${e.code || 'Frühere Fassung'} · ${examMax(e)} BE · ca. ${e.time} min</span>
+      <h2>${e.title}</h2><p>${e.intro}</p></div>
+      ${mode}
+      <p class="tiny">${r.done?'Nutze die Kriterien unter jeder Lösung zur Selbstbewertung.':'Zeichne auf Papier und notiere im Antwortfeld, was du gezeichnet hast. Die Uhr zählt nur bei sichtbarer Aufgabe und gibt nicht automatisch ab.'}</p>
+      <div class="statusline exam-status"><b>${r.done?'Auswertung · Selbstbewertung':'In Bearbeitung'}</b><span id="clock"></span>${timer}</div>
+      <nav class="gg-links" aria-label="Materialien">${materialLinks}</nav>
+      <nav class="gg-links" aria-label="Arbeitsaufträge">${taskLinks(e.parts)}</nav>
+      <div class="exam-workspace"><section class="sheet"><h2>Arbeitsaufträge</h2>
+      ${e.parts.map(p=>examPart(p,r,route)).join('')}${actions}</section>
+      <section class="gg-column"><div class="gg-pane"><h2>Materialien</h2>${materials}</div></section></div>
+      <nav class="chapter-resources">${link('#training','← Aufgabenauswahl')}${locked?'':references}</nav></div>`;
 }
+
 function scoreLabel(e, s) {
     return s.complete ? 'Selbstbewertung abgeschlossen: ' + s.sum + ' von ' + examMax(e) + ' BE.' : s.count + ' von ' + s.total + ' Kriterien bewertet · bisher ' + s.sum + ' BE.';
 }
@@ -462,7 +484,7 @@ main.addEventListener('toggle', event => {
         event.target.querySelectorAll('.scroll-region').forEach(setScrollRegionFocus);
 }, true);
 function wireScrollRegions(root = main) {
-    root.querySelectorAll('.table-wrap, .lab-plot, .exam-plot, #flow-diagram, .plot-scroll').forEach(el => {
+    root.querySelectorAll('.table-wrap, .gg-fig, .lab-plot, .exam-plot, #flow-diagram, .plot-scroll').forEach(el => {
         el.classList.add('scroll-region');
         el.setAttribute('role', 'region');
         el.setAttribute('aria-label', el.querySelector('caption')?.textContent ||
@@ -473,8 +495,49 @@ function wireScrollRegions(root = main) {
     });
 }
 let examCleanup = () => { };
+function focusExamSection(target) {
+    target.focus({preventScroll:true});
+    const pane = target.closest('.gg-pane');
+    if (pane && matchMedia('(min-width:1040px)').matches) {
+        pane.positionInGrid();
+        const rect = pane.getBoundingClientRect();
+        if (rect.top > innerHeight / 3 || rect.bottom < innerHeight / 3)
+            pane.closest('.exam-workspace').scrollIntoView({block:'start'});
+        pane.scrollTop += target.getBoundingClientRect().top - pane.getBoundingClientRect().top - 12;
+    } else target.scrollIntoView({block:'start'});
+}
 function wireExam(e) {
+    
+    main.querySelectorAll('a.gg-ref').forEach(a=>a.onclick=ev=>{
+        if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+        const id=a.hash.split('/')[2];
+        const target=document.getElementById('material-'+id) || document.getElementById('teil-'+id);
+        if (!target) return;
+        ev.preventDefault();
+        if (location.hash !== a.hash) { try { history.replaceState(null,'',a.hash); } catch { /* Lokale Vorschau ohne History-API */ } }
+        focusExamSection(target);
+    });
     const r = currentExam(e), $ = x => document.getElementById(x);
+    const pane = main.querySelector('.gg-pane');
+    const column = pane.parentElement;
+    const pin = () => {
+        if (!matchMedia('screen and (min-width:1040px)').matches) {
+            pane.style.removeProperty('--gg-offset');
+            return;
+        }
+        // Im Aufgabenbereich halten, auch wenn ein langer Lösungsweg geöffnet wird.
+        const rect = column.getBoundingClientRect();
+        const top = 5 * parseFloat(getComputedStyle(document.documentElement).fontSize);
+        const offset = Math.max(0, Math.min(top - rect.top, rect.height - pane.offsetHeight));
+        pane.style.setProperty('--gg-offset',offset+'px');
+    };
+    const observer = new ResizeObserver(pin);
+    observer.observe(column);
+    observer.observe(pane);
+    window.addEventListener('scroll',pin,{passive:true});
+    window.addEventListener('resize',pin);
+    pane.positionInGrid = pin;
+    pin();
     const chart = main.querySelector('.exam-plot');
     if (chart) {
         const pts = [[0, .2, .2], [2, .2, .2], [2, .4, .4], [3, .342, .429], [4, .318, .441], [5, .308, .446], [7, .30, .45], [8, .30, .45]];
@@ -494,6 +557,7 @@ function wireExam(e) {
         $('clock').textContent = (r.timer || r.seconds > 0 ? 'Bearbeitungszeit ' + Math.floor(n / 60) + ':' + String(n % 60).padStart(2, '0') : '');
     };
     const checkpoint = () => {
+        pin();
         clock();
         if (r.timer)
             persist();
@@ -506,6 +570,9 @@ function wireExam(e) {
     window.addEventListener('pagehide', checkpoint);
     examCleanup = () => {
         checkpoint();
+        observer.disconnect();
+        window.removeEventListener('scroll',pin);
+        window.removeEventListener('resize',pin);
         clearInterval(interval);
         document.removeEventListener('visibilitychange', visibility);
         window.removeEventListener('pagehide', checkpoint);
@@ -515,6 +582,13 @@ function wireExam(e) {
         r.answers[ta.dataset.part] = ta.value;
         persist();
     });
+    if ($('gg-sim')) $('gg-sim').onclick = () => {
+        clock();
+        r.simulation = true;
+        r.timer = true;
+        persist();
+        render(true);
+    };
     if ($('timer'))
         $('timer').onclick = () => {
             clock();
@@ -563,7 +637,7 @@ function render(move = false) {
         location.replace(area === 'originale' ? '#originale' : '#training');
         return;
     }
-    let c = chapters.find(x => x.id === cid), e = cases.find(x => x.id === cid);
+    let c = chapters.find(x => x.id === cid), e = [...cases, ...archivedCases].find(x => x.id === cid);
     let active = 'start', tab = ['wiederholen', 'ueben', 'vertiefen', 'abiturtraining', 'originale'].includes(area) ? area : 'wiederholen';
     if (route === 'kapitel' && c && (tab === 'ueben' || tab === 'vertiefen') && Object.hasOwn(replacedTasks, id)) {
         const replacement = c.tasks.find(t => t.id === replacedTasks[id]);
@@ -582,8 +656,8 @@ function render(move = false) {
     }
     else if (route === 'training') {
         active = 'training';
-        main.innerHTML = examView(cases[0]);
-        wireExam(cases[0]);
+        main.innerHTML = examDirectory();
+        if (cid === 'abi' || cid === 'themen') target = document.getElementById('gg-'+cid);
     }
     else if (route === 'pruefung' && e) {
         active = 'training';
@@ -682,8 +756,8 @@ function render(move = false) {
     }
     wireScrollRegions();
     if (target) {
-        target.focus();
-        target.scrollIntoView();
+        if (route==='pruefung') focusExamSection(target);
+        else {target.focus(); target.scrollIntoView();}
     }
     else if (move && route === 'kapitel' && c && main.dataset.chapter === c.id) {
         const activeTab = main.querySelector('.tabs a[aria-current]');

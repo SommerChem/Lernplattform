@@ -7,7 +7,7 @@
   }
   window.addEventListener('beforeprint', () => {
     drucktexteEntfernen();
-    for (const feld of document.querySelectorAll('textarea[data-note], textarea[data-exam]')) {
+    for (const feld of document.querySelectorAll('textarea[data-note], textarea[data-exam], #sb-root textarea[data-part]')) {
       if (!feld.value.trim() || feld.closest('[hidden], details:not([open])')) continue;
       const absatz = document.createElement('div');
       absatz.setAttribute('data-drucktext', '');
@@ -205,6 +205,8 @@
     document.addEventListener('click',rememberOriginal);
     document.addEventListener('input',rememberOriginal);
   }
+  const previous=document.getElementById('sb-old');
+  if(previous)window.sbStore={get,set};
   function selectPane(scroll=false){
     if(!nav||!panes.length)return;
     const fragment=location.hash.slice(1);
@@ -215,6 +217,12 @@
     }
     if(fragment==='inhalt' && panes.some(p=>p.hidden)){document.getElementById('inhalt')?.focus();return}
     const anchored=document.getElementById(fragment)?.closest('[data-pane]');
+    if(previous){
+      const legacy=!!anchored||/^(?:[A-G](?:-|$)|aufgaben$|training-)/.test(fragment);
+      previous.hidden=!legacy;
+      document.getElementById('sb-root').hidden=legacy;
+      if(!legacy)return;
+    }
     const pane=anchored||panes.find(p=>fragment===p.dataset.pane||fragment.startsWith(p.dataset.pane+'-'))||panes[0];
     for(const p of panes)p.hidden=p!==pane;
     const versuch=document.getElementById('versuch-link');
@@ -279,12 +287,7 @@
     const done=ids.filter(id=>get(id+':done')===true).length;
     const answered=tasksWithAnswers();
     const started=ids.filter(id=>get(id+':note')||answered.has(id)||get(id+':done')).length;
-    const examParts=[
-      'Aa', 'Ab', 'Ac', 'Ad', 'Ba', 'Bb', 'Bc', 'Bd',
-      'Ca', 'Cb', 'Cc', 'Cd', 'Ce', 'Da', 'Db', 'Dc', 'Dd', 'De',
-      'Ea', 'Eb', 'Ec', 'Ed', 'Ee', 'Fa', 'Fb', 'Fc', 'Fd', 'Fe',
-      'Ga', 'Gb', 'Gc', 'Gd', 'Ge'
-    ];
+    const examParts=["Ha","Hb","Hc","Hd","Ia","Ib","Ic","Id","Ja","Jb","Jc","Jd","Ka","Kb","Kc","Kd","La","Lb","Lc","Ld","Ma","Mb","Mc","Md","Na","Nb","Nc","Nd","Ne","Nf","Oa","Ob","Oc","Od","Oe","Of","Pa","Pb","Pc","Pd","Pe","Pf","Qa","Qb","Qc","Qd","Qe","Qf"];
     const exams=examParts.filter(id=>(get('antwort-'+id)||'').trim()).length;
     el.textContent=done+' von '+ids.length+' Aufgaben als bearbeitet markiert (131 Fachaufgaben und 18 Themenaufgaben) · '+started+' begonnen · '+exams+' von '+examParts.length+' Teilaufgaben im Abiturtraining mit Entwurf.';
     const target=document.querySelector('[data-continue]'),last=get('last')||'';

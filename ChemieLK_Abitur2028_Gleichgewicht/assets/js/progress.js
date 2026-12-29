@@ -67,7 +67,7 @@ function cleanProgress(raw) {
         const grade = checked ? evaluate(t.fields, checked).status : null;
         clean.records[t.id] = { ...(r.done === true ? {done: true} : {}), values, answer, checked: grade === 'invalid' ? null : checked, result: grade === 'invalid' ? null : grade, marked: r.marked === true, hints: Math.max(0, Math.min(3, Number.isInteger(r.hints) ? r.hints : 0)), revealed: r.revealed === true, self: !t.fields.length && answer.trim() && ['teilweise', 'sicher', 'offen'].includes(r.self) ? r.self : null };
     }
-    for (const exam of cases) {
+    for (const exam of [...cases,...archivedCases]) {
         let r = raw.exams[exam.id];
         if (!r || typeof r !== 'object')
             continue;
@@ -79,7 +79,7 @@ function cleanProgress(raw) {
                 return r.done === true && Number.isInteger(n) && n >= 0 && n <= max ? n : null;
             });
         }
-        clean.exams[exam.id] = { answers, scores, done: r.done === true, timer: r.timer === true, seconds: Number.isFinite(r.seconds) ? Math.max(0, Math.min(31536000, r.seconds)) : 0 };
+        clean.exams[exam.id] = { ...(exam.code?.startsWith("A") && r.simulation === true ? {simulation:true} : {}), answers, scores, done: r.done === true, timer: r.timer === true, seconds: Number.isFinite(r.seconds) ? Math.max(0, Math.min(31536000, r.seconds)) : 0 };
     }
     return clean;
 }

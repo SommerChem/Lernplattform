@@ -42,7 +42,7 @@ const naturstoffModul = {
     {
       titel: 'Abiturvorbereitung',
       kapitel: [
-        { id: 'A14', titel: 'Eigenes Abiturtraining', thema: 'Sechs Abiturkomplexe und 18 Themenaufgaben mit Materialien, Musterlösungen und Bewertungseinheiten.', inhalte: abiturTraining.ansichten, training: abiturTraining },
+        { id: 'A14', titel: 'Eigenes Abiturtraining', thema: 'Sechs Themenaufgaben und vier Prüfungsaufgaben mit Selbstbewertung. Unter „Weitere Aufgaben“ und „Kurzaufgaben“ findest du die bisherigen Fälle und deine Entwürfe.', inhalte: abiturTraining.ansichten, training: abiturTraining },
         { id: 'A15', titel: 'Original-Abituraufgaben', thema: 'Aufgabenregister zu den Jahrgängen 2019–2024 mit Fundstellen und Hinweisen auf itslearning.',
           inhalte: typeof originalRegister !== 'undefined' ? originalRegister : [{
             id: 'register', titel: 'Aufgabenregister',

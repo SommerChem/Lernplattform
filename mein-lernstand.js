@@ -43,8 +43,8 @@
     const originals=count(Object.keys(f),k=>k.startsWith('original/')&&hasText(f[k]));
     const balance='00/B04-20/';
     const proofs=tasks.get(balance)?.started?count(['neutral','ions','net'],p=>!!f[balance+'proof/'+p]):null;
-    const cases=overview.exams.map(e=>{
-      const prefix='01/exam/'+e.id+'/';
+    const examStats=(module,exams)=>exams.map(e=>{
+      const prefix=module+'/exam/'+e.id+'/';
       const answers=count(e.parts,p=>hasText(f[prefix+p.id+'/answer']));
       const submitted=f[prefix+'done']===true;
       const points=e.parts.flatMap(p=>p.max.map((max,i)=>({max,value:f[prefix+p.id+'/score/'+i]})));
@@ -52,13 +52,19 @@
       return {submitted,answers,parts:e.parts.length,rated,
         score:rated?points.reduce((s,p)=>s+p.value,0):0,max:rated?points.reduce((s,p)=>s+p.max,0):0};
     });
+    const cases=examStats('01',overview.exams);
+    const proteins=amino.erlaubt('A14')?examStats('03',overview.proteinExams):[];
     const {training}=overview;
     const complexes=training.submitted.map(id=>{
       const parts=training.answers.filter(k=>k.startsWith('antwort-'+id));
       const answers=count(parts,k=>hasText(f['02/exam/'+k.slice(8)]));
-      return {submitted:answers>0&&f['02/submitted/'+id]===true,answers,parts:parts.length};
+      const submitted=answers>0&&f['02/submitted/'+id]===true;
+      const points=Object.entries(training.max[id]).flatMap(([part,values])=>values.map((max,i)=>({max,value:f['02/exam/'+id+'/'+part+'/score/'+i]})));
+      const rated=submitted&&points.every(p=>Number.isInteger(p.value));
+      return {submitted,answers,parts:parts.length,rated,
+        score:rated?points.reduce((s,p)=>s+p.value,0):0,max:rated?points.reduce((s,p)=>s+p.max,0):0};
     });
-    return {rows,groups,proofs,originals,cases,complexes};
+    return {rows,groups,proofs,originals,cases,complexes,proteins};
   }
   function line(label,value){
     const p=node('div','','line');
@@ -87,34 +93,33 @@
     if(m==='00'||(m==='03'&&!tasks.length))return;
     const box=node('details');
     box.id='ml-training-'+m;
-    const cases=m==='01'?data.cases:data.complexes;
-    const status=m==='03'?fraction(count(tasks,t=>t.done),tasks.length)+' Teile markiert':
-      fraction(count(cases,t=>t.submitted),cases.length)+' abgegeben';
+    const cases=m==='01'?data.cases:m==='03'?data.proteins:data.complexes;
+    const status=      fraction(count(cases,t=>t.submitted),cases.length)+' abgegeben';
     box.append(node('summary','Abiturtraining · '+status));
     card.append(box);
-    if(m==='03'){
-      box.append(node('p','Einzelbearbeitung ohne Abgabe','muted'));
-      for(const [type,title] of [['K','Komplexteile'],['T','Thementeile']]){
-        const sub=tasks.filter(t=>t.key.startsWith('03/A14-'+type));
-        figures(box,title,sub);
-        box.append(line('Mit Eingabe oder Markierung',fraction(count(sub,t=>t.started),sub.length)));
-      }
-      return;
-    }
     const list=cases;
     const sum=k=>list.reduce((n,e)=>n+e[k],0);
     box.append(line('Fälle mit Entwurf, noch offen',count(list,t=>t.answers&&!t.submitted)),
       line('Abgegebene Fälle',fraction(count(list,t=>t.submitted),list.length)),
       line('Teile mit Antwort',fraction(sum('answers'),sum('parts'))));
-    if(m==='01'){
+    {
       const rated=count(list,t=>t.rated);
       if(rated)box.append(line('Selbstbewertung · '+rated+(rated===1?' Fall':' Fälle'),sum('score')+' / '+sum('max')+' BE'));
       if(list.some(t=>t.submitted&&!t.rated))box.append(node('p','Punkte zählen erst bei einer Abgabe mit Antwort und vollständig ausgefülltem Bewertungsraster.','muted'));
-    }else figures(box,'Themenaufgaben',tasks);
+    }
+    if(m==='03'){
+      box.append(node('p','Weitere Aufgaben und Kurzaufgaben · bisherige Markierungen','muted'));
+      for(const [type,title] of [['K','Komplexteile'],['T','Thementeile']]){
+        const sub=tasks.filter(t=>t.key.startsWith('03/A14-'+type));
+        figures(box,title,sub);
+        box.append(line('Mit Eingabe oder Markierung',fraction(count(sub,t=>t.started),sub.length)));
+      }
+    }
+    if(m==='02')figures(box,'Kapitelübungen',tasks);
   }
   function stats(data,basic,amino){
-    const {rows,groups,proofs,originals,cases,complexes}=data;
-    const empty=!rows.some(t=>t.started)&&!originals&&![...cases,...complexes].some(t=>t.answers||t.submitted);
+    const {rows,groups,proofs,originals,cases,complexes,proteins}=data;
+    const empty=!rows.some(t=>t.started)&&!originals&&![...cases,...complexes,...proteins].some(t=>t.answers||t.submitted);
     if(empty)body.append(node('p','Hier ist noch keine Bearbeitung gespeichert. Öffne ein Modul oder lade deine Sicherung.','hint'));
     const partial=basic.regel.einzeln||amino.einzeln;
     body.append(node('p','Mit dem Häkchen markierst du eine Aufgabe als bearbeitet. „Automatisch richtig“ bezieht sich auf alle prüfbaren Aufgaben. „Prüfung offen“ zählt markierte Aufgaben oder Eingaben im Prüffeld, die du noch prüfen oder verbessern musst.','intro'));
