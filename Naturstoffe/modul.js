@@ -22,6 +22,11 @@
   const modul = naturstoffModul;
   const vergleich = modul.schluessel === 'aminosaeuren' ? selbstvergleich03 : null;
   const kapitel = modul.gruppen.flatMap(gruppe => gruppe.kapitel);
+  if(modul.schluessel==='aminosaeuren')for(const k of kapitel){
+    if(!/^A(0[1-9]|1[0-3])$/.test(k.id))continue;
+    const i=k.inhalte.findIndex(p=>p.id==='ueben');
+    if(i>=0)k.inhalte=[...k.inhalte.slice(0,i),{id:'schnellcheck',titel:'Schnellcheck',text:'<div data-check-host></div>'},...k.inhalte.slice(i)];
+  }
   const seiten = [...kapitel, modul.lernzettel, modul.beispiel];
   const seitenNachId = new Map(seiten.map(seite => [seite.id, seite]));
   const zugang = await kurszugang.modul03;
@@ -467,6 +472,7 @@
     ansicht.innerHTML = istUebersicht
       ? uebersicht(!['', 'start', 'inhalt', 'lernstand'].includes(fragment))
       : abschnitt(seite, inhalt);
+    if(inhalt?.id==='schnellcheck')SommerCheck.mount(ansicht.querySelector('[data-check-host]'),seite.id,route(seite,{id:'ueben'}),route(seite));
     pruefeVerweise();
     ansicht.querySelector('[data-kapitelwahl]')?.addEventListener('submit', event => {
       event.preventDefault();

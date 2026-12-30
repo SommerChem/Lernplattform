@@ -461,8 +461,8 @@ function route(){
     const gly = lab.id==='gly';
     const module03 = lab.module==='modul03';
     const module = module03 ? electroPath+'start' : module01 ? '../ChemieLK_Abitur2028_Gleichgewicht/index.html#start' : '../SaeureBase/index.html';
-    const pane = ['ueben','vertiefen'].includes(from) ? from : 'wiederholen';
-    const paneTitle = {ueben:'Üben',vertiefen:'Vertiefen',wiederholen:'Wiederholen'}[pane];
+    const pane = ['schnellcheck','ueben','vertiefen'].includes(from) ? from : 'wiederholen';
+    const paneTitle = {schnellcheck:'Schnellcheck',ueben:'Üben',vertiefen:'Vertiefen',wiederholen:'Wiederholen'}[pane];
     const [target, label] = Object.hasOwn(lab.origins,from) ? lab.origins[from] : dn ? lab.origins.a11 : gly ? ['information','A05 · Zwitterionen'] : electro ? ['information','A06 · Isoelektrischer Punkt'] : [pane,lab.title+' · '+paneTitle];
     const over = from === lab.module;
     $('modul').href = module;

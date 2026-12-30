@@ -7,10 +7,12 @@
   <title>SommerChem · Themenübersicht</title>
   <script src="Lernauftraege/katalog.js?v=6.17g"></script>
   <script src="Lernauftraege/modell.js?v=6.17g"></script>
-  <script src="lernstand-vertrag.js?v=6.19m"></script>
-  <script src="lernstand-vergleich.js?v=6.19m"></script>
-  <script src="lernstand-speicher.js?v=6.19m"></script>
-  <script defer src="lernstand.js?v=6.17g"></script>
+  <script src="schnellcheck/stand.js?v=6.20"></script>
+<script src="schnellcheck/register.js?v=6.20"></script>
+<script src="lernstand-vertrag.js?v=6.20"></script>
+  <script src="lernstand-vergleich.js?v=6.20"></script>
+  <script src="lernstand-speicher.js?v=6.20"></script>
+  <script defer src="lernstand.js?v=6.20"></script>
   <script>
     (() => {
       function legacy() {
@@ -35,7 +37,7 @@
   <link rel="stylesheet" href="Lernauftraege/ansicht.css?v=6.17g">
   <script defer src="startseite.js?v=6.19b"></script>
   <script defer src="Lernauftraege/ansicht.js?v=6.19b"></script>
-  <script defer src="mein-lernstand.js?v=6.19m"></script>
+  <script defer src="mein-lernstand.js?v=6.20"></script>
   <style>
     html body .photo-cover h1 { font-size:clamp(26px,3.8vw,48px); hyphens:none; }
     .photo-cover > div { padding-block:clamp(24px,3vw,40px); }
@@ -222,7 +224,7 @@
         <p id="ls-draft" class="la-fehler" role="alert" hidden></p>
         <section id="ls-save">
           <h3>Was soll in die Datei?</h3>
-          <label><input type="radio" name="ls-scope" id="ls-full"><span><strong>Gesamter Lernstand</strong><br>Gespeicherte Antworten und Haken aus aktuellen und archivierten Lernaufträgen. Dazu alle vier Module mit Antworten, Lösungswegen, Notizen, Training, Extras und Design.</span></label>
+          <label><input type="radio" name="ls-scope" id="ls-full"><span><strong>Gesamter Lernstand</strong><br>Gespeicherte Antworten und Haken aus aktuellen und archivierten Lernaufträgen. Dazu alle vier Module mit Antworten, Lösungswegen, Notizen, Schnellchecks, Training, Extras und Design.</span></label>
           <label><input type="radio" name="ls-scope" id="ls-small"><span><strong>Ohne Antworten und Notizen</strong><br>Aus Lernaufträgen nur die Haken. Aus den Modulen Markierungen, Hinweise, Lernweg und letzte Seiten sowie Extras und Design. Keine Prüfungen, Gruppenbestätigungen oder Trainingsdaten.</span></label>
           <p>Die Datei ist unverschlüsselt. Auf geteilten Geräten können auch fremde Einträge enthalten sein. Sichere nur deine eigenen Daten. Bei Speicherwarnungen kopiere offene Eingaben vor dem Schließen separat.</p>
           <button id="ls-download" class="ls-primary" disabled>JSON-Datei herunterladen</button>

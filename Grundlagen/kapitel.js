@@ -162,9 +162,10 @@ function task([afb,min,ziel,q,h1,h2,sol,alt,form,eq,purpose,control],i){
 }
 kurs.innerHTML=`<section class="hero"><div class="meta">Grundlagen · ${id}</div><h1>${title}</h1><p>${goal}</p>
 <progress max="${tasks.length}" value="0" aria-label="Bearbeitete Aufgaben"></progress> <span id="stand"></span>
-<div class="bar"><button id="lernen">Verstehen</button><button id="nach">Nachschlagen</button><button id="start">Üben ↓</button></div></section>
+<div class="bar"><button id="lernen">Verstehen</button><button id="nach">Nachschlagen</button><button id="zum-check">Schnellcheck</button><button id="start">Üben ↓</button></div></section>
 <section class="panel" id="lernenText" tabindex="-1">${lektion.text}</section>
 ${lektion.begriffe ? `<details class="panel" id="karte"><summary>Kurzkarte · Fachbegriffe</summary><label>Begriff suchen <input id="such" type="search"></label><div class="pairs">${lektion.begriffe.map(t=>'<span>'+t+'</span>').join('')}</div></details>` : lektion.links?kurz:cards}<section class="panel" id="modell"></section>
+<section id="schnellcheck" aria-label="Schnellcheck" hidden><div data-check-host></div></section>
 <div class="panel"><h2>Selbst üben</h2><p>Vergleiche deinen Weg mit der Musterlösung. Begründungen prüfst du selbst. ${lektion.begriffe?'Zeichne auf Papier und notiere hier deine Begründung oder Kontrollzahlen.':lektion.links?'Ohne Einheit gilt die angezeigte Einheit. Du kannst sie auch mitschreiben, etwa 25 mL oder gleichwertig 0,025 L. Komma, Punkt, 1,23e-4 oder 1,23 · 10⁻⁴ sind möglich. Runde erst am Ende auf mindestens drei gültige Ziffern oder nutze den ungerundeten Wert.':'Bei Formeln kannst du Tiefzahlen als normale Ziffern eingeben.'}</p>
 <div class="bar"><button id="ohne">Aufgaben drucken</button><button id="mit">Mit Lösungen drucken</button></div>
 <nav class="bar" aria-label="Aufgaben">${tasks.map((_,i)=>`<a href="#${num(i)}">${num(i)}</a>`).join('')}</nav></div>
@@ -213,6 +214,7 @@ all('article').forEach((a,i)=>{
 stand();
 $('#lernen').onclick=()=>{$('#lernenText').focus();$('#lernenText').scrollIntoView()};
 $('#nach').onclick=()=>{$('#karte').open=true;$('#such').focus()};
+$('#zum-check').onclick=()=>{location.hash='#schnellcheck';route()};
 $('#start').onclick=()=>{location.hash=num(0);route()};
 $('#such').oninput=e=>{
  const clean=x=>normal(x).replace(/−/g,'-').replace(/[²³⁺⁻]/g,c=>'23+-'['²³⁺⁻'.indexOf(c)]).replace(/[\s^]/g,'').toLowerCase();
@@ -250,6 +252,13 @@ else lektion.modell(box,{eingabe,menu,wert,lesen,positiv,fmt});
 if(typeof startTrainer==='function')startTrainer(lektion,{messwert,count,gcd});
 function route(){
  kurs.hidden=false;$('#hinweis').hidden=true;
+ const quick=$('#schnellcheck');
+ quick.hidden=location.hash!=='#schnellcheck';
+ if(!quick.hidden){
+   if(location.pathname!==new URL(r.seite(id),location.href).pathname||!r.offen(id))return sperre();
+   SommerCheck.mount(quick.firstElementChild,id,'#'+num(0),()=>{location.hash='inhalt';$('#lernen').click()});
+   quick.tabIndex=-1;quick.focus({preventScroll:true});quick.scrollIntoView({block:'start'});return;
+ }
  if(location.hash==='#inhalt'){$('#inhalt').focus();return}
  if(!r.oeffnen(id))sperre()
 }

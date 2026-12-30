@@ -119,10 +119,10 @@ const assert=(ok,msg)=>{if(!ok)throw Error(msg)}
 const plain=x=>x!==null && typeof x==='object' && !Array.isArray(x)
 const eq=(a,b)=>a===b || (Array.isArray(a)&&Array.isArray(b)&&a.length===b.length&&a.every((v,i)=>eq(v,b[i]))) ||
  (plain(a)&&plain(b)&&Object.keys(a).length===Object.keys(b).length&&Object.keys(a).every(k=>own(b,k)&&eq(a[k],b[k])))
-const versions=['6.11f','6.14e.2','6.14f','6.15b','6.15c'], previous='lk28-2026-12-23-r1', content='lk28-2026-12-26-r2', limit=8*1024*1024
+const versions=['6.11f','6.14e.2','6.14f','6.15b','6.15c','6.20'], previous='lk28-2026-12-23-r1', content='lk28-2026-12-26-r2', limit=8*1024*1024
 const lengthUTF=s=>new TextEncoder().encode(s).length
 const keyG='ChemieLK_Abitur2028_Gleichgewicht/', tag='chemie-lk-2028:'
-const prefixes={la:'lernauftraege:v1:','00':'Grundlagen/grundlagen:v1:','02':'SaeureBase/saeure-base:v1:','03':'Naturstoffe/Aminosaeuren/naturstoffe:aminosaeuren:v1:',extras:'extras:v1:'}
+const prefixes={sc:'schnellcheck:v1:',la:'lernauftraege:v1:','00':'Grundlagen/grundlagen:v1:','02':'SaeureBase/saeure-base:v1:','03':'Naturstoffe/Aminosaeuren/naturstoffe:aminosaeuren:v1:',extras:'extras:v1:'}
 const obj=(properties,required=[])=>({type:'object',properties,required,additionalProperties:false})
 const str=(maxLength=32000)=>({type:'string',maxLength}), bool={type:'boolean'}, one=(...values)=>({enum:values})
 const arr=(items,maxItems,uniqueItems=false)=>({type:'array',items,maxItems,uniqueItems})
@@ -171,6 +171,7 @@ for(const t of C.A){
 }
 for(const [id,names] of Object.entries(C.historic))task('03',{id},names.map(n=>'antwort/'+n),true)
 const sbTraining={"answers":["antwort-Ha","antwort-Hb","antwort-Hc","antwort-Hd","antwort-Ia","antwort-Ib","antwort-Ic","antwort-Id","antwort-Ja","antwort-Jb","antwort-Jc","antwort-Jd","antwort-Ka","antwort-Kb","antwort-Kc","antwort-Kd","antwort-La","antwort-Lb","antwort-Lc","antwort-Ld","antwort-Ma","antwort-Mb","antwort-Mc","antwort-Md","antwort-Na","antwort-Nb","antwort-Nc","antwort-Nd","antwort-Ne","antwort-Nf","antwort-Oa","antwort-Ob","antwort-Oc","antwort-Od","antwort-Oe","antwort-Of","antwort-Pa","antwort-Pb","antwort-Pc","antwort-Pd","antwort-Pe","antwort-Pf","antwort-Qa","antwort-Qb","antwort-Qc","antwort-Qd","antwort-Qe","antwort-Qf"],"submitted":["H","I","J","K","L","M","N","O","P","Q"],"max":{"H":{"a":[2,2,1,1],"b":[1,1,1,1,1],"c":[1,1,1,1,1],"d":[1,1,1,1]},"I":{"a":[2,1,1,1,1],"b":[1,1,1,1,1],"c":[1,1,1,1,1],"d":[1,1,1,1]},"J":{"a":[2,2,1,1],"b":[1,1,1,1,1],"c":[1,1,1,1,1],"d":[1,1,1,1]},"K":{"a":[2,2,1,1],"b":[1,1,1,1,1],"c":[1,1,1,1,1],"d":[1,1,1,1]},"L":{"a":[1,1,2,2],"b":[1,1,1,1,1],"c":[1,1,1,1,1],"d":[1,1,1,1]},"M":{"a":[1,1,1,1,1,1],"b":[1,1,1,1,1],"c":[1,1,1,1,1],"d":[1,1,1,1]},"N":{"a":[1,1,1,1,1,1],"b":[2,2,1,1],"c":[1,1,1,1,1,1,1],"d":[1,1,1,1,1,1,1],"e":[1,1,1,1,1,1],"f":[2,2,1,1,1,1]},"O":{"a":[2,2,1,1],"b":[1,1,1,1,2],"c":[1,1,1,1,1,1,1],"d":[2,1,1,1,1,1],"e":[1,1,1,1,1,1],"f":[1,1,1,1,1,1,1,1]},"P":{"a":[1,1,1,1,1,1],"b":[1,1,1,2,1],"c":[1,1,1,1,1,1,1],"d":[1,1,1,1,1,1,1],"e":[1,1,1,1,1,1],"f":[2,1,1,1,1,1,1]},"Q":{"a":[1,1,1,1,1,1],"b":[2,2,2],"c":[1,1,1,1,1,1,1],"d":[1,1,1,1,1,1,1],"e":[1,1,1,1,1,1],"f":[1,1,1,1,1,1,1,1]}}}
+for(const id of Object.keys(C.pages))C.routes[id].push('schnellcheck');
 C.routes.S17.push('labor-3d')
 C.routes.training.push('auswahl','sb-t01','sb-t02','sb-t03','sb-t04','sb-t05','sb-t06','sb-a01','sb-a02','sb-a03','sb-a04')
 for(const [id,anchors] of Object.entries(C.routes))for(const a of anchors){
@@ -237,12 +238,20 @@ for(const a of window.LKAuftragModell?.liste || [])for(const t of a.aufgaben){
  register(k+'answer',str(16000),local+'answer')
  register(k+'done',bool,local+'done')
 }
+// Pro Kapitel genau ein übertragbarer Versuch. Die Reihenfolge ist Teil desselben Stands.
+for(const [id,{shape}] of Object.entries(SommerRegister)){
+ const qs=Object.fromEntries(shape.map(([n,...richtig],i)=>[SommerRunde.frage(id,i),{
+   ids:SommerRunde.buchstaben(Number(n)),richtig,multi:richtig.length>1
+ }]));
+ register('sc/'+id,{quick:qs},prefixes.sc+id)
+}
 const schema={ $schema:'https://json-schema.org/draft/2020-12/schema',title:'Chemie LK · Lernstand 1',
  ...obj({formatVersion:one(1),platformVersion:one(...versions),contentVersion:one(content,previous),
  scope:one("voll","marken"),held:arr(one(...earnedIDs),26,true),fields:obj(types),deleted:arr(one(...Object.keys(types)),Object.keys(types).length,true)},['formatVersion','platformVersion','contentVersion','fields','deleted'])}
 // Exakt der oben genutzte Teilumfang von JSON Schema, zusätzliche Semantik weiter unten.
 function validate(x,s,path='Datei'){
  const ok=v=>assert(v,'Ungültiger Wert oder unbekanntes Feld bei '+path)
+ if(s.quick)return ok(SommerRunde.gueltig(x,s.quick));
  if(s.enum)return ok(s.enum.includes(x))
  if(s.anyOf)return ok(s.anyOf.some(opt=>{try{validate(x,opt,path);return true}catch{return false}}))
  if(s.type==='object'){
@@ -288,7 +297,7 @@ function decode(s){
    !['S11/n-b2-bilanz','S11/reserve-labor','S17/methodenvergleich'].includes(x.fields['02/last']),
    'Neue Aufgabe in älterem Inhaltsstand.')
  }
- if(!['6.15b','6.15c'].includes(x.platformVersion))assert(!own(x,'scope')&&!own(x,'held'),'Unerwartete Formatangabe')
+ if(!['6.15b','6.15c','6.20'].includes(x.platformVersion))assert(!own(x,'scope')&&!own(x,'held'),'Unerwartete Formatangabe')
  else assert(own(x,'scope'),'Umfang der Datei fehlt')
  if(x.held)assert(x.held.every(id=>x.fields[reward]?.includes(id)),'Unbekannte Zuordnung der Extras')
  if(x.scope==='marken')assert(!x.deleted.length&&Object.keys(x.fields).every(isMark),'Unerwartete Daten in der Teilsicherung')
@@ -297,7 +306,7 @@ function decode(s){
  for(const k of x.deleted)assert(!own(x.fields,k),'Gleichzeitig gesetzt und gelöscht')
  return x
 }
-const envelope=(fields,platformVersion,deleted=[])=>({formatVersion:1,platformVersion,...(["6.15b","6.15c"].includes(platformVersion)?{scope:"voll"}:{}),contentVersion:content,fields,deleted})
+const envelope=(fields,platformVersion,deleted=[])=>({formatVersion:1,platformVersion,...(["6.15b","6.15c","6.20"].includes(platformVersion)?{scope:"voll"}:{}),contentVersion:content,fields,deleted})
 function readG(x,out){
  assert(x?.version===1&&plain(x.records)&&plain(x.exams),'Unbekannte Modul-01-Datei')
  const only=(o,ks)=>assert(plain(o)&&Object.keys(o).every(k=>ks.includes(k)),'Unbekannte Felder in Modul 01')

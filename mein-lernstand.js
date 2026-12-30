@@ -64,7 +64,9 @@
       return {submitted,answers,parts:parts.length,rated,
         score:rated?points.reduce((s,p)=>s+p.value,0):0,max:rated?points.reduce((s,p)=>s+p.max,0):0};
     });
-    return {rows,groups,proofs,originals,cases,complexes,proteins};
+    const checks=Object.entries(SommerRegister).filter(([id,c])=>allowed({m:c.m,chapter:id})&&f['sc/'+id])
+      .map(([id,c])=>({...c,id,state:f['sc/'+id]}));
+    return {rows,groups,proofs,originals,cases,complexes,proteins,checks};
   }
   function line(label,value){
     const p=node('div','','line');
@@ -119,7 +121,7 @@
   }
   function stats(data,basic,amino){
     const {rows,groups,proofs,originals,cases,complexes,proteins}=data;
-    const empty=!rows.some(t=>t.started)&&!originals&&![...cases,...complexes,...proteins].some(t=>t.answers||t.submitted);
+    const empty=!data.checks.length&&!rows.some(t=>t.started)&&!originals&&![...cases,...complexes,...proteins].some(t=>t.answers||t.submitted);
     if(empty)body.append(node('p','Hier ist noch keine Bearbeitung gespeichert. Öffne ein Modul oder lade deine Sicherung.','hint'));
     const partial=basic.regel.einzeln||amino.einzeln;
     body.append(node('p','Mit dem Häkchen markierst du eine Aufgabe als bearbeitet. „Automatisch richtig“ bezieht sich auf alle prüfbaren Aufgaben. „Prüfung offen“ zählt markierte Aufgaben oder Eingaben im Prüffeld, die du noch prüfen oder verbessern musst.','intro'));
@@ -146,6 +148,17 @@
         card.append(details);
       }
       figures(card,'Weitere Aufgaben',list.filter(t=>!t.core&&!t.training));
+      const checks=data.checks.filter(c=>c.m===m);
+      if(checks.length){
+        const details=node('details');details.id='ml-check-'+m;
+        details.append(node('summary','Schnellchecks · '+checks.length+' begonnen'),
+          node('p','Freiwillig. Deine Kapitelabschlüsse bleiben davon unabhängig.','muted'));
+        for(const c of checks){
+          const a=node('a',c.id+' · '+c.title);a.href=c.href;
+          details.append(a,node('p',SommerRunde.beschreibung(c.state),'muted'));
+        }
+        card.append(details);
+      }
       training(card,m,list.filter(t=>t.training),data);
       if(!list.length)card.append(node('p','Zurzeit sind keine Aufgaben freigegeben.'));
       grid.append(card);

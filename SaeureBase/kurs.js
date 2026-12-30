@@ -225,6 +225,7 @@
     }
     const pane=anchored||panes.find(p=>fragment===p.dataset.pane||fragment.startsWith(p.dataset.pane+'-'))||panes[0];
     for(const p of panes)p.hidden=p!==pane;
+    if(pane.id==='schnellcheck')SommerCheck.mount(pane.querySelector('[data-check-host]'),pane.dataset.kapitel,'#ueben','#wiederholen');
     const versuch=document.getElementById('versuch-link');
     if(versuch)versuch.search='?aus='+pane.dataset.pane;
     nav.querySelectorAll('a').forEach(a=>{if(a.hash==='#'+pane.dataset.pane)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});

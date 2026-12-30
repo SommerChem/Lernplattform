@@ -89,7 +89,7 @@ function chapter(c, tab) {
     const sheetLink = link('lernzettel.html#' + c.id, 'Zum Abschnitt im Lernzettel', 'hideprint');
     const originalsLink = link('#originale/kapitel-' + c.id, 'Originalaufgaben zu diesem Kapitel', 'hideprint');
     const head = chapterHeader(i + 1, c.title) + '<nav class="tabs" aria-label="Lernphase">' +
-        [['wiederholen', 'Wiederholen'], ['ueben', 'Üben'], ['vertiefen', 'Vertiefen']].map(([key, title]) =>
+        [['wiederholen', 'Wiederholen'], ['schnellcheck', 'Schnellcheck'], ['ueben', 'Üben'], ['vertiefen', 'Vertiefen']].map(([key, title]) =>
             `<a href="${chapterUrl(c, key)}" ${tab === key ? 'aria-current="page"' : ''}>${title}</a>`
         ).join('') + (c.id === 'le-chatelier'
             ? link('../Labor/index.html?aus=' + tab + '#le-chatelier', 'Gaslabor →', 'hideprint')
@@ -98,6 +98,7 @@ function chapter(c, tab) {
             : '') + '</nav>';
     const resources = `<nav class="chapter-resources hideprint" aria-label="Zum Kapitel">${sheetLink} ${originalsLink}</nav>`;
     const chapterEnd = next => `${resources}<div class="pager"><a class="return-link" href="#start">← Modulübersicht</a>${next}</div>`;
+    if(tab==='schnellcheck')return head+'<div data-check-host></div>'+chapterEnd(link(chapterUrl(c,'ueben'),'Zum Üben →'));
     const leadExperiment = c.id === 'loeslichkeit'
         ? '<div class="hideprint"><a class="btn primary" href="../Labor/index.html?aus=wiederholen#loeslichkeit">Vor dem Lesen ausprobieren · Kann eine klare Lösung gesättigt sein? →</a></div>' : '';
     const gasLink = c.id === 'le-chatelier' 
@@ -638,7 +639,7 @@ function render(move = false) {
         return;
     }
     let c = chapters.find(x => x.id === cid), e = [...cases, ...archivedCases].find(x => x.id === cid);
-    let active = 'start', tab = ['wiederholen', 'ueben', 'vertiefen', 'abiturtraining', 'originale'].includes(area) ? area : 'wiederholen';
+    let active = 'start', tab = ['wiederholen', 'schnellcheck', 'ueben', 'vertiefen', 'abiturtraining', 'originale'].includes(area) ? area : 'wiederholen';
     if (route === 'kapitel' && c && (tab === 'ueben' || tab === 'vertiefen') && Object.hasOwn(replacedTasks, id)) {
         const replacement = c.tasks.find(t => t.id === replacedTasks[id]);
         if (replacement && taskUrl(replacement) !== chapterUrl(c, tab, replacement.id)) {
@@ -648,6 +649,7 @@ function render(move = false) {
     }
     if (route === 'kapitel' && c)
         main.innerHTML = chapter(c, tab);
+        if(tab==='schnellcheck')SommerCheck.mount(main.querySelector('[data-check-host]'),'G'+String(chapters.indexOf(c)+1).padStart(2,'0'),chapterUrl(c,'ueben'),chapterUrl(c));
     else if (route === 'originale') {
         active = 'originale';
         main.innerHTML = renderOriginals();

@@ -3,7 +3,7 @@ window.LKTransfer = (() => {
   'use strict';
   const {json,eq,assert,own,readJSON,decode,oldG,snapshot,encodeLegacy,verify,compare,
     physical,keys,keyG,tag,prefixes,reward,fresh,choice,isMark,limit,content,earnedIDs,lengthUTF}=LKVertrag;
-  const version='6.15c', base=new URL('.',document.currentScript.src).pathname;
+  const version='6.20', base=new URL('.',document.currentScript.src).pathname;
   const prefix=tag+base, journal=prefix+'transfer:v1:journal', regular=prefix+'transfer:v1:regulaer';
   const paths=[keyG,'',keyG+keyG].map(p=>prefix+p+'v1');
   const allowed=new Set([...Object.keys(keys).map(k=>physical(base,k)),...paths,regular]);
@@ -92,7 +92,7 @@ window.LKTransfer = (() => {
     const {legacy,doc}=source(text), dst=current(raw), before=dst.fields;
     const verified=verify(doc), incoming={...verified.fields};
     const small=doc.scope==='marken';
-    const inScope=legacy?k=>k.startsWith('01/')||['extras/L06','extras/L07'].includes(k):learning;
+    const inScope=legacy?k=>k.startsWith('01/')||['extras/L06','extras/L07'].includes(k):k=>learning(k)&&(!k.startsWith('sc/')||doc.platformVersion==='6.20'||own(incoming,k));
     const srcKeys=Object.keys(incoming).filter(inScope), dstKeys=Object.keys(before).filter(inScope);
     const same=srcKeys.every(k=>eq(before[k],incoming[k]));
     const replace=!!(srcKeys.length&&dstKeys.length&&!same);
@@ -124,7 +124,7 @@ window.LKTransfer = (() => {
     const {after,rows,added}=prepared;
     reason=prepared.reason;
     const covered=legacy?'Modul 01 mit Training und den zwei Gruppenbestätigungen. Originalnotizen und andere Module bleiben erhalten.':
-      'Module 00 bis 03 mit Training, Gruppenbestätigungen, gemeinsamen Originalnotizen und allen Lernaufträgen einschließlich Archiv.';
+      'Module 00 bis 03 mit '+(doc.platformVersion==='6.20'?'Schnellchecks, ':'')+'Training, Gruppenbestätigungen, gemeinsamen Originalnotizen und allen Lernaufträgen einschließlich Archiv.';
     const scope=legacy?'Alte Einzeldatei · nur Modul 01':small?'Teilsicherung ohne Antworten':doc.scope?'Gesamtsicherung':'Ältere Datei mit offenem Umfang';
     const omitted=count(doc.fields,k=>!own(incoming,k)||(!style&&design(k)));
     return {raw,after,rows,replace,reason,access,protectedData,covered,scope,legacy,doc,style,text,changed,omitted,

@@ -148,6 +148,7 @@
       const i=eintrag.a.aufgaben.findIndex(t=>t.id===f);
       return eintrag.name+' · '+(i+1)+'. '+eintrag.a.aufgaben[i].titel;
     }
+    if(m==='sc')return 'Schnellcheck · '+id+' · '+SommerRegister[id].title;
     if(m==='original')return 'Originalnotiz · '+id;
     if(m==='extras')return 'Selbstkontrolle · Gruppe '+id.slice(1);
     const prefix='Modul '+m+' · ';
@@ -158,6 +159,7 @@
   }
   function label(k){
     const [m,id,f,p,sub,i]=k.split('/');
+    if(m==='sc')return 'Gesamte Runde';
     if(m==='la')return p==='answer'?'Antwort':'Bearbeitet';
     if(id==='exam'&&sub)return p+' · '+(sub==='answer'?'Antwort':'BE '+(Number(i)+1));
     if(id==='submitted')return 'Abgegeben';
@@ -175,6 +177,7 @@
     if(v===undefined)return 'Nicht vorhanden';
     if(v===null)return 'Nicht belegt (null)';
     if(v==='')return 'Leerer Text';
+    if(v?.first&&v.last&&v.list)return SommerRunde.beschreibung(v);
     if(typeof v==='boolean')return v?'Ja':'Nein';
     if(Array.isArray(v))return v.length?v.map((x,i)=>(i+1)+'. '+display(x)).join('\n'):'Leere Liste';
     if(typeof v==='string'&&!v.trim())return 'Nur Leerraum · '+JSON.stringify(v);
