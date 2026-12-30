@@ -647,10 +647,10 @@ function render(move = false) {
             return;
         }
     }
-    if (route === 'kapitel' && c)
+    if (route === 'kapitel' && c) {
         main.innerHTML = chapter(c, tab);
         if(tab==='schnellcheck')SommerCheck.mount(main.querySelector('[data-check-host]'),'G'+String(chapters.indexOf(c)+1).padStart(2,'0'),chapterUrl(c,'ueben'),chapterUrl(c));
-    else if (route === 'originale') {
+    } else if (route === 'originale') {
         active = 'originale';
         main.innerHTML = renderOriginals();
         target = [...main.querySelectorAll('.original-archive [tabindex="-1"]')]
