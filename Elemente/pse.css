@@ -249,3 +249,260 @@
 /* Das Porträt nutzt ohne Abbildung die volle Spaltenbreite. */
 .ps-story>div:only-child {grid-column:1/-1}
 #entdecken .ps-story h2, #entdecken .ps-fakten h3, #entdecken .portraet p {overflow-wrap:anywhere;hyphens:auto}
+
+/* 6.21 · Ansichten des PSE */
+.ps-modus,.ps-kopf {display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ps-modus {margin-bottom:14px}
+.ps-modus small {color:var(--sek);margin-left:auto;font-size:.86rem}
+#entdecken .ps-modus button[aria-pressed=true] {background:var(--dunkel);color:var(--kurs-karte);border-color:transparent}
+#entdecken .ps-masse,#entdecken :is(.ps-panel,#ps-gruppeninfo):not(.ps-werte) :is(.ps-en,.ps-zusatz) {display:none}
+#entdecken .ps-werte .ps-masse {display:block;white-space:nowrap;font:550 clamp(10px,1vw,12px)/1.15 Arial,sans-serif;font-variant-numeric:tabular-nums}
+#entdecken .ps-werte .ps-zelle {padding-inline:1px}
+#entdecken .ps-zelle small {padding-left:2px}
+#entdecken .ps-zelle .ps-en {font-size:.77rem}
+#entdecken .ps-zelle i:not(:empty)+svg {top:auto;bottom:4px;width:11px;height:11px;right:2px}
+#entdecken .ps-werte .ps-zelle:has(i:not(:empty)) .ps-en {align-self:flex-start;margin-left:2px}
+#entdecken .ps-zelle[aria-pressed=true] {outline:0;box-shadow:inset 0 0 0 2.5px var(--feldtext)}
+@media(min-width:980px) {
+  .ps-werte #ps-tabelle,.ps-werte #ps-felder {grid-template-rows:20px repeat(7,max(5.05rem,78px)) 9px repeat(2,max(5.05rem,78px))}
+  .ps-werte #ps-felder,.ps-werte #ps-tabelle,.ps-werte #ps-gruppen {column-gap:3px}
+  #entdecken .ps-werte .ps-zelle :is(i,svg) {right:3px}
+}
+.ps-mobil {display:none}
+.ps-kopf {justify-content:space-between}
+#entdecken .ps-kopf button {font-size:.92rem;padding:6px 10px;color:var(--dunkel);background:var(--kurs-hell)}
+@media(max-width:979px) {
+  .ps-mobil {display:block;max-width:640px;margin:auto}
+  .ps-kopf {margin:8px 0}
+  .ps-perioden {justify-content:center;gap:6px}
+  #entdecken #ps-periode {min-width:0;font-size:.94rem}
+  #entdecken .ps-perioden button {padding:0;min-width:44px;font-size:1.2rem}
+  .ps-perioden button:disabled {opacity:.45}
+  #ps-mini {container-type:inline-size}
+  #entdecken #ps-mini button {
+    display:grid;width:100%;grid-template-columns:16px repeat(18,minmax(0,1fr));gap:1px;
+    min-height:27px;padding:2px 0;border:none;border-radius:4px;background:none;align-items:center;
+    font:600 clamp(8px,2.7cqw,14px)/1 Arial,sans-serif;letter-spacing:-.25px;text-decoration:none
+  }
+  #ps-mini strong {font-size:12px}
+  #ps-mini span {background:var(--fuellung);color:var(--feldtext);padding:6px 0;border-radius:3px}
+  #entdecken #ps-mini button:is([aria-pressed=true],:hover) {background:var(--kurs-hell);box-shadow:0 0 0 1px var(--dunkel)}
+  #ps-mini .ps-markiert {color:var(--kurs-karte);background:var(--dunkel);box-shadow:0 0 0 1px var(--dunkel)}
+  #ps-mini button:nth-child(8) {margin-top:5px}
+  .ps-werte #ps-felder {grid-auto-rows:max(80px,5rem);grid-template-columns:repeat(auto-fill,minmax(56px,1fr))}
+  #entdecken .ps-werte .ps-zelle .ps-masse {font-size:.72rem}
+}
+@media(max-width:620px) {
+  .ps-modus {justify-content:center}
+  .ps-modus small {width:100%;text-align:center;font-size:.8rem}
+  #entdecken .ps-modus button {flex:1}
+}
+#ps-plan,#ps-grafik {
+  position:fixed;inset:0;margin:auto;max-width:none;max-height:96dvh;
+  background:var(--kurs-karte);color:var(--kurs-text);border:1px solid var(--rand);
+  border-radius:var(--r);padding:12px;overscroll-behavior:contain
+}
+#ps-plan {width:98vw;height:98dvh;max-height:98dvh}
+#ps-plan[open] {display:flex;flex-direction:column;gap:6px}
+#ps-plan::backdrop,#ps-grafik::backdrop {background:rgb(8 23 30 / .58)}
+.ps-planfeld {display:flex;overflow-y:auto;overscroll-behavior:contain;align-items:flex-start}
+.ps-rollen {overflow-x:auto;overscroll-behavior-x:contain;flex:1}
+#ps-zeilennummern,#ps-gesamt {display:grid;grid-template-rows:24px repeat(9,54px);gap:4px;text-align:center;padding:5px}
+#ps-zeilennummern {align-items:center;padding-inline:0;width:18px}
+#ps-gesamt {grid-template-columns:repeat(18,minmax(44px,1fr));min-width:870px}
+
+
+#entdecken #ps-gesamt button {padding:4px 1px;background:var(--fuellung);color:var(--feldtext);border:1px solid var(--feldlinie);border-radius:7px}
+#ps-gesamt button small {display:block}
+#ps-gesamt button[aria-pressed=true] {box-shadow:inset 0 0 0 3px currentColor}
+/* Atombau */
+.ps-bau {display:grid;grid-template-columns:minmax(180px,30%) 1fr;align-items:center;gap:1rem 4%;margin:8px 0 16px;padding-bottom:15px;border-bottom:1px solid var(--rand)}
+#entdecken .ps-bau h3 {margin:0;color:inherit;font-size:1.13rem}
+#entdecken .ps-bau p {margin:6px 0}
+#entdecken .ps-bild {display:block;border:0;background:var(--kurs-hell);color:var(--dunkel);width:100%;padding:10px;font-size:.88rem}
+.ps-atom {display:block;width:100%;max-width:270px;margin:auto;height:auto}
+.ps-innen {color:var(--dunkel)}
+#entdecken {--aussen:#a23f10}
+[data-theme=dark] #entdecken {--aussen:#ffb67f}
+.ps-aussen,.ps-schalen span:last-child {color:var(--aussen)}
+.ps-schalen {display:flex;gap:5px;margin:12px 0;font-variant-numeric:tabular-nums}
+.ps-schalen span {display:grid;justify-items:center;max-width:58px;flex:1;border:1px solid var(--rand);border-radius:8px;padding:4px 0}
+.ps-schalen span:last-child {border-color:currentColor}
+.ps-schalen b {font-size:1.1rem}
+#entdecken .ps-konfig {background:none;border:none;padding:0;margin:6px 0 0}
+#entdecken .ps-konfig summary {padding:8px 0}
+#entdecken .ps-bau .ps-prognose {font-weight:650;font-size:.9rem}
+#ps-grafik {width:min(96vw,690px)}
+#ps-detail {text-align:center}
+#ps-detail .ps-atom {max-width:min(620px,65dvh)}
+#ps-detail strong {font-size:1.2rem}
+#ps-detail p {margin:5px 0;color:inherit}
+@media(max-width:670px) {
+  .ps-bau {grid-template-columns:minmax(0,1fr)}
+  #entdecken .ps-bild {max-width:285px;margin:auto}
+  .ps-schalen {gap:3px}
+  .ps-schalen b {font-size:1rem}
+}
+@media(max-width:979px) {
+  #ps-tabelle {margin-bottom:16px}
+  .ps-schluessel {padding-top:10px;border-top:1px solid var(--rand)}
+  #entdecken .ps-modus {margin-bottom:8px}
+}
+
+#entdecken #hg-elemente button {padding-inline:1px}
+#entdecken #hg-elemente .ps-masse {font-size:10px}
+#entdecken .ps-werte #hg-elemente button {min-height:80px}
+@media(max-width:500px) {#hg-elemente {grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:370px) {
+  #entdecken #ps-periode {font-size:.84rem;padding-inline:6px 21px;background-position:calc(100% - 13px) 50%,calc(100% - 7px) 50%}
+}
+.ps-spruenge {display:flex;column-gap:clamp(8px,1.3vw,18px);align-items:center}
+#entdecken #ps-aktuell .ps-spruenge button {white-space:nowrap}
+#entdecken #et-steckbrief {scroll-margin-top:12px}
+#entdecken .ps-bau .ps-atom {font-family:Arial,sans-serif}
+.ps-rollen {scroll-snap-type:x mandatory;scroll-padding-inline:5px}
+#ps-gesamt>small {scroll-snap-align:start}
+@media(max-width:370px) {
+  #entdecken #ps-aktuell .ps-spruenge button {font-size:.8rem}
+}
+
+/* 6.21c · Foto und Illustration im Porträt */
+#entdecken #ps-aktuell .ps-fotolink {
+  flex:0 0 25%;width:25%;margin:0;padding:0;text-align:center;line-height:1.3;
+  color:var(--dunkel);font-size:.85rem
+}
+#entdecken #ps-aktuell .ps-fotolink img {width:100%;max-height:98px;display:block;margin:0 auto 4px;object-fit:contain}
+#entdecken .ps-motiv {align-self:center;min-width:0;margin:0;padding:16px 0 16px 16px}
+#entdecken .ps-motive {
+  display:flex;align-items:center;justify-content:center;gap:4px;
+  margin-bottom:9px;color:var(--sek);font-size:.88rem;font-weight:650
+}
+#entdecken .ps-motive button {padding:6px;flex:1;font-size:.88rem}
+#entdecken .ps-motive [aria-pressed=true] {background:var(--dunkel);color:var(--kurs-karte);border-color:transparent}
+#entdecken .ps-zoom {display:block;position:relative;width:100%;padding:0;background:transparent;border:none}
+#entdecken .ps-zoom img {display:block;margin:auto;aspect-ratio:3/2}
+#entdecken .ps-zoom span {
+  position:absolute;right:5px;bottom:5px;color:var(--dunkel);background:var(--kurs-karte);
+  font-size:1.1rem;line-height:30px;width:30px;border:1px solid var(--rand);border-radius:50%
+}
+#entdecken figcaption {color:var(--sek);font-size:.88rem;line-height:1.45;margin:10px 0 0;hyphens:auto}
+#entdecken figcaption small {display:block;font-size:.8rem;margin-top:5px}
+#entdecken figcaption a {color:var(--dunkel);text-decoration:underline;text-underline-offset:2px}
+#ps-lichtbox {
+  position:fixed;inset:0;margin:auto;max-height:94dvh;width:min(94vw,850px);padding:14px;
+  background:var(--kurs-karte);color:var(--kurs-text);border-radius:var(--r);
+  border:1px solid var(--rand);overscroll-behavior:contain
+}
+#ps-lichtbox::backdrop {background:rgb(8 23 30 / .68)}
+#ps-lichtbox figure {margin:8px 0 0}
+#ps-lichtbox .ps-motive {max-width:380px;margin:6px auto 12px}
+#ps-lichtbox img {display:block;width:auto;max-width:100%;height:auto;max-height:59dvh;margin:auto;border-radius:9px}
+#entdecken #ps-lichtbox figcaption {max-width:68ch;margin:12px auto 0;text-align:center;font-size:.96rem}
+@media(min-width:791px) and (max-width:979px) {
+  #entdecken .ps-story {grid-template-columns:36% minmax(0,1fr)}
+}
+@media(max-width:790px) {
+  #entdecken .ps-motiv {padding:16px 16px 0;width:100%;max-width:480px;justify-self:center}
+}
+@media(max-width:535px) {
+  #ps-aktuell {position:relative}
+  #entdecken #ps-aktuell .ps-fotolink {position:absolute;bottom:10px;left:10px;width:60px;font-size:.8rem;border:1px solid var(--rand);border-radius:8px}
+  #entdecken #ps-aktuell .ps-fotolink img {display:none}
+  #ps-aktuell:has(.ps-fotolink) .ps-symbol {margin-bottom:45px}
+}
+@media(max-width:360px) {
+  #entdecken #ps-aktuell .ps-fotolink {width:52px;font-size:.76rem}
+}
+
+/* 6.21d · Zwei neutrale Atome im Vergleich */
+#entdecken #ps-vergleichen {background:var(--kurs-hell);color:var(--dunkel);border-color:var(--dunkel)}
+@media(max-width:620px) {
+  #entdecken .ps-modus {gap:5px}
+  #entdecken .ps-modus button {flex:1 0 auto;padding-inline:5px;font-size:.88rem}
+}
+@media(max-width:370px) {
+  #entdecken .ps-modus button {font-size:.8rem;padding-inline:3px}
+}
+#ps-vergleich {
+  --pv-rand:clamp(12px,2.1vw,24px);
+  position:fixed;inset:0;margin:auto;width:min(760px,calc(100% - 18px));max-width:none;
+  max-height:96vh;max-height:96dvh;padding:0;overflow:auto;overscroll-behavior:contain;
+  border:1px solid var(--rand);border-radius:var(--r);background:var(--kurs-karte);
+  box-shadow:0 12px 64px #07182147;color:var(--kurs-text);font-size:1rem;
+  font-variant-numeric:tabular-nums;line-height:1.4
+}
+#ps-vergleich::backdrop {background:rgb(8 23 30 / .58)}
+.pv-kopf {
+  display:flex;align-items:center;justify-content:space-between;gap:6px;position:sticky;top:0;z-index:2;
+  padding:8px var(--pv-rand);background:var(--kurs-karte);border-bottom:1px solid var(--rand)
+}
+#ps-vergleich h2 {margin:0;color:inherit;font:500 clamp(1.3rem,3vw,1.8rem)/1.16 Georgia,serif;letter-spacing:-.025em}
+#entdecken .pv-zu {flex:none;background:var(--kurs-hell);color:var(--dunkel);border:none;width:44px;padding:0;font:1.6rem/1 Arial}
+.pv-inhalt {padding:12px var(--pv-rand) 16px}
+.pv-beispiele {display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:6px;color:var(--sek);font-size:.88rem}
+.pv-beispiele>span {margin-right:5px}
+#entdecken .pv-beispiele button {padding:4px 14px;min-height:36px;font-weight:650;font-size:.88rem}
+#entdecken .pv-beispiele button[aria-pressed=true] {color:var(--kurs-karte);background:var(--dunkel);border-color:transparent}
+.pv-auswahl {display:grid;grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr);gap:8px;align-items:center;margin:12px 0}
+#entdecken .pv-auswahl select {appearance:none;-webkit-appearance:none;width:100%;min-width:0;max-width:100%;height:44px;
+  padding:7px 25px 7px 10px;font-size:16px;text-overflow:ellipsis;
+  background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);
+  background-position:calc(100% - 14px) 50%,calc(100% - 9px) 50%;background-size:5px 5px;background-repeat:no-repeat}
+#entdecken #pv-tausch {padding:0;font-size:1.4rem;border:0;color:var(--dunkel);background:none}
+.pv-modelle {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pv-atom {text-align:center;min-width:0;padding:10px 6px;border-radius:12px;background:var(--kurs-hell)}
+.pv-name {display:flex;gap:8px;align-items:center;justify-content:center;color:var(--kurs-text);hyphens:auto}
+#entdecken .pv-name b {display:inline-grid;place-items:center;min-width:40px;padding:5px;border:1px solid var(--feldlinie);background:var(--fuellung);color:var(--feldtext);border-radius:7px;font-size:1.05rem}
+#ps-vergleich .ps-atom {width:min(100%,21vh,196px);min-width:min(100%,135px);font-family:Arial,sans-serif}
+.pv-folge {font-weight:700;font-size:1.1rem;color:var(--dunkel)}
+#ps-vergleich p {line-height:1.45;color:inherit;margin:0;font-size:.96rem}
+#ps-vergleich .pv-legende {text-align:center;font-size:.79rem;color:var(--sek);margin:7px 0}
+#ps-vergleich .pv-hinweis {text-align:center;font-size:.88rem;font-weight:650;margin-bottom:8px}
+#ps-vergleich table {width:100%;table-layout:fixed;border-collapse:collapse;line-height:1.25;margin:0;color:inherit;font-size:.98rem}
+#ps-vergleich tbody :is(td,th) {
+  color:inherit;vertical-align:middle;border:0;border-bottom:1px solid var(--rand);
+  text-align:center;padding:6px 4px;line-height:1.35;overflow-wrap:anywhere;hyphens:auto;background:none
+}
+#ps-vergleich tbody th {font-size:.87rem;font-weight:550;color:var(--sek);width:38%}
+#ps-vergleich td {font-weight:650}
+#ps-vergleich .pv-aussen :is(td,th) {font-weight:700;color:var(--aussen)}
+#ps-vergleich .pv-aussen td {font-size:1.15rem}
+.pv-frage {padding:12px 16px 3px;border-radius:10px;margin:12px 0 0;background:var(--kurs-hell);border-left:4px solid var(--dunkel)}
+.pv-frage>p {font-weight:650}
+#ps-vergleich details {background:none;border:0;margin:0;padding:0}
+#ps-vergleich summary {font-size:.93rem;line-height:1.4;padding:10px 0}
+#ps-vergleich .pv-frage details p {padding:0 0 12px}
+#ps-vergleich .pv-daten td {font-size:.88rem;font-weight:500}
+@media(max-width:520px) {
+  .pv-beispiele>span {display:none}
+  #entdecken .pv-beispiele button {flex:1;min-height:44px;padding-inline:3px}
+  .pv-auswahl {gap:2px;margin:8px 0}
+  #entdecken .pv-auswahl select {padding-inline:6px 21px}
+  .pv-modelle {gap:6px}
+  .pv-atom {padding:7px 3px}
+  .pv-name {flex-direction:column;gap:4px;font-size:.87rem}
+  #entdecken .pv-name b {font-size:.95rem}
+  .pv-folge {font-size:clamp(.71rem,3.55vw,.96rem)}
+  #ps-vergleich .pv-legende {font-size:.76rem}
+  #ps-vergleich tbody th {font-size:.8rem;width:44%}
+  #ps-vergleich tbody :is(th,td) {padding:6px 2px}
+  #ps-vergleich .pv-daten td {font-size:.8rem}
+  #ps-vergleich .pv-daten tbody th {width:33%}
+  .pv-frage {padding:10px 10px 2px}
+}
+.pv-feld {position:relative;min-width:0;overflow:hidden;border-radius:10px}
+.pv-feld span {display:none}
+#entdecken .pv-feld:focus-within {outline:2px solid var(--dunkel);outline-offset:2px}
+#entdecken .pv-feld select {display:block}
+#ps-vergleich .pv-mitte {width:40%}
+#ps-vergleich .pv-daten .pv-mitte {width:34%}
+@media(max-width:520px) {
+  #ps-vergleich .pv-mitte {width:48%}
+  #ps-vergleich .pv-feld span {
+    display:flex;align-items:center;justify-content:space-between;
+    font-weight:650;padding:0 10px;height:44px;background:var(--kurs-karte);
+    border:1px solid var(--rand);border-radius:10px
+  }
+  .pv-feld span::after {content:"";border:solid currentColor;border-width:0 2px 2px 0;width:6px;height:6px;transform:rotate(45deg);margin:0 1px 3px 4px}
+  #entdecken .pv-feld select {position:absolute;inset:0;opacity:0}
+}

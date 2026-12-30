@@ -415,6 +415,7 @@
   },
   {
     symbol:"Nh",
+    konfiguration:"[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p¹",
     bild:"Die japanische Flagge erinnert an den Namensursprung von Nihonium.",
     familie:"Borgruppe",
     frage:"Warum trägt Element 113 das Symbol Nh?",
@@ -474,6 +475,7 @@
   },
   {
     symbol:"Fl",
+    konfiguration:"[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p²",
     bild:"Goldfarbene Detektorfelder in einer Metallhalterung.",
     familie:"Kohlenstoffgruppe",
     frage:"Was verraten einzelne Fleroviumatome über ihre Anziehung zu Gold?",
@@ -545,6 +547,7 @@
   },
   {
     symbol:"Mc",
+    konfiguration:"[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p³",
     bild:"Runde Detektorfläche mit feinen Kontaktdrähten in einer Messkammer.",
     familie:"Stickstoffgruppe",
     frage:"Wie wird aus Moscovium ein anderes Element?",
@@ -604,6 +607,7 @@
   },
   {
     symbol:"Lv",
+    konfiguration:"[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p⁴",
     bild:"Strahlrohr zwischen großen roten Magneten in einer Beschleunigerhalle.",
     familie:"Chalkogene",
     frage:"Wie lange dauert es, zwei Livermoriumatome nachzuweisen?",
@@ -675,6 +679,7 @@
   },
   {
     symbol:"Ts",
+    konfiguration:"[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p⁵",
     bild:"Im zweiten und sechsten Feld der Halogenspalte sind Chlor und Tenness grün markiert.",
     familie:"Halogene",
     frage:"Warum steht Tenness in derselben Spalte wie Chlor?",
@@ -734,6 +739,7 @@
   },
   {
     symbol:"Og",
+    konfiguration:"[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p⁶",
     bild:"Blick in ein Vakuumrohr einer Beschleunigeranlage.",
     familie:"Edelgase",
     frage:"Woher weiß man, ob Oganesson ein Gas ist?",
@@ -1297,6 +1303,7 @@
   },
   {
     symbol:"Np",
+    konfiguration:"[Rn] 5f⁴ 6d¹ 7s²",
     bild:"Der blaue Planet Neptun mit einem kleinen Mond.",
     familie:"Actinoide",
     frage:"Warum erinnern die Namen benachbarter Elemente an einen Blick ins Sonnensystem?",
@@ -1308,6 +1315,7 @@
   },
   {
     symbol:"Pu",
+    konfiguration:"[Rn] 5f⁶ 7s²",
     bild:"Illustration der Raumsonde Cassini vor den Ringen des Saturn.",
     familie:"Actinoide",
     frage:"Wie bekam die Raumsonde Cassini fern der Sonne Strom?",
@@ -1319,6 +1327,7 @@
   },
   {
     symbol:"Am",
+    konfiguration:"[Rn] 5f⁷ 7s²",
     bild:"Rauch zieht an den Öffnungen eines Rauchmelders vorbei.",
     familie:"Actinoide",
     frage:"Wie bemerkt ein Ionisationsrauchmelder Rauch?",
@@ -1330,6 +1339,7 @@
   },
   {
     symbol:"Cm",
+    konfiguration:"[Rn] 5f⁷ 6d¹ 7s²",
     bild:"Der Messkopf eines Marsrovers berührt einen rötlichen Stein.",
     familie:"Actinoide",
     frage:"Wie bestimmte ein Marsrover die Bestandteile eines Steins?",
@@ -1341,6 +1351,7 @@
   },
   {
     symbol:"Bk",
+    konfiguration:"[Rn] 5f⁹ 7s²",
     bild:"Geschlossener metallischer Transportbehälter mit Seitengriffen.",
     familie:"Actinoide",
     frage:"Warum musste ein internationales Experiment mit Berkelium zügig beginnen?",
@@ -1352,6 +1363,7 @@
   },
   {
     symbol:"Cf",
+    konfiguration:"[Rn] 5f¹⁰ 7s²",
     bild:"Zwei zylindrische Messsonden mit Anschlusskabeln zum Neutronennachweis.",
     familie:"Actinoide",
     frage:"Wie kann ein Atomkern von selbst Neutronen freisetzen?",
@@ -1363,6 +1375,7 @@
   },
   {
     symbol:"Es",
+    konfiguration:"[Rn] 5f¹¹ 7s²",
     bild:"Eine Pinzette hält einen kleinen Probenhalter vor einem Mikroskop.",
     familie:"Actinoide",
     frage:"Wie wenig Material reicht zum Vermessen einer chemischen Bindung?",
@@ -1374,6 +1387,7 @@
   },
   {
     symbol:"Fm",
+    konfiguration:"[Rn] 5f¹² 7s²",
     bild:"Ringförmig angeordnete Detektoren zur Untersuchung von Atomkernen.",
     familie:"Actinoide",
     frage:"Wie viele Neutronen hat ein Kern von Fermium-257?",
@@ -1385,6 +1399,7 @@
   },
   {
     symbol:"Md",
+    konfiguration:"[Rn] 5f¹³ 7s²",
     bild:"Ein gebogenes Strahlrohr führt durch einen großen Ablenkmagneten.",
     familie:"Actinoide",
     frage:"Wie kann man ein neues Isotop eines längst bekannten Elements entdecken?",
@@ -1396,6 +1411,7 @@
   },
   {
     symbol:"No",
+    konfiguration:"[Rn] 5f¹⁴ 7s²",
     bild:"Einstellbare Optik eines Lasers für spektroskopische Messungen.",
     familie:"Actinoide",
     frage:"Wie findet man heraus, welches Licht ein einzelnes Nobeliumatom aufnimmt?",
@@ -1407,6 +1423,7 @@
   },
   {
     symbol:"Lr",
+    konfiguration:"[Rn] 5f¹⁴ 7s² 7p¹",
     bild:"Blick durch ein Kammerfenster auf eine glühende Metallwendel.",
     familie:"Actinoide",
     frage:"Wie fest hält Lawrencium sein am leichtesten ablösbares Elektron?",
@@ -1418,6 +1435,7 @@
   },
   {
     symbol:"Rf",
+    konfiguration:"[Rn] 5f¹⁴ 6d² 7s²",
     bild:"Durchsichtige Säule mit bernsteinfarbenen Ionenaustauscherkügelchen.",
     familie:"Titangruppe",
     frage:"Wie ermittelt man die Ladung eines Teilchens mit Rutherfordium?",
@@ -1429,6 +1447,7 @@
   },
   {
     symbol:"Db",
+    konfiguration:"[Rn] 5f¹⁴ 6d³ 7s²",
     bild:"Mehrere dünne Glasplättchen liegen fächerförmig übereinander.",
     familie:"Vanadiumgruppe",
     frage:"Wie kann Glas bei der Einordnung eines Elements helfen?",
@@ -1440,6 +1459,7 @@
   },
   {
     symbol:"Sg",
+    konfiguration:"[Rn] 5f¹⁴ 6d⁴ 7s²",
     bild:"Modell eines Kohlenstoffmonoxid-Moleküls mit einer schwarzen und einer roten Kugel.",
     familie:"Chromgruppe",
     frage:"Wie viele Atome stecken in der Formel Sg(CO)₆?",
@@ -1451,6 +1471,7 @@
   },
   {
     symbol:"Bh",
+    konfiguration:"[Rn] 5f¹⁴ 6d⁵ 7s²",
     bild:"Aufgewickelte Trennsäule in einem geöffneten Gaschromatographen.",
     familie:"Mangangruppe",
     frage:"Was konnten sechs Bohriumatome über eine Verbindung verraten?",
@@ -1462,6 +1483,7 @@
   },
   {
     symbol:"Hs",
+    konfiguration:"[Rn] 5f¹⁴ 6d⁶ 7s²",
     bild:"Gasleitungen mit mehreren farbig markierten Ventilen.",
     familie:"Eisengruppe",
     frage:"Wie kann ein schweres Element mit einem Gasstrom mitreisen?",
@@ -1473,6 +1495,7 @@
   },
   {
     symbol:"Mt",
+    konfiguration:"[Rn] 5f¹⁴ 6d⁷ 7s²",
     bild:"Schematische Darstellung einer Folge von Messimpulsen auf einem Bildschirm.",
     familie:"Cobaltgruppe",
     frage:"Wie erkennt man ein Element, wenn nur ein einziger Kern entsteht?",
@@ -1484,6 +1507,7 @@
   },
   {
     symbol:"Ds",
+    konfiguration:"[Rn] 5f¹⁴ 6d⁸ 7s²",
     bild:"Analoge Stoppuhr neben einem elektrischen Kontakt.",
     familie:"Nickelgruppe",
     frage:"Warum kann man den Zeitpunkt einer Elemententdeckung auf die Minute angeben?",
@@ -1495,6 +1519,7 @@
   },
   {
     symbol:"Rg",
+    konfiguration:"[Rn] 5f¹⁴ 6d⁹ 7s²",
     bild:"Drei schematische Messkurven mit unterschiedlich verteilten Impulsen.",
     familie:"Kupfergruppe",
     frage:"Warum sind drei Zerfallsfolgen aussagekräftiger als eine?",
@@ -1506,6 +1531,7 @@
   },
   {
     symbol:"Cn",
+    konfiguration:"[Rn] 5f¹⁴ 6d¹⁰ 7s²",
     bild:"Ein schmaler Goldstreifen auf einem bereiften Kühlkörper.",
     familie:"Zinkgruppe",
     frage:"Haftet Copernicium genauso stark an Gold wie Quecksilber?",
@@ -1531,6 +1557,21 @@
     if (halbmetalle.has(symbol)) return ['halb','Halbmetall'];
     return ['metall','Metall'];
   }
+  // Z 93–103: PDG 2024, Electronic Structure of the Elements. Ab Rf
+  // theoretische Besetzungen nach doi:10.1524/ract.2012.1965 (auch Ds, Rg).
+  // Hauptquantenzahl aus der Konfiguration lesen, auch bei der Ausnahme Pd.
+  const besetzungen = new Map();
+  function schalenFuer({symbol,konfiguration},nr) {
+    const kern = konfiguration.match(/^\[(\w+)\]/);
+    const zahlen = kern ? [...besetzungen.get(kern[1])] : [];
+    for (const [,n,hoch] of konfiguration.matchAll(/([1-7])[spdf]([⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g)) {
+      const anzahl = Number([...hoch].map(z => '⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(z)).join(''));
+      zahlen[n-1] = (zahlen[n-1] || 0) + anzahl;
+    }
+    if (zahlen.reduce((sum,n) => sum+n,0) !== nr) throw Error('Schalenbesetzung '+symbol);
+    besetzungen.set(symbol,zahlen);
+    return Object.freeze(zahlen);
+  }
   const daten = basis.map(([nr,symbol,name,periode,gruppe,wert,en]) => {
     const portr = portraets.find(p => p.symbol === symbol);
     const reihe = nr >= 57 && nr <= 71 ? 'Lanthanoide' : nr >= 89 && nr <= 103 ? 'Actinoide' : '';
@@ -1540,7 +1581,8 @@
     const [klasse,stoff] = einordnung(symbol,nr);
     // Kernstabilität unabhängig vom Stern in der Massentabelle.
     const radioaktiv = nr === 43 || nr === 61 || nr >= 83;
-    return Object.freeze({nr,symbol,name,periode,gruppe,reihe,masse,isotop,en,klasse,stoff,radioaktiv,...portr});
+    const schalen = schalenFuer(portr,nr);
+    return Object.freeze({schalen,nr,symbol,name,periode,gruppe,reihe,masse,isotop,en,klasse,stoff,radioaktiv,...portr});
   });
   window.SommerChemPSE = Object.freeze(daten);
   window.SommerChemElemente = Object.freeze(tagesfolge.map(symbol => daten.find(e => e.symbol === symbol)));

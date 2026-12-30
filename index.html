@@ -50,10 +50,11 @@
   </style>
   <link rel="stylesheet" href="lernstand.css?v=6.18">
   <link rel="stylesheet" href="Elemente/tageskarte.css?v=6.19c">
-  <script defer src="Elemente/daten.js?v=6.19f"></script>
-  <script defer src="Elemente/tageskarte.js?v=6.19e"></script>
+  <script defer src="Elemente/daten.js?v=6.21b"></script>
+  <script defer src="Elemente/fotos.js?v=6.21c"></script>
+  <script defer src="Elemente/tageskarte.js?v=6.21d"></script>
   <link rel="stylesheet" href="startseite.css?v=6.19f">
-  <link rel="stylesheet" href="Elemente/pse.css?v=6.19e">
+  <link rel="stylesheet" href="Elemente/pse.css?v=6.21d">
 </head>
 <body id="startseite">
   <a class="skip" href="#inhalt">Zum Inhalt</a>
@@ -295,13 +296,19 @@
         <button type="button" id="ps-heute"></button>
       </div>
       <div class="ps-panel">
+        <div class="ps-modus" role="group" aria-label="Ansicht der Elementkacheln">
+          <button type="button" aria-pressed="true" id="ps-kompakt">Kompakt</button>
+          <button type="button" aria-pressed="false" id="ps-erweitert">Erweitert</button>
+          <button type="button" id="ps-vergleichen" aria-haspopup="dialog" aria-controls="ps-vergleich">Vergleichen</button>
+          <small id="ps-lesart"></small>
+        </div>
         <div class="ps-schluessel" role="group" aria-label="Legende der Elementkacheln">
           <span><i data-stoff="nicht"></i>Nichtmetalle</span>
           <span><i data-stoff="halb"></i>Halbmetalle</span>
           <span><i data-stoff="metall"></i>Metalle</span>
           <span><i data-stoff="offen"></i>Zuordnung offen</span>
           <span id="ps-radio">Radioaktiv</span>
-          <span><b>EN</b> Elektronegativität</span>
+          <span class="ps-zusatz"><b>EN</b> Elektronegativität</span>
         </div>
         <div id="ps-gruppen" role="group" aria-labelledby="hg-titel" aria-describedby="hg-tasten">
           <span id="hg-titel">Hauptgruppen</span>
@@ -310,7 +317,17 @@
         </div>
         <div id="ps-tabelle">
           <section id="ps-aktuell" aria-label="Ausgewähltes Element" aria-live="polite" aria-atomic="true"></section>
-          <label class="ps-perioden">Periode <select id="ps-periode"></select></label>
+          <div class="ps-mobil">
+            <div class="ps-kopf"><strong>Periode antippen</strong>
+              <button type="button" id="ps-gross" aria-haspopup="dialog" aria-controls="ps-plan">↗ Vergrößern</button>
+            </div>
+            <div id="ps-mini" role="group" aria-label="Perioden im Überblick"></div>
+            <div class="ps-perioden">
+              <button type="button" id="ps-zurueck" aria-label="Vorige Periode">←</button>
+              <select aria-label="Periode" id="ps-periode"></select>
+              <button type="button" id="ps-weiter" aria-label="Nächste Periode">→</button>
+            </div>
+          </div>
           <div id="ps-felder" role="group" aria-label="Elemente nach Ordnungszahl" aria-describedby="ps-hilfe"></div>
         </div>
         <div class="ps-legende">
@@ -319,16 +336,64 @@
           <details>
             <summary>So liest du das PSE</summary>
             <p>Die Zahl über dem Symbol ist die Ordnungszahl. Sie gibt die Anzahl der Protonen im Atomkern an. Die Zeilen heißen Perioden, die Spalten Gruppen.</p>
-            <p><strong>Elektronegativität (EN).</strong> Die Zahl unter dem Elementsymbol gibt an, wie stark ein Atom die Elektronen einer Bindung anzieht. Je größer der Wert, desto stärker die Anziehung. Die Werte folgen der Pauling-Skala in der IQB-Formelsammlung auf S. 71. Ein Strich bedeutet, dass dort kein Wert angegeben ist.</p>
+            <p><strong>Elektronegativität (EN).</strong> Der unterste Wert in der erweiterten Ansicht gibt an, wie stark ein Atom die Elektronen einer Bindung anzieht. Je größer der Wert, desto stärker die Anziehung. Die Werte folgen der Pauling-Skala in der IQB-Formelsammlung auf S. 71. Ein Strich bedeutet, dass dort kein Wert angegeben ist.</p>
+            <p><strong>Bilder.</strong> Tippe auf „Foto“, um den elementaren Stoff zu sehen. Bei Gasen zeigen manche Aufnahmen, wie die Stoffe in einer Entladungsröhre leuchten. Wechsle zur Illustration, um den Bezug zur Frage zu sehen. Unter jedem Foto führen die Links zum Original und zur Lizenz.</p>
             <p><strong>Radioaktivität.</strong> Das Strahlensymbol markiert Elemente, bei denen alle bekannten Isotope radioaktiv sind. Ihre Atomkerne zerfallen spontan. Auch von unmarkierten Elementen gibt es radioaktive Isotope, etwa Kohlenstoff-14. Wie schnell die Kerne zerfallen, lässt sich am Symbol nicht ablesen.</p>
             <p><strong>Stoffklassen.</strong> Die Farben folgen dem PSE³ von Klett. Bei Arsen, Selen und Zinn hängt die Zuordnung von der Form des elementaren Stoffs ab. Wähle eine zweifarbige Kachel, um die Unterschiede zu sehen. Für die Elemente 113 bis 118 lässt Klett die Zuordnung offen.</p>
             <p>Die römischen Ziffern I bis VIII öffnen die Hauptgruppen. Sie stehen über den Gruppen 1, 2 und 13 bis 18. An der Hauptgruppennummer erkennst du, wie viele Außenelektronen ein neutrales Atom im Grundzustand hat. Helium hat nur zwei.</p>
             <p>Wie in der IQB-Formelsammlung auf S. 71 stehen La und Ac in Gruppe 3. Zwischen La und Hf gehören die Elemente 58–71, zwischen Ac und Rf die Elemente 90–103. Für diese beiden Abschnitte gibt die Tabelle keine einzelnen Gruppennummern an.</p>
-            <p>Die mittlere Atommasse berücksichtigt die Häufigkeiten der Isotope. Eine Isotopenmasse bezieht sich auf ein bestimmtes Isotop. Bei den Elementen 104–118 siehst du die ganzzahlige Massenzahl aus der IQB-Tabelle. Sie zählt Protonen und Neutronen zusammen.</p>
+            <p>In der erweiterten Ansicht steht direkt unter dem Symbol die Masse in u. Die mittlere Atommasse berücksichtigt die Häufigkeiten der Isotope. Ein Sternchen (*) kennzeichnet eine Isotopenmasse. Sie bezieht sich auf ein bestimmtes Isotop. Bei den Elementen 104–118 siehst du die ganzzahlige Massenzahl in eckigen Klammern aus der IQB-Tabelle. Sie zählt Protonen und Neutronen zusammen.</p>
             <p id="ps-hilfe">Mit den Pfeiltasten wechselst du zwischen Feldern. Die Eingabetaste oder die Leertaste wählt ein Element aus. Mit Pos1 und Ende springst du zum ersten oder letzten sichtbaren Element.</p>
           </details>
         </div>
       </div>
+      <dialog id="ps-plan" aria-labelledby="ps-plan-titel">
+        <div class="ps-kopf"><strong id="ps-plan-titel">Element auswählen</strong>
+          <button type="button" id="ps-plan-zu" autofocus>Schließen ×</button>
+        </div>
+        <small>Wische zur Seite, um alle Gruppen zu sehen.</small>
+        <div class="ps-planfeld">
+          <div id="ps-zeilennummern" aria-hidden="true"></div>
+          <div class="ps-rollen"><div id="ps-gesamt"></div></div>
+        </div>
+      </dialog>
+      <dialog id="ps-vergleich" aria-labelledby="pv-titel">
+        <div class="pv-kopf">
+          <h2 id="pv-titel">Elemente vergleichen</h2>
+          <button type="button" class="pv-zu" aria-label="Vergleich schließen" autofocus>×</button>
+        </div>
+        <div class="pv-inhalt">
+          <div class="pv-beispiele" role="group" aria-label="Beispielpaare">
+            <span>Beispiele</span>
+            <button type="button" data-paar="11,12">Na · Mg</button>
+            <button type="button" data-paar="3,11">Li · Na</button>
+            <button type="button" data-paar="2,10">He · Ne</button>
+          </div>
+          <div class="pv-auswahl">
+            <div class="pv-feld"><span aria-hidden="true"></span><select id="pv-links" aria-label="Linkes Element"></select></div>
+            <button type="button" id="pv-tausch" title="Seiten tauschen" aria-label="Seiten tauschen">⇄</button>
+            <div class="pv-feld"><span aria-hidden="true"></span><select id="pv-rechts" aria-label="Rechtes Element"></select></div>
+          </div>
+          <div id="pv-ergebnis"></div>
+          <div class="ps-sr" id="pv-status" role="status"></div>
+        </div>
+      </dialog>
+      <dialog id="ps-lichtbox" aria-labelledby="ps-fototitel">
+        <div class="ps-kopf"><strong id="ps-fototitel"></strong>
+          <button type="button" autofocus>Schließen ×</button>
+        </div>
+        <figure>
+          <div class="ps-motive" role="group" aria-label="Bild auswählen"></div>
+          <img alt="">
+          <figcaption aria-live="polite"></figcaption>
+        </figure>
+      </dialog>
+      <dialog id="ps-grafik" aria-labelledby="ps-modelltitel">
+        <div class="ps-kopf"><strong id="ps-modelltitel"></strong>
+          <button type="button" id="ps-grafik-zu" autofocus>Schließen ×</button>
+        </div>
+        <div id="ps-detail"></div>
+      </dialog>
       <dialog id="ps-gruppeninfo" aria-labelledby="hg-nummer hg-name" aria-describedby="hg-elektronen hg-text">
         <button type="button" id="hg-schliessen" aria-label="Gruppeninfo schließen" autofocus>×</button>
         <div aria-live="polite" aria-atomic="true">
