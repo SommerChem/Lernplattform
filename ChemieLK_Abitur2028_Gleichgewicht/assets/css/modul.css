@@ -299,15 +299,15 @@
   }
   .ester-lab :is(.controls, .legend, .collision-key) { overflow-wrap: anywhere; }
 
-  html body:is(.equilibrium, .ester-lab) :is(a, button, summary, select, input, textarea, [tabindex]):focus {
+  html body:is(.equilibrium, .ester-lab) :is(a, button, summary, select, input, textarea, [tabindex]):focus-visible {
     outline: 3px solid var(--kurs-akzent);
     outline-offset: 3px;
   }
-  html body:is(.equilibrium, .ester-lab) :is(.kurskopf .brand, .kurskopf nav > a, .kurskopf nav > button, .palette-toggle, .cover .btn):focus {
+  html body:is(.equilibrium, .ester-lab) :is(.kurskopf .brand, .kurskopf nav > a, .kurskopf nav > button, .palette-toggle, .cover .btn):focus-visible {
     outline-color: #f3f8f2;
   }
-  html body:is(.equilibrium, .ester-lab) .palette-options button:focus { outline-offset: -2px; }
-  html body.equilibrium :is(.scroll-region, main):focus { outline-offset: -3px; }
+  html body:is(.equilibrium, .ester-lab) .palette-options button:focus-visible { outline-offset: -2px; }
+  html body.equilibrium :is(.scroll-region, main):focus-visible { outline-offset: -3px; }
   html body:is(.equilibrium, .ester-lab) .skip {
     position: fixed;
     top: .5rem;
