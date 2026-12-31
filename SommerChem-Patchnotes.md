@@ -4,15 +4,26 @@
 
 | Stand | Was ist verfügbar? |
 | --- | --- |
-| Lokal | **6.24** · 342 Multiple-Choice-Fragen in 57 Schnellchecks auf `main`. |
+| Lokal | **7.0a** · Lernbereichsauswahl und Klasse 10 als Pilot auf `develop-7`. LK auf Basis von 6.24 mit 342 Fragen in 57 Schnellchecks. |
 | Freigaben | Module 00–02 sind offen. Modul 03 bleibt gesperrt. Neo Tokio ist über die Schnellchecks in 00–02 erreichbar. Vegas und Abitur-Endgegner bleiben gesperrt. |
-| Bereits geprüft | Fragen, Lösungsschlüssel, Auswertung, alte und neue Lernstände, Sicherungen und Neo Tokio mit isolierten Testdaten. |
-| Offen | Sichtprüfung bei 360 px und Tastaturbedienung im Browser. |
-| Veröffentlichung | 6.24 ist ausschließlich lokal. Letzte dokumentierte Live-Stichprobe am 30.12.2026 für 6.20.3. |
+| Bereits geprüft | Bereichswechsel, gespeicherte Auswahl, Direktlinks, Lernstand und Freigaben mit isolierten Testdaten in Chrome. |
+| Offen | Persönliche Sichtprüfung und manueller Commit in GitHub Desktop. |
+| Veröffentlichung | 7.0a ist ausschließlich lokal. Letzte dokumentierte Live-Stichprobe am 30.12.2026 für 6.20.3. |
 
 ## Dezember 2026
 
 Das Datum bezeichnet den lokalen Abschluss oder den Paketabschluss. Die jüngsten Änderungen stehen oben. Zusammengehörige Arbeitsschritte sind unter ihrem gemeinsamen Uploadpaket gebündelt. Die Angaben zum Online-Stand stammen aus den damaligen Übergabeberichten.
+
+### 31.12.2026 · 7.0a · Mehrstufenarchitektur und Klasse-10-Pilotbereich
+
+- **Basis** · `develop-7` ab `40ebb64`, lokaler Merge von `main` (`84419df`, einschließlich 6.24) ohne Commit. Die Konflikte in `.gitignore` und den Patchnotes sind gelöst. Beide Ausschlussregeln, der V7-Starter und die bisherige Versionshistorie bleiben erhalten.
+- **Einstieg** · Das Register in `lernbereiche.js` ordnet den Bereichen `lk` und `klasse-10` ihre Module zu. Die Startseite nutzt dasselbe Titelbild und die gemeinsame Farbwahl. Nur im LK werden die Modulübersicht, Lernaufträge und Lernstandsdialoge aktiviert. Klasse 10 zeigt den Vorbereitungsstand. Über „Lernbereich wechseln“ gelangt man zurück zur Auswahl.
+- **Lernstände** · Die Auswahl nutzt ausschließlich `sommerchem:<Basispfad>lernbereich:v1`. Bestehende LK-Schlüssel und Datenformate bleiben unverändert. Ohne Auswahl führen erkennbare LK-Lernstände direkt zum LK. LK-Direktlinks haben auch bei gespeicherter Klasse 10 Vorrang. Die Auswahl und der Pilot lösen keine LK-Wiederherstellung oder Belohnung aus. Neue Fachkennungen folgen dem Schema `Bereich/Modul/Aufgabe`. Die Auswahl dient der Navigation und bietet keinen Zugangsschutz.
+- **Dateien für 7.0a** · `index.html`, `lernbereiche.js`, `startseite.js`, `startseite.css`, `lernstand-speicher.js`, `lernstand.js`, `mein-lernstand.js`, `schnellcheck/stand.js`, `ChemieLK_Abitur2028_Gleichgewicht/assets/js/theme.js`, `SommerChem-Vorschau.command` und diese Patchnotes.
+- **Geprüft** · Chrome mit separatem Testprofil, Erstbesuch, erkannter LK-Bestand, Neuladen und Browserneustart, Zurück, Mobilmenü, Module 00–02, Sperre 03, PSE und B01-Schnellcheck mit Fortsetzen. Die gespeicherten LK-Werte und Exportfelder blieben bei LK → Klasse 10 → LK identisch. Bei 44 simulierten Abschlüssen in 00–02 wurde Neo Tokio erst im LK vergeben. Alte Kapitel- und Lernstandslinks sowie ein temporärer Testauftrag mit Antwort und Rückweg über S07 funktionierten. Der reguläre Auftragskatalog war leer.
+- **Darstellung und Grenzen** · Stichproben bei 320, 360, 390, 768 und 1366 px, Tastaturauswahl und Navigation bei gesperrtem Speicher. Keine abgeschnittenen Bedienelemente, JavaScript-Fehler oder fehlenden Ressourcen in den geprüften Abläufen. Keine physischen Mobilgeräte, weiteren Browser oder vollständige Kapitelprüfung. Ohne Browserspeicher gilt die Auswahl nur für die jeweilige URL.
+- **Lokale Vorschau** · Im Terminal im Repository `./SommerChem-Vorschau.command --schueler` starten. Die Schüleransicht öffnet sich auf `http://127.0.0.1:18767/`. Mit `?bereich=auswahl` lässt sich die Auswahl direkt aufrufen. Ein Doppelklick auf `SommerChem-Vorschau.command` öffnet weiterhin die Lehrkraft-Vorschau mit erweiterten Freigaben auf Port 18765. Getrennte Browserspeicher, beide Server mit Ctrl+C beenden. Beide Varianten mit `--test` geprüft, Browsertests in der Schüleransicht.
+- **Ausblick** · 7.0b ergänzt Klassen und differenzierte Freigaben. 7.0c trennt die fachlichen Lernstände vollständig und behandelt die Migration.
 
 ### 31.12.2026 · 6.24 · Multiple Choice in den Schnellchecks
 

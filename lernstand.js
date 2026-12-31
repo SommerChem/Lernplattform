@@ -1,5 +1,6 @@
 (() => {
   'use strict';
+  if (!window.LKTransfer) return;
   const el=id=>document.getElementById('ls-'+id);
   const api=window.LKTransfer, dlg=el('dialog'), status=el('status');
   let opener=el('open');

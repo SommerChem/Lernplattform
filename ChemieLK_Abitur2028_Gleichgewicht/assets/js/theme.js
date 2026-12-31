@@ -3,6 +3,7 @@
     const transferRoot=new URL('../../../',document.currentScript.src);
     const transferKey='chemie-lk-2028:'+transferRoot.pathname+'transfer:v1:';
     const journalKey=transferKey+'journal';
+    const lkAktiv = !window.SommerChemBereiche || SommerChemBereiche.aktiv === 'lk';
 
     let stopped=false;
     try {
@@ -10,14 +11,16 @@
         if(marker!==null&&!marker.startsWith('U')){
             stopped=true;
             if(!window.LKTransfer && ![transferRoot.pathname,transferRoot.pathname+'index.html'].includes(location.pathname))
-                location.replace(new URL('index.html',transferRoot).href);
+                location.replace(new URL('index.html?bereich=lk',transferRoot).href);
         }
     } catch { stopped=true; }
-    window.lkSchreibspeicher=()=>{
+    function schreibspeicher() {
         if(stopped)throw Error('Speicher nicht verfügbar oder Übertragung offen');
         return localStorage;
-    };
-    window.lkRegulaer=ids=>{
+    }
+    // Farbpräferenzen sind gemeinsam. Nur der LK bekommt die Schreibzugriffe für Fachdaten.
+    if (lkAktiv) window.lkSchreibspeicher = schreibspeicher;
+    if (lkAktiv) window.lkRegulaer=ids=>{
         try{
             const storage=window.lkSchreibspeicher(),k=transferKey+'regulaer';
             const known=JSON.parse(storage.getItem(k)||'[]');
@@ -68,7 +71,7 @@
     }
     function write(key, value, session = false) {
         try {
-            const storage = session ? sessionStorage : window.lkSchreibspeicher();
+            const storage = session ? sessionStorage : schreibspeicher();
             if (value === null) storage.removeItem(key);
             else storage.setItem(key, value);
             return true;
@@ -667,7 +670,7 @@
             buttons[next].focus();
         });
         apply();
-        designs();
+        if (lkAktiv) designs();
     });
     readPreferences();
     apply();

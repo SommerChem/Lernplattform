@@ -7,20 +7,23 @@
   <title>SommerChem · Themenübersicht</title>
   <script src="Lernauftraege/katalog.js?v=6.17g"></script>
   <script src="Lernauftraege/modell.js?v=6.17g"></script>
-  <script src="schnellcheck/stand.js?v=6.24"></script>
-<script src="schnellcheck/register.js?v=6.24"></script>
-<script src="lernstand-vertrag.js?v=6.20"></script>
+  <script src="schnellcheck/stand.js?v=7.0a"></script>
+  <script src="schnellcheck/register.js?v=6.24"></script>
+  <script src="lernstand-vertrag.js?v=6.20"></script>
   <script src="lernstand-vergleich.js?v=6.20"></script>
-  <script src="lernstand-speicher.js?v=6.20"></script>
-  <script defer src="lernstand.js?v=6.20"></script>
+  <script src="lernbereiche.js?v=7.0a"></script>
+  <script src="lernstand-speicher.js?v=7.0a"></script>
+  <script defer src="startseite.js?v=7.0a"></script>
+  <script defer src="lernstand.js?v=7.0a"></script>
   <script>
     (() => {
       function legacy() {
         if(window.LKTransfer?.blocked)return;
-        if (!/^#(?:kapitel|pruefung|training|originale|fortschritt|wiederholen)(?:\/|$)/.test(location.hash)) return;
-        const url = new URL('ChemieLK_Abitur2028_Gleichgewicht/index.html', location.href);
+        if (!SommerChemBereiche.legacy()) return;
+        const url = new URL(SommerChemBereiche.register.lk.module['01'] + 'index.html', location.href);
         url.hash = location.hash;
         url.search = location.search;
+        url.searchParams.delete('bereich');
         location.replace(url.href);
       }
       legacy();
@@ -28,16 +31,15 @@
     })();
   </script>
   <link rel="icon" href="ChemieLK_Abitur2028_Gleichgewicht/assets/zeichen.svg">
-  <script src="ChemieLK_Abitur2028_Gleichgewicht/assets/js/theme.js?v=6.17g"></script>
+  <script src="ChemieLK_Abitur2028_Gleichgewicht/assets/js/theme.js?v=7.0a"></script>
   <link rel="stylesheet" href="SaeureBase/atlas.css?v=4">
   <link rel="stylesheet" href="kursdesign.css?v=6.17g">
   <script src="kurszugang.js?v=6.9b"></script>
   <link rel="stylesheet" href="freigabe.css?v=6.9b">
   <script defer src="Grundlagen/zugang.js"></script>
   <link rel="stylesheet" href="Lernauftraege/ansicht.css?v=6.17g">
-  <script defer src="startseite.js?v=6.19b"></script>
   <script defer src="Lernauftraege/ansicht.js?v=6.19b"></script>
-  <script defer src="mein-lernstand.js?v=6.20"></script>
+  <script defer src="mein-lernstand.js?v=7.0a"></script>
   <style>
     html body .photo-cover h1 { font-size:clamp(26px,3.8vw,48px); hyphens:none; }
     .photo-cover > div { padding-block:clamp(24px,3vw,40px); }
@@ -53,7 +55,7 @@
   <script defer src="Elemente/daten.js?v=6.21b"></script>
   <script defer src="Elemente/fotos.js?v=6.21c"></script>
   <script defer src="Elemente/tageskarte.js?v=6.21d"></script>
-  <link rel="stylesheet" href="startseite.css?v=6.19f">
+  <link rel="stylesheet" href="startseite.css?v=7.0a">
   <link rel="stylesheet" href="Elemente/pse.css?v=6.21d">
 </head>
 <body id="startseite">
@@ -93,19 +95,24 @@
     </div>
   </header>
   <main class="wrap" id="inhalt" tabindex="-1">
+    <template id="lk-status">
     <span id="lernstand" hidden></span>
     <p id="ls-info" role="status" hidden></p>
     <button id="ls-open" type="button" aria-haspopup="dialog" aria-controls="ls-dialog" hidden>Lernstand sichern und laden</button>
     <p id="wechselwarnung" class="la-warnung" hidden tabindex="-1"></p>
+    </template>
     <div id="startinhalt">
       <section class="cover photo-cover">
         <div>
           <div class="over">Leistungsfach · Abitur 2028</div>
           <h1>Chemie verstehen.<br>Üben. Entdecken.</h1>
           <p>Wähle ein Thema, wiederhole die Grundlagen oder starte direkt mit den Aufgaben.</p>
+          <a id="bereichswechsel" href="?bereich=auswahl">Lernbereich wechseln</a>
         </div>
         <figure><img src="bilder/fluoreszenzkolben.jpg" width="1500" height="2000" alt="Drei Erlenmeyerkolben mit rot, türkis und orange fluoreszierenden Lösungen."></figure>
       </section>
+      <nav id="bereichswahl" aria-label="Lernbereich wählen" hidden></nav>
+      <template id="lk-module">
       <div class="ueberblick">
         <div class="links">
           <section class="startkarte" id="aktuell" aria-labelledby="auftragskopf">
@@ -143,12 +150,12 @@
         <section aria-labelledby="gleichgewichte">
           <h2 class="section" id="gleichgewichte">Gleichgewichte</h2>
           <div class="modules">
-            <a class="tile" href="ChemieLK_Abitur2028_Gleichgewicht/index.html#start">
+            <a class="tile" id="modul01">
               <span class="over">Modul 01</span>
               <h3 class="serif">Chemisches Gleichgewicht</h3>
               <span class="go">Modul öffnen →</span>
             </a>
-            <a class="tile" href="SaeureBase/index.html">
+            <a class="tile" id="modul02">
               <span class="over">Modul 02</span>
               <h3 class="serif">Säure-Base-Gleichgewichte</h3>
               <span class="go">Modul öffnen →</span>
@@ -163,25 +170,6 @@
               <h3 class="serif">Aminosäuren, Peptide und Proteine</h3>
               <span class="sperrstatus">Noch nicht freigegeben</span>
             </div>
-            <script>
-              kurszugang.modul03.then(zugang => {
-                const kachel = document.getElementById('modul03');
-                if (!zugang.aktiv) {
-                  kachel.querySelector('.sperrstatus').insertAdjacentHTML('afterbegin', kurszugang.schloss + ' ');
-                  return;
-                }
-                const link = document.createElement('a');
-                link.className = 'tile';
-                link.id = kachel.id;
-                link.href = 'Naturstoffe/Aminosaeuren/index.html';
-                link.append(kachel.querySelector('.over'), kachel.querySelector('h3'));
-                link.append(document.createElement('span'));
-                link.lastChild.className = 'go';
-                link.lastChild.textContent = zugang.alle ? 'Modul öffnen' : 'Teilweise freigegeben';
-                if (!zugang.alle) link.lastChild.classList.add('teilweise');
-                kachel.replaceWith(link);
-              });
-            </script>
             <div class="tile sperre" id="modul04">
               <span class="over">Modul 04</span>
               <h3>Kohlenhydrate</h3>
@@ -195,7 +183,9 @@
           </div>
         </section>
       </section>
+      </template>
     </div>
+    <template id="lk-werkzeuge">
     <a class="rueckweg" href="#startseite" hidden>← Zurück zur Startseite</a>
     <dialog id="ml-dialog" aria-labelledby="ml-title">
       <header>
@@ -419,6 +409,7 @@
         <a href="#startseite">Zur Startseite</a>
       </div>
     </section>
+    </template>
   </main>
   <div class="wrap">
     <footer class="foot">

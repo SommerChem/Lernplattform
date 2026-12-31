@@ -1,6 +1,68 @@
 (() => {
   'use strict';
   const by = id => document.getElementById(id);
+  const {aktiv, register, waehlen} = SommerChemBereiche;
+  const wahl = by('bereichswahl');
+  const wechsel = by('bereichswechsel');
+  const templates = document.querySelectorAll('template[id^="lk-"]');
+  if (aktiv !== 'lk') {
+    for (const t of templates) t.remove();
+    by('hauptmenue').remove();
+    by('menue').remove();
+    by('werkzeuge').querySelector('a').remove();
+    document.querySelector('.foot').remove();
+    const bereich = register[aktiv];
+    const titel = bereich?.titel || 'Lernbereich wählen';
+    document.title = 'SommerChem · ' + titel;
+    document.querySelector('.brand').href = '?bereich=auswahl';
+    document.querySelector('.brand small').textContent = bereich?.titel || 'Chemie';
+    document.querySelector('.photo-cover .over').textContent = bereich?.zusatz || 'SommerChem';
+    document.querySelector('.photo-cover h1').textContent = titel;
+    document.querySelector('.photo-cover p').textContent = bereich?.hinweis ||
+      'Deine Auswahl bleibt in diesem Browser gespeichert. Du kannst sie jederzeit ändern.';
+    if (!bereich) {
+      wechsel.remove();
+      for (const [id, eintrag] of Object.entries(register)) {
+        const link = document.createElement('a');
+        link.className = 'startkarte';
+        link.href = '?bereich=' + id;
+        const name = document.createElement('strong');
+        name.textContent = eintrag.titel;
+        const info = document.createElement('span');
+        info.textContent = eintrag.zusatz;
+        link.append(info, name);
+        link.addEventListener('click', event => {
+          if (!event.defaultPrevented && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) waehlen(id);
+        });
+        wahl.append(link);
+      }
+      wahl.hidden = false;
+    }
+    document.documentElement.classList.remove('bereich-laedt');
+    return;
+  }
+  wahl.remove();
+  for (const t of templates) t.replaceWith(t.content);
+  const {module} = register.lk;
+  by('modul01').href = module['01'] + 'index.html#start';
+  by('modul02').href = module['02'] + 'index.html';
+  kurszugang.modul03.then(zugang => {
+    const kachel = document.getElementById('modul03');
+    if (!zugang.aktiv) {
+      kachel.querySelector('.sperrstatus').insertAdjacentHTML('afterbegin', kurszugang.schloss + ' ');
+      return;
+    }
+    const link = document.createElement('a');
+    link.className = 'tile';
+    link.id = kachel.id;
+    link.href = module['03'] + 'index.html';
+    link.append(kachel.querySelector('.over'), kachel.querySelector('h3'));
+    link.append(document.createElement('span'));
+    link.lastChild.className = 'go';
+    link.lastChild.textContent = zugang.alle ? 'Modul öffnen' : 'Teilweise freigegeben';
+    if (!zugang.alle) link.lastChild.classList.add('teilweise');
+    kachel.replaceWith(link);
+  });
   const menu = by('menue'), nav = by('hauptmenue');
   const klein = matchMedia('(max-width: 960px)');
   function schalten(offen) {

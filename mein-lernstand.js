@@ -1,6 +1,7 @@
 // Anzeige aus einer flüchtigen, geprüften Kopie. Kein Schreibzugriff auf das Profil.
 (()=>{
   'use strict';
+  if (!window.LKTransfer) return;
   const by=id=>document.getElementById('ml-'+id);
   const dialog=by('dialog'), body=by('body');
   const node=(tag,text='',cls='')=>{

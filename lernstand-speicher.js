@@ -1,6 +1,7 @@
 // Immer vor dem ersten automatischen Schreiben auf der Themenübersicht laden.
 window.LKTransfer = (() => {
   'use strict';
+  if (window.SommerChemBereiche && SommerChemBereiche.aktiv !== 'lk') return;
   const {json,eq,assert,own,readJSON,decode,oldG,snapshot,encodeLegacy,verify,compare,
     physical,keys,keyG,tag,prefixes,reward,fresh,choice,isMark,limit,content,earnedIDs,lengthUTF}=LKVertrag;
   const version='6.20', base=new URL('.',document.currentScript.src).pathname;

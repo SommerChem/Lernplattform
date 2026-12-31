@@ -136,3 +136,22 @@ html:not([data-welt]) #startseite .photo-cover > div {
 #themenmodule .tile#modul03::before {--symbol:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23963e79%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M9%2010%2016%206M9%2014l7%204M9%2012a3.5%203.5%200%201%201-7%200%203.5%203.5%200%201%201%207%200M22%205a3%203%200%201%201-6%200%203%203%200%201%201%206%200M22%2019a3%203%200%201%201-6%200%203%203%200%201%201%206%200%22/%3E%3C/svg%3E");background-color:#f5e4f0}
 #themenmodule .tile#modul04::before {--symbol:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23386b54%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%203%2021%208v9l-9%205-9-5V8ZM3%208V3M21%208l2-2M12%2022v-5%22/%3E%3C/svg%3E");background-color:#eaf1de}
 #themenmodule .tile#modul05::before {--symbol:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%238d5427%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%204v16M3%206h5l4-3%205%203h4M3%2012h5l4-3%205%203h4M3%2018h5l4-3%205%203h4%22/%3E%3C/svg%3E");background-color:#f6e8df}
+
+/* Die Auswahl nutzt das gleiche Titelbild und die Karten der Startseite. */
+.bereich-laedt #startseite {visibility:hidden}
+#startseite #bereichswechsel {
+  display:inline-flex;align-items:center;min-height:44px;margin:6px 0 -10px;
+  color:inherit;font-size:.94rem;font-weight:650;text-underline-offset:4px
+}
+#bereichswahl {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:24px}
+#bereichswahl a {
+  display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:center;
+  gap:5px 16px;text-decoration:none;transition:border-color .15s
+}
+#bereichswahl a:is(:hover,:focus-visible) {border-color:var(--sc-farbe)}
+#bereichswahl span {color:var(--sc-farbe);font-size:.85rem;font-weight:700}
+#bereichswahl strong {grid-column:1;font:500 clamp(1.35rem,2.4vw,1.9rem)/1.2 Georgia,serif;letter-spacing:-.025em}
+#bereichswahl a::after {content:"→";grid-area:1/2/3;align-self:center;color:var(--sc-farbe);font-size:1.55rem}
+@media(max-width:680px) {
+  #bereichswahl {grid-template-columns:1fr;gap:12px}
+}
