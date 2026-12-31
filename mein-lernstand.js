@@ -187,7 +187,7 @@
     // Gleiche Gruppen und Modulabschlüsse wie in lernabschluss.js.
     const open=new Set(LKVertrag.overview.tasks.filter(t=>t.m==='00'?basic.offen(t.chapter):t.m==='03'?amino.erlaubt(t.chapter):true).map(t=>t.key));
     const groups=LKVertrag.groupTasks.map(keys=>keys.every(k=>open.has(k)));
-    const extras={ST18:groups[4],W05:groups[5],ST16:groups[5],W10:groups[8],ST17:groups[8],W04:groups[9],W12:groups[13],W03:groups.slice(0,5).every(Boolean),W02:groups.slice(7,11).every(Boolean)};
+    const extras={W16:true,ST18:groups[4],W05:groups[5],ST16:groups[5],W10:groups[8],ST17:groups[8],W04:groups[9],W12:groups[13],W03:groups.slice(0,5).every(Boolean),W02:groups.slice(7,11).every(Boolean)};
     const later=count(ids,id=>!have(id)&&!(extras[id]??groups[Number(id.slice(2))-1]));
     if(later)box.append(node('p',later===1?'Eine Belohnung ist erst später erreichbar.':later+' Belohnungen sind erst später erreichbar.','muted'));
     body.append(box);
@@ -197,7 +197,7 @@
     const items=window.lkSammlung().filter(item=>earned.includes(parent(item.id)));
     collectionProgress(earned,basic,amino);
     const hold=new Set(doc.held||[]);
-    if(earned.length===LKVertrag.earnedIDs.length&&!hold.size)earned.forEach(id=>hold.add(id));
+    if(LKVertrag.volleSammlung(earned)&&!hold.size)earned.forEach(id=>hold.add(id));
     const action=node('button','Farbauswahl öffnen →');
     action.type='button';action.id='ml-colors';
     action.onclick=()=>child(document.querySelector('.palette-toggle'),action);

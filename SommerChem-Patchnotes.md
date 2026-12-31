@@ -4,18 +4,26 @@
 
 | Stand | Was ist verfügbar? |
 | --- | --- |
-| Lokal | **6.23d** · Farbauswahl und Startseite überarbeitet. Optik von Vegas After Dark und Neo Tokio (6.23b) am 31.12.2026 freigegeben. Vegas, Neo Tokio, Backrooms (6.23a) und „Abitur-Endgegner“ (6.22b) bleiben lokal, ohne Kursfreischaltung und von Uploadpaketen ausgeschlossen |
-| Upload vorbereitet | `Upload_Update_6.23d.zip` · Basis 6.20.3 oder 6.21e · 2 Dateien · unabhängig von 6.21e · Onlinegang offen |
-| PSE-Paket | `Upload_Update_6.21e.zip` · Basis 6.20.3 · 93 Dateien · Onlinegang unbestätigt |
-| Zuletzt online geprüft | **6.20.3** · 30.12.2026 · Modul 01 und Esterlabor |
-| Bereits geprüft | 6.23d · Skripttest der Paletten und CSS-Kontrolle bestanden. ZIP-Inhalt und Public-Abgleich geprüft. Sichtprüfung offen. 6.23c · Offline-Start in Chrome, Kapitel 00–02, Weltwechsel, Schnellcheck bis zum Neustart und unveränderte Browserspeicher. Tastatur und Kontraste stichprobenartig geprüft. Reduzierte Bewegung und Mobilbreiten simuliert, kein Test am Smartphone. Frühere Prüfstände unverändert. |
-| Offen | Außenrahmen um den ganzen Inhaltsbereich nach Antippen gemeldet. In der Live-Stichprobe zu G01 und Modulübersicht per Mausklick nicht reproduziert. |
-| Nächster Schritt | Die Schnellcheck-Bedingungen für Vegas und Neo Tokio später gemeinsam und für jede Welt getrennt festlegen. Bei Backrooms stehen Designabnahme und separate Schnellcheck-Bedingung aus. Freischaltbedingung für „Abitur-Endgegner“ weiter offen. |
-| Freigaben | Module 00–02 sind offen. Modul 03 ist lokal zum Arbeiten geöffnet und in der öffentlichen Fassung gesperrt. Module 04 und 05 sind in Planung. |
+| Lokal | **6.24** · 342 Multiple-Choice-Fragen in 57 Schnellchecks auf `main`. |
+| Freigaben | Module 00–02 sind offen. Modul 03 bleibt gesperrt. Neo Tokio ist über die Schnellchecks in 00–02 erreichbar. Vegas und Abitur-Endgegner bleiben gesperrt. |
+| Bereits geprüft | Fragen, Lösungsschlüssel, Auswertung, alte und neue Lernstände, Sicherungen und Neo Tokio mit isolierten Testdaten. |
+| Offen | Sichtprüfung bei 360 px und Tastaturbedienung im Browser. |
+| Veröffentlichung | 6.24 ist ausschließlich lokal. Letzte dokumentierte Live-Stichprobe am 30.12.2026 für 6.20.3. |
 
 ## Dezember 2026
 
 Das Datum bezeichnet den lokalen Abschluss oder den Paketabschluss. Die jüngsten Änderungen stehen oben. Zusammengehörige Arbeitsschritte sind unter ihrem gemeinsamen Uploadpaket gebündelt. Die Angaben zum Online-Stand stammen aus den damaligen Übergabeberichten.
+
+### 31.12.2026 · 6.24 · Multiple Choice in den Schnellchecks
+
+**Nur lokal auf `main`** · 55 neue Fragen in 47 Kapiteln · 33 mit einer richtigen Antwort und 22 mit mehreren richtigen Antworten
+
+- **00 Grundlagen** · 105 → 124 in 17 ergänzten Kapiteln. Die Lernenden prüfen unter anderem Einheiten, erkennen den begrenzenden Stoff am Teilchenbild und unterscheiden beim Verdünnen die Teilchenzahl im Gefäß von der Konzentration.
+- **01 Chemisches Gleichgewicht** · 25 → 34 in allen fünf Kapiteln. Neu sind unter anderem die Deutung einer Nettorate, der Vergleich von Umsatz und Durchsatz sowie das Nachlösen aus einem Bodensatz.
+- **02 Säure-Base** · 92 → 106 in 14 ergänzten Kapiteln. Neue Fragen vergleichen Pufferproben, prüfen die Folgen einer Luftblase in der Bürette und unterscheiden Start-pH und Verbrauch bis zur Äquivalenz. S09 behält seine sieben Fragen.
+- **03 Aminosäuren, Peptide und Proteine** · 65 → 78 in elf ergänzten Kapiteln. Schwerpunkt sind mittlere Ladung, neue Endgruppen nach einer Spaltung und die Auswertung von Proteinversuchen. Die Kapitelsperre gilt weiterhin.
+- **Lernstand** · Die 287 bisherigen Fragen behalten Reihenfolge, Kennungen und Antwortschlüssel. Alte Runden, Wiederholungen und Ergebnisse behalten ihren Umfang. Beim Neustart steht der erweiterte Satz bereit. Für Neo Tokio zählen weiterhin die abgeschlossenen Schnellchecks in 00–02, auch aus bisherigen Sicherungen.
+- **Lokal geprüft** · Alle 342 Fragen mit Register und gemischten Optionen abgeglichen. In einer Simulation wurden Auswahl, Hinweis, Rückmeldungen, Fortsetzen, Wiederholen, Neustart und Rückwege geprüft. Export und Import aus 6.20 sowie mit erweiterten Fragensätzen, Ablehnung fehlerhafter Daten und die Vergabe von Neo Tokio wurden mit Testdaten geprüft. Die Browserprüfung bei 360 px und per Tastatur war in der Arbeitsumgebung blockiert. Keine Live-Prüfung.
 
 ### 31.12.2026 · 6.23d · Startseite und alle Module
 

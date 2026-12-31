@@ -184,6 +184,9 @@
             W09: ['Chaos Mode','W09','regenbogen','Comic-Katze mit Laseraugen'],
             W10: ['Barbie Dream Lab','W10','barbie','Pinkes Labor mit Palmen, Pool und einem Kolben mit Schleife'],
             W12: ['Capybara Chemistry','W12','salbei','Capybara im Pflanzenlabor'],
+            W13: ['Abitur-Endgegner','W13','abitur','Schwarzer Drache mit Doktorhut über einem offenen Buch im rot glühenden Labor'],
+            W16: ['Neo Tokio','W16','violett','Hochbahn und Kirschblüten im nächtlichen Tokio'],
+            W17: ['Vegas After Dark','W17','nacht','Leuchtstern und Lichter von Vegas'],
         };
         const badges = {
             ST01:'Atom-Kompass', ST02:'Mol-Waage', ST03:'Kristall und Molekül',
@@ -255,10 +258,31 @@
                 '<g fill="#f7adca" stroke="#793b67" stroke-width="1.35"><ellipse cx="4" cy="10" rx="2.6" ry="3.3"/><ellipse cx="9" cy="5.6" rx="2.6" ry="3.3"/><ellipse cx="15.5" cy="5.6" rx="2.6" ry="3.3"/><ellipse cx="20" cy="10.5" rx="2.6" ry="3.3"/><path d="M5 18Q12 4 19 18Q21 24 12 21Q3 24 5 18Z"/></g>'
             ]
         };
-        let generation=0;
+        let generation=0, petals;
+        function sakura(active) {
+            if (!active) {
+                petals?.remove();
+                petals=null;
+                return;
+            }
+            if (petals) return;
+            petals=document.createElement('div');
+            petals.className='lk-sakura';
+            petals.setAttribute('aria-hidden','true');
+            for(let i=0;i<18;i++) {
+                const leaf=document.createElement('i');
+                leaf.style.left=(2+i*37%97)+'%';
+                leaf.style.animationDuration=(12+i*7%11)+'s';
+                leaf.style.animationDelay=-(i*5.7%17)+'s';
+                leaf.style.opacity=0.55+(i%4)*0.12;
+                petals.append(leaf);
+            }
+            document.body.append(petals);
+        }
         function paint() {
             if(choice.on && choice.world) root.dataset.welt=choice.world;
             else delete root.dataset.welt;
+            sakura(root.dataset.welt==='W16');
             if(choice.on && choice.sticker) {
                 root.style.setProperty('--lk-motif','url("'+asset(badgeFile(choice.sticker))+'")');
                 root.setAttribute('data-motiv','');
@@ -297,7 +321,8 @@
         }
         function sync() {
             const earned=saved('erworben'), data=saved('wahl');
-            available=Array.isArray(earned)?earned:[];
+            // Vorschauwelten bleiben auch bei alten lokalen Testständen gesperrt.
+            available=Array.isArray(earned)?earned.filter(id=>id!=='W13' && id!=='W17'):[];
             choice={
                 on:data?.on===true,
                 world:available.includes(data?.world) && Object.hasOwn(worlds,data.world)?data.world:'',

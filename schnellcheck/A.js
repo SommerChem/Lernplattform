@@ -53,7 +53,14 @@ A02:[
  "ans":[
  ["D-Alanin passt durch Drehen an alle vier Positionen.",0,"Eine Drehung allein führt die Spiegelbilder nicht ineinander über."],
  ["Die Anordnung kann die beiden Formen unterscheiden.",1,"Nur eine Form trifft alle vier vorgegebenen Positionen gleichzeitig."],
- ["D-Alanin kann an keiner Stelle einen Kontakt bilden.",0,"Einzelne Kontakte können trotz fehlender Gesamtpassung möglich sein."]],"mat":["Starre Bindungsstelle","Drei verschiedene Gruppen von L-Alanin treffen genau drei vorgegebene Kontakte. Die vierte Gruppe weist in eine freie Tasche. Alle vier Positionen sind fest vorgegeben."],"why":"Die vier verschiedenen Gruppen von D-Alanin sind spiegelbildlich angeordnet. Bei gleicher Zuordnung aller Gruppen scheitert die vollständige Passung. Die tatsächliche Bindungsstärke liefert das Modell nicht."}
+ ["D-Alanin kann an keiner Stelle einen Kontakt bilden.",0,"Einzelne Kontakte können trotz fehlender Gesamtpassung möglich sein."]],"mat":["Starre Bindungsstelle","Drei verschiedene Gruppen von L-Alanin treffen genau drei vorgegebene Kontakte. Die vierte Gruppe weist in eine freie Tasche. Alle vier Positionen sind fest vorgegeben."],"why":"Die vier verschiedenen Gruppen von D-Alanin sind spiegelbildlich angeordnet. Bei gleicher Zuordnung aller Gruppen scheitert die vollständige Passung. Die tatsächliche Bindungsstärke liefert das Modell nicht."},
+{"short":"Zwei Flaschen, eine Formel","ask":"Welche Aussagen lassen sich allein mit den Etiketten begründen?","hint":"Welche Information würde ein Keil an einer Bindung zusätzlich liefern?",
+ "ans":[
+ ["Beide Formeln zeigen dieselbe Verknüpfung der Atome.",1,"In beiden Fällen ist das mittlere CH mit NH₂, CH₃ und COOH verbunden."],
+ ["Die Proben müssen dasselbe Enantiomer enthalten.",0,"Die Verknüpfung stimmt überein. Die räumliche Anordnung am mittleren C bleibt aber offen."],
+ ["Die Proben könnten verschiedene Enantiomere enthalten.",1,"Beide räumlichen Anordnungen passen zu jeder der beiden Formeln."],
+ ["Die umgekehrte Schreibweise beweist die Spiegelbildbeziehung.",0,"Du kannst dieselbe Kette von beiden Enden aus aufschreiben, ohne die Konfiguration zu ändern."]],
+ "mat":["Je eine reine Alaninform","Probe P · CH₃–CH(NH₂)–COOH<br>Probe Q · HOOC–CH(NH₂)–CH₃"],"why":"Die Schreibweise wechselt nur die Leserichtung. Die Formeln legen die Verknüpfung fest und lassen offen, welches der beiden Enantiomere jeweils vorliegt.","multi":true}
 ],
 A03:[
 {"short":"Tiefe im Fischer-Kreuz","ask":"Welche Bindungen zeigen bei dieser Fischer-Projektion auf dich zu?","hint":"Stell dir das Kreuz am tetraedrischen Zentrum räumlich vor.",
@@ -108,7 +115,13 @@ A04:[
  "ans":[
  ["Wasser halbiert die Schichtlänge in derselben gefüllten Küvette.",0,"Die Küvette legt die Weglänge fest. Die Verdünnung ändert die Konzentration."],
  ["Schon die halbierte Konzentration erklärt den Winkel.",1,"Doppeltes Lösungsvolumen bei gleicher Stoffmenge halbiert die Stoffmengenkonzentration."],
- ["Ein Gemisch aus gleichen Anteilen hätte genau den halben Winkel.",0,"Gleiche Anteile gleich stark entgegengesetzt drehender Formen ergäben null."]],"mat":["Gleiche Messbedingungen, linearer Bereich","Nach dem Verdünnen auf das doppelte Volumen ist der Winkel von +3,0° auf +1,5° gesunken. Also hat sich die Hälfte der Moleküle in die Spiegelform umgewandelt.","note"],"why":"Bei gleicher Schichtlänge ist der Winkel im Modell proportional zur Konzentration. +3,0° / 2 = +1,5°. Eine Umwandlung ist zur Erklärung nicht nötig."}
+ ["Ein Gemisch aus gleichen Anteilen hätte genau den halben Winkel.",0,"Gleiche Anteile gleich stark entgegengesetzt drehender Formen ergäben null."]],"mat":["Gleiche Messbedingungen, linearer Bereich","Nach dem Verdünnen auf das doppelte Volumen ist der Winkel von +3,0° auf +1,5° gesunken. Also hat sich die Hälfte der Moleküle in die Spiegelform umgewandelt.","note"],"why":"Bei gleicher Schichtlänge ist der Winkel im Modell proportional zur Konzentration. +3,0° / 2 = +1,5°. Eine Umwandlung ist zur Erklärung nicht nötig."},
+{"short":"Zweimal dunkel","ask":"Welchen Schluss erlaubt das dunkle Gesichtsfeld?","hint":"Welche Größe liest du am Analysator ab, wenn du das Minimum gefunden hast?",
+ "ans":[
+ ["Die Probe dreht um 0°, weil beide Minima gleich dunkel sind.",0,"Auch nach einer Drehung der Schwingungsrichtung kannst du den Analysator wieder auf ein Minimum einstellen."],
+ ["Für den Drehwinkel fehlen die beiden Skalenstellungen.",1,"Du brauchst die Stellung beim Minimum der Probe und beim benachbarten Minimum des Puffers."],
+ ["Die Probe dreht um 90°, weil der Analysator das Licht sperrt.",0,"Die 90° beschreiben die Lage des Filters zur eintreffenden Schwingungsrichtung. Sie geben die Drehung durch die Probe nicht an."]],
+ "mat":["Messprotokoll","Mit Puffer und danach mit der Probe habe ich den Analysator jeweils bis zum Helligkeitsminimum gedreht. Beide Male war das Bild gleich dunkel."],"why":"Der Drehwinkel ergibt sich aus der Differenz der Analysatorstellungen bei den beiden benachbarten Minima. Die Helligkeit allein liefert diesen Winkel nicht."}
 ],
 A05:[
 {"short":"Zwitterion erkennen","ask":"Welche Schreibweise zeigt ein Glycin-Zwitterion?","hint":"Addiere die Ladungen und prüfe zusätzlich, wo sie sitzen.",
@@ -137,7 +150,14 @@ A05:[
  "ans":[
  ["Die Zwitterionen sind im Kristall durch Peptidbindungen verkettet.",0,"Bei der Kristallisation entsteht keine Peptidkette."],
  ["Entgegengesetzt geladene Gruppen benachbarter Zwitterionen ziehen sich an.",1,"Für die Trennung der Teilchen muss diese Anziehung überwunden werden."],
- ["Die Gesamtladung null schließt polare Wechselwirkungen aus.",0,"Eine ausgeglichene Ladungssumme beseitigt die räumlich getrennten Ladungen nicht."]],"mat":["Vermutung","Glycin hat als Zwitterion die Gesamtladung null. Darum sollte festes Glycin leicht verdampfen.","note"],"why":"Im Kristall liegen NH₃⁺- und COO⁻-Gruppen benachbarter Teilchen dicht beieinander. Die starke Anziehung trägt zur geringen Flüchtigkeit bei."}
+ ["Die Gesamtladung null schließt polare Wechselwirkungen aus.",0,"Eine ausgeglichene Ladungssumme beseitigt die räumlich getrennten Ladungen nicht."]],"mat":["Vermutung","Glycin hat als Zwitterion die Gesamtladung null. Darum sollte festes Glycin leicht verdampfen.","note"],"why":"Im Kristall liegen NH₃⁺- und COO⁻-Gruppen benachbarter Teilchen dicht beieinander. Die starke Anziehung trägt zur geringen Flüchtigkeit bei."},
+{"short":"Wasser am Zwitterion","ask":"Wie richten sich Wassermoleküle bevorzugt an den beiden geladenen Gruppen aus?","hint":"Überlege, an welchem Atom im Wassermolekül die Elektronendichte höher ist.",
+ "ans":[
+ ["Ein H-Atom des Wassers zeigt zu einem O-Atom von –COO⁻.",1,"Die H-Atome des Wassers sind partiell positiv und werden vom Carboxylat angezogen."],
+ ["Das O-Atom des Wassers zeigt zu einem H-Atom von –NH₃⁺.",1,"Die partiell negative O-Seite wird von der positiv geladenen Ammoniumgruppe angezogen."],
+ ["Die O-Seite des Wassers zeigt bevorzugt zu –COO⁻.",0,"Das O-Atom des Wassers ist partiell negativ. Zum Carboxylat weist bevorzugt die H-Seite."],
+ ["Die Nettoladung null verhindert jede bevorzugte Ausrichtung.",0,"Die beiden Gruppen sitzen an verschiedenen Stellen. Ihre Ladungen wirken dort auf benachbarte Wassermoleküle."]],
+ "mat":["Glycin in Wasser","H₃N⁺–CH₂–COO⁻"],"why":"Für die Hydratation zählt die Ladung vor Ort. Wasser wendet der Ammoniumgruppe seine O-Seite und dem Carboxylat seine H-Seite zu.","multi":true}
 ],
 A06:[
 {"short":"Welche beiden Stufen?","ask":"Welchen pI erhältst du für Lysin im Näherungsmodell?","hint":"Markiere die beiden Übergänge unmittelbar vor und nach der Ladungszahl null.",
@@ -165,7 +185,13 @@ A06:[
  "ans":[
  ["Der pI beträgt genau 8,0.",0,"Dann wäre im Modell keine gerichtete Wanderung zu erwarten."],
  ["Der pI liegt über 8,0.",0,"Dann wäre die Probe im Mittel positiv und wanderte zum Minuspol."],
- ["Der pI liegt unter 8,0.",1,"Die Anode zieht die im Mittel negativ geladene Probe an."]],"mat":["Unbekannte Aminosäure","Bei pH 8,0 wandert die Probe ohne Strömung zur Anode (+)."],"why":"Aus dem Zielpol folgt das Vorzeichen der mittleren Ladung. Für einen genaueren pI brauchst du weitere Messungen bei verändertem pH."}
+ ["Der pI liegt unter 8,0.",1,"Die Anode zieht die im Mittel negativ geladene Probe an."]],"mat":["Unbekannte Aminosäure","Bei pH 8,0 wandert die Probe ohne Strömung zur Anode (+)."],"why":"Aus dem Zielpol folgt das Vorzeichen der mittleren Ladung. Für einen genaueren pI brauchst du weitere Messungen bei verändertem pH."},
+{"short":"Die häufigste Form","ask":"Wohin wandert der Schwerpunkt der Glycinspur im elektrischen Feld ohne Strömung?","hint":"Verrechne die Ladungen der drei Formen. Wie viel trägt jedes Zwitterion zur Summe bei?",
+ "ans":[
+ ["Er bleibt am Start, weil die Zwitterionen überwiegen.",0,"Die Zwitterionen tragen null zur Summe bei. Für einen Stillstand müssten sich die Ladungen der übrigen Formen ausgleichen."],
+ ["Zur Kathode (−), weil die Zwitterionen eine positive Gruppe tragen.",0,"Die positive und die negative Gruppe eines Zwitterions bleiben miteinander verbunden. Zusammen tragen sie keine Nettoladung bei."],
+ ["Zur Anode (+), weil es mehr Anionen als Kationen gibt.",1,"Auf jede positive Elementarladung der Kationen kommen vier negative der Anionen."]],
+ "mat":["Gepufferte Lösung","Fast alle Glycinteilchen sind Zwitterionen. Unter den übrigen kommen auf ein Glycin-Kation (+1) vier Glycin-Anionen (−1)."],"why":"Ein Kation und vier Anionen ergeben zusammen +1 − 4 = −3. Die vielen Zwitterionen machen den Betrag der mittleren Ladung klein, ihr Vorzeichen bleibt negativ. Die Spur wandert zur Anode (+)."}
 ],
 A07:[
 {"short":"Erste Stufe bilanzieren","ask":"Wie viel Natronlauge entspricht im Ansatz S formal der zugesetzten Salzsäure?","hint":"Rechne 0,100 mol/L in mmol/mL um und nutze das Verhältnis 1 zu 1.",
@@ -192,7 +218,13 @@ A07:[
  "ans":[
  ["Q, weil dort weniger Zwitterion nachgebildet werden muss.",0,"Bei der Säurezugabe verbrauchst du Anion. Davon hat Q weniger."],
  ["Beide gleich viel, weil der pH gleich ist.",0,"Der pH erfasst hier das Verhältnis, nicht die vorhandenen Mengen."],
- ["P, weil dort mehr Anion zur Protonenaufnahme vorliegt.",1,"Die größere Stoffmenge macht bei gleicher Säurezugabe die relative Änderung kleiner."]],"mat":["Zwei Glycinpuffer bei pH 9,60","Gleiches Volumen, gleiches Verhältnis von Zwitterion zu Anion. In P sind je 2,0 mmol beider Formen, in Q je 0,5 mmol vorhanden. Betrachte das ideale Puffermodell."],"why":"P enthält viermal so viel Anion und viermal so viel Zwitterion wie Q. Bei gleicher Zugabe ändert sich das Verhältnis in P weniger. Deshalb hat P die größere Pufferkapazität."}
+ ["P, weil dort mehr Anion zur Protonenaufnahme vorliegt.",1,"Die größere Stoffmenge macht bei gleicher Säurezugabe die relative Änderung kleiner."]],"mat":["Zwei Glycinpuffer bei pH 9,60","Gleiches Volumen, gleiches Verhältnis von Zwitterion zu Anion. In P sind je 2,0 mmol beider Formen, in Q je 0,5 mmol vorhanden. Betrachte das ideale Puffermodell."],"why":"P enthält viermal so viel Anion und viermal so viel Zwitterion wie Q. Bei gleicher Zugabe ändert sich das Verhältnis in P weniger. Deshalb hat P die größere Pufferkapazität."},
+{"short":"Gleiche Laugenzugabe","ask":"Welche Glycinform überwiegt nach der Zugabe jeweils?","hint":"Welche Stoffmenge an OH⁻ wird in jedem Ansatz formal zum Ausgleich der Salzsäure benötigt?",
+ "ans":[
+ ["In beiden Ansätzen das Zwitterion.",0,"In P fehlt die zugesetzte Säure. Dort kann die Lauge gleich das Zwitterion zum Anion umsetzen."],
+ ["In P das Anion, in Q das Zwitterion.",1,"In P reicht die Lauge für die Umsetzung zum Anion. In Q gleicht sie formal die zugesetzte Salzsäure aus."],
+ ["In P das Zwitterion, in Q das Anion.",0,"Die zusätzliche Säure in Q liefert Protonen. Um bis zum Anion zu gelangen, braucht Q deshalb mehr Lauge als P."]],
+ "mat":["Zwei Ansätze bei 25 °C","P · 1,00 mmol Glycin in Wasser<br>Q · 1,00 mmol Glycin mit 1,00 mmol HCl in Wasser<br>Beide Ansätze haben je 10,0 mL. Zu jedem kommen 10,0 mL Natronlauge mit c = 0,100 mol/L."],"why":"Je 10,0 mL Lauge liefern 1,00 mmol OH⁻. In P überwiegt anfangs das Zwitterion und danach das Anion. In Q ist mit dieser Zugabe erst die zugesetzte Säure formal ausgeglichen. Dort überwiegt jetzt das Zwitterion."}
 ],
 A08:[
 {"short":"Bindung finden","ask":"Welche Bindung wird bei der Hydrolyse dieses Dipeptids gespalten?","hint":"Suche den Stickstoff direkt neben einem Carbonyl-C.",
@@ -222,7 +254,20 @@ A08:[
  "ans":[
  ["Die Bindung wechselt laufend zwischen Einfach- und Doppelbindung.",0,"Die Grenzformeln sind keine zeitlich wechselnden Teilchen."],
  ["Die C–N-Bindung besitzt partiellen Doppelbindungscharakter.",1,"Die Delokalisierung trägt zur Verkürzung bei und erschwert die Drehung."],
- ["Die kürzere Bindung erlaubt freie Drehung der Peptidgruppe.",0,"Beim Verdrehen geht ein Teil der für die Delokalisierung nötigen Überlappung verloren."]],"mat":["Vergleichswerte","C–N im Amin etwa 147 pm, C–N in der Peptidgruppe etwa 132 pm."],"why":"Die Elektronen sind über O, C und N der Peptidgruppe verteilt. Das erklärt die kürzere C–N-Bindung und ihre eingeschränkte Drehbarkeit. Eine reine Doppelbindung folgt aus dem Messwert nicht."}
+ ["Die kürzere Bindung erlaubt freie Drehung der Peptidgruppe.",0,"Beim Verdrehen geht ein Teil der für die Delokalisierung nötigen Überlappung verloren."]],"mat":["Vergleichswerte","C–N im Amin etwa 147 pm, C–N in der Peptidgruppe etwa 132 pm."],"why":"Die Elektronen sind über O, C und N der Peptidgruppe verteilt. Das erklärt die kürzere C–N-Bindung und ihre eingeschränkte Drehbarkeit. Eine reine Doppelbindung folgt aus dem Messwert nicht."},
+{"short":"Vom Reaktionsschema zum Versuch","ask":"Was lässt sich aus dieser Bilanz für den Versuch ableiten?","hint":"Überlege, welche Information über den Reaktionsverlauf in einer ausgeglichenen Gleichung steckt.",
+ "ans":[
+ ["Beim Mischen entsteht sofort viel Gly–Ala, weil die Bilanz stimmt.",0,"Eine ausgeglichene Atombilanz sagt nichts darüber aus, wie schnell die Peptidbindung entsteht."],
+ ["Die Bilanz passt, doch beim Mischen entsteht kaum Gly–Ala.",1,"In Wasser sind die freien Aminosäuren bei pH 7 überwiegend als Zwitterionen vorhanden. Eine Aktivierung fehlt."],
+ ["Die Bilanz ist falsch, weil in Wasser nur Hydrolyse möglich ist.",0,"Wasser als Lösungsmittel verbietet eine Kondensation nicht. Die Atome sind auf beiden Seiten korrekt bilanziert."]],
+ "mat":["Formale Bilanz","Gly + Ala → Gly–Ala + H₂O<br>Glycin und Alanin werden in Wasser bei pH 7 und Raumtemperatur ohne weitere Zusätze kurz gemischt."],"why":"Die Bilanz vergleicht freie Bausteine und Dipeptid. Bei pH 7 liegen überwiegend Zwitterionen vor. Dem protonierten Amino-N fehlt das freie Elektronenpaar für den Angriff. Einfaches Mischen liefert kaum Dipeptid."},
+{"short":"Neue Enden nach dem Schnitt","ask":"Welche Gruppen entstehen an der Schnittstelle? Verwende ungeladene Bilanzformeln.","hint":"Ordne das Carbonyl-C und das N der gespaltenen Bindung den beiden Resten zu.",
+ "ans":[
+ ["Eine Carboxygruppe am Alaninrest.",1,"Das Carbonyl-C von Ala erhält formal OH und bildet das neue C-Ende."],
+ ["Eine Aminogruppe am Alaninrest.",0,"Das N von Ala bleibt mit dem vorausgehenden Gly verknüpft."],
+ ["Eine Carboxygruppe am Serinrest.",0,"Das Carbonyl-C von Ser bleibt mit dem nachfolgenden Gly verknüpft."],
+ ["Eine Aminogruppe am Serinrest.",1,"Das N von Ser erhält formal ein H und bildet das neue N-Ende."]],
+ "mat":["Hydrolyse","Gly–Ala–Ser–Gly wird nur zwischen Ala und Ser gespalten. Die Sequenz verläuft vom N- zum C-Ende."],"why":"Aus der Gruppe –C(=O)–NH– entstehen mit H₂O formal –COOH am Ende von Gly–Ala und –NH₂ am Anfang von Ser–Gly.","multi":true}
 ],
 A09:[
 {"short":"Sequenz ablesen","ask":"Welche Sequenz gehört zu dieser Struktur?","hint":"Beginne am freien Aminoende. Die Reste von Gly, Ala und Ser sind H, CH₃ und CH₂OH.",
@@ -251,7 +296,13 @@ A09:[
  "ans":[
  ["Sie steigt um 1.",0,"Du berücksichtigst nur das neue NH₃⁺. Auch die alte negative Ladung entfällt."],
  ["Sie steigt um 2.",1,"Aus −1 wird +1. Die Differenz beträgt +2."],
- ["Sie bleibt gleich.",0,"Entgegengesetzte Ladungen würden sich nur bei gleichzeitigem Vorliegen aufheben. Hier wird eine ersetzt."]],"mat":["Modell bei festem pH","In Gly–Glu–Ala wird Glu mit –CH₂–CH₂–COO⁻ durch Lys mit –(CH₂)₄–NH₃⁺ ersetzt. Die Endgruppen bleiben gleich geladen."],"why":"Da alle übrigen Ladungen gleich bleiben, genügt der Vergleich der Seitenketten. Die Änderung beträgt +1 − (−1) = +2."}
+ ["Sie bleibt gleich.",0,"Entgegengesetzte Ladungen würden sich nur bei gleichzeitigem Vorliegen aufheben. Hier wird eine ersetzt."]],"mat":["Modell bei festem pH","In Gly–Glu–Ala wird Glu mit –CH₂–CH₂–COO⁻ durch Lys mit –(CH₂)₄–NH₃⁺ ersetzt. Die Endgruppen bleiben gleich geladen."],"why":"Da alle übrigen Ladungen gleich bleiben, genügt der Vergleich der Seitenketten. Die Änderung beträgt +1 − (−1) = +2."},
+{"short":"Zwei verschiedene Aminogruppen","ask":"Welche Gruppen tragen bei pH 9,2 in der häufigsten Form von Lys–Gly eine Ladung?","hint":"Vergleiche bei jeder Gruppe den pH mit ihrem eigenen pKₛ-Wert.",
+ "ans":[
+ ["Das N-Ende als –NH₃⁺.",0,"Der pH liegt über 8,0. Am N-Ende überwiegt daher –NH₂."],
+ ["Die Lysin-Seitenkette als –NH₃⁺.",1,"Der pH liegt unter 10,4. Die Ammoniumgruppe der Seitenkette behält überwiegend ihr Proton."],
+ ["Das C-Ende als –COO⁻.",1,"Der pH liegt deutlich über 3,7. Die Carboxygruppe hat überwiegend ein Proton abgegeben."]],
+ "mat":["Vereinfachtes Modell","Unabhängige Gruppen mit folgenden pKₛ-Werten<br>N-Ende · 8,0<br>Lysin-Seitenkette · 10,4<br>C-Ende · 3,7<br>Die Peptidgruppe bleibt neutral."],"why":"Der pH liegt zwischen den beiden pKₛ-Werten der Ammoniumgruppen. Am N-Ende überwiegt –NH₂, in der Seitenkette –NH₃⁺. Zusammen mit –COO⁻ am C-Ende ergibt sich für diese Form die Nettoladung null.","multi":true}
 ],
 A10:[
 {"short":"Lokale Faltung","ask":"Zu welcher Strukturebene gehört die beschriebene Anordnung?","hint":"Unterscheide die regelmäßige lokale Form von der gesamten räumlichen Faltung.",
@@ -280,7 +331,20 @@ A10:[
  "ans":[
  ["Die geladene Gruppe passt eher an I, der Methylrest eher an II.",1,"Wasser kann die Ladung günstig umgeben, während der unpolare Rest im Inneren weniger Wasser berührt."],
  ["Der Methylrest passt eher an I, weil er mit Wasser starke Wasserstoffbrücken bildet.",0,"Eine Methylgruppe bietet hier keine geeignete polare Gruppe dafür."],
- ["Die geladene Gruppe passt eher an II, weil Wasser Ionen abstößt.",0,"Polare Wassermoleküle können sich an einer Ladung ausrichten und diese stabilisieren."]],"mat":["Zwei mögliche Positionen","Position I liegt an der Oberfläche im Wasser. Position II liegt im unpolaren Inneren. Zur Wahl stehen –CH₃ und –(CH₂)₄–NH₃⁺."],"why":"Häufig liegen unpolare Reste im Inneren, geladene Gruppen eher außen. Die Verteilung ist eine Tendenz. Weitere Kontakte im Protein können einzelne Positionen beeinflussen."}
+ ["Die geladene Gruppe passt eher an II, weil Wasser Ionen abstößt.",0,"Polare Wassermoleküle können sich an einer Ladung ausrichten und diese stabilisieren."]],"mat":["Zwei mögliche Positionen","Position I liegt an der Oberfläche im Wasser. Position II liegt im unpolaren Inneren. Zur Wahl stehen –CH₃ und –(CH₂)₄–NH₃⁺."],"why":"Häufig liegen unpolare Reste im Inneren, geladene Gruppen eher außen. Die Verteilung ist eine Tendenz. Weitere Kontakte im Protein können einzelne Positionen beeinflussen."},
+{"short":"Im Raum benachbart","ask":"Welche Aussagen passen zum Modell?","hint":"Unterscheide die Reihenfolge entlang der Kette von der Anordnung im Raum.",
+ "ans":[
+ ["Die beiden Abschnitte können ein β-Faltblatt bilden.",1,"Wasserstoffbrücken zwischen den Rückgraten benachbarter gestreckter Stränge stabilisieren ein β-Faltblatt."],
+ ["Die Abschnitte gehören zu zwei Untereinheiten.",0,"Beide liegen in derselben durchgehenden Kette. Zwei Stränge bedeuten hier keine zwei Untereinheiten."],
+ ["An der Kontaktstelle entsteht eine neue Peptidbindung.",0,"Eine Wasserstoffbrücke zwischen C=O und H–N ist keine kovalente Verknüpfung der beiden Abschnitte."],
+ ["Die Faltung bringt in der Sequenz entfernte Reste zusammen.",1,"Zwischen den Abschnitten liegen viele weitere Reste. Die Kette kann sich so falten, dass sich die Abschnitte berühren."]],
+ "mat":["Eine einzelne Polypeptidkette","Die Reste 5 bis 9 und 52 bis 56 bilden zwei gestreckte, nebeneinanderliegende Stränge. Zwischen ihren Rückgraten verlaufen mehrere Wasserstoffbrücken."],"why":"Die Nummern geben die Reihenfolge an. Durch die Faltung können weit getrennte Abschnitte derselben Kette nebeneinanderliegen und über Wasserstoffbrücken ein β-Faltblatt bilden.","multi":true},
+{"short":"Eine Lücke in der Helix","ask":"Welche Wasserstoffbrücke kann nach dem Austausch eines Restes durch Prolin an Position 14 nicht mehr entstehen?","hint":"Prüfe, welche Gruppe an Position 14 das H-Atom für die jeweilige Brücke liefern müsste.",
+ "ans":[
+ ["C=O von Rest 14 mit H–N von Rest 18.",0,"Prolin besitzt weiterhin ein Carbonyl-O. Es könnte bei geeigneter Geometrie eine Wasserstoffbrücke annehmen."],
+ ["C=O von Rest 10 mit H–N von Rest 14.",1,"Für diese Brücke müsste am Peptid-N von Prolin ein H-Atom sitzen."],
+ ["C=O von Rest 11 mit H–N von Rest 15.",0,"Die beteiligten Gruppen bleiben vorhanden. Ob sie räumlich noch passen, lässt sich aus dem Austausch allein nicht ableiten."]],
+ "mat":["α-Helix im Modell","Das Carbonyl-O von Rest i bildet eine Wasserstoffbrücke mit H–N von Rest i + 4. Beim inneren Prolinrest fehlt das H am Peptid-N. Prüfe nur, welche Gruppen vorhanden sind."],"why":"Rest 14 stellt weiterhin ein Carbonyl-O bereit. Als Partner für das Carbonyl-O von Rest 10 fehlt ihm jedoch die N–H-Gruppe."}
 ],
 A11:[
 {"short":"Aktivität nach Erwärmung","ask":"Welche Schlussfolgerung stützen die Daten am besten?","hint":"Beachte, bei welcher Temperatur die Aktivität tatsächlich gemessen wurde.",
@@ -308,7 +372,13 @@ A11:[
  "ans":[
  ["Die Funktion hat sich teilweise erholt. Der Ausgangswert wurde nicht erreicht.",1,"Von 12 % auf 76 % ist eine deutliche, aber unvollständige Erholung."],
  ["Jeder Aktivitätsverlust ist dauerhaft, weil Denaturierung die ganze Kette spaltet.",0,"Denaturierung betrifft die räumliche Struktur und erfordert keine Spaltung der Peptidbindungen."],
- ["Genau 76 % der Moleküle haben wieder ihre ursprüngliche Faltung.",0,"Die Gesamtaktivität erfasst keine Einzelmoleküle. Unterschiedliche Restaktivitäten sind möglich."]],"mat":["Enzymaktivität bei gleichem Mess-pH","Vor Behandlung 100 %, direkt nach Behandlung 12 %, nach Erholungsphase 76 %. Die Veränderung war vollständig reversibel.","note"],"why":"Bei vergleichbaren Messbedingungen belegen die Werte eine teilweise Erholung der gemessenen Funktion. Eine vollständige Rückfaltung aller Moleküle ist damit nicht nachgewiesen."}
+ ["Genau 76 % der Moleküle haben wieder ihre ursprüngliche Faltung.",0,"Die Gesamtaktivität erfasst keine Einzelmoleküle. Unterschiedliche Restaktivitäten sind möglich."]],"mat":["Enzymaktivität bei gleichem Mess-pH","Vor Behandlung 100 %, direkt nach Behandlung 12 %, nach Erholungsphase 76 %. Die Veränderung war vollständig reversibel.","note"],"why":"Bei vergleichbaren Messbedingungen belegen die Werte eine teilweise Erholung der gemessenen Funktion. Eine vollständige Rückfaltung aller Moleküle ist damit nicht nachgewiesen."},
+{"short":"Faltung oder Spaltung?","ask":"Welche Befunde sprechen für eine Denaturierung und welche für eine Hydrolyse?","hint":"Vergleiche zuerst die Länge und die Enden der Ketten, dann ihre räumliche Form.",
+ "ans":[
+ ["P zeigt eine Hydrolyse, Q eine reine Denaturierung.",0,"Bei P bleibt die Kette intakt. In Q sind neue Kettenenden entstanden, die sich durch Umfalten allein nicht erklären lassen."],
+ ["Beide Proben zeigen nur eine Denaturierung.",0,"Ein Verlust der Faltung allein lässt die Peptidbindungen bestehen. Er erzeugt keine kürzeren Ketten."],
+ ["P zeigt eine Denaturierung, Q eine Hydrolyse.",1,"P hat die native Faltung verloren. In Q wurde eine Peptidbindung unter Wasseraufnahme gespalten."]],
+ "mat":["Zwei Behandlungen desselben Proteins","P · Die native Faltung geht verloren. Die Kette bleibt vollständig erhalten.<br>Q · Aus einer Kette entstehen unter Wasseraufnahme zwei kürzere Ketten mit neuen Amino- und Carboxyenden."],"why":"Bei P ändert sich die räumliche Struktur bei erhaltener Sequenz. In Q belegen die neuen Enden eine hydrolytische Spaltung. Ob sich in Q zusätzlich die Faltung geändert hat, bleibt offen."}
 ],
 A12:[
 {"short":"Bindungspfeil setzen","ask":"Welche Richtung hat der Bindungspfeil für das beschriebene Elektronenpaar?","hint":"Der Pfeil beginnt am Atom, das beide Elektronen bereitstellt.",
@@ -336,7 +406,13 @@ A12:[
  "ans":[
  ["Es geht nur ein Elektron über. Daher entsteht Cu(I).",0,"Der Pfeil steht für die Herkunft eines Bindungspaars. Er beschreibt keinen Übergang zu Cu(I)."],
  ["Das Paar wird gemeinsam für die Bindung genutzt. Kupfer bleibt in der Oxidationsstufe +II.",1,"Koordination erfordert in diesem Modell keine Änderung der Oxidationsstufe."],
- ["Die negative Ladung am N beweist die Reduktion des Kupfers.",0,"Die negative Formalladung der gezeigten N-Gruppe lässt sich durch Protonenabgabe erklären."]],"mat":["Zur Skizze N → Cu(II)","Zwei Elektronen gehen auf Kupfer über. Es entsteht metallisches Kupfer.","note"],"why":"Der Pfeil zeigt, woher die beiden Elektronen der gemeinsamen Bindung stammen. Eine Reduktion zu Cu würde die Oxidationsstufe von +II auf 0 ändern. Das zeigt die Skizze nicht."}
+ ["Die negative Ladung am N beweist die Reduktion des Kupfers.",0,"Die negative Formalladung der gezeigten N-Gruppe lässt sich durch Protonenabgabe erklären."]],"mat":["Zur Skizze N → Cu(II)","Zwei Elektronen gehen auf Kupfer über. Es entsteht metallisches Kupfer.","note"],"why":"Der Pfeil zeigt, woher die beiden Elektronen der gemeinsamen Bindung stammen. Eine Reduktion zu Cu würde die Oxidationsstufe von +II auf 0 ändern. Das zeigt die Skizze nicht."},
+{"short":"Ein Pfeil wird zum Strich","ask":"Welche Information geht beim Umzeichnen verloren?","hint":"Was verrät die Richtung des Pfeils über das gemeinsame Elektronenpaar?",
+ "ans":[
+ ["Welche Atome miteinander verbunden sind.",0,"Der Bindungsstrich verbindet weiterhin N und Cu."],
+ ["Welches Atom beide Bindungselektronen bereitgestellt hat.",1,"Der Pfeil beginnt am Donoratom. Der einfache Strich hat keine entsprechende Richtung."],
+ ["Welche Oxidationsstufe dem Kupfer zugeordnet ist.",0,"Die Angabe (II) bleibt in beiden Zeichnungen erhalten."]],
+ "mat":["Derselbe Ausschnitt eines Komplexes","Zeichnung P · N → Cu(II)<br>Zeichnung Q · N–Cu(II)"],"why":"Beide Zeichnungen zeigen dieselbe Bindung. Nur der Pfeil macht ausdrücklich sichtbar, dass das gemeinsame Elektronenpaar vom N-Atom stammt."}
 ],
 A13:[
 {"short":"Zwei Tests vergleichen","ask":"Welche Probe passt zu X, wenn nur Glycinlösung, Albuminlösung und Wasser zur Wahl stehen?","hint":"Vergleiche beide Ergebnisse mit den Kontrollen. Achte auf den Unterschied zwischen Blau und Violett.",
@@ -364,7 +440,13 @@ A13:[
  "ans":[
  ["Eine gereinigte Proteinprobe ohne freie Aminosäuren ergibt ebenfalls Blauviolett.",1,"Ein freies Aminoende oder zugängliche Aminogruppen von Lysinresten können reagieren."],
  ["Eine reine Glycinlösung ergibt Blauviolett.",0,"Dieses Beispiel ist mit der Behauptung vereinbar und prüft nicht, ob auch andere Stoffe reagieren."],
- ["Eine Wasserblindprobe bleibt nahezu farblos.",0,"Das stützt die Funktion der Blindkontrolle, sagt aber nichts über die Eindeutigkeit eines positiven Befunds."]],"mat":["Behauptung","Wenn die Probe mit Ninhydrin blauviolett wird, enthält sie freie Aminosäuren.","note"],"why":"Ein positiver Ninhydrin-Test ist auch bei geeigneten Proteinen möglich. Der Befund allein reicht deshalb nicht als Beweis für freie Aminosäuren."}
+ ["Eine Wasserblindprobe bleibt nahezu farblos.",0,"Das stützt die Funktion der Blindkontrolle, sagt aber nichts über die Eindeutigkeit eines positiven Befunds."]],"mat":["Behauptung","Wenn die Probe mit Ninhydrin blauviolett wird, enthält sie freie Aminosäuren.","note"],"why":"Ein positiver Ninhydrin-Test ist auch bei geeigneten Proteinen möglich. Der Befund allein reicht deshalb nicht als Beweis für freie Aminosäuren."},
+{"short":"Nach der Spaltung noch violett","ask":"Was erklärt die violette Farbe nach der Hydrolyse?","hint":"Wie viele Peptidbindungen bleiben in jedem einzelnen Bruchstück erhalten?",
+ "ans":[
+ ["Die Farbe beweist, dass noch ganze Achterketten vorliegen.",0,"Auch die entstandenen Bruchstücke können den Nachweis liefern. Eine intakte Ausgangskette ist dafür nicht nötig."],
+ ["Die neu gebildeten freien Aminoenden erzeugen das Violett.",0,"Freie Aminogruppen können mit Ninhydrin reagieren. Für die typische Biuret-Färbung zählen hier die Peptidgruppen."],
+ ["Die Bruchstücke besitzen noch genügend Peptidbindungen.",1,"Jedes der beiden Tetrapeptide enthält drei Peptidbindungen und kann damit die Mindestzahl für den Nachweis erfüllen."]],
+ "mat":["Biuret-Test","Jede lineare Kette aus acht Glycinresten wird in der Mitte einmal hydrolysiert. Vor und nach der Spaltung fällt der Test violett aus. Die Kontrollen funktionieren."],"why":"Ein Schnitt liefert zwei Ketten aus je vier Resten. Mit jeweils drei Peptidbindungen können beide weiterhin positiv reagieren. Ein violetter Befund schließt eine teilweise Hydrolyse daher nicht aus."}
 ]
 });
 

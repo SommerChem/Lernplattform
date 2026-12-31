@@ -1,4 +1,4 @@
-// 6.20 · Kompakte Leseregeln für Lernstand und Übertragung.
+// 6.24 · Kompakte Leseregeln für Lernstand und Übertragung.
 window.SommerRegister={
  "B01": {
   "m": "00",
@@ -9,7 +9,8 @@ window.SommerRegister={
    "3ac",
    "3c",
    "3a",
-   "3b"
+   "3b",
+   "3c"
   ]
  },
  "B02": {
@@ -33,7 +34,8 @@ window.SommerRegister={
    "3ac",
    "3c",
    "3a",
-   "3b"
+   "3b",
+   "4ac"
   ]
  },
  "B04": {
@@ -45,7 +47,8 @@ window.SommerRegister={
    "3a",
    "3ac",
    "3b",
-   "3c"
+   "3c",
+   "3b"
   ]
  },
  "B05": {
@@ -57,7 +60,8 @@ window.SommerRegister={
    "3c",
    "3ac",
    "3a",
-   "3b"
+   "3b",
+   "4bc"
   ]
  },
  "B06": {
@@ -69,7 +73,8 @@ window.SommerRegister={
    "3c",
    "3a",
    "3ac",
-   "3b"
+   "3b",
+   "4ad"
   ]
  },
  "B07": {
@@ -81,7 +86,8 @@ window.SommerRegister={
    "3c",
    "3ac",
    "3a",
-   "3b"
+   "3b",
+   "4ac"
   ]
  },
  "B08": {
@@ -105,6 +111,8 @@ window.SommerRegister={
    "3ac",
    "3b",
    "3c",
+   "3b",
+   "3c",
    "3b"
   ]
  },
@@ -117,6 +125,7 @@ window.SommerRegister={
    "3b",
    "3ac",
    "3c",
+   "3b",
    "3b"
   ]
  },
@@ -129,7 +138,8 @@ window.SommerRegister={
    "3a",
    "3ac",
    "3a",
-   "3b"
+   "3b",
+   "3a"
   ]
  },
  "B12": {
@@ -153,7 +163,8 @@ window.SommerRegister={
    "3a",
    "3ac",
    "3c",
-   "3b"
+   "3b",
+   "4bc"
   ]
  },
  "B14": {
@@ -165,7 +176,8 @@ window.SommerRegister={
    "3ac",
    "3b",
    "3c",
-   "3b"
+   "3b",
+   "3ac"
   ]
  },
  "B15": {
@@ -176,6 +188,8 @@ window.SommerRegister={
    "3a",
    "3b",
    "3ac",
+   "3c",
+   "3b",
    "3c",
    "3b"
   ]
@@ -201,7 +215,8 @@ window.SommerRegister={
    "3ac",
    "3c",
    "3a",
-   "3b"
+   "3b",
+   "4b"
   ]
  },
  "B18": {
@@ -213,6 +228,7 @@ window.SommerRegister={
    "3ac",
    "3c",
    "3a",
+   "3b",
    "3b"
   ]
  },
@@ -225,7 +241,8 @@ window.SommerRegister={
    "3c",
    "3ac",
    "3a",
-   "3b"
+   "3b",
+   "4ac"
   ]
  },
  "B20": {
@@ -237,7 +254,8 @@ window.SommerRegister={
    "3c",
    "3ac",
    "3a",
-   "3b"
+   "3b",
+   "3c"
   ]
  },
  "B21": {
@@ -249,7 +267,8 @@ window.SommerRegister={
    "3ab",
    "3b",
    "3c",
-   "3b"
+   "3b",
+   "3ac"
   ]
  },
  "G01": {
@@ -261,7 +280,9 @@ window.SommerRegister={
    "3ac",
    "3c",
    "3b",
-   "3b"
+   "3b",
+   "3b",
+   "4ac"
   ]
  },
  "G02": {
@@ -273,7 +294,9 @@ window.SommerRegister={
    "3a",
    "3ac",
    "3b",
-   "3c"
+   "3c",
+   "3c",
+   "3b"
   ]
  },
  "G03": {
@@ -285,7 +308,9 @@ window.SommerRegister={
    "3ab",
    "3c",
    "3c",
-   "3a"
+   "3a",
+   "4bc",
+   "3c"
   ]
  },
  "G04": {
@@ -297,7 +322,8 @@ window.SommerRegister={
    "3b",
    "3ac",
    "3c",
-   "3a"
+   "3a",
+   "3b"
   ]
  },
  "G05": {
@@ -309,7 +335,9 @@ window.SommerRegister={
    "3ac",
    "3c",
    "3a",
-   "3b"
+   "3b",
+   "4bd",
+   "3c"
   ]
  },
  "S01": {
@@ -321,7 +349,8 @@ window.SommerRegister={
    "4ab",
    "3a",
    "3a",
-   "3a"
+   "3a",
+   "3b"
   ]
  },
  "S02": {
@@ -333,7 +362,8 @@ window.SommerRegister={
    "4ab",
    "3a",
    "3a",
-   "3a"
+   "3a",
+   "4ac"
   ]
  },
  "S03": {
@@ -345,7 +375,8 @@ window.SommerRegister={
    "4ab",
    "3a",
    "3a",
-   "3a"
+   "3a",
+   "3c"
   ]
  },
  "S04": {
@@ -357,7 +388,8 @@ window.SommerRegister={
    "4ab",
    "3a",
    "3a",
-   "3a"
+   "3a",
+   "3b"
   ]
  },
  "S05": {
@@ -381,7 +413,8 @@ window.SommerRegister={
    "3a",
    "4ab",
    "3a",
-   "3a"
+   "3a",
+   "4ad"
   ]
  },
  "S07": {
@@ -405,7 +438,8 @@ window.SommerRegister={
    "3a",
    "3ab",
    "3a",
-   "3a"
+   "3a",
+   "4bc"
   ]
  },
  "S09": {
@@ -431,7 +465,8 @@ window.SommerRegister={
    "3ab",
    "3a",
    "3a",
-   "3a"
+   "3a",
+   "4ad"
   ]
  },
  "S11": {
@@ -443,7 +478,8 @@ window.SommerRegister={
    "4ab",
    "3a",
    "3a",
-   "3a"
+   "3a",
+   "3c"
   ]
  },
  "S12": {
@@ -455,7 +491,8 @@ window.SommerRegister={
    "4ab",
    "3a",
    "3a",
-   "3a"
+   "3a",
+   "3b"
   ]
  },
  "S13": {
@@ -479,7 +516,8 @@ window.SommerRegister={
    "3a",
    "3a",
    "3a",
-   "3a"
+   "3a",
+   "4ad"
   ]
  },
  "S15": {
@@ -491,7 +529,8 @@ window.SommerRegister={
    "3a",
    "4ab",
    "3a",
-   "3a"
+   "3a",
+   "3b"
   ]
  },
  "S16": {
@@ -503,7 +542,8 @@ window.SommerRegister={
    "3a",
    "3a",
    "3a",
-   "3a"
+   "3a",
+   "3c"
   ]
  },
  "S17": {
@@ -515,7 +555,8 @@ window.SommerRegister={
    "3a",
    "4ab",
    "3a",
-   "3a"
+   "3a",
+   "4ad"
   ]
  },
  "S18": {
@@ -527,7 +568,8 @@ window.SommerRegister={
    "4ab",
    "3a",
    "3a",
-   "3a"
+   "3a",
+   "3b"
   ]
  },
  "A01": {
@@ -551,7 +593,8 @@ window.SommerRegister={
    "3a",
    "4bc",
    "3c",
-   "3b"
+   "3b",
+   "4ac"
   ]
  },
  "A03": {
@@ -575,6 +618,7 @@ window.SommerRegister={
    "3a",
    "3c",
    "3ab",
+   "3b",
    "3b"
   ]
  },
@@ -587,7 +631,8 @@ window.SommerRegister={
    "3a",
    "3c",
    "4acd",
-   "3b"
+   "3b",
+   "4ab"
   ]
  },
  "A06": {
@@ -599,6 +644,7 @@ window.SommerRegister={
    "3c",
    "3ab",
    "3a",
+   "3c",
    "3c"
   ]
  },
@@ -611,7 +657,8 @@ window.SommerRegister={
    "3a",
    "3ab",
    "3b",
-   "3c"
+   "3c",
+   "3b"
   ]
  },
  "A08": {
@@ -623,7 +670,9 @@ window.SommerRegister={
    "4ab",
    "3c",
    "4b",
-   "3b"
+   "3b",
+   "3b",
+   "4ad"
   ]
  },
  "A09": {
@@ -635,7 +684,8 @@ window.SommerRegister={
    "4ac",
    "3c",
    "3a",
-   "3b"
+   "3b",
+   "3bc"
   ]
  },
  "A10": {
@@ -647,7 +697,9 @@ window.SommerRegister={
    "3a",
    "4ab",
    "3c",
-   "3a"
+   "3a",
+   "4ad",
+   "3b"
   ]
  },
  "A11": {
@@ -659,7 +711,8 @@ window.SommerRegister={
    "3a",
    "4ab",
    "3c",
-   "3a"
+   "3a",
+   "3c"
   ]
  },
  "A12": {
@@ -671,6 +724,7 @@ window.SommerRegister={
    "4abc",
    "3b",
    "3c",
+   "3b",
    "3b"
   ]
  },
@@ -683,7 +737,8 @@ window.SommerRegister={
    "3b",
    "4ac",
    "3c",
-   "3a"
+   "3a",
+   "3c"
   ]
  }
 };
