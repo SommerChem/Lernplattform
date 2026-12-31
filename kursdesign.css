@@ -1556,13 +1556,13 @@ html body .exam-material table{display:block;max-width:100%;overflow-x:auto;bord
 /* 6.23e · Neo Tokio und Vegas After Dark */
 @media screen {
   html[data-welt=W16] {
-    --szene:url("bilder/W16.jpg"); --fokus:47%; --welt-motiv:url("bilder/W16.png");
+    --szene:url("bilder/W16.jpg"); --fokus:47%; --stickerbogen:url("bilder/W16.png");
     --welt-a:#db518d; --welt-b:#38c8bf; --welt-nav:#121831; --welt-end:#382757;
     --zier:#ffb6d2; --welt-band:linear-gradient(100deg,#ff96c1,#c5b6ff,#83eadc);
     --druck:linear-gradient(125deg,#222049,#69345d);
   }
   html[data-welt=W17] {
-    --szene:url("bilder/W17.jpg"); --fokus:50%; --welt-motiv:url("bilder/W17.png");
+    --szene:url("bilder/W17.jpg"); --fokus:50%; --stickerbogen:url("bilder/W17.png");
     --welt-a:#df553d; --welt-b:#ffc264; --welt-nav:#070f1c; --welt-end:#19344a;
     --zier:#ffd581; --welt-band:linear-gradient(90deg,#ff6249,#ffe8a6,#58d9de);
     --druck:linear-gradient(125deg,#132739,#8d2928);
@@ -1580,16 +1580,122 @@ html body .exam-material table{display:block;max-width:100%;overflow-x:auto;bord
     --palette-secondary:#83eadc; --palette-line:#343c5d; --palette-nav:#121831;
     --welt-karte:#171d35; --welt-seite:#0c1022; --welt-flanke:#302948; --welt-tinte:#ffb6d2;
   }
-  html:is([data-welt=W16],[data-welt=W17]) .photo-cover figure {position:relative}
-  html:is([data-welt=W16],[data-welt=W17]) .photo-cover[data-scene] figure::after {
-    content:""; position:absolute; bottom:5%; left:4%; width:18%; aspect-ratio:1;
-    background:var(--welt-motiv) 0 0/300% 200% no-repeat; pointer-events:none;
+  /* Die Panoramen enthalten links bereits Platz für den Titel. */
+  html:is([data-welt=W16],[data-welt=W17]) {
+    --welt-motiv:none;
+    --schleier:linear-gradient(90deg,#090e24c9,transparent 58%);
   }
-  html:is([data-welt=W16],[data-welt=W17])[data-theme] body main :is(.tile,.task,.examtask,.exam-part,.original,.trainlink),
-  html:is([data-welt=W16],[data-welt=W17])[data-theme] body main #kurs article[id^="B"] {
-    background-image:var(--naht),linear-gradient(90deg,var(--welt-karte) 55%,color-mix(in srgb,var(--welt-karte) 48%,transparent)),var(--welt-motiv),linear-gradient(120deg,var(--welt-karte),var(--welt-flaeche));
-    background-size:100% 6px,100% 100%,180px 120px,100% 100%;
-    background-position:top,center,right -120px bottom -60px,center;
-    background-repeat:no-repeat;
+  html[data-welt=W17] {
+    --schleier:linear-gradient(90deg,#030c19aa,transparent 42%);
+    --welt-muster:radial-gradient(circle at 12px 12px,#f6bd6033 1px,transparent 2px);
+  }
+  html:is([data-welt=W16],[data-welt=W17]) #startseite .photo-cover[data-scene] {
+    position:relative; isolation:isolate; display:grid; grid-template-columns:40% 1fr;
+    align-items:center; aspect-ratio:3; overflow:hidden; padding:0;
+    background:var(--welt-nav); border:1px solid var(--zier);
+  }
+  html:is([data-welt=W16],[data-welt=W17]) #startseite .photo-cover[data-scene] figure {
+    position:absolute; inset:0; width:100%; height:100%; min-height:0; margin:0;
+    max-width:none; background:transparent; pointer-events:none; z-index:-1;
+  }
+  html:is([data-welt=W16],[data-welt=W17]) #startseite .photo-cover img.lk-scene {
+    object-fit:contain; object-position:right center;
+  }
+  html:is([data-welt=W16],[data-welt=W17]) #startseite .photo-cover[data-scene] > div {
+    padding:clamp(16px,2.4vw,36px); background:var(--schleier); color:white;
+  }
+  html:is([data-welt=W16],[data-welt=W17]) #startseite .photo-cover h1 {
+    font-size:clamp(23px,3vw,38px); color:white; line-height:1.1; margin:12px 0;
+  }
+  html:is([data-welt=W16],[data-welt=W17]) #startseite .photo-cover p {
+    color:#f4f4ff; font-size:clamp(14px,1.3vw,17px); margin:0;
+  }
+  html:is([data-welt=W16],[data-welt=W17]) #startseite .photo-cover .over {color:var(--zier)}
+  html:is([data-welt=W16],[data-welt=W17]) #startseite .photo-cover img.lk-sticker {
+    width:clamp(46px,7%,84px); bottom:4%; right:2%;
+  }
+  @media(max-width:800px) {
+    html:is([data-welt=W16],[data-welt=W17]) #startseite .photo-cover[data-scene] {
+      aspect-ratio:auto; display:block; padding-top:52%;
+    }
+    html:is([data-welt=W16],[data-welt=W17]) #startseite .photo-cover[data-scene] figure {
+      height:auto; aspect-ratio:1.92; bottom:auto;
+    }
+    html:is([data-welt=W16],[data-welt=W17]) #startseite .photo-cover img.lk-scene {
+      object-fit:cover; object-position:94% center;
+    }
+    html:is([data-welt=W16],[data-welt=W17]) #startseite .photo-cover img.lk-sticker {
+      left:2%; right:auto;
+    }
+  }
+
+  /* Die sechs einzelnen Motive haben jeweils ein eigenes Feld im 3×2-Bogen. */
+  html:is([data-welt=W16],[data-welt=W17]) #themenmodule h2.section::before {content:none}
+  html:is([data-welt=W16],[data-welt=W17]) #themenmodule .tile {
+    grid-template-columns:minmax(0,1fr) clamp(70px,8vw,98px);
+    padding:15px 14px 12px 20px; column-gap:8px;
+  }
+  /* Auch die modulspezifischen Icon-Flächen aus startseite.css entfernen. */
+  html:is([data-welt=W16],[data-welt=W17]) #startseite #themenmodule .modules .tile::before {
+    grid-area:1/2/3; width:100%; height:auto; aspect-ratio:1;
+    background:transparent var(--stickerbogen) var(--feld,0% 0%)/300% 200% no-repeat;
+    transform:rotate(5deg); filter:drop-shadow(0 5px 4px #06091e40);
+    border-radius:0; pointer-events:none;
+  }
+  html:is([data-welt=W16],[data-welt=W17]) #themenmodule .tile::after {content:none}
+  html:is([data-welt=W16],[data-welt=W17]) #themenmodule .tile :is(.over,h3,.sperrstatus,.teilweise) {
+    grid-column:1; overflow-wrap:anywhere; min-width:0;
+  }
+  #themenmodule .tile[href^="ChemieLK_"] {--feld:50% 0%}
+  #themenmodule .tile[href^="SaeureBase/"] {--feld:100% 0%}
+  #modul03 {--feld:0% 100%}
+  #modul04 {--feld:50% 100%}
+  #modul05 {--feld:100% 100%}
+
+  /* Im Kapitel bleibt das Vegas-Schild vollständig im Bild. */
+  html[data-welt=W17][data-theme] body main:not(:has(.photo-cover))::before {
+    background:var(--lk-motif,none) left 4% center/auto 74% no-repeat,
+      var(--szene) right center/auto 100% no-repeat,
+      repeating-conic-gradient(from 0deg at 10% 135%,#ffd58133 0deg .45deg,transparent .6deg 9deg),
+      linear-gradient(110deg,#341b26,#030e1c 55%);
+    border:1px solid #ad8148; box-shadow:inset 0 0 0 6px #050e1d77,inset 0 0 0 7px #ffd78b55;
+  }
+  html:is([data-welt=W16],[data-welt=W17])[data-theme][data-palette] body main :is(.task,.examtask,.exam-part,.original,.trainlink,.tile,.gg-card.panel),
+  html:is([data-welt=W16],[data-welt=W17])[data-theme][data-palette] body main #kurs article[id^="B"] {
+    background:var(--naht) top/100% 5px no-repeat,linear-gradient(120deg,var(--welt-karte) 55%,var(--welt-flaeche));
+  }
+  html:is([data-welt=W16],[data-welt=W17]) body main :is(article.task,#kurs article[id^="B"],.examtask)::before {
+    content:""; float:right; width:clamp(50px,7vw,78px); aspect-ratio:1; margin:0 0 8px 12px;
+    background:var(--stickerbogen) 0% 100%/300% 200% no-repeat;
+    filter:drop-shadow(0 4px 3px #06091e33); pointer-events:none; transform:rotate(5deg);
+  }
+  html:is([data-welt=W16],[data-welt=W17]) body main :is(article.task,#kurs article[id^="B"],.examtask):nth-of-type(3n+2)::before {background-position:50% 100%}
+  html:is([data-welt=W16],[data-welt=W17]) body main :is(article.task,#kurs article[id^="B"],.examtask):nth-of-type(3n)::before {background-position:100% 100%}
+  html[data-welt=W17][data-theme][data-palette] body main :is(article.task,#kurs article[id^="B"],.examtask) {
+    background:
+      radial-gradient(circle,#fff6c2 1.5px,#df9b44 2px,transparent 2.6px) top left/13px 9px repeat-x,
+      linear-gradient(90deg,#642431,#9b372c,#642431) top/100% 9px no-repeat,
+      linear-gradient(125deg,var(--welt-karte) 55%,var(--welt-flaeche));
+    border-color:color-mix(in srgb,#ad8148 72%,var(--welt-karte));
+  }
+
+  .lk-sakura {display:none}
+  @media(prefers-reduced-motion:no-preference) {
+    html[data-welt=W16] .lk-sakura {
+      display:block; position:fixed; inset:0; overflow:hidden; pointer-events:none; z-index:5;
+      mask-image:linear-gradient(90deg,#000,#0005 24% 76%,#000);
+    }
+    .lk-sakura i {
+      position:absolute; top:-20px; width:9px; height:14px; border-radius:92% 15% 80% 10%;
+      background:linear-gradient(30deg,#f592ba,#ffe3f2);
+      animation:lk-bluetenfall linear infinite;
+    }
+    @keyframes lk-bluetenfall {
+      0% {transform:translate(0,0) rotate(0deg)}
+      30% {transform:translate(4vw,32vh) rotate(145deg) rotateY(65deg)}
+      65% {transform:translate(-3vw,69vh) rotate(270deg) rotateY(165deg)}
+      100% {transform:translate(2vw,calc(100vh + 36px)) rotate(510deg) rotateY(360deg)}
+    }
+    @media(max-width:680px) {.lk-sakura i:nth-child(even) {display:none}}
   }
 }
