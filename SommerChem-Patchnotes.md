@@ -4,15 +4,54 @@
 
 | Stand | Was ist verfügbar? |
 | --- | --- |
-| Lokal | **7.0a** · Lernbereichsauswahl und Klasse 10 als Pilot auf `develop-7`. LK auf Basis von 6.24 mit 342 Fragen in 57 Schnellchecks. |
-| Freigaben | Module 00–02 sind offen. Modul 03 bleibt gesperrt. Neo Tokio ist über die Schnellchecks in 00–02 erreichbar. Vegas und Abitur-Endgegner bleiben gesperrt. |
-| Bereits geprüft | Bereichswechsel, gespeicherte Auswahl, Direktlinks, Lernstand und Freigaben mit isolierten Testdaten in Chrome. |
-| Offen | Persönliche Sichtprüfung und manueller Commit in GitHub Desktop. |
-| Veröffentlichung | 7.0a ist ausschließlich lokal. Letzte dokumentierte Live-Stichprobe am 30.12.2026 für 6.20.3. |
+| Lokal | **7.0b** · Parallelklassen, Codes und Freigaben. Klasse 10 bleibt ohne Fachmodule und startet ohne eingerichtete Klassen. |
+| Freigaben | LK ohne Code. Module 00–02 offen, 03 gesperrt, 04 und 05 in Planung. Neo Tokio über die Schnellchecks in 00–02. Vegas und Abitur-Endgegner bleiben gesperrt. |
+| Geprüft | Isolierte Chrome-Profile, zwei Klassen, vier Freigabestände, getrennte Exporte, LK-Lernstände und Links. Einzelheiten im Eintrag zu 7.0b. |
+| Offen | Sichtprüfung und manueller Commit durch die Lehrkraft. Vollständige Lernstandstrennung und mögliche Migration folgen in 7.0c. |
+| Veröffentlichung | 7.0b liegt ausschließlich lokal vor. Letzte dokumentierte Live-Stichprobe am 30.12.2026 für 6.20.3. |
 
 ## Dezember 2026
 
 Das Datum bezeichnet den lokalen Abschluss oder den Paketabschluss. Die jüngsten Änderungen stehen oben. Zusammengehörige Arbeitsschritte sind unter ihrem gemeinsamen Uploadpaket gebündelt. Die Angaben zum Online-Stand stammen aus den damaligen Übergabeberichten.
+
+### 31.12.2026 · 7.0b · Klassencodes, Parallelklassen und differenzierte Freigaben
+
+**Basis** · Von der Lehrkraft bestätigter Abschluss von 7.0a auf `develop-7` bei `e97e957` einschließlich 6.24. Lernbereichsauswahl und Register in den Arbeitsdateien geprüft. Keine Git-Aufrufe, keine Live-Prüfung, kein Uploadpaket und keine Veröffentlichung.
+
+**Erste Parallelklasse und spätere Änderungen**
+
+1. Im Terminal mit `cd "/Users/tim/Documents/GitHub/Lernplattform"` in den Projektordner wechseln. `./SommerChem-Vorschau.command --klassen` öffnet die [lokale Klassenverwaltung](http://127.0.0.1:18765/klassen). Läuft die Lehrkraft-Vorschau bereits mit dem neuen Starter, genügt dieser Link. Der Doppelklick auf den Starter öffnet weiterhin die Vorschau auf Port 18765 mit erweiterten LK-Freigaben.
+2. Beim ersten Start unter Klasse 10 „Klasse anlegen“ wählen. Name, Schuljahr im Format 2026/27 und eigenen Code eintragen. 6–10 Buchstaben A–Z oder Ziffern 2–9 verwenden, ohne I und O. Äußere Leerzeichen und Groß-/Kleinschreibung spielen keine Rolle. Codes sind auch zwischen Bereichen eindeutig. „Entwurf übernehmen“ wählen.
+3. Über „Duplizieren“ die Parallelklasse mit neuem Namen und eigenem Code anlegen. Ausgewählte Freigaben prüfen und anpassen. Jede neu angelegte Klasse erhält eine eigene ID, auch bei gleicher Bezeichnung im Folgejahr. Der Pilot bietet aktuell keine Fachkapitel zur Auswahl.
+4. Sobald ein Modul vorliegt, unter „Bearbeiten“ für jede Klasse „Gesperrt“, „Einzeln“ mit den gewünschten Häkchen oder „Alle verfügbaren Kapitel“ wählen. „Wirksam nach Übernahme“ prüfen, übernehmen und „Schülervorschau“ öffnen. Diese verwendet die regulären Regeln und die gemeinsame Kapitelnavigation. Der Entwurf verändert den gültigen Arbeitsstand erst nach erfolgreicher Prüfung.
+5. Unter „Bearbeiten“ bei Bedarf den Code ändern und den Ersatz bestätigen oder „Deaktiviert“ bzw. „Archiviert“ wählen. „Aktiv“ reaktiviert die Klasse. Anschließend ist eine neue Zuordnung erforderlich. Ersetzte Codes bleiben in der Arbeitsdatei als gesperrte Prüfwerte vermerkt. Beim Umbenennen oder Ändern der Freigaben bleibt die Zuordnung bestehen.
+6. **Nach jeder Änderung** „Arbeitsdatei sichern“ und die neueste `SommerChem-Arbeit.json` mit Klartextcodes und Archiv privat außerhalb des Projekts aufheben. In der nächsten Sitzung zuerst über „Arbeitsdatei laden“ öffnen, auch wenn gerade alle Klassen inaktiv sind. Keine veralteten Stände zurückkopieren. Die Arbeitsdatei gehört weder in die Lernstandssicherung noch auf den Webserver.
+7. „Schülerexport“ wählen. Nur den geprüften Download unter dem exakten Namen `klassen.json` nach `/Users/tim/Documents/GitHub/Lernplattform/` neben `index.html` legen und die bisherige Datei ersetzen. Etwaige Nummern im Downloadnamen entfernen. Der Starter schreibt keine Dateien. Auf einem anderen Gerät greifen Änderungen erst, wenn die Lehrkraft die aktualisierten Dateien dort bereitgestellt hat und der Bereich neu aufgerufen oder geladen wird.
+8. Im zweiten Terminal im selben Ordner `./SommerChem-Vorschau.command --schueler` starten. In der [Schüleransicht](http://127.0.0.1:18767/?bereich=auswahl) Klasse 10 wählen und den ersten Code bestätigen. Mit „Klasse wechseln“ die zweite Klasse prüfen. „Klasse verlassen“ entfernt nur diese Zuordnung. Beide Server jeweils mit Ctrl+C beenden.
+
+**Technik und Grenzen**
+
+- `lernbereiche.js`, `index.html`, `startseite.js` und `startseite.css` erhalten Auswahl und Titelbild. Die reguläre `klassen.json` ist leer. Ein Schülerexport enthält nur aktive Klassen mit Bereich, ID, Name, Codestand, SHA-256-Prüfwert und Regeln. Codes steuern die Anzeige. Ausgelieferte Daten und statische Inhalte bleiben einsehbar.
+- `kurszugang.js`, `klassen.js` und `klassenansicht.js` prüfen Bestand, allgemeine Regel und Klassenregel. „Alle“ reicht höchstens bis zur allgemeinen Freigabe. Fehlende Regeln und leere Einzellisten öffnen keine Kapitel. Widersprüche, doppelte Zuordnungen oder unbekannte IDs machen den Klassenexport ungültig. Der LK funktioniert unabhängig davon. Die Verwaltung in `SommerChem-Vorschau.command` ist nur über den lokalen Lehrkraft-Starter verfügbar.
+- `sommerchem:<Basispfad>klasse:v1:<Bereich>` speichert nur Klassen-ID und Codestand. Die Ansicht prüft die Konfiguration beim Öffnen, bei der Kapitelnavigation und nach Änderungen in einem zweiten Tab erneut. Bei blockiertem Speicher gilt die Zuordnung vorübergehend bis zum Verlassen oder Neuladen der Seite. Das Profil enthält keine dauerhaften Freigaben.
+- LK-Leser und -Schreiber bleiben unverändert. `lernstand-speicher.js` erfasst im Export nur bekannte LK-Felder. Lernstandsdialoge und Auftragsantworten hängen an `LKTransfer`. Die automatische Vergabe in `schnellcheck/stand.js` benötigt den LK-Schreibzugriff aus `theme.js`. Klasse 10 hat weder diesen Zugriff noch eigene Aufgaben, Lernzettel, Schnellchecks oder Lernaufträge. Die fachliche Trennung und eine gegebenenfalls nötige Migration folgen in 7.0c.
+
+**Lokale Abnahme**
+
+- Beide Startermodi mit `--test` geprüft. Der bestehende Schülerprozess auf Port 18767 lieferte die geprüften Arbeitsdateien unverändert aus. Port 18765 lief mit dem neuen Starter. Kein Verwaltungsweg und keine Vorschau-Erweiterung auf dem Schülerport. Eigener Vorher-Nachher-Vergleich der Arbeitsdateien ohne Git.
+- Echte Browserläufe in Chrome (headless) mit separaten Testprofilen. Erstbesuch, leere Pilotansicht, zwei Klassen ohne Fachmodule, Eingabe per Tastatur, Leerzeichen, falscher, leerer und doppelter Code, Abbruch, Wechsel, Verlassen, Neuladen und Browserneustart geprüft. Verwaltungsabläufe einschließlich Duplizieren, neuer ID im Folgejahr, Umbenennen, bestätigtem und abgebrochenem Codewechsel, Ablehnung ersetzter Codes, Deaktivierung, Archiv und Reaktivierung geprüft. Arbeitsdatei tatsächlich heruntergeladen und erneut eingelesen. Fünf fehlerhafte Dateien abgewiesen, gültiger Stand blieb erhalten.
+- Der Schülerexport wurde im getrennten Profil ausschließlich als lokale Testantwort für `klassen.json` verwendet. Nur in den Testantworten gab es ein Modul mit drei Kennungen. Beide Klassen durchliefen dieselbe Übersicht und dieselben Direktziele. Vorwärts, rückwärts, Rücknahme, zweiter Tab, Browser-Zurück und vollständige Modulsperre geprüft. Die Schülervorschau respektierte die allgemeine Sperre.
+
+| Im Browser geprüfter Stand | 10a · erreichbare Kapitel | 10b · erreichbare Kapitel |
+| --- | --- | --- |
+| Anfang | 1, 2 | 1 |
+| 10b erweitert | 1, 2 | 1, 2, 3 |
+| 10a gesperrt | keine | 1, 2, 3 |
+| Kapitel 3 allgemein gesperrt | keine | 1, 2 |
+
+- LK-Stichproben in Chrome mit B01-Schnellcheck und Fortsetzung, Kacheln 00–02, Sperre 03 mit Rückweg, Teilfreigaben 00 und 03 einschließlich gesperrtem Lernzettel, altem Gleichgewichtslink sowie synthetischem Lernauftrag mit Antwort, Nachlesen in S07 und Rückweg. Fachliche Speicherwerte und vollständige Exportfelder beim Bereichswechsel identisch. Keine fehlenden Ressourcen oder JavaScript-Ausnahmen in den abschließenden Abläufen.
+- Simulationen im Browser für Speichersperre, weiteren Codebereich und 44 vollständige Schnellchecks. Neo Tokio wurde erst im LK vergeben. Browser-Zurück wurde real geprüft. Eine echte Wiederherstellung aus dem Back-Forward-Cache war nicht nachweisbar, die Ereignisse mit `persisted` wurden zusätzlich simuliert.
+- Breiten 320, 768 und 1366 px im Browser geprüft, Screenshots stichprobenartig gesichtet. Kein horizontaler Überlauf der geprüften Bedienfelder. Keine physischen Mobilgeräte, weiteren Browser, vollständige Kapitelprüfung oder manuelle Unterrichtsabnahme. Der Dateiaustausch im regulären Projekt bleibt der Lehrkraft überlassen.
 
 ### 31.12.2026 · 7.0a · Mehrstufenarchitektur und Klasse-10-Pilotbereich
 

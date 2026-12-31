@@ -15,10 +15,13 @@ window.SommerChemBereiche = (() => {
       }
     },
     'klasse-10': {
-      titel: 'Klasse 10', zusatz: 'Pilotbereich', module: {},
+      // Klassenmodule enthalten titel, regel und kapitel (ID → {titel, inhalt}).
+      // Nur tatsächlich vorhandene Kapitel werden in die Navigation aufgenommen.
+      titel: 'Klasse 10', zusatz: 'Pilotbereich', klassencode: true, module: {},
       hinweis: 'Die Fachmodule für Klasse 10 werden noch vorbereitet.'
     }
   };
+  if (document.currentScript.hasAttribute('data-register')) return {register};
   const url = new URL(location.href);
   const wunsch = url.searchParams.get('bereich');
   const bekannt = id => Object.hasOwn(register, id);

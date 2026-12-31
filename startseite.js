@@ -20,6 +20,7 @@
     document.querySelector('.photo-cover h1').textContent = titel;
     document.querySelector('.photo-cover p').textContent = bereich?.hinweis ||
       'Deine Auswahl bleibt in diesem Browser gespeichert. Du kannst sie jederzeit ändern.';
+    if (bereich?.klassencode) SommerChemKlassenansicht.start(aktiv, wahl);
     if (!bereich) {
       wechsel.remove();
       for (const [id, eintrag] of Object.entries(register)) {

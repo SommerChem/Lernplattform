@@ -155,3 +155,17 @@ html:not([data-welt]) #startseite .photo-cover > div {
 @media(max-width:680px) {
   #bereichswahl {grid-template-columns:1fr;gap:12px}
 }
+
+#klassenwahl {margin-bottom:24px;line-height:1.55}
+#klassenwahl h2 {margin:0 0 .4em;font:500 clamp(1.45rem,3vw,2rem)/1.2 Georgia,serif}
+#klassenwahl p {margin:.45em 0}
+#klassenwahl label {display:block;font-weight:650;margin-top:12px}
+#klassenwahl .klassenlinks {display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-block:8px}
+#klassenwahl :is(a,button,input) {font-weight:600;min-height:44px;max-width:100%;color:var(--sc-farbe)}
+#klassenwahl a {display:inline-flex;align-items:center;text-underline-offset:4px}
+#klassenwahl :is(button,input) {font:inherit;box-sizing:border-box;border:1px solid currentColor;border-radius:9px;padding:8px 14px;background:var(--kurs-karte)}
+#klassenwahl button {font-weight:650;cursor:pointer}
+#klassenwahl button:is(:hover,[type=submit]) {background:var(--kurs-hell)}
+#klassenwahl input {width:15ch;font:600 1.12rem/1.4 monospace;text-transform:uppercase;letter-spacing:.08em}
+#klassenwahl input:focus-visible {outline:3px solid currentColor;outline-offset:3px}
+#klassenwahl #codefehler:not(:empty) {border-left:4px solid currentColor;padding-left:10px;font-weight:600}
