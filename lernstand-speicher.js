@@ -39,7 +39,7 @@ window.LKTransfer = (() => {
     assert(!warnings.length,'Unvollständig gelesen. '+warnings.join(' ')+'. Der lokale Stand bleibt erhalten.');
     const earned=doc.fields[reward]||[], known=regularIDs(raw);
     // Vollständige Altbestände ohne Nachweis bleiben beim Export zurückgestellt.
-    const held=earned.filter(id=>!known.includes(id)&&(earned.length===earnedIDs.length));
+    const held=earned.filter(id=>!known.includes(id)&&(LKVertrag.volleSammlung(earned)));
     if(held.length)doc.held=held;
     return doc;
   }

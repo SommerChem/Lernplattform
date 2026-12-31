@@ -1438,6 +1438,8 @@ html body .exam-material table{display:block;max-width:100%;overflow-x:auto;bord
     background:var(--welt-muster) right -60px bottom -55px/240px auto no-repeat,linear-gradient(125deg,var(--welt-nav),var(--welt-end));
   }
   html[data-welt=W12] .photo-cover>div:first-child {outline:1px solid #e8c37388;outline-offset:-9px}
+  html[data-welt=W13] #sb-root .gg-card.panel,
+  html[data-welt=W13][data-theme] body main .gg-card.panel,
   html[data-welt][data-theme]:not([data-welt=W05],[data-welt=W10]) body main :is(.tile,.task,.examtask,.exam-part,.original,.trainlink),
   html[data-welt][data-theme]:not([data-welt=W05],[data-welt=W10]) body main #kurs article[id^="B"] {
     background:var(--naht) top/var(--rapport,100%) 7px repeat-x,
@@ -1464,5 +1466,130 @@ html body .exam-material table{display:block;max-width:100%;overflow-x:auto;bord
   @media(max-width:600px){
     html[data-welt=W03] body main h1 {font-size:clamp(23px,6.6vw,32px)}
     html[data-welt=W09] body main h1 {font-family:"Arial Black",sans-serif}
+  }
+}
+
+/* 6.22a · Abitur-Endgegner */
+@media screen {
+  html[data-welt=W13] {
+    --titel:"Abitur-Endgegner"; --zier:#ffcc72;
+    --welt-font:Georgia,"Times New Roman",serif;
+    --titel-font:italic bold 1em Georgia,serif;
+    --welt-nav:#150e17; --welt-end:#690e1a;
+    --welt-a:#b22827; --welt-b:#da932a; --welt-rand:#b47838;
+    --welt-radius:4px 19px; --form:4px 12px;
+    --welt-muster:url("bilder/W13.svg"); --welt-motiv:var(--welt-muster);
+    --szene:url("bilder/W13.jpg"); --fokus:41%;
+    --welt-band:linear-gradient(90deg,#6e1322,#dc4329 23%,#ffc568 46%,#fff5b8 50%,#ffc568 54%,#dc4329 77%,#6e1322);
+    --naht:linear-gradient(90deg,#7c1120,#c72b28 32%,#ffbc57 48%,#7e2022 48% 49%,#ffe4a0 49% 51%,#7e2022 51% 52%,#ffbc57 52%,#c72b28 68%,#7c1120);
+    --kante:linear-gradient(#dd9a42,#971628);
+    --druck:linear-gradient(120deg,#540c20,#aa1420);
+    --relief:inset 0 0 0 3px var(--welt-karte),inset 0 0 0 4px #c18a4347,0 3px 0 #773220,0 8px 18px #3c061520;
+  }
+  html[data-welt=W13][data-palette=abitur][data-theme=light] {
+    --welt-karte:#fffbf3; --welt-seite:#fbefe0; --welt-flanke:#f4d0b6; --welt-tinte:#55131d;
+  }
+  html[data-welt=W13][data-palette=abitur][data-theme=dark] {
+    --welt-karte:#23151c; --welt-seite:#120d14; --welt-flanke:#410f1a; --welt-tinte:#ffe0a6;
+  }
+  html[data-welt=W13][data-theme][data-palette] body {
+    --schleier:color-mix(in srgb,var(--welt-seite) 68%,transparent);
+    background-image:linear-gradient(90deg,var(--schleier),var(--welt-seite) 43% 57%,var(--schleier)),
+      var(--welt-muster),linear-gradient(125deg,var(--welt-flanke),var(--welt-seite) 48%,var(--welt-flanke));
+  }
+  html[data-welt=W13] body .kurskopf {box-shadow:0 2px #c58539,0 5px 16px #2b041a30}
+  html[data-welt=W13] #startseite .photo-cover {
+    border:2px solid #d6984e; box-shadow:0 3px #661022,0 10px 24px #48071933;
+  }
+  html[data-welt=W13] #startseite .photo-cover>div:first-child {
+    background:linear-gradient(115deg,#150d18cc 35%,transparent 100%),
+      var(--welt-muster) right -105px bottom -66px/295px auto no-repeat,
+      radial-gradient(ellipse at 98% 110%,#a20e1c,transparent 65%),linear-gradient(120deg,#120d15,#410e19);
+    outline:1px solid #f7bd695e; outline-offset:-9px;
+  }
+  html[data-welt=W13] #startseite .photo-cover .over {color:var(--zier)}
+  html[data-welt=W13] #startseite .photo-cover .lk-scene {object-position:50% 40%}
+  @media(max-width:680px) {
+    html[data-welt=W13] #startseite .photo-cover>div:first-child {
+      background:linear-gradient(110deg,#150d18ef,#600c1bd9),var(--welt-muster) right -50px center/200px auto no-repeat;
+    }
+    html[data-welt=W13] #startseite .photo-cover figure {height:auto;min-height:0;aspect-ratio:3/2}
+  }
+  @media(max-width:360px) {
+    html[data-welt=W13] #startseite .photo-cover .over::before {display:none}
+  }
+  @media(prefers-reduced-motion:no-preference) {
+    html[data-welt=W13] .photo-cover[data-scene=W13] figure::after {
+      content:""; position:absolute; inset:0; pointer-events:none; z-index:2;
+      background:radial-gradient(circle at 17% 61%,#fff8cd 1px,#ff8e26 2px,transparent 4px),
+        radial-gradient(circle at 76% 74%,#ffffc2 1px,#ff6815 2px,transparent 3px);
+      background-size:39% 57%,28% 71%; opacity:0;
+      animation:lk-glut 4s ease-out;
+    }
+    @keyframes lk-glut {
+      0% {background-position:0 40px,0 30px}
+      25%,60% {opacity:.85}
+      100% {background-position:14px -81px,-20px -144px}
+    }
+  }
+  html[data-welt=W13][data-theme] body main:not(:has(.photo-cover))::before {
+    border:2px solid #dc9a49;
+    background:
+      var(--lk-motif,none) right 3% center / auto 84% no-repeat,
+      var(--welt-band) bottom/100% 4px no-repeat,
+      linear-gradient(90deg,#180b15 0%,transparent 30% 70%,#180b15),
+      var(--szene) center var(--fokus) / cover no-repeat,var(--welt-nav);
+  }
+  @media(min-width:801px) {
+    html[data-welt=W13][data-theme] body main:not(:has(.photo-cover))::before {
+      background:
+        var(--lk-motif,none) right 3% center / auto 84% no-repeat,
+        var(--welt-band) bottom/100% 5px no-repeat,
+        var(--welt-muster) left 7% center/auto 145% no-repeat,
+        var(--welt-muster) right 7% center/auto 145% no-repeat,
+        linear-gradient(90deg,#190f17,#600e19 19%,transparent 33% 67%,#600e19 81%,#190f17),
+        var(--szene) center var(--fokus)/64% auto no-repeat,var(--welt-nav);
+    }
+  }
+}
+
+/* 6.23e · Neo Tokio und Vegas After Dark */
+@media screen {
+  html[data-welt=W16] {
+    --szene:url("bilder/W16.jpg"); --fokus:47%; --welt-motiv:url("bilder/W16.png");
+    --welt-a:#db518d; --welt-b:#38c8bf; --welt-nav:#121831; --welt-end:#382757;
+    --zier:#ffb6d2; --welt-band:linear-gradient(100deg,#ff96c1,#c5b6ff,#83eadc);
+    --druck:linear-gradient(125deg,#222049,#69345d);
+  }
+  html[data-welt=W17] {
+    --szene:url("bilder/W17.jpg"); --fokus:50%; --welt-motiv:url("bilder/W17.png");
+    --welt-a:#df553d; --welt-b:#ffc264; --welt-nav:#070f1c; --welt-end:#19344a;
+    --zier:#ffd581; --welt-band:linear-gradient(90deg,#ff6249,#ffe8a6,#58d9de);
+    --druck:linear-gradient(125deg,#132739,#8d2928);
+  }
+  html:is([data-welt=W16],[data-welt=W17]) {
+    --welt-radius:20px; --form:18px; --welt-rand:var(--welt-a);
+    --welt-font:system-ui,sans-serif; --titel-font:bold 1em system-ui,sans-serif;
+    --welt-muster:radial-gradient(circle at 16px 16px,color-mix(in srgb,var(--welt-a) 22%,transparent) 2px,transparent 3px);
+    --naht:var(--welt-band); --kante:var(--welt-band);
+    --relief:0 3px 0 var(--welt-a),0 10px 24px #15133022;
+  }
+  html[data-welt=W16][data-theme=dark][data-palette=violett] {
+    --palette-page:#0c1022; --palette-card:#171d35; --palette-tint:#252d4a;
+    --palette-text:#faf8ff; --palette-muted:#bfc7e2; --palette-accent:#ffb6d2;
+    --palette-secondary:#83eadc; --palette-line:#343c5d; --palette-nav:#121831;
+    --welt-karte:#171d35; --welt-seite:#0c1022; --welt-flanke:#302948; --welt-tinte:#ffb6d2;
+  }
+  html:is([data-welt=W16],[data-welt=W17]) .photo-cover figure {position:relative}
+  html:is([data-welt=W16],[data-welt=W17]) .photo-cover[data-scene] figure::after {
+    content:""; position:absolute; bottom:5%; left:4%; width:18%; aspect-ratio:1;
+    background:var(--welt-motiv) 0 0/300% 200% no-repeat; pointer-events:none;
+  }
+  html:is([data-welt=W16],[data-welt=W17])[data-theme] body main :is(.tile,.task,.examtask,.exam-part,.original,.trainlink),
+  html:is([data-welt=W16],[data-welt=W17])[data-theme] body main #kurs article[id^="B"] {
+    background-image:var(--naht),linear-gradient(90deg,var(--welt-karte) 55%,color-mix(in srgb,var(--welt-karte) 48%,transparent)),var(--welt-motiv),linear-gradient(120deg,var(--welt-karte),var(--welt-flaeche));
+    background-size:100% 6px,100% 100%,180px 120px,100% 100%;
+    background-position:top,center,right -120px bottom -60px,center;
+    background-repeat:no-repeat;
   }
 }

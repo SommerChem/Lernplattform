@@ -184,6 +184,9 @@
             W09: ['Chaos Mode','W09','regenbogen','Comic-Katze mit Laseraugen'],
             W10: ['Barbie Dream Lab','W10','barbie','Pinkes Labor mit Palmen, Pool und einem Kolben mit Schleife'],
             W12: ['Capybara Chemistry','W12','salbei','Capybara im Pflanzenlabor'],
+            W13: ['Abitur-Endgegner','W13','abitur','Schwarzer Drache mit Doktorhut über einem offenen Buch im rot glühenden Labor'],
+            W16: ['Neo Tokio','W16','violett','Hochbahn und Kirschblüten im nächtlichen Tokio'],
+            W17: ['Vegas After Dark','W17','nacht','Leuchtstern und Lichter von Vegas'],
         };
         const badges = {
             ST01:'Atom-Kompass', ST02:'Mol-Waage', ST03:'Kristall und Molekül',
@@ -297,7 +300,8 @@
         }
         function sync() {
             const earned=saved('erworben'), data=saved('wahl');
-            available=Array.isArray(earned)?earned:[];
+            // Vorschauwelten bleiben auch bei alten lokalen Testständen gesperrt.
+            available=Array.isArray(earned)?earned.filter(id=>id!=='W13' && id!=='W17'):[];
             choice={
                 on:data?.on===true,
                 world:available.includes(data?.world) && Object.hasOwn(worlds,data.world)?data.world:'',

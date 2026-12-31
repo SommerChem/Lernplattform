@@ -154,6 +154,7 @@ h1,h2,.content,.material,.datum,.notice, .review,.row,.foot,.option>span:first-o
    if(blocked)return status('Alter Stand unlesbar. Zum Speichern neu starten.');
    const raw=JSON.stringify(s);
    store.setItem(key,raw);saved=raw;status('Lokal gespeichert');
+   if(s.pos===s.list.length)R.belohnung();
   }catch{status('Speichern nicht möglich. Nur auf dieser Seite verfügbar.')}
  }
  $('#reset').innerHTML=icon('retry',16)+'Neu starten';

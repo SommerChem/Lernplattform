@@ -1,4 +1,4 @@
-// Eine Runde ist eine atomare Einheit im Lernstand. Keine Verbindung zu Abschluss oder Belohnungen.
+// Eine Runde ist eine atomare Einheit im Lernstand. Der Fachabschluss bleibt unabhängig.
 window.SommerRunde=(()=>{
 'use strict';
 const base=new URL('../',document.currentScript.src).pathname;
@@ -47,5 +47,37 @@ function beschreibung(s){
  return (s.pos===s.list.length?'Ausgewertet':(s.attempts?'Wiederholung':'Frage')+' '+(s.pos+1)+' von '+s.list.length+(s.checked?' · geprüft':s.pick.length?' · Auswahl begonnen':''))+
    (n?' · Erstversuch '+Object.values(s.first).filter(Boolean).length+' von '+n+' richtig'+(s.attempts?' · jetzt '+Object.values(s.last).filter(Boolean).length+' richtig':''):' · noch keine Antwort geprüft');
 }
-return {base,frage,buchstaben,korrekt,runde,pruefen,weiter,gueltig,beschreibung};
+// Erst nach der Auswertung laden Kapitel das gemeinsame Register nach.
+const registerURL=new URL('register.js?v=6.20',document.currentScript.src);
+function belohnung(){
+ try{
+  const store=window.lkSchreibspeicher(),prefix='chemie-lk-2028:'+base;
+  const key=prefix+'extras:v1:erworben', earned=JSON.parse(store.getItem(key)??'[]');
+  if(!Array.isArray(earned)||earned.includes('W16'))return;
+  if(!window.SommerRegister){
+   const script=document.createElement('script');
+   script.src=registerURL;
+   script.onload=()=>{if(window.SommerRegister)belohnung()};
+   document.head.append(script);
+   return;
+  }
+  const modules=['00','01','02'];
+  const checks=Object.entries(SommerRegister).filter(([,c])=>modules.includes(c.m));
+  if(!modules.every(m=>checks.some(([,c])=>c.m===m)))return;
+  for(const [id,{shape}] of checks){
+   const state=JSON.parse(store.getItem(prefix+'schnellcheck:v1:'+id));
+   // Eine gezielte Wiederholung setzt bereits eine komplette erste Runde voraus.
+   if(!state||(!state.attempts&&state.pos!==shape.length))return;
+   const qs=Object.fromEntries(shape.map(([n,...richtig],i)=>[frage(id,i),{
+    ids:buchstaben(Number(n)),richtig,multi:richtig.length>1
+   }]));
+   if(!gueltig(state,qs))return;
+  }
+  store.setItem(key,JSON.stringify([...earned,'W16']));
+  window.lkRegulaer(['W16']);
+  window.dispatchEvent(new CustomEvent('lk-design',{detail:['W16']}));
+ }catch{/* Gesperrte oder beschädigte Speicherstände unverändert lassen. */}
+}
+window.addEventListener('pageshow',()=>{if(window.SommerRegister)belohnung()});
+return {belohnung,base,frage,buchstaben,korrekt,runde,pruefen,weiter,gueltig,beschreibung};
 })();

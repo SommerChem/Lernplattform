@@ -158,7 +158,7 @@ window.lernabschluss = (() => {
       const moduleWorld={0:'W03',2:'W02'}[module];
       if(complete && moduleWorld) ids.push(moduleWorld);
       const earned=get(prefix+'erworben');
-      const known=Array.isArray(earned)?earned.filter(id=>/^(W(0[1-59]|10|12)|ST(0[1-9]|1[0-8]))$/.test(id)):[];
+      const known=Array.isArray(earned)?earned.filter(id=>/^(W(0[1-59]|10|12|16)|ST(0[1-9]|1[0-8]))$/.test(id)):[];
       if(ids.some(id=>!known.includes(id))) {
         try { window.lkSchreibspeicher().setItem(prefix+'erworben',JSON.stringify([...new Set([...known,...ids])])); }
         catch(error) { if(accepted) changed(confirmIndex); throw error; }
