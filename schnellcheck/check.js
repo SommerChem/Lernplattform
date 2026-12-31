@@ -26,7 +26,7 @@ function mount(host,id,ueben,lesen){
  const root=host.attachShadow({mode:'open'}),$=selector=>root.querySelector(selector);
  const qs=sets.get(id);
  if(!qs){root.textContent='Schnellcheck nicht geladen. Lade das Kapitel erneut.';return}
- const ids=Object.keys(qs),key='chemie-lk-2028:'+R.base+'schnellcheck:v1:'+id;
+ const key='chemie-lk-2028:'+R.base+'schnellcheck:v1:'+id;
  root.innerHTML=`<style>:host{--ink:#163638;--sub:#486564;--line:#ccdad3;--bg:#f5f5ee;--card:#fffefa;--green:#09675b;--green2:#07554c;--mint:#e4f2e9;--bad:#993b26;--peach:#fff1e9;--gold:#805216;--amber:#faf0d7;--nav:#15393c;--dots:#bfd8ce;--wash:#edf5ef;--btn:#09675b;--on:#fff;--shade:0 6px 24px #19383708;color-scheme:light}
 :host([data-nacht]){--ink:#edf5ee;--sub:#bed2cb;--line:#405d5a;--bg:#102428;--card:#193337;--green:#9be2c8;--green2:#c1f3dc;--mint:#214942;--bad:#ffbdab;--peach:#4b302d;--gold:#f2cb88;--amber:#463c2b;--nav:#0d2125;--dots:#365956;--wash:#203f40;--btn:#9be2c8;--on:#102428;color-scheme:dark}
 *{box-sizing:border-box}
@@ -206,6 +206,7 @@ let end=$('.actions').getBoundingClientRect().bottom;
 if(end>innerHeight-12)window.scrollBy(0,Math.min(end-innerHeight+18,$('#feedback').getBoundingClientRect().top-10));
 }
 function results(){
+const ids=R.rundenIds(s,qs);
 let first=ids.filter(i=>s.first[i]).length,miss=ids.filter(i=>!s.last[i]),score=ids.length-miss.length;
 $('#page').innerHTML=`<div class="content">
 <div class="kicker">Auswertung · Schnellcheck</div>
