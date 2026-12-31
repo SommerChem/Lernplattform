@@ -1,0 +1,185 @@
+# SommerChem · Patchnotes
+
+**Stand 31.12.2026** · Kepler-Gymnasium Pforzheim · Chemie LK 2028
+
+| Stand | Was ist verfügbar? |
+| --- | --- |
+| Lokal | **6.23d** · Farbauswahl und Startseite überarbeitet. Optik von Vegas After Dark und Neo Tokio (6.23b) am 31.12.2026 freigegeben. Vegas, Neo Tokio, Backrooms (6.23a) und „Abitur-Endgegner“ (6.22b) bleiben lokal, ohne Kursfreischaltung und von Uploadpaketen ausgeschlossen |
+| Upload vorbereitet | `Upload_Update_6.23d.zip` · Basis 6.20.3 oder 6.21e · 2 Dateien · unabhängig von 6.21e · Onlinegang offen |
+| PSE-Paket | `Upload_Update_6.21e.zip` · Basis 6.20.3 · 93 Dateien · Onlinegang unbestätigt |
+| Zuletzt online geprüft | **6.20.3** · 30.12.2026 · Modul 01 und Esterlabor |
+| Bereits geprüft | 6.23d · Skripttest der Paletten und CSS-Kontrolle bestanden. ZIP-Inhalt und Public-Abgleich geprüft. Sichtprüfung offen. 6.23c · Offline-Start in Chrome, Kapitel 00–02, Weltwechsel, Schnellcheck bis zum Neustart und unveränderte Browserspeicher. Tastatur und Kontraste stichprobenartig geprüft. Reduzierte Bewegung und Mobilbreiten simuliert, kein Test am Smartphone. Frühere Prüfstände unverändert. |
+| Offen | Außenrahmen um den ganzen Inhaltsbereich nach Antippen gemeldet. In der Live-Stichprobe zu G01 und Modulübersicht per Mausklick nicht reproduziert. |
+| Nächster Schritt | Die Schnellcheck-Bedingungen für Vegas und Neo Tokio später gemeinsam und für jede Welt getrennt festlegen. Bei Backrooms stehen Designabnahme und separate Schnellcheck-Bedingung aus. Freischaltbedingung für „Abitur-Endgegner“ weiter offen. |
+| Freigaben | Module 00–02 sind offen. Modul 03 ist lokal zum Arbeiten geöffnet und in der öffentlichen Fassung gesperrt. Module 04 und 05 sind in Planung. |
+
+## Dezember 2026
+
+Das Datum bezeichnet den lokalen Abschluss oder den Paketabschluss. Die jüngsten Änderungen stehen oben. Zusammengehörige Arbeitsschritte sind unter ihrem gemeinsamen Uploadpaket gebündelt. Die Angaben zum Online-Stand stammen aus den damaligen Übergabeberichten.
+
+### 31.12.2026 · 6.23d · Startseite und alle Module
+
+- Lokal stehen 16 Paletten zur Wahl. Flammenprobe, pH-Indikator, Periodensystem, Retro 80s, Breaking Bad, Einhorn und Kreidetafel entfallen auch bei Zufall und Chamäleon. Bei einer entfernten festen Auswahl erscheint Original.
+- Das Startbild zeigt die aktive Erlebniswelt ohne zusätzliche Namenszeile. In der Auswahl bleiben die Namen erhalten.
+- **Upload vorbereitet** · `Upload_Update_6.23d.zip` · Basis 6.20.3 oder 6.21e · 2 Dateien. Ersetzt kein Paket. Public und ZIP enthalten die aktualisierten Dateien `kursdesign.css` und `ChemieLK_Abitur2028_Gleichgewicht/assets/js/theme.js` ohne Vorschauwelten. Onlinegang offen.
+
+### 31.12.2026 · 6.23c · Vegas After Dark · lokale Offline-Vorschau
+
+- `SommerChem-Vegas-6.23c.html` zeigt die Module 00–02 mit eigenem SommerChem-Leuchtstern, sechs Stickern und der Palette Marquee. Die Mobilansicht lässt sich am Rechner zuschalten. Drei Beispielkapitel mit Formeln, Hinweisen und Lösungen sowie drei Schnellcheckfragen zeigen die Lesbarkeit im Lernbetrieb. Der Wechsel zwischen Vegas und Standard erhält die aktuelle Auswahl.
+- In Chrome offline aus der Datei geprüft, unter anderem bei 1366, 390 und 320 px simuliert. Richtige und falsche Rückmeldungen, Fortschritt, Ergebnis und Neustart geprüft. Tastaturfokus und Kontraste stichprobenartig geprüft, reduzierte Bewegung simuliert. Kein Smartphone-Test. Keine externen Aufrufe oder Speicheränderungen beobachtet.
+- Die Lehrkraft hat die Optik von Vegas After Dark am 31.12.2026 freigegeben. Die Freischaltbedingung für den Schnellcheck legen wir später gemeinsam fest. Auch bei voller Punktzahl erfolgt keine Freischaltung. Sammlung, Kursfortschritt, Kursdateien, Public und vorhandene Pakete bleiben unverändert. Kein Uploadpaket, keine Veröffentlichung und keine Live-Prüfung.
+
+### 31.12.2026 · 6.23b · Neo Tokio · lokale Offline-Vorschau
+
+- `SommerChem-Neo-Tokio-6.23b.html` zeigt die Module 00–02 mit Hochbahn, Kirschblüten, Stickern und der Palette Sakura. Drei Beispielkapitel mit Formeln, Hinweisen und Lösungen sowie ein Schnellcheck mit drei Fragen machen die Lesbarkeit im Lernbetrieb prüfbar. Der Wechsel zur Standardansicht erhält die aktuelle Auswahl im Tab.
+- In Chrome offline bei simulierten 1366, 390 und 320 px geprüft. Richtige und falsche Rückmeldung, Fortschritt, Ergebnis und Neustart funktionieren. Kontraste und Tastaturfokus stichprobenartig geprüft, reduzierte Bewegung simuliert. Keine externen Aufrufe oder Änderungen am Browserspeicher festgestellt.
+- Die Lehrkraft hat die Optik am 31.12.2026 freigegeben. Die Schnellcheck-Bedingung wird später gemeinsam und unabhängig von Backrooms festgelegt. Die Kursfreischaltung bleibt deaktiviert. Sammlung und Kursfortschritt bleiben unverändert. Kursdateien, Public und Paket 6.21e unverändert. Kein Uploadpaket und keine Live-Prüfung.
+
+### 31.12.2026 · 6.23a · Backrooms · lokale Offline-Vorschau
+
+- In `SommerChem-Backrooms-6.23a.html` lassen sich die Module 00–02 beispielhaft in einem eigenen Büroflur mit Senfpalette und Stickern erkunden. Drei kurze Kapitel mit Lösungen und ein Schnellcheck mit Rückmeldungen zeigen die Lesbarkeit beim Lernen. Ein Weltwechsel erhält den aktuellen Bearbeitungsstand im Tab.
+- WebKit mit simulierten Breiten von 1280, 390 und 320 px geprüft. Auf schmalen Bildschirmen steht der Fortschritt über den Antworten. Beide Rückmeldungen, Ergebnis und Neustart geprüft. Keine Speicherung, keine Aufnahme in die Sammlung und keine Freischaltung.
+- Nur lokale Designabnahme vorbereitet. Kursaufgaben, Public und Paket 6.21e unverändert. Kein Uploadpaket und keine Live-Prüfung.
+
+### 31.12.2026 · 6.22a–b · Abitur-Endgegner · lokale Vorschau
+
+**Nur lokal** · Die ursprünglich vorgesehene Vergabe über Modul 01 ist aufgehoben. Weder neue noch bestehende Abschlüsse schalten die Welt frei. Sie zählt nicht zum Sammlungsfortschritt. Die Freischaltbedingung wird später bestimmt. Die Welt bleibt aus Uploadpaketen ausgeschlossen. Ein Drache mit Doktorhut, goldene Wappen und rotgoldene Rahmen begleiten den Kurs bis ins Abiturtraining. Die bisherige Farbpalette bleibt einzeln wählbar. Kein neues Paket und keine Veröffentlichung.
+
+### 31.12.2026 · Projektorganisation · alle Module
+
+Lokale Arbeitsregeln und Kurzstand ergänzt. Neue Arbeiten übernehmen dokumentierte Prüfergebnisse. Live-Prüfungen erfolgen nur auf Wunsch oder bei konkreten Live-Problemen. So bleibt mehr Zeit für die Kursinhalte. Website und Paket bleiben unverändert.
+
+### 30.12.2026 · 6.21a–e · Periodensystem für alle Module
+
+**Upload vorbereitet** · `Upload_Update_6.21e.zip` · Basis 6.20.3 · Veröffentlichung ausstehend
+
+- 6.21e bündelt alle PSE-Änderungen in 93 Dateien. Vier Dateien werden ersetzt, 89 kommen hinzu. Die Freigaben bleiben erhalten.
+- Für GitHub die ZIP entpacken und `index.html` und den mitgelieferten Ordner `Elemente` zusammen ins Hauptverzeichnis hochladen. Bereits vorhandene Dateien im Ordner beibehalten. Die früheren Vorschauen werden dafür nicht benötigt.
+- Am entpackten Paket bestanden alle 296 lokalen WebKit-Prüfpunkte. Mobilansichten wurden über Fensterbreiten ab 320 Pixeln geprüft. Ein Test am Smartphone und die Online-Prüfung stehen aus.
+
+#### 6.21d · Elementvergleich im Periodensystem
+
+- Unter „Vergleichen“ lassen sich zwei beliebige Elemente auswählen und ihre Schalenmodelle, Außenelektronen und Positionen im PSE nebeneinander untersuchen. Weitere Stoff- und Atomdaten lassen sich aufklappen.
+- Für Klasse 9 führen Na/Mg, Li/Na und He/Ne zu den Zusammenhängen zwischen Periode, Hauptgruppe und Schalenbesetzung. Eine Leitfrage und eine aufklappbare Erklärung begleiten jedes Paar.
+- Die kleine Vorschau `SommerChem-Elementvergleich-6.21d.html` zeigt nur den Vergleich. `SommerChem-PSE-6.21d-Offline.zip` enthält das eigenständige PSE mit Bildern auf Basis von 6.21c und dem neuen Vergleich, 215 Dateien. Beide laufen ohne vorherige Installation einer Basisversion.
+
+#### 6.21c · Elementfotos im Periodensystem · Einzeldatei `SommerChem-PSE-6.21c.html`
+
+- 88 Steckbriefe zeigen den elementaren Stoff als vergrößerbares Foto. Darunter sind alle Elemente von Wasserstoff bis Neodym. Über „Illustration“ bleibt der Bezug zur bisherigen Frage erhalten.
+- Bildunterschriften erklären besondere Aufnahmebedingungen wie die elektrische Anregung von Gasen. Unter jedem Foto sind Quelle und Lizenz verlinkt.
+- Bei 30 Elementen ohne geeignetes Foto ist die Illustration ausdrücklich gekennzeichnet. Die Tageskarte bleibt unverändert.
+
+#### 6.21a/b · Periodensystem für alle Module · Einzeldatei `SommerChem-PSE-6.21b.html`
+
+- Die kompakte Ansicht zeigt Ordnungszahl und Symbol mit Radioaktivitätshinweis. Die erweiterte Ansicht ergänzt Masse und Elektronegativität. Der Browser merkt sich die Auswahl.
+- Auf dem Smartphone lassen sich Perioden in der Miniatur wählen und einzelne Elemente in der vergrößerten Tabelle antippen. Die Suche nennt die Periode.
+- Alle 118 Steckbriefe zeigen Schalenbesetzung und Außenelektronen im vergrößerbaren Modell. Die Elektronenkonfiguration lässt sich aufklappen. Ab Rutherfordium sind theoretische Vorhersagen gekennzeichnet.
+- Die Designvorschau `SommerChem-PSE-6.21a.html` enthielt 92 Modelle und ein Fotobeispiel für Kupfer. Die Fotosammlung kam mit 6.21c hinzu.
+
+### 30.12.2026 · 6.20.3 · Fokusrahmen in Modul 01 und im Esterlabor
+
+**Online am 30.12.2026 · Stichprobe in Modul 01** · `Upload_Update_6.20.3.zip` · Basis 6.20.2 · 1 Datei
+
+- Beim Antippen von Reitern und beim Kapitelwechsel entfällt der erzwungene Rahmen. Die Tastaturmarkierung bleibt erhalten. Auf dem gemeldeten Gerät sind weiterhin Linien sichtbar. Ursache noch offen.
+
+### 30.12.2026 · 6.20.2 · Startseite und Modul 01
+
+**Online bestätigt und stichprobenartig geprüft am 30.12.2026** · `Reparatur_6.20.2.zip` · Basis 6.20 einschließlich Fehlablage 5b75ec4 · 3 Dateien · ersetzt `Upload_Update_6.20.1.zip`
+
+- Beim ersten Aufruf war noch die alte Fassung sichtbar. Nach Neuladen öffneten sich die Themenauswahl und in G01–G05 jeweils Wiederholen, Schnellcheck, Üben und Vertiefen sowie die Modulübersicht. Im nachgestellten Upload stimmen alle 409 vorgesehenen Dateien mit der öffentlichen Zielkopie überein. Das zusätzliche Skript im Hauptverzeichnis bleibt ungenutzt.
+
+### 30.12.2026 · 6.20.1 · Modul 01
+
+**Am 30.12.2026 eine Ebene zu hoch hochgeladen · ersetzt durch 6.20.2** · `Upload_Update_6.20.1.zip` · Basis 6.20 · 2 Dateien
+
+- In allen fünf Kapiteln bleibt die ausgewählte Ansicht für Wiederholen, Üben und Vertiefen geöffnet. Die Modulstartseite hatte die Inhalte direkt wieder überschrieben. 31 Navigationsfälle im Skripttest bestanden. Browserprüfung offen.
+
+### 30.12.2026 · 6.20a–f · Freiwillige Schnellchecks
+
+**Vollständiger Upload am 30.12.2026 bestätigt · Live-Prüfung offen** · `Upload_Update_6.20.zip` · Basis 6.19i oder 6.19m · 81 Dateien · ersetzt für diesen Upload `Upload_Update_6.19m.zip`
+
+- **Module 00–03** · Grundlagen mit 105 Fragen, chemisches Gleichgewicht mit 25, Säure-Base mit 92 und Aminosäuren, Peptide und Proteine mit 65. Der Kurs kann einzelne Antworten prüfen und erfährt, warum eine Auswahl falsch oder unvollständig war.
+- **Üben** · In jeder Runde wechseln die Antwortpositionen. Die Auswertung trennt den Erstversuch von späteren Verbesserungen. Wer möchte, wiederholt nur offene Fragen oder wechselt zu den schriftlichen Aufgaben.
+- **Lernstand** · Angefangene Runden lassen sich pro Kapitel fortsetzen und mit der Gesamtsicherung übertragen. Abschlüsse und Freischaltungen bleiben unabhängig davon. Die visuelle Browserprüfung steht noch aus.
+
+### 29.12.2026 · 6.19m · Abiturtraining und 3D-Titrationslabor
+
+**Online in Stichproben am 30.12.2026 geprüft** · 3D-Labor S17 sichtbar und Modul 03 gesperrt · `Upload_Update_6.19m.zip` · Basis 6.19i · 31 Dateien
+
+- **Abiturtraining 01–03** · In jedem Modul gibt es sechs kürzere Übungen und vier umfangreiche Prüfungsaufgaben. 6.19j betrifft das chemische Gleichgewicht, 6.19k die Säure-Base-Gleichgewichte und 6.19l Aminosäuren, Peptide und Proteine. Frühere Bearbeitungen bleiben zugänglich.
+- **Titration in S17** · Lernende können Salzsäure und Essigsäure in 3D titrieren und zunächst eigene Messwerte aufnehmen. Die Modellkurve lässt sich zum Vergleich einblenden. Die bisherige 2D-Ansicht bleibt erhalten.
+- **Auswertung** · Beide Ansichten bieten den Universalindikator an. Seine Farben zeigen ungefähre pH-Bereiche an. Bei Essigsäure eignet sich der Wechsel zu Grün nicht als Kriterium für den Äquivalenzpunkt.
+- **Lernstand** · Der 3D-Reiter lässt sich wieder aufrufen. Wer die Messreihe behalten möchte, exportiert sie vor dem Verlassen der Seite als CSV.
+
+### 29.12.2026 · 6.19i · Lernzettel für drei Module
+
+**Online stichprobenartig geprüft** · `Upload_Update_6.19i.zip` · Basis 6.19g · 5 Dateien
+
+- **01** · Sechs Seiten mit acht Abbildungen und 14 Selbstkontrollen zum chemischen Gleichgewicht.
+- **02 und 03** · Die Lernzettel aus 6.19h helfen bei der Wahl des passenden Rechenmodells in Säure-Base-Aufgaben und trennen bei Proteinen den Kernstoff vom Wahlteil.
+
+### 29.12.2026 · 6.19g · Interaktive Versuche und Abbildungen
+
+**Online stichprobenartig geprüft** · `Upload_Update_6.19g.zip` · Basis 6.19f · 56 Dateien
+
+- **01** · Ein Leitversuch zur Silberchloridfällung, eine interaktive Konzentrationstabelle und eine animierte Ammoniakanlage ergänzen die Gleichgewichtskapitel.
+- **02** · Lernende vergleichen zwei Proben auf der pH-Skala und untersuchen unter anderem Puffer, Salzlösungen, Neutralisation und Leitfähigkeitstitrationen.
+- **03** · Modelle zu Protonierung, Elektrophorese, Peptidbindung und Denaturierung sind in die Kapitel eingebunden. Die öffentliche Sperre bleibt bestehen.
+
+### 27.12.2026 · 6.19f · Element des Tages und Periodensystem
+
+**Online stichprobenartig geprüft** · `Browser_Upload_6.19f.zip` · Basis 6.18 · 127 Dateien
+
+Die Startseite verbindet die tägliche Elementfrage mit dem interaktiven Periodensystem. Alle 118 Elemente haben ein bebildertes Porträt. Die Themenkategorien bleiben erhalten und auf kleinen Bildschirmen gibt es ein eigenes Menü. Das Browserpaket verteilt den Inhalt von `Upload_Update_6.19f.zip` auf zwei Uploads.
+
+### 27.12.2026 · 6.18 · Sammlung im Lernstand
+
+**Online bestätigt** · `Upload_Update_6.18.zip` · Basis 6.17g · 3 Dateien
+
+„Mein Lernstand“ zeigt, wie viele Welten und Sticker bereits gesammelt wurden. Noch gesperrte Motive und ihre Freischaltbedingungen bleiben verborgen.
+
+### 27.12.2026 · 6.17g · Aktuelle Lernaufträge
+
+**Online mit 6.18 bestätigt** · `Upload_Update_6.17g.zip` · Basis 6.16j · 66 Dateien
+
+Der neue Kurskopf trägt den Namen SommerChem. Aktuelle Lernaufträge haben einen eigenen Bereich. Der öffentliche Katalog startet leer. Editor und Beispielauftrag bleiben bei der Lehrkraft.
+
+### 27.12.2026 · 6.16j · Kernaufgaben und freiwillige Übungen
+
+**Uploadpaket erstellt** · `Upload_Update_6.16j.zip` · Basis 6.15f · 83 Dateien
+
+Aufgaben und Hilfen zu Säure-Base-Gleichgewichten sowie Aminosäuren und Proteinen wurden überarbeitet. In Modul 03 zählen 60 Kernübungen für den Abschluss der vier Gruppen. Die 14 Wahlübungen können Lernende überspringen.
+
+### 25.12.2026 · 6.15f · Lernstand auf ein anderes Gerät mitnehmen
+
+**Online stichprobenartig geprüft** · `Upload_Update_6.15f.zip` · Basis 6.14f · 68 Dateien
+
+Lernende können ihren Fortschritt als Datei sichern und auf einem anderen Gerät laden. Der Lernstand bleibt im jeweiligen Browser gespeichert. Ein automatischer Geräteabgleich findet nicht statt.
+
+### 23.12.2026 · 6.14f · Erlebniswelten und Sticker
+
+**Online stichprobenartig geprüft** · `Upload_Update_6.14f.zip` · Basis 6.11f · 98 Dateien
+
+Acht Welten und 20 Sticker gehören zum Paket. Beim Wechsel der Welt passen sich Farbpalette und Aufgabenrahmen an. **6.14f ersetzt das unveröffentlichte Paket 6.14d** (`Upload_Update_6.14d.zip`) vollständig.
+
+### 21.12.2026 · 6.11f · Eingaben, Speichern und Drucken
+
+**Online stichprobenartig geprüft** · `Upload_Update_6.11f.zip` · Basis 6.13d.1 · 100 Dateien
+
+Die Zahlenprüfung erkennt fehlerhafte Eingaben zuverlässiger. Bei Speicherproblemen erscheinen Warnungen. Lange Antworten werden beim Drucken über mehrere Seiten verteilt. Die Versionsnummer folgt hier ausnahmsweise auf 6.13d.1.
+
+### 20.12.2026 · 6.13d.1 · Grundlagen und Weihnachtsdesign
+
+**Online bestätigt** · `Upload_Update_6.13d.1.zip` · Basis 6.10 · 85 Dateien
+
+Modul 00 ergänzt die Kursstufe um 21 Grundlagenkapitel und einen Lernzettel. Die Startseite gruppiert die Module nach Themen. Das Weihnachtsdesign steht zur Auswahl.
+
+### 13.12.2026 · 6.10 · Modul 03 und getrennte Freigaben
+
+**Uploadpaket erstellt** · `Upload_Update_6.10.zip` · 107 Dateien
+
+Das Modul „Aminosäuren, Peptide und Proteine“ umfasst 13 Fachkapitel mit 118 Aufgaben, Abiturtraining, Prüfungsregister und Lernzettel. Die getrennten Fassungen erlauben die Unterrichtsvorbereitung bei gesperrtem öffentlichem Modul 03.
+
+---
+
+Der Rückblick beginnt mit dem ersten V6-Uploadpaket. Einzelne Prüfungen, Dateilisten und technische Zwischenstände stehen im Projektordner unter `Entwicklung/V6`.
