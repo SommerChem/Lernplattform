@@ -44,17 +44,17 @@
     const previousKey = 'chemielk28-letzte-zufallsfarbe';
     const palettes = {
         original: 'Original', petrol: 'Petrol', salbei: 'Salbei', sand: 'Sand', violett: 'Violett', ocean: 'Ocean',
-        barbie: 'Barbie-Labor', regenbogen: 'Regenbogen', toxic: 'Toxic Lab', breaking: 'Breaking Bad',
-        cyberpunk: 'Cyberpunk', gta: 'GTA 6', flamme: 'Flammenprobe', indikator: 'pH-Indikator',
-        pastell: 'Pastell-Labor', nacht: 'Mitternacht im Labor', minecraft: 'Minecraft-Labor', retro: 'Retro 80s',
-        tafel: 'Kreidetafel', einhorn: 'Einhorn-Modus', elemente: 'Periodensystem-Modus', abitur: 'Abitur-Endgegner', weihnachten: 'Weihnachten'
+        barbie: 'Barbie-Labor', regenbogen: 'Regenbogen', toxic: 'Toxic Lab',
+        cyberpunk: 'Cyberpunk', gta: 'GTA 6',
+        pastell: 'Pastell-Labor', nacht: 'Mitternacht im Labor', minecraft: 'Minecraft-Labor',
+        abitur: 'Abitur-Endgegner', weihnachten: 'Weihnachten'
     };
     const ids = Object.keys(palettes);
     const groups = [
         ['Klassiker', ids.slice(0, 6)],
-        ['Im Labor', ['toxic', 'flamme', 'indikator', 'elemente', 'nacht', 'pastell']],
-        ['Popkultur', ['barbie', 'breaking', 'cyberpunk', 'gta', 'minecraft', 'retro']],
-        ['Weitere Designs', ['regenbogen', 'einhorn', 'tafel', 'abitur', 'weihnachten']]
+        ['Im Labor', ['toxic', 'nacht', 'pastell']],
+        ['Popkultur', ['barbie', 'cyberpunk', 'gta', 'minecraft']],
+        ['Weitere Designs', ['regenbogen', 'abitur', 'weihnachten']]
     ];
     const modes = {standard: 'Standard', zufall: 'Zufall', chamaeleon: 'Chamäleon'};
     const root = document.documentElement;
@@ -104,35 +104,36 @@
 
     // Stabile Zuordnung je Fachkapitel, unabhängig von Reiter, Aufgabe und Anker.
     // Saisonmotive ändern die bisherige Chamäleon-Zuordnung nicht.
+    const chapterColors = ['original', 'petrol', 'salbei', 'sand', 'violett', 'ocean', 'barbie', 'regenbogen', 'toxic', 'salbei', 'cyberpunk', 'gta', 'gta', 'regenbogen', 'pastell', 'nacht', 'minecraft', 'cyberpunk', 'petrol', 'pastell', 'ocean', 'abitur'];
     const acid = ['protonen','paare','wasser','skala','konstanten','staerke','ph','schwach',
         'salzloesungen','mehrprotonig','puffer','pufferrechnung','indikatoren','chromatografie',
         'neutralisation','massanalyse','titration','leitfaehigkeit','training','originale','lernzettel'];
-    const equilibrium = {grundlagen:'tafel', mwg:'nacht', 'le-chatelier':'flamme',
-        'haber-bosch':'breaking', loeslichkeit:'pastell', training:'abitur', pruefung:'abitur', originale:'sand'};
+    const equilibrium = {grundlagen:'petrol', mwg:'nacht', 'le-chatelier':'gta',
+        'haber-bosch':'salbei', loeslichkeit:'pastell', training:'abitur', pruefung:'abitur', originale:'sand'};
     function chapterPalette() {
         const path = location.pathname;
         const file = path.split('/').pop().replace(/\.html$/, '');
         const [section, chapter] = location.hash.slice(1).split('/');
         if (/\/Labor\/(index\.html)?$/.test(path)) {
-            if (section === 'denaturierung') return ids[16];
-            if (section === 'protonierung') return ids[10];
-            if (section === 'elektrophorese') return ids[11];
+            if (section === 'denaturierung') return 'minecraft';
+            if (section === 'protonierung') return 'cyberpunk';
+            if (section === 'elektrophorese') return 'gta';
             if (section === 'loeslichkeit') return equilibrium.loeslichkeit;
-            return ['titration','puffer'].includes(section) ? ids[(acid.indexOf(section) * 7 + 11) % 22] : equilibrium['le-chatelier'];
+            return ['titration','puffer'].includes(section) ? chapterColors[(acid.indexOf(section) * 7 + 11) % chapterColors.length] : equilibrium['le-chatelier'];
         }
         if (/\/Grundlagen\/[^/]*$/.test(path)) {
-            return /^b(0[1-9]|1\d|2[01])$/.test(file) ? ids[Number(file.slice(1))] : 'tafel';
+            return /^b(0[1-9]|1\d|2[01])$/.test(file) ? chapterColors[Number(file.slice(1))] : 'petrol';
         }
         if (path.includes('/SaeureBase/')) {
             const i = acid.indexOf(file);
-            return i < 0 ? 'petrol' : ids[(i * 7 + 11) % 22];
+            return i < 0 ? 'petrol' : chapterColors[(i * 7 + 11) % chapterColors.length];
         }
         if (path.includes('/Naturstoffe/Aminosaeuren/')) {
-            if (/^A(0[1-9]|1[0-5])$/.test(section)) return ids[Number(section.slice(1)) + 5];
-            return section === 'lernzettel' ? 'tafel' : 'violett';
+            if (/^A(0[1-9]|1[0-5])$/.test(section)) return chapterColors[Number(section.slice(1)) + 5];
+            return section === 'lernzettel' ? 'petrol' : 'violett';
         }
         if (path.includes('/ChemieLK_Abitur2028_Gleichgewicht/')) {
-            if (file === 'ester') return 'tafel';
+            if (file === 'ester') return 'petrol';
             if (file === 'lernzettel') return 'salbei';
             const key = section === 'kapitel' ? chapter : section;
             return Object.hasOwn(equilibrium, key) ? equilibrium[key] : 'ocean';

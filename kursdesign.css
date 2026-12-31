@@ -1333,10 +1333,6 @@ html body .exam-material table{display:block;max-width:100%;overflow-x:auto;bord
   html:is([data-welt=W05],[data-welt=W10]) .photo-cover>div:first-child {
     background:var(--ornament) left 9px top 9px/50px auto no-repeat, var(--welt-muster) right -105px bottom -145px/320px auto no-repeat;
   }
-  html:is([data-welt=W05],[data-welt=W10]) .photo-cover h1::after {
-    content:var(--titel); display:block; font:italic bold clamp(20px,2.4vw,36px)/1.28 Georgia,serif;
-    letter-spacing:0; color:var(--zier); margin:.32em 0; text-transform:none;
-  }
   html:is([data-welt=W05],[data-welt=W10]) body main :is(h1,h2,h3) {font-family:var(--schrift)}
   html[data-welt=W10] body main h1 {font-weight:850; letter-spacing:-.03em}
   html[data-welt=W05] body main h1 {letter-spacing:-.025em}
@@ -1441,14 +1437,6 @@ html body .exam-material table{display:block;max-width:100%;overflow-x:auto;bord
   html[data-welt]:not([data-welt=W05],[data-welt=W10]) .photo-cover>div:first-child {
     background:var(--welt-muster) right -60px bottom -55px/240px auto no-repeat,linear-gradient(125deg,var(--welt-nav),var(--welt-end));
   }
-  html[data-welt]:not([data-welt=W05],[data-welt=W10]) .photo-cover h1::after {
-    content:var(--titel); display:block; font:var(--titel-font); font-size:clamp(18px,2.4vw,36px);
-    line-height:1.28; letter-spacing:0; color:var(--zier); margin:.32em 0; text-transform:none;
-  }
-  html[data-welt=W02] .photo-cover h1::after {text-shadow:0 0 13px #1ceafa90; letter-spacing:.045em}
-  html[data-welt=W03] .photo-cover h1::after {text-shadow:3px 3px #06342f}
-  html[data-welt=W09] .photo-cover h1::after {text-shadow:2px 3px #ce215d,4px 5px #25163e; transform:rotate(-2deg)}
-  html[data-welt=W04] .photo-cover h1::after {text-shadow:0 3px #7f3374}
   html[data-welt=W12] .photo-cover>div:first-child {outline:1px solid #e8c37388;outline-offset:-9px}
   html[data-welt][data-theme]:not([data-welt=W05],[data-welt=W10]) body main :is(.tile,.task,.examtask,.exam-part,.original,.trainlink),
   html[data-welt][data-theme]:not([data-welt=W05],[data-welt=W10]) body main #kurs article[id^="B"] {
