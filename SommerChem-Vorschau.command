@@ -11,7 +11,7 @@ theme = 'ChemieLK_Abitur2028_Gleichgewicht/assets/js/theme.js'
 ersatz = {}
 unless schueler
   rules = File.read('freigaben.js', encoding: 'UTF-8')
-  rules << "\nObject.values(window.kursFreigaben).forEach(rule => { rule.modus = 'alle'; });\n"
+  rules << "\nObject.values(window.kursFreigaben).forEach(rule => { rule.modus = 'alle'; rule.liste = []; });\nwindow.sommerChemVorschau = true;\n"
   design = File.read(theme, encoding: 'UTF-8')
   unless design.sub!(/^ +available=Array\.isArray\(earned\).*;$/, '            available=[...Object.keys(worlds),...Object.keys(badges)];')
     abort 'Die Designauswahl hat sich geändert. Bitte Vorschau prüfen.'
@@ -46,7 +46,7 @@ ersatz.each do |path,source|
 end
 if test
   require 'stringio'
-  pfade = ['index.html','Lernauftraege/auftraege.json','Lernauftraege/gruppen.js','Lernauftraege/ansicht.js','lernbereiche.js','startseite.js','startseite.css','freigaben.js',theme,'Naturstoffe/Aminosaeuren/index.html','bilder/W17.jpg','kursdesign.css']
+  pfade = ['index.html','Lernauftraege/auftraege.json','Lernauftraege/gruppen.js','Lernauftraege/ansicht.js','lernbereiche.js','kurszugang.js','fachseite.js','startseite.js','startseite.css','freigaben.js',theme,'Naturstoffe/Aminosaeuren/index.html','bilder/W17.jpg','kursdesign.css']
   pfade << 'auftraege' unless schueler
   pfade.each do |path|
     req = WEBrick::HTTPRequest.new(server.config)
@@ -59,7 +59,7 @@ if test
       abort path unless res.body.read.b == File.binread(path)
     elsif !schueler
       abort path if path == theme && !res.body.include?('available=[...Object.keys(worlds)')
-      abort path if path == 'freigaben.js' && !res.body.include?("rule.modus = 'alle'")
+      abort path if path == 'freigaben.js' && !res.body.include?('window.sommerChemVorschau = true')
     end
     res.body.close if res.body.respond_to?(:close)
     puts "OK #{path}"

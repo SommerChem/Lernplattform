@@ -1,8 +1,6 @@
-// Nur in der Veröffentlichungsversion ändern. Die Arbeitskopie bleibt auf "alle".
-// "gesperrt" schließt das Modul, "alle" öffnet es vollständig.
-// "einzeln" öffnet die Übersicht und nur die Einträge in der Liste.
-// 00 erlaubt B01 bis B21 und lernzettel. Nur fertiggestellte Seiten sind verlinkt.
-// 03 erlaubt "A01" bis "A15" und "lernzettel", z. B. ["A01", "A02"].
+// Leistungsfach wie bisher. 01 und 02 sind fest offen, 04 und 05 in Planung.
+// 00 kennt B01 bis B21, 03 kennt A01 bis A15. Beide kennen auch „lernzettel“.
+// „alle“ und „gesperrt“ verlangen eine leere Liste. „einzeln“ ohne IDs sperrt.
 window.kursFreigaben = {
   "00": {
     modus: "alle",
@@ -13,3 +11,7 @@ window.kursFreigaben = {
     liste: []
   }
 };
+
+// Weitere Bereiche. Pro Modul genau eine Regel, siehe Beispiel in den Patchnotes.
+window.fachFreigaben = [
+];

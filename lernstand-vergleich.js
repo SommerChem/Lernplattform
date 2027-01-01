@@ -19,7 +19,8 @@ window.LKVergleich=(()=>{
     return k;
   }
   function locked(k,access){
-    if(access?.bereich && access.bereich!=='lk')return k.startsWith('la/')&&!access.la.has(k.split('/')[1]);
+    if(access?.bereich && access.bereich!=='lk')return k.startsWith('la/')
+      ? !access.la.has(k.split('/')[1]) : !access.fach?.has(k);
     if(group(k))return groupTasks[Number(k.slice(-2))-1].some(t=>locked(t,access));
     if(k.startsWith('sc/')){
       const id=k.slice(3),m=SommerRegister[id].m;

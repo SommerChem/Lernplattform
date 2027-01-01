@@ -174,7 +174,7 @@
   }
   function label(k){
     const [m,id,f,p,sub,i]=k.split('/');
-    if(!lk&&m!=='la')return f;
+    if(!lk&&m!=='la')return ({note:'Notiz / Antwort',answer:'Antwort',done:'Bearbeitet'})[f] || f;
     if(m==='sc')return 'Gesamte Runde';
     if(m==='la')return p==='answer'?'Antwort':'Bearbeitet';
     if(id==='exam'&&sub)return p+' · '+(sub==='answer'?'Antwort':'BE '+(Number(i)+1));
@@ -205,7 +205,7 @@
       const box=node(area,'fieldset','','ls-unit');
       node(box,'legend',(i+1)+' / '+p.conflicts.length+' · '+title(u.id));
       if(u.complete)node(box,'p','Wähle einen ganzen Versuch. Nur dessen Antworten, Abgabe, Punkte und Zeit bleiben im Browser. Sichere beide Fassungen.');
-      if(u.id.endsWith('/values')&&p.local[u.id]?.length>p.doc.fields[u.id]?.length)
+      if(lk&&u.id.endsWith('/values')&&p.local[u.id]?.length>p.doc.fields[u.id]?.length)
         node(box,'p','Bei der Dateifassung bleiben die hinteren, nur hier belegten Plätze erhalten. Prüfe danach erneut.');
       const pair=node(box,'div','','ls-pair');
       for(const side of ['local','file']){
@@ -219,7 +219,7 @@
         for(const k of u.keys){
           const removed=!left&&p.doc.deleted.includes(k),v=source[k];
           node(card,'span',label(k),'ls-name');
-          const val=removed?'Ausdrücklich löschen':k.endsWith('/result')&&v?(v==='right'?'Richtig':'Falsch'):display(v);
+          const val=removed?'Ausdrücklich löschen':lk&&k.endsWith('/result')&&v?(v==='right'?'Richtig':'Falsch'):display(v);
           const option=k.startsWith('la/')&&k.endsWith('/answer')&&!removed&&
             access.la.get(k.split('/')[1])?.a.aufgaben.find(t=>t.id===k.split('/')[2])?.optionen?.find(o=>o.id===v);
           node(card,'span',option?option.text:val,'ls-value'+(removed||v==null||v===''?' ls-empty':''));
@@ -327,6 +327,8 @@
       if(p.held)line(p.held);
       line('Bisherige Extras bleiben erhalten. Hinzu kommen '+p.added+'. '+(p.style?'Gespeicherte Designwerte werden übernommen.':'Dein Design bleibt erhalten.'));
     }else{
+      const fach = Object.keys(p.doc.fields).filter(k=>!k.startsWith('la/'));
+      if (fach.length) line('Fachfelder · '+fach.length+' · davon gesperrt '+fach.filter(k=>LKVergleich.locked(k,access)).length);
       line('Konflikte · '+p.changed+'\nBei Ersatz entfallen · '+p.missing);
     }
     if(p.reason)line(p.reason);
@@ -348,9 +350,9 @@
     const id=generation;
     try{
       say('Datei wird lokal geprüft …',false);
-      const [text,b,a]=lk?await Promise.all([api.fileText(file),kurszugang.fuer('00',[...Array.from({length:21},(_,i)=>'B'+String(i+1).padStart(2,'0')),'lernzettel']),kurszugang.modul03]):[await api.fileText(file)];
+      const [text,b,a]=lk?await Promise.all([api.fileText(file),kurszugang.modul00,kurszugang.modul03]):[await api.fileText(file)];
       if(id!==generation)return;
-      access={bereich:api.bereich,'00':b,'03':a,la:sichtbareAuftraege()};
+      access={bereich:api.bereich,'00':b,'03':a,la:sichtbareAuftraege(),fach:lk?null:(await kurszugang.fach).felder};
       render(text);el('review').focus();
     }catch(e){if(id===generation)say(failure(e))}
   };

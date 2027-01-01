@@ -26,11 +26,11 @@ window.SommerChemVertrag = (bereich, basis, katalog) => {
   // Einträge im Bereichsregister wie Modul/Aufgabe/Feld mit dem Typ text oder bool.
   for (const [k,typ] of Object.entries(eintrag.felder || {})) {
     assert(/^[a-zA-Z0-9_-]+\/[a-zA-Z0-9_-]+\/[a-zA-Z0-9_-]+$/.test(k) &&
-      !/^(la|sc|design|extras|original)\//.test(k) && own(eintrag.module,k.split('/')[0]) && ['text','bool'].includes(typ),'Ungültiges Fachfeld.');
+      !/^(la|sc|design|extras|original)\//.test(k) && eintrag.module.some(m=>m.id === k.split('/')[0]) && ['text','bool'].includes(typ),'Ungültiges Fachfeld.');
     feld(k,fach+k,typ === 'text' ? text : bool);
   }
   function pruefen(k,v) {
-    assert(regeln.has(k),'Unbekannte Aufgabe oder unbekanntes Feld · '+k+'. Prüfe den Auftragskatalog.');
+    assert(regeln.has(k),'Unbekannte Aufgabe oder unbekanntes Feld · '+k+'. Prüfe den Fach- und Auftragskatalog.');
     assert(regeln.get(k)(v),'Ungültiger Wert bei '+k+'. Der vorhandene Stand bleibt erhalten.');
   }
   const content = bereich + '-v1';
@@ -51,7 +51,7 @@ window.SommerChemVertrag = (bereich, basis, katalog) => {
     for (const [key,name] of Object.entries(keys)) {
       if (own(raw,name)) fields[key] = readJSON(raw[name]);
     }
-    return decode({formatVersion:2,platformVersion:'7.0c',contentVersion:content,scope:'voll',fields,deleted:[]});
+    return decode({formatVersion:2,platformVersion:'7.0d',contentVersion:content,scope:'voll',fields,deleted:[]});
   }
   function encode(fields) {
     return Object.fromEntries(Object.entries(fields).map(([k,v])=>{

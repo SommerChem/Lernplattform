@@ -4,13 +4,108 @@
 
 | Stand | Was ist verfügbar? |
 | --- | --- |
-| Lokal | **7.0c** · Eigener Lernstand und eigene Sicherung je Bereich. Bestehende LK-Daten und Klasse-10-Antworten bleiben an ihren Speicherorten. Klasse 10 hat noch keine Fachmodule oder regulären Aufträge. |
+| Lokal | **7.0d** · Module und Kapitel je Lernbereich registrieren und freigeben. Klasse 10 hat noch keine Fachmodule. Beide regulären Auftragskataloge sind leer. |
 | Freigaben | LK 00–02 offen, 03 gesperrt, 04 und 05 in Planung. Neo Tokio über die Schnellchecks in 00–02. Vegas und Abitur-Endgegner bleiben gesperrt. |
-| Geprüft | Isolierte Chrome-Profile, Vergleich mit 7.0b, Gruppenlinks, Bereichswechsel, Wiederherstellung und Rücknahme, Speicherfehler, Freigaben, Editor und vier Fensterbreiten. |
-| Offen | Persönliche Sichtprüfung und manueller Commit durch die Lehrkraft. Physische Mobilgeräte und weitere Browser sind noch ungeprüft. |
-| Veröffentlichung | 7.0c liegt ausschließlich lokal vor. Letzte dokumentierte Live-Stichprobe am 30.12.2026 für 6.20.3. |
+| Geprüft | Isolierte Chrome-Profile, Vergleich mit 7.0c, temporäres Modul mit zwei Kapiteln, Gruppenlinks, Direktziele, Sperre und Wiederfreigabe, Sicherung und Rücknahme, LK-Stichproben, Vorschau, Editor und vier Fensterbreiten. |
+| Offen | Persönliche Sichtprüfung und manueller Commit durch die Lehrkraft. Die laufende Lehrkraft-Vorschau für die neue Freigabedatei einmal neu starten. |
+| Veröffentlichung | 7.0d liegt ausschließlich lokal vor. Letzte dokumentierte Live-Stichprobe am 30.12.2026 für 6.20.3. |
 
 ## Januar 2027
+
+### 01.01.2027 · 7.0d · Bereichsbezogene Modul- und Kapitelfreigaben
+
+**Für Lernende** · Sobald die Lehrkraft Inhalte einträgt, erscheinen die Module mit ihren Kapiteln unter dem Titelbild des jeweiligen Lernbereichs. Nur offene Kapitel haben einen Link. „Fortsetzen“ führt zum letzten besuchten Kapitel, solange es freigegeben ist. „Mein Lernstand“ zeigt Einträge und Bearbeitungsmarken je offenem Kapitel sowie die Lernaufträge des Gruppenlinks. Im leeren Bereich bleibt die bisherige Ansicht erhalten.
+
+**Freigabeentscheidungen**
+
+| Zustand | Anzeige und Navigation |
+| --- | --- |
+| In Planung | Keine erreichbare Kapitelseite. Nur der Modultitel mit Status erscheint. |
+| Gesperrt | Kapitel sind vorhanden, keines ist freigegeben. Das gilt auch für `einzeln` mit leerer Liste. |
+| Teilweise freigegeben | Ein Teil der erreichbaren Kapitel ist freigegeben. |
+| Offen | Alle erreichbaren Kapitel sind freigegeben. |
+
+- In `freigaben.js` verlangen `alle` und `gesperrt` jeweils `liste: []`. Bei `einzeln` nur eindeutige Kapitel-IDs desselben Moduls eintragen. Eine fehlende, doppelte oder widersprüchliche Fachregel und unbekannte Kapitel-IDs schließen das betroffene Modul. Die Konsole nennt Konfigurationsfehler. Doppelte IDs im Fachkatalog oder unzulässige Pfade stoppen die Anzeige und Speicherung im fehlerhaften Bereich.
+- Im LK bleibt `window.kursFreigaben` mit 00 und 03 erhalten. 00 kennt B01–B21, 03 kennt A01–A15, beide kennen `lernzettel`. Das technische Beispiel in 03 setzt weiterhin `alle` voraus. 01 und 02 bleiben fest offen, 04 und 05 in Planung. Die Fachrouter, Anker und bisherigen Schlüssel bleiben erhalten.
+- Für neue Bereiche prüft die Plattform die registrierten HTML-Dateien per HTTP-HEAD ohne Weiterleitungen. Nicht erreichbare Dateien werden ausgelassen. Bei Servern ohne HEAD oder ohne passenden HTML-Inhaltstyp fehlen die betroffenen Kapitel in der Anzeige. Über den lokalen Starter prüfen. Nach Änderungen neu laden. Wiederhergestellte Seiten werden vor der erneuten Anzeige neu geladen. Bereits offene Tabs erhalten keine laufenden Freigabeänderungen.
+- Die Freigabe steuert die Navigation einer statischen Website. Im Quelltext und in abrufbaren Dateien können auch gesperrte Inhalte stehen. Keine vertraulichen Informationen eintragen. Gruppen filtern nur die Lernaufträge. Die Lehrkraft-Vorschau erweitert die Freigabe für vorhandene Kapitel ausschließlich lokal. Ein Schülerlink mit Vorschauparameter hat keine solche Wirkung.
+
+**Pflegebeispiel für Klasse 10 · nur Dokumentation**
+
+1. In `lernbereiche.js` unter `fachbereiche` beim Eintrag `klasse-10` später `module: []` durch den folgenden Ausschnitt ersetzen. Die Reihenfolge der Listen steuert die Anzeige. Eine leere Kapitelliste genügt für ein Modul in Planung.
+
+```js
+module: [{
+  id: '00', titel: 'Stoffe untersuchen',
+  kapitel: [
+    {id: 'B01', titel: 'Stoffeigenschaften entdecken', datei: 'B01.html',
+     aufgaben: [{id: 'B01-01', felder: [['note','text'], ['done','bool']]}]},
+    {id: 'B02', titel: 'Reinstoffe und Gemische', datei: 'B02.html',
+     aufgaben: [{id: 'B02-01', felder: [['note','text'], ['done','bool']]}]}
+  ]
+}]
+```
+
+2. In `freigaben.js` die Liste für weitere Bereiche so befüllen. Damit ist nur B01 offen. Zum Zurücknehmen `modus: 'gesperrt', liste: []` wählen. Zum erneuten Öffnen von B01 die gezeigte Regel wieder einsetzen. Für beide Kapitel `modus: 'alle', liste: []` wählen.
+
+```js
+window.fachFreigaben = [
+  {bereich: 'klasse-10', modul: '00', modus: 'einzeln', liste: ['B01']}
+]
+```
+
+3. Erst bei Aufnahme echter Inhalte die Dateien `Fach/klasse-10/B01.html` und `Fach/klasse-10/B02.html` erstellen. Der folgende Rahmen zeigt B01. In B02 die Kapitel-ID und beide Aufgabenverweise entsprechend ändern. Den Fachtext und die Aufgabenstellung innerhalb von `template` ergänzen. Das Template bleibt bis zur positiven Prüfung inaktiv. Die Startseite wird nicht kopiert.
+
+```html
+<!doctype html>
+<html lang="de"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SommerChem</title>
+<link rel="icon" href="../../ChemieLK_Abitur2028_Gleichgewicht/assets/zeichen.svg">
+<link rel="stylesheet" href="../../SaeureBase/atlas.css">
+<link rel="stylesheet" href="../../kursdesign.css">
+<link rel="stylesheet" href="../../startseite.css">
+<script src="../../lernbereiche.js?v=7.0d" data-fach="klasse-10" data-modul="00" data-kapitel="B01"></script>
+<script src="../../ChemieLK_Abitur2028_Gleichgewicht/assets/js/theme.js"></script>
+<script defer src="../../fachseite.js?v=7.0d"></script>
+</head><body id="fachseite">
+<header class="kurskopf"><div class="wrap kurskopf-innen"><strong>SommerChem</strong>
+<nav><button type="button" data-theme-button>Farbmodus</button></nav></div></header>
+<main class="wrap startkarte">Freigabe wird geprüft …</main>
+<template id="fachinhalt">
+<label>Meine Antwort<textarea data-feld="B01-01/note"></textarea></label>
+<label><input type="checkbox" data-feld="B01-01/done"> Bearbeitet</label>
+</template></body></html>
+```
+
+**Kennungen und Daten**
+
+- Neue Bereiche als weiteren Eintrag in `fachbereiche` mit dauerhafter ID, Titel, Zusatz, Hinweis und Modulliste anlegen. Bereichs-IDs beginnen mit einem Kleinbuchstaben und enthalten nur Kleinbuchstaben, Ziffern und Bindestriche. `auftraege: true` bindet den gemeinsamen Katalog ein. Der lokale Auftragseditor bleibt für Klasse 10 ausgelegt.
+- Eindeutige Modul-ID je Bereich, Kapitel- und Aufgaben-ID je Modul, Feldname je Aufgabe. Maximal 48 ASCII-Buchstaben, Ziffern, Bindestriche oder Unterstriche je Kennung, am Anfang Buchstabe oder Ziffer. Die Modulnamen `la`, `sc`, `extras`, `design` und `original` sind reserviert. Unterordner innerhalb von `Fach/<Bereichs-ID>/` sind möglich. Bei tieferen Pfaden die relativen Verweise auf die gemeinsamen Skripte und Styles anpassen.
+- `lernbereiche.js` vor dem Farbskript laden. Es bestimmt den Installationspfad über seine eigene Adresse und die Fachseite über die drei festen Datenattribute. Der Aufruf muss zum registrierten Pfad passen. `fachseite.js` prüft die Feldzuordnung und nutzt `SommerChemStand.feld`. Jedes registrierte Feld genau einmal mit `data-feld="Aufgabe/Feld"` zuordnen. `text` erlaubt Textarea oder Input vom Typ text mit bis zu 16 000 Zeichen, `bool` eine Checkbox. `done` ist die Bearbeitungsmarke.
+- Der Schlüssel bleibt `sommerchem:<Basispfad><Bereichs-ID>:fach:v1:<Modul>/<Aufgabe>/<Feld>`. Das Kapitel ordnet die Aufgabe einer Freigabe zu. Titel, Reihenfolge, Dateiname, Gruppe und Freigabe haben keinen Einfluss auf die gespeicherten Werte. Bei einer Sperre die Registrierung beibehalten. Vor dem dauerhaften Entfernen sichern. Unbekannte lokale Felder verhindern eine vollständige Übertragung. Der separate Navigationsschlüssel `fortsetzen:v1` enthält nur Modul- und Kapitel-ID. Der aktuelle Gruppenparameter kommt aus der URL.
+- Format 2 behält die Feldnamen bei. Die zentrale Übertragung schreibt Plattformstand 7.0d und liest auch 7.0c, frühere unterstützte LK-Dateien und Modul-01-Dateien. Die Gesamtsicherung umfasst gesperrte Felder, die Markendatei auch deren Haken. Freigaberegeln, Gruppenlinks, Vorschau und Fortsetzungspunkt bleiben außerhalb der Fachbereichssicherung. Beim Laden in ein leeres Profil können gesperrte Felder hinzukommen. Abweichende lokale Werte bleiben beim Zusammenführen geschützt, ein ersetzender Import mit solchen Änderungen bleibt gesperrt. Vorschau, Zielsicherung, Bestätigung und Rücknahmepunkt je Bereich bleiben erhalten.
+- Keine Migration. Die Farbwahl bleibt gemeinsam. Die LK-Selbstkontrollen und Belohnungen bleiben beim LK. Bei Speicherfehlern offene Eingaben separat kopieren. Änderungen aus anderen Tabs aktualisieren ruhende Fachfelder. Bei gleichzeitig bearbeiteten Fassungen die Meldung beachten und vor dem Neuladen die eigene Eingabe sichern.
+
+**Dateien**
+
+- `lernbereiche.js`, `freigaben.js`, `kurszugang.js` und neu `fachseite.js` für Katalog, Regeln, geprüfte Ziele und Fachseiten.
+- `index.html`, `startseite.js`, `startseite.css`, `Grundlagen/zugang.js`, `Naturstoffe/modul.js` und `mein-lernstand.js` für Einstieg, gemeinsame LK-Kacheln, Rückweg und Statistik.
+- `lernstand-bereich.js`, `lernstand-speicher.js`, `lernstand-vergleich.js` und `lernstand.js` für Feldzugriff und geschützte Übertragung. Dazu `SommerChem-Vorschau.command` und diese Patchnotes. Beide Auftragskataloge blieben unverändert.
+
+**Lokale Abnahme**
+
+- **Chrome mit isolierten Profilen** · Erstbesuch, Erkennung eines synthetischen LK-Stands, leere Klasse 10, Wechsel in beide Richtungen, Zurück und Vorwärts, Neustart und parallele Tabs. Fachliche Rohwerte und alle 17 geprüften LK-Exportfelder waren gegenüber der eigenen 7.0c-Kopie identisch. Echte Downloads und Dateiauswahl, zweites Profil, Markendatei, Variantenvergleich, passende und falsche Zielsicherung, Bestätigung, Rücknahme und Schutz späterer Änderungen. LK-Format 1, Format 2 und ältere sowie neue Einzeldatei von 01 geprüft. Speicher im Testprofil tatsächlich gefüllt, Fehlermeldung und erneutes Speichern geprüft.
+- **Temporäre Inhalte in Chrome** · Nur im Test geladener Katalog mit zwei HTML-Seiten und Gruppenaufträgen für 10a, 10b und alle. Die produktiven Skripte regelten sämtliche Zugriffe. Vier Modulzustände, gesperrte Direktlinks, Neuladen, Verlauf, Fortsetzen und Rückwege mit Gruppe geprüft. Antwort und Haken unter 00/B01/B01-01 blieben nach Sperre, Sicherung, Import in ein getrenntes Profil und Wiederfreigabe erhalten. Abweichende gesperrte Werte geschützt, nach Öffnung gezielt ersetzt und zurückgenommen. Gleiche lokale IDs im LK blieben getrennt.
+- **LK und Darstellung** · Status 00–05, Teilfreigaben und Direktziele von 00 und 03, Lernstandsfilter, B01-Schnellcheck mit Fortsetzung, alter 01-Link, S07 mit Auftragsrückweg, Schüleransicht 18767, Lehrkraft-Vorschau 18765 und Editor mit Erstellung, Duplikat, Download und erneutem Einlesen. Tastatur, sichtbarer Fokus und Überlauf bei 320, 390, 768 und 1366 px geprüft. Keine unerwarteten Ressourcenfehler oder JavaScript-Ausnahmen im abschließenden Lauf.
+- **Simulationen und Selbsttests** · Unbekannte und doppelte Kennungen, verbotene Pfade, fehlende oder widersprüchliche Regeln, leere Einzelfreigabe, absichtlich fehlende HTML-Datei (404), defekter Fortsetzungspunkt, beschädigte Werte und Journale, gesperrter Speicher, Schreibabbruch, Unterordner und wiederhergestellte Seite mit `pageshow`. 43 und 44 abgeschlossene LK-Runden simuliert. Neo Tokio wurde erst im LK mit 44 Abschlüssen vergeben. Alle drei Startervarianten mit `--test --ohne-browser` geprüft. Der bereits laufende Lehrkraft-Server hält seine Startfassung im Speicher. Für die erweiterte Prüfung wurde die Antwort des neuen Starter-Selbsttests im Testprofil eingespielt.
+- **Grenzen** · Keine vollständige Kapitelprüfung, keine physischen Mobilgeräte, weiteren Browser oder erzwungenen Prozessabbrüche. Vorher-Nachher-Vergleich mit eigenen Dateikopien ohne Git. Keine Onlineprüfung, Veröffentlichung oder Paketbildung.
+
+**Kurze Sichtprüfung**
+
+1. Für ein separates Testprofil im Projektordner `./SommerChem-Vorschau.command --schueler --ohne-browser` verwenden, falls die Schüleransicht noch nicht läuft. In der [Bereichsauswahl](http://127.0.0.1:18767/?bereich=auswahl) Klasse 10 öffnen. Titelbild, Farbwahl, „Mein Lernstand“ und „Sichern und laden“ prüfen. Im regulären Angebot erscheinen keine Testkapitel.
+2. Ins Leistungsfach wechseln. 00–02 öffnen, die [Sperre von 03](http://127.0.0.1:18767/Naturstoffe/Aminosaeuren/index.html#A01) und den Rückweg prüfen. 04 und 05 bleiben in Planung.
+3. Die laufende Lehrkraft-Vorschau im zugehörigen Terminal mit Ctrl+C beenden und mit `./SommerChem-Vorschau.command --ohne-browser` neu starten. [Modul 03 in der Vorschau](http://127.0.0.1:18765/Naturstoffe/Aminosaeuren/index.html#A01) und den [Auftragseditor](http://127.0.0.1:18765/auftraege) öffnen. Die Ports verwenden getrennte Browserspeicher.
 
 ### 01.01.2027 · 7.0c · Bereichsbezogene Lernstände und kompatible Datensicherung
 

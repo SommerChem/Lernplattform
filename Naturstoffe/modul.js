@@ -422,7 +422,7 @@
           : 'Dieses Modul wird im Laufe der Unterrichtsreihe freigeschaltet.'}</p>
         <div class="rueckwege">
           ${zugang.aktiv ? '<a class="btn" href="#start">Zur Modulübersicht</a>' : ''}
-          <a class="${zugang.aktiv ? '' : 'btn'}" href="../../index.html">Zur Themenübersicht</a>
+          <a class="${zugang.aktiv ? '' : 'btn'}" href="../../index.html#modul03">Zur Themenübersicht</a>
         </div>
       </section>`;
     if (navigation) {

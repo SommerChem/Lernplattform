@@ -3,14 +3,13 @@ const grundlagen = (() => {
   'use strict';
   if (window.SommerChemBereiche && SommerChemBereiche.aktiv !== 'lk') return;
   const nummer = '00';
-  const ids = Array.from({length:21}, (_,i) => 'B' + String(i+1).padStart(2,'0'));
   // Nur abgenommene Dateien mit ihren tatsächlichen Aufgaben-IDs und Phasen eintragen.
   const aufgaben = (id,n) => new Map(Array.from({length:n},(_,i)=>[id+'-'+String(i+1).padStart(2,'0'),'ueben']));
   const bestand = new Map([['B21', aufgaben('B21',10)],['B20', aufgaben('B20',14)],['B19', aufgaben('B19',12)],['B18', aufgaben('B18',8)],['B17', aufgaben('B17',12)],['B16', aufgaben('B16',8)],['B15', aufgaben('B15',10)],['B14', aufgaben('B14',14)],['B13', aufgaben('B13',14)],['B12', aufgaben('B12',10)],['B01', aufgaben('B01',8)],['B02', aufgaben('B02',12)],['B03', aufgaben('B03',12)],['B04', aufgaben('B04',20)],['B05', aufgaben('B05',15)],['B06', aufgaben('B06',16)],['B07', aufgaben('B07',18)],['B08', aufgaben('B08',15)],['B09', aufgaben('B09',20)],['B10', aufgaben('B10',15)],['B11', aufgaben('B11',15)]]);
   const basis = new URL('.',document.currentScript.src);
   const prefix = 'chemie-lk-2028:' + basis.pathname + 'grundlagen:v1:';
   const bereit = typeof kurszugang === 'undefined' ? Promise.resolve({aktiv:false})
-    : kurszugang.fuer(nummer,[...ids,'lernzettel']);
+    : kurszugang.modul00 ?? kurszugang.fuer(nummer,[...bestand.keys(),'lernzettel']);
   const cache = new Map();
   function warnen() {
     const meldung = document.getElementById('speicher');
@@ -81,8 +80,8 @@ const grundlagen = (() => {
   ]);
   async function routen() {
     const regel = await bereit;
-    const sichtbar = id => regel.aktiv && ids.includes(id) && regel.erlaubt(id);
-    const offen = id => sichtbar(id) && bestand.has(id);
+    const sichtbar = id => regel.aktiv && bestand.has(id) && regel.erlaubt(id);
+    const offen = sichtbar;
     const seite = id => offen(id) ? id.toLowerCase()+'.html' : 'index.html';
     function ziel(id,aufgabe) {
       if (!offen(id)) return null;
@@ -219,26 +218,6 @@ const grundlagen = (() => {
     if(!start || (!lokal.has(start) && !ausgang.has(start))) return;
     try { history.replaceState(history.state,'','#'+start); }
     catch { /* Bei eingeschränktem Verlauf bleibt der explizite Rücklink verfügbar. */ }
-  });
-  const tile = document.getElementById('modul00');
-  if (tile) bereit.then(regel => {
-    if (!regel.aktiv) {
-      if (typeof kurszugang !== 'undefined') tile.querySelector('.sperrstatus').insertAdjacentHTML('afterbegin',kurszugang.schloss+' ');
-      tile.tabIndex = -1;
-      if (location.hash === '#modul00') tile.focus();
-      return;
-    }
-    const a = document.createElement('a');
-    a.id = tile.id;
-    a.className = 'tile';
-    a.href = 'Grundlagen/index.html';
-    const p = document.createElement('p'), go = document.createElement('span');
-    p.textContent = 'Übe Atombau, Bindungen und räumliche Strukturen oder arbeite mit Formeln, Gleichungen und Stoffmengen.';
-    go.className = 'go';
-    go.textContent = 'Übersicht öffnen →';
-    a.append(tile.querySelector('.over'),tile.querySelector('h3'),p,go);
-    tile.replaceWith(a);
-    if (location.hash === '#modul00') a.focus();
   });
   return {routen,lesen,sichern};
 })();

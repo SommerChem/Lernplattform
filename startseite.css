@@ -82,7 +82,7 @@ html:not([data-welt]) #startseite .photo-cover > div {
   content:"";grid-area:1/1/3;width:44px;height:46px;border-radius:12px;
   background:var(--kurs-hell) var(--symbol) center/26px no-repeat
 }
-#ls-info,#wechselwarnung {margin:16px 0;padding:14px;border:2px solid var(--kurs-akzent);border-radius:10px;background:var(--kurs-karte)}
+#ls-info:not(:empty),#wechselwarnung {margin:16px 0;padding:14px;border:2px solid var(--kurs-akzent);border-radius:10px;background:var(--kurs-karte)}
 .rueckweg {margin-top:14px}
 #entdecken h1 {font-size:clamp(28px,4vw,40px);margin-top:12px}
 @media(min-width:1101px) {
@@ -164,3 +164,20 @@ html:not([data-welt]) #startseite .photo-cover > div {
 #startseite .bereich-stand:focus-visible {outline:3px solid currentColor;outline-offset:3px}
 #ml-dialog .ml-auftrag a {grid-template-columns:1fr auto}
 #ml-dialog .ml-auftrag h3 {margin-top:0}
+
+/* Weitere Lernbereiche nutzen die Kursfarben und dieselben Karten wie der Einstieg. */
+#fachmodule {display:grid;gap:16px;margin-block:24px;overflow-wrap:anywhere}
+#fachmodule > a {justify-self:start}
+#fachmodule h2 {margin:10px 0 16px;font:500 clamp(1.45rem,3vw,2rem)/1.2 Georgia,serif}
+#fachmodule strong,#fachmodule .fachzeile span:last-child {font-size:.92rem}
+#fachmodule a,#fachseite main a {color:var(--sc-farbe);font-weight:650;min-height:44px;display:flex;align-items:center}
+#fachmodule .fachzeile {display:flex;align-items:center;justify-content:space-between;gap:6px 16px;flex-wrap:wrap;border-top:1px solid var(--kurs-linie);padding-block:12px;color:var(--kurs-sekund)}
+#fachmodule a.fachzeile {color:var(--sc-farbe);text-decoration:none}
+#fachmodule a.fachzeile:hover span:first-child {text-decoration:underline}
+#fachseite {--sc-farbe:color-mix(in srgb,var(--kurs-akzent) 75%,var(--kurs-text));--sc-abstand:clamp(16px,3vw,32px)}
+#fachseite main {max-width:780px;margin:24px auto;overflow-wrap:anywhere}
+#fachseite main :focus-visible {outline:3px solid currentColor;outline-offset:3px}
+#fachseite main :is(input,textarea) {max-width:100%;font:inherit;accent-color:var(--sc-farbe)}
+#fachseite main textarea {display:block;width:100%;min-height:8rem;margin-block:8px 16px}
+#fachseite main label {display:block;margin-block:16px}
+#fachseite [role=alert]:not(:empty) {border-inline-start:4px solid var(--kurs-gold);padding:10px;font-weight:650}

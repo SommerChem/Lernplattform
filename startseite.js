@@ -5,6 +5,42 @@
   const wahl = by('bereichswahl');
   const wechsel = by('bereichswechsel');
   const templates = document.querySelectorAll('template[id^="lk-"]');
+  async function fachmodule(bereich) {
+    if (!bereich.module.length) return;
+    const box = document.createElement('section');
+    box.id = 'fachmodule';
+    box.setAttribute('aria-label','Fachmodule');
+    const element = (parent,tag,text) => {
+      const el = document.createElement(tag);
+      el.textContent = text;
+      parent.append(el);
+      return el;
+    };
+    const laden = element(box,'p','Freigaben werden geprüft …');
+    laden.setAttribute('role','status');
+    wahl.after(box);
+    document.querySelector('.photo-cover p').textContent = 'Hier findest du deine Fachmodule und die Freigaben für jedes Kapitel.';
+    const fach = await kurszugang.fach;
+    laden.remove();
+    const weiter = fach.fortsetzen();
+    if (weiter) element(box,'a','Fortsetzen · ' + weiter.titel + ' →').href = weiter.href;
+    for (const m of fach.module) {
+      const karte = element(box,'section','');
+      karte.className = 'startkarte';
+      const kopf = element(karte,'div','');
+      kopf.className = 'startzeile';
+      element(kopf,'span','Modul ' + m.id).className = 'rubrik';
+      element(kopf,'strong',m.status);
+      element(karte,'h2',m.titel);
+      for (const k of m.kapitel) {
+        const zeile = element(karte,k.href?'a':'div','');
+        zeile.className = 'fachzeile';
+        element(zeile,'span',k.titel);
+        element(zeile,'span',k.href?'Öffnen →':'Gesperrt');
+        if (k.href) zeile.href = k.href;
+      }
+    }
+  }
   for (const t of document.querySelectorAll('template[id^="stand-"]')) {
     if (register[aktiv]) t.replaceWith(t.content);
     else t.remove();
@@ -27,6 +63,7 @@
       'Wähle deinen Lernbereich. Du kannst ihn jederzeit wechseln.';
     if (!bereich?.auftraege) by('lernauftraege').remove();
     if (bereich) {
+      fachmodule(bereich);
       stand.disabled = true;
       stand.className = 'bereich-stand';
       wechsel.before(stand);
@@ -66,23 +103,29 @@
   const {module} = register.lk;
   by('modul01').href = module['01'] + 'index.html#start';
   by('modul02').href = module['02'] + 'index.html';
-  kurszugang.modul03.then(zugang => {
-    const kachel = document.getElementById('modul03');
+  function kachelFreigeben(id,zugang) {
+    const kachel = by('modul' + id);
+    const fokus = location.hash === '#' + kachel.id;
+    if (fokus) kachel.tabIndex = -1;
     if (!zugang.aktiv) {
       kachel.querySelector('.sperrstatus').insertAdjacentHTML('afterbegin', kurszugang.schloss + ' ');
+      if (fokus) kachel.focus();
       return;
     }
     const link = document.createElement('a');
     link.className = 'tile';
     link.id = kachel.id;
-    link.href = module['03'] + 'index.html';
+    link.href = module[id] + 'index.html';
     link.append(kachel.querySelector('.over'), kachel.querySelector('h3'));
     link.append(document.createElement('span'));
     link.lastChild.className = 'go';
-    link.lastChild.textContent = zugang.alle ? 'Modul öffnen' : 'Teilweise freigegeben';
-    if (!zugang.alle) link.lastChild.classList.add('teilweise');
+    link.lastChild.textContent = zugang.status;
+    if (zugang.status !== 'Offen') link.lastChild.classList.add('teilweise');
     kachel.replaceWith(link);
-  });
+    if (fokus) link.focus();
+  }
+  kurszugang.modul00.then(z=>kachelFreigeben('00',z));
+  kurszugang.modul03.then(z=>kachelFreigeben('03',z));
   const menu = by('menue'), nav = by('hauptmenue');
   const klein = matchMedia('(max-width: 960px)');
   function schalten(offen) {
@@ -141,15 +184,6 @@
       (element ? zurueck : abschnitt).scrollIntoView({block:'start'});
     }
   }
-  // Den bestehenden Link des Grundlagenmoduls erst nach der Freigabe ergänzen.
-  window.addEventListener('DOMContentLoaded', async () => {
-    const {regel} = await grundlagen.routen();
-    const status = by('modul00').querySelector('.go');
-    if (regel.einzeln && status) {
-      status.classList.add('teilweise');
-      status.textContent = 'Teilweise freigegeben';
-    }
-  });
   seite(false);
   window.addEventListener('hashchange', () => seite(true));
   nav.addEventListener('click', event => {

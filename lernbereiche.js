@@ -3,25 +3,84 @@ window.SommerChemBereiche = (() => {
   'use strict';
   const basis = new URL('.', document.currentScript.src);
   const speicher = 'sommerchem:' + basis.pathname + 'lernbereich:v1';
-  // Neue Fach-IDs als Bereich/Modul/Aufgabe führen. Im LK bleiben die bestehenden
-  // Modul-/Aufgaben-IDs und die physischen Schlüssel aus LKVertrag unverändert.
-  const register = {
-    lk: {
-      titel: 'Kursstufe – Leistungsfach', zusatz: 'Abitur 2028',
-      module: {
-        '00': 'Grundlagen/', '01': 'ChemieLK_Abitur2028_Gleichgewicht/',
-        '02': 'SaeureBase/', '03': 'Naturstoffe/Aminosaeuren/',
-        '04': null, '05': null
-      }
-    },
-    'klasse-10': {
-      titel: 'Klasse 10', zusatz: 'Pilotbereich', auftraege: true, module: {}, felder: {},
-      hinweis: 'Die Fachmodule für Klasse 10 werden noch vorbereitet.'
+  // Pflege neuer Bereiche und Kapitel hier. Beispiel und Seitenvertrag in 7.0d.
+  const fachbereiche = [
+    {
+      id: 'klasse-10', titel: 'Klasse 10', zusatz: 'Pilotbereich', auftraege: true,
+      hinweis: 'Die Fachmodule für Klasse 10 werden noch vorbereitet.',
+      module: []
+    }
+  ];
+  const register = Object.create(null);
+  register.lk = {
+    titel: 'Kursstufe – Leistungsfach', zusatz: 'Abitur 2028',
+    module: {
+      '00': 'Grundlagen/', '01': 'ChemieLK_Abitur2028_Gleichgewicht/',
+      '02': 'SaeureBase/', '03': 'Naturstoffe/Aminosaeuren/',
+      '04': null, '05': null
     }
   };
+
+  // Listen vor dem Indexieren prüfen. Kein stilles Überschreiben doppelter IDs.
+  const idOK = id => typeof id === 'string' && /^[a-zA-Z0-9][a-zA-Z0-9_-]{0,47}$/.test(id);
+  function pruefe(ok, meldung) {
+    if (!ok) throw Error(meldung);
+  }
+  function liste(eintraege, art) {
+    const ids = new Set();
+    pruefe(Array.isArray(eintraege), art + ' · Liste fehlt.');
+    for (const e of eintraege) {
+      pruefe(idOK(e?.id) && !ids.has(e.id), art + ' · Ungültige oder doppelte Kennung ' + e?.id);
+      ids.add(e.id);
+      if (art !== 'Aufgabe') pruefe(typeof e.titel === 'string' && e.titel.trim(), art + ' · Titel fehlt bei ' + e.id);
+    }
+    return eintraege;
+  }
+  function katalog(b) {
+    const felder = Object.create(null), ziele = new Set();
+    for (const m of liste(b.module,'Modul')) {
+      pruefe(!['la','sc','design','extras','original'].includes(m.id),'Reservierte Modulkennung ' + m.id);
+      const aufgaben = new Set();
+      for (const k of liste(m.kapitel,'Kapitel')) {
+        // Eigener Ordner je Bereich. Keine URL, Anker, Kodierung oder Verzeichniswechsel.
+        pruefe(typeof k.datei === 'string' && /^(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_-]+\.html$/.test(k.datei) &&
+          !ziele.has(k.datei.toLowerCase()), 'Unzulässiger oder doppelter Zielpfad bei ' + m.id + '/' + k.id);
+        ziele.add(k.datei.toLowerCase());
+        k.url = new URL('Fach/' + b.id + '/' + k.datei, basis).href;
+        k.keys = [];
+        for (const a of liste(k.aufgaben ?? [],'Aufgabe')) {
+          pruefe(!aufgaben.has(a.id), 'Doppelte Aufgabe im Modul ' + m.id + '/' + a.id);
+          aufgaben.add(a.id);
+          pruefe(Array.isArray(a.felder) && a.felder.length, 'Felder fehlen bei ' + a.id);
+          for (const paar of a.felder) {
+            pruefe(Array.isArray(paar) && paar.length === 2, 'Feld und Typ fehlen bei ' + a.id);
+            const [name, typ] = paar, key = m.id + '/' + a.id + '/' + name;
+            pruefe(idOK(name) && !Object.hasOwn(felder,key) && ['text','bool'].includes(typ) &&
+              (name !== 'done' || typ === 'bool'), 'Ungültiges oder doppeltes Feld ' + key);
+            felder[key] = typ;
+            k.keys.push(key);
+          }
+        }
+      }
+    }
+    return {...b,felder};
+  }
+  for (const b of fachbereiche) {
+    if (!idOK(b?.id) || !/^[a-z][a-z0-9-]*$/.test(b.id) || ['auswahl','lk','lernbereich'].includes(b.id)) {
+      console.error('Unzulässiger Lernbereich', b?.id);
+      continue;
+    }
+    try {
+      pruefe(!Object.hasOwn(register,b.id), 'Doppelter Lernbereich ' + b.id);
+      register[b.id] = katalog(liste([b],'Lernbereich')[0]);
+    } catch (e) {
+      console.error(b.id, e.message);
+      register[b.id] = {titel:b.id, zusatz:'Katalog prüfen', hinweis:e.message, fehler:true, module:[]};
+    }
+  }
   const url = new URL(location.href);
   const wunsch = url.searchParams.get('bereich');
-  const bekannt = id => Object.hasOwn(register, id);
+  const bekannt = id => typeof id === 'string' && Object.hasOwn(register, id);
 
   function bisherigerBereich() {
     try {
@@ -59,8 +118,15 @@ window.SommerChemBereiche = (() => {
         (!wunsch && url.searchParams.has('gruppe'))) {
       return register[wunsch]?.auftraege ? wunsch : 'klasse-10';
     }
-    if (bekannt(wunsch) || wunsch === 'auswahl') return wunsch;
+    if (wunsch !== null) return bekannt(wunsch) ? wunsch : 'auswahl';
     return ausLK() ? 'lk' : (fallback || bisherigerBereich());
+  }
+  // Fachseiten legen ihren Bereich vor Theme, Speicher und jeder URL-Auswertung fest.
+  const daten = document.currentScript.dataset;
+  if (Object.hasOwn(daten,'fach') || location.pathname.startsWith(basis.pathname + 'Fach/')) {
+    const aktiv = bekannt(daten.fach) && daten.fach !== 'lk' ? daten.fach : null;
+    const seite = {modul:daten.modul, kapitel:daten.kapitel};
+    return Object.freeze({register,aktiv,basis,seite});
   }
   const aktiv = einstieg();
   // Den Verlaufseintrag festhalten. Zurück darf nicht die neue Präferenz übernehmen.
@@ -79,5 +145,5 @@ window.SommerChemBereiche = (() => {
       return localStorage.getItem(speicher) === id;
     } catch { return false; }
   }
-  return Object.freeze({register, aktiv, waehlen, legacy});
+  return Object.freeze({register, aktiv, basis, waehlen, legacy});
 })();

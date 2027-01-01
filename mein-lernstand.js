@@ -227,13 +227,29 @@
       }
     }
   }
-  function auftraege(){
+  function bereichsstand(fach){
     const model=LKAuftragModell;
     const {liste,gruppen}=SommerChemAuftraege.auswahl(api.katalog,api.bereich);
     const {aktuell,archiv}=model.auswahl(liste,false);
     const fields=api.view().fields;
     const grid=node('div','','grid');
     let begonnen=false;
+    for (const m of fach.module) for (const k of m.kapitel) {
+      if (!k.href) continue;
+      const card=node('section','','card');
+      card.classList.add('ml-auftrag');
+      const h=node('h3'),link=node('a');
+      link.href=k.href;
+      link.append(node('span',k.titel),node('span','→'));
+      h.append(link);
+      card.append(h,node('p',m.titel,'muted'));
+      const texte=k.keys.filter(key=>SommerChemBereiche.register[api.bereich].felder[key]==='text');
+      const marken=k.keys.filter(key=>key.endsWith('/done'));
+      if (texte.length) card.append(line('Textfelder mit Eintrag',fraction(count(texte,key=>hasText(fields[key])),texte.length)));
+      if (marken.length) card.append(line('Als bearbeitet markiert',fraction(count(marken,key=>fields[key]===true),marken.length)));
+      if (k.keys.some(key=>hasText(fields[key]) || fields[key]===true)) begonnen=true;
+      grid.append(card);
+    }
     for(const a of [...aktuell,...archiv]){
       const keys=a.aufgaben.map(t=>model.key(a,t));
       const antworten=count(keys,k=>hasText(fields[k+'answer']));
@@ -252,12 +268,13 @@
     }
     const focus=document.activeElement?.getAttribute('href');
     body.replaceChildren();
-    if(!begonnen)body.append(node('p',grid.childElementCount ?
+    if(fach.module.length) body.append(node('p','Hier siehst du nur freigegebene Kapitel. Gespeicherte Einträge gesperrter Kapitel bleiben in der Gesamtsicherung enthalten.','hint'));
+    if(!begonnen&&!fach.module.length)body.append(node('p',grid.childElementCount ?
       'Hier ist noch nichts bearbeitet. Öffne einen Lernauftrag, um zu beginnen.' :
       'Hier gibt es noch keinen Lernstand. Sobald Lernaufträge verfügbar sind, siehst du hier deine Bearbeitung.','hint'));
     if(grid.childElementCount)body.append(grid);
     if(gruppen)body.append(node('p','Du siehst die Aufträge für diesen Link. Für weitere Aufträge öffne den passenden Gruppenlink.','muted'));
-    body.append(node('p','Gezählt werden gespeicherte Teilaufgaben einschließlich freiwilliger Aufgaben.','muted'));
+    if (liste.length) body.append(node('p','Gezählt werden gespeicherte Teilaufgaben einschließlich freiwilliger Aufgaben.','muted'));
     if(focus) Array.from(grid.querySelectorAll('a')).find(a=>a.getAttribute('href')===focus)?.focus({preventScroll:true});
   }
   let page='stats',generation=0;
@@ -267,7 +284,11 @@
     by('items').setAttribute('aria-pressed',String(page==='items'));
     if(reset){body.replaceChildren(node('p','Lernstand wird gelesen …'));dialog.scrollTop=0}
     try{
-      if(!lk)return auftraege();
+      if(!lk){
+        const fach=await kurszugang.fach;
+        if(dialog.open&&id===generation)return bereichsstand(fach);
+        return;
+      }
       const [basic,amino]=await Promise.all([grundlagen.routen(),kurszugang.modul03]);
       if(!dialog.open||id!==generation)return;
       const doc=LKTransfer.view();
@@ -288,7 +309,7 @@
       const msg=node('p','Der Lernstand lässt sich gerade nicht zuverlässig anzeigen. Schließe andere Tabs und lade neu. Behalte deine Browserdaten und Sicherungen.','hint');
       if(String(error.message).includes('Modul-01-Pfade'))msg.textContent='Zu Modul 01 gibt es unterschiedliche Speicherstände. Sichere die Varianten einzeln unter „Sichern und laden“.';
       else if(api.blocked)msg.textContent=api.notice;
-      else if(!lk)msg.textContent='Ein gespeicherter Eintrag ist unbekannt oder nicht lesbar. Prüfe den Auftragskatalog und behalte deine Browserdaten und Sicherungen.';
+      else if(!lk)msg.textContent='Ein gespeicherter Eintrag ist unbekannt oder nicht lesbar. Prüfe den Fach- und Auftragskatalog und behalte deine Browserdaten und Sicherungen.';
       msg.setAttribute('role','alert');body.replaceChildren(msg);
     }
   }

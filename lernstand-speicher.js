@@ -1,10 +1,11 @@
 // Immer vor dem ersten automatischen Schreiben auf der Themenübersicht laden.
 window.SommerChemStand = (async () => {
   'use strict';
-  const {aktiv:bereich,register} = SommerChemBereiche;
+  const {aktiv:bereich,register,seite,basis} = SommerChemBereiche;
   if (!Object.hasOwn(register,bereich)) return null;
   const lk = bereich === 'lk';
-  const base = new URL('.',document.currentScript.src).pathname;
+  const base = basis.pathname;
+  if (register[bereich].fehler) return {blocked:true,bereich,notice:'Der Fachkatalog enthält Fehler. Deine gespeicherten Angaben bleiben erhalten.'};
   const {json,eq,assert,own,readJSON,decode,oldG,snapshot,encodeLegacy,verify,compare,
     keyG,tag,prefixes,reward,fresh,choice,limit,earnedIDs,lengthUTF}=LKVertrag;
   // Die LK-Wiederherstellung läuft synchron vor theme.js. Für die anderen Bereiche
@@ -14,9 +15,18 @@ window.SommerChemStand = (async () => {
     try { katalog = await SommerChemAuftraege.laden(); }
     catch { return {blocked:true,bereich,notice:'Der Auftragskatalog ist nicht lesbar. Lade die Seite neu. Deine gespeicherten Angaben bleiben erhalten.'}; }
   }
+  const fach = lk ? null : await kurszugang.fach;
+  // Auch direkte Aufrufe der Übertragung dürfen ausgeblendete Werte nicht ersetzen.
+  function zugriff(access) {
+    if (lk) return access;
+    const {liste} = SommerChemAuftraege.auswahl(katalog,bereich);
+    const {aktuell,archiv} = LKAuftragModell.auswahl(liste,false);
+    return {bereich,fach:fach.felder,la:new Set([...aktuell,...archiv].map(a=>a.id))};
+  }
   const vertrag = lk ? null : SommerChemVertrag(bereich,base,katalog);
   const keys = lk ? LKVertrag.keys : vertrag.keys;
   const physical = k => lk ? LKVertrag.physical(base,k) : keys[k];
+  const seitenfelder = seite ? fach.ziel(seite.modul,seite.kapitel)?.keys || [] : null;
   const isMark = lk ? LKVertrag.isMark : vertrag.isMark;
   const version='6.20', prefix=tag+base, regular=prefix+'transfer:v1:regulaer';
   const journal=lk ? prefix+'transfer:v1:journal' : vertrag.journal;
@@ -65,7 +75,7 @@ window.SommerChemStand = (async () => {
   function exportText(raw,full,createdAt=new Date().toISOString()){
     let doc=current(raw);
     if(!full)doc={...doc,scope:'marken',fields:Object.fromEntries(Object.entries(doc.fields).filter(([k])=>isMark(k)))};
-    const text=json({...doc,formatVersion:2,platformVersion:'7.0c',bereich,createdAt});
+    const text=json({...doc,formatVersion:2,platformVersion:'7.0d',bereich,createdAt});
     assert(eq(source(text).doc,doc),'Die Sicherung ließ sich nicht zurücklesen.');
     return text;
   }
@@ -85,7 +95,7 @@ window.SommerChemStand = (async () => {
       const zeit=new Date(createdAt);
       assert(typeof createdAt==='string'&&Number.isFinite(zeit.getTime())&&zeit.toISOString()===createdAt,
         'Erstellungszeitpunkt fehlt oder ist ungültig.');
-      assert(data.platformVersion==='7.0c','Plattformstand nicht unterstützt.');
+      assert(['7.0c','7.0d'].includes(data.platformVersion),'Plattformstand nicht unterstützt.');
       if(!lk)return {legacy:false,doc:vertrag.decode(data)};
       // Format 2 kapselt den unveränderten LK-Feldvertrag einschließlich der 6.20-Runden.
       if(legacy){
@@ -148,7 +158,7 @@ window.SommerChemStand = (async () => {
     for(const k of srcKeys)next[k]=incoming[k];
     // Über ein gesperrtes Kapitel kann im Dialog keine informierte Auswahl getroffen werden.
     const protectedData=replace&&access&&dstKeys.some(k=>LKVergleich.locked(k,access)&&!eq(before[k],next[k]));
-    if(protectedData)reason=!lk?'Der Ersatz würde hier ausgeblendete Aufträge ändern. Öffne den passenden Link oder nutze „Zusammenführen“.':'Ein Ersatz würde gesperrte Daten ändern. Nutze „Zusammenführen“, damit diese Daten erhalten bleiben.';
+    if(protectedData)reason=!lk?'Der Ersatz würde gesperrte Fachfelder oder ausgeblendete Aufträge ändern. Nutze „Zusammenführen“.':'Ein Ersatz würde gesperrte Daten ändern. Nutze „Zusammenführen“, damit diese Daten erhalten bleiben.';
     if(lk&&!legacy){
       // Mengen von Extras erhalten. Gelesene Hinweise nie wieder als neu anzeigen.
       const existing=before[reward]||[], acquired=incoming[reward]||[];
@@ -200,6 +210,7 @@ window.SommerChemStand = (async () => {
     return {reason,rows,after,added,consolidate:historical&&rows.some(r=>paths.includes(r[0]))};
   }
   function merge(text,style,access,decisions={},s=localStorage){
+    access=zugriff(access);
     const previous=stableJournal(s);
     const raw=readStore(s),dst=current(raw),{legacy,doc}=source(text);
     const preview=lk ? LKVergleich.evaluate(dst,doc,legacy,access,decisions,style)
@@ -315,7 +326,7 @@ window.SommerChemStand = (async () => {
   }
   function inspect(text,style,s=localStorage,access){
     const previous=stableJournal(s);
-    return {...plan(readStore(s),text,style,access),previous,createdAt:new Date().toISOString()};
+    return {...plan(readStore(s),text,style,zugriff(access)),previous,createdAt:new Date().toISOString()};
   }
   function commit(p,backup,confirmed,s=localStorage){
     assert(eq(readStore(s),p.raw)&&s.getItem(journal)===p.previous,conflict);
@@ -356,6 +367,10 @@ window.SommerChemStand = (async () => {
   // Nur registrierte Einzelfelder. Ein zweiter Tab darf keine fremde Fassung überschreiben.
   function feld(k,value,previous){
     assert(own(keys,k)&&(!lk||k.startsWith('la/')),'Unbekannte Aufgabe');
+    if (!lk && !k.startsWith('la/')) {
+      assert(fach.felder.has(k) && (!seitenfelder || seitenfelder.includes(k)),
+        'Dieses Fachfeld ist hier nicht freigegeben.');
+    }
     const s=localStorage, name=physical(k);
     stableJournal(s);
     const raw=s.getItem(name);
@@ -370,10 +385,12 @@ window.SommerChemStand = (async () => {
     write(s,name,json(value));
     return value;
   }
-  const api=Object.freeze({bereich,katalog,feld,auftragFeld:(k,...args)=>{
-    assert(k.startsWith('la/'),'Unbekannter Lernauftrag');
-    return feld(k,...args);
-  },fileText,inspect,merge,commit,undo,get notice(){return notice},get blocked(){return blocked},base,
+  const api=Object.freeze({bereich,katalog,feld,
+    betrifft:(k,event)=>seitenfelder?.includes(k) && (event.key===null || event.key===physical(k)),
+    auftragFeld:(k,...args)=>{
+      assert(k.startsWith('la/'),'Unbekannter Lernauftrag');
+      return feld(k,...args);
+    },fileText,inspect,merge,commit,undo,get notice(){return notice},get blocked(){return blocked},base,
     // Keine Wiederherstellung, Probe-Schreibvorgänge oder Änderung des Journals beim Anzeigen.
     view:()=>stableRead(raw=>{
       const doc=current(raw);
