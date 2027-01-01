@@ -19,7 +19,7 @@
     };
     const laden = element(box,'p','Freigaben werden geprüft …');
     laden.setAttribute('role','status');
-    wechsel.closest(".photo-cover").after(box);
+    document.querySelector('.photo-cover').after(box);
     document.querySelector('.photo-cover p').textContent = 'Hier findest du deine Fachmodule und die Freigaben für jedes Kapitel.';
     const fach = await kurszugang.fach;
     laden.remove();
@@ -46,17 +46,73 @@
     if (register[aktiv]) t.replaceWith(t.content);
     else t.remove();
   }
+  const dialog = by('laborwahl');
+  dialog.querySelector('button').onclick = () => dialog.close();
+  document.addEventListener('click', event => {
+    const trigger = event.target.closest('[data-labor]');
+    if (!trigger) return;
+    if (trigger.closest('details')) by('menue').focus();
+    dialog.showModal();
+  });
+
+  // Beide Einstiege speichern nur bei einer normalen Bereichswahl die Präferenz.
+  function bereichslink(id) {
+    const link = document.createElement('a');
+    link.href = '?bereich=' + id;
+    link.addEventListener('click', event => {
+      if (!event.defaultPrevented && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey && !waehlen(id)) {
+        link.href = '?bereich=' + id + '&wahl=temporär';
+      }
+    });
+    return link;
+  }
+  if (register[aktiv]) {
+    document.body.classList.add('kursansicht');
+    const kurz = id => register[id].titel.replace(/^Kursstufe – /,'');
+    wechsel.textContent = kurz(aktiv);
+    wechsel.setAttribute('aria-label', kurz(aktiv) + ' · Lernbereich wechseln');
+    const alle = by('bereichswahl-menue').querySelector('a');
+    for (const id of Object.keys(register)) {
+      const link = bereichslink(id);
+      link.textContent = kurz(id);
+      if (id === aktiv) link.setAttribute('aria-current','page');
+      alle.before(link);
+    }
+    const menues = [by('werkzeugwahl'), by('bereichswahl-menue')];
+    const schliessen = ziel => {
+      for (const m of menues) if (!m.contains(ziel)) m.open = false;
+    };
+    document.addEventListener('focusin', e => schliessen(e.target));
+    document.addEventListener('click', e => {
+      schliessen(e.target.closest('a,button') ? null : e.target);
+    });
+    document.addEventListener('keydown', e => {
+      const offen = menues.find(m => m.open);
+      if (e.key === 'Escape' && offen) {
+        offen.open = false;
+        offen.querySelector('summary').focus();
+      }
+    });
+    by('mobil-design').onclick = () => {
+      const auswahl = by('designpaletten');
+      auswahl.addEventListener('close', () => by('menue').focus({preventScroll:true}), {once:true});
+      document.querySelector('.palette-toggle').click();
+    };
+  } else {
+    by('kursleiste').remove();
+    by('werkzeugwahl').remove();
+    by('ml-open').remove();
+  }
   if (aktiv !== 'lk') {
-    const stand = by('ml-open');
     for (const t of templates) t.remove();
-    by('hauptmenue').remove();
-    by('menue').remove();
-    by('werkzeuge').querySelector('a').remove();
+    if (register[aktiv]) {
+      by('hauptmenue').remove();
+      by('werkzeugwahl').querySelector('a[target]').remove();
+    }
     document.querySelector('.foot').remove();
     const bereich = register[aktiv];
     const titel = bereich?.titel || 'Lernbereich wählen';
     document.title = 'SommerChem · ' + titel;
-    document.querySelector('.brand').href = '?bereich=auswahl';
     document.querySelector('.brand small').textContent = bereich?.titel || 'Chemie';
     document.querySelector('.photo-cover .over').textContent = bereich?.zusatz || 'SommerChem';
     document.querySelector('.photo-cover h1').textContent = titel;
@@ -65,9 +121,7 @@
     if (!bereich?.auftraege) by('lernauftraege').remove();
     if (bereich) {
       fachmodule(bereich);
-      stand.disabled = true;
-      stand.className = 'bereich-stand';
-      wechsel.before(stand);
+      by('ml-open').disabled = true;
       by('ml-title').textContent = 'Mein Lernstand · ' + titel;
       by('ml-stats').hidden = by('ml-items').hidden = true;
     } else {
@@ -80,9 +134,6 @@
       nav.setAttribute('aria-label','Direktzugriff');
       nav.innerHTML = '<a href="#lernen">Lernbereiche</a><button type="button" data-labor>Labore</button><a href="?bereich=lk#entdecken">Periodensystem</a>';
       by('werkzeuge').before(nav);
-      const dialog = start.querySelector('dialog');
-      for (const b of document.querySelectorAll('[data-labor]')) b.onclick = () => dialog.showModal();
-      dialog.querySelector('button').onclick = () => dialog.close();
       try {
         void localStorage.length;
       } catch {
@@ -92,9 +143,8 @@
       }
 
       for (const [id, eintrag] of Object.entries(register)) {
-        const link = document.createElement('a');
+        const link = bereichslink(id);
         link.className = 'area';
-        link.href = '?bereich=' + id;
         const name = document.createElement('strong');
         name.textContent = eintrag.titel;
         if (eintrag.zusatz) {
@@ -104,11 +154,6 @@
         }
         link.append(name);
         link.insertAdjacentHTML('beforeend','<span aria-hidden="true" class="arrow">→</span>');
-        link.addEventListener('click', event => {
-          if (!event.defaultPrevented && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey && !waehlen(id)) {
-            link.href = '?bereich=' + id + '&wahl=temporär';
-          }
-        });
         wahl.append(link);
       }
       wahl.hidden = false;
@@ -145,30 +190,8 @@
   }
   kurszugang.modul00.then(z=>kachelFreigeben('00',z));
   kurszugang.modul03.then(z=>kachelFreigeben('03',z));
-  const menu = by('menue'), nav = by('hauptmenue');
-  const klein = matchMedia('(max-width: 960px)');
-  function schalten(offen) {
-    menu.setAttribute('aria-expanded', String(offen));
-    nav.hidden = klein.matches && !offen;
-  }
-  schalten(false);
-  klein.addEventListener('change', () => schalten(false));
-  menu.onclick = () => {
-    schalten(nav.hidden);
-    if (!nav.hidden) nav.querySelector('a').focus();
-  };
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && klein.matches && !nav.hidden) {
-      schalten(false);
-      menu.focus();
-    }
-  });
-  document.addEventListener('click', event => {
-    if (!menu.contains(event.target)) schalten(false);
-  });
-  document.addEventListener('focusin', event => {
-    if (!nav.contains(event.target) && event.target !== menu) schalten(false);
-  });
+  const nav = by('hauptmenue');
+  by('pse-link').href = '#entdecken';
   document.querySelector('.skip').onclick = event => {
     event.preventDefault();
     by('inhalt').focus();
@@ -190,7 +213,8 @@
       if (link.hash === ziel) link.setAttribute('aria-current','page');
       else link.removeAttribute('aria-current');
     }
-    schalten(false);
+    if (element) by('pse-link').setAttribute('aria-current','page');
+    else by('pse-link').removeAttribute('aria-current');
     if (!sprung || hash.startsWith('#auftrag-')) return;
     if (hash === '#startseite' || !hash) {
       by('inhalt').focus({preventScroll:true});

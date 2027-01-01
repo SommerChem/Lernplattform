@@ -16,7 +16,7 @@
   <script src="lernstand-bereich.js?v=7.0e"></script>
   <script src="kurszugang.js?v=7.0d"></script>
   <script src="lernstand-speicher.js?v=7.0e"></script>
-  <script defer src="startseite.js?v=7.1a"></script>
+  <script defer src="startseite.js?v=7.1b"></script>
   <script defer src="lernstand.js?v=7.0d"></script>
   <script>
     (() => {
@@ -57,14 +57,14 @@
   <script defer src="Elemente/daten.js?v=6.21b"></script>
   <script defer src="Elemente/fotos.js?v=6.21c"></script>
   <script defer src="Elemente/tageskarte.js?v=7.1a"></script>
-  <link rel="stylesheet" href="startseite.css?v=7.1a">
+  <link rel="stylesheet" href="startseite.css?v=7.1b">
   <link rel="stylesheet" href="Elemente/pse.css?v=6.21d">
 </head>
 <body id="startseite">
   <a class="skip" href="#inhalt">Zum Inhalt</a>
   <header class="kurskopf">
     <div class="wrap kurskopf-innen">
-      <a class="brand" href="#startseite">
+      <a class="brand" href="?bereich=auswahl" title="Zur gemeinsamen Startseite">
         <svg width="37" height="37" aria-hidden="true" viewBox="0 0 100 100" fill="#fffdf7">
           <path d="M82 21.6 54.6 5.8Q52 4.3 49.4 5.8L15 25.7Q12.4 27.2 12.4 30.2V69.8Q12.4 72.8 15 74.3L49.4 94.2Q52 95.7 54.6 94.2L85 76.6" fill="none" stroke="#fffdf7" stroke-width="8" stroke-linecap="round"/>
           <path fill-rule="evenodd" d="M45.4 23.3H63a2.8 2.8 0 0 1 0 5.6q-2.1 0-2.1 2.1v6.2q0 2.1 1.1 4L76.1 65.6A7.2 7.2 0 0 1 69.86 76.4H38.54A7.2 7.2 0 0 1 32.3 65.6L46.4 41.2q1.1-1.9 1.1-4V31q0-2.1-2.1-2.1a2.8 2.8 0 0 1 0-5.6Z M39 59.4C52 52.3 60 66 71.8 62.5L69.5 58.5C59 61.5 52 49.5 41.9 54.4Z"/>
@@ -78,24 +78,51 @@
           <small>Leistungsfach · Baden-Württemberg</small>
         </span>
       </a>
-      <nav id="hauptmenue" aria-label="Hauptnavigation">
-        <a href="#startseite" aria-current="page">Startseite</a>
-        <a href="#themenmodule">Lernen</a>
-        <a href="#lernauftraege">Lernaufträge</a>
-        <a href="#entdecken">Entdecken</a>
-        <button type="button" id="ml-open" aria-haspopup="dialog" aria-controls="ml-dialog">Mein Lernstand</button>
-      </nav>
-      <nav id="werkzeuge" aria-label="Hilfsmittel und Design">
-        <a href="https://km.baden-wuerttemberg.de/fileadmin/redaktion/m-km/intern/PDF/Dateien/Gymnasium/Dokumente_Abitur/Abitur_2027/M_Mathematisch-naturwissenschaftliche_Formelsammlung.pdf#page=10" title="IQB-Formelsammlung · Gleichgewichte und Protonenübergänge, S. 10" target="_blank" rel="noopener noreferrer" aria-label="IQB-Formelsammlung in neuem Tab öffnen">
-          <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15"/></svg>
-        </a>
-        <button type="button" data-theme-button>Farbmodus</button>
-        <button type="button" id="menue" aria-label="Hauptmenü" aria-expanded="false" aria-controls="hauptmenue">
-          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg>
+      <nav id="werkzeuge" aria-label="Plattform">
+        <details id="werkzeugwahl">
+          <summary id="menue" aria-label="Werkzeuge und Design">
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <rect x="2" y="2" width="6" height="6" rx="1"/><rect x="12" y="2" width="6" height="6" rx="1"/>
+              <rect x="2" y="12" width="6" height="6" rx="1"/><rect x="12" y="12" width="6" height="6" rx="1"/>
+            </svg>
+            <span>Werkzeuge</span>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg>
+          </summary>
+          <div class="kopf-liste">
+            <a id="pse-link" href="?bereich=lk#entdecken">Periodensystem</a>
+            <a href="?bereich=lk&amp;tageselement=heute#entdecken">Element des Tages</a>
+            <button type="button" data-labor aria-haspopup="dialog">Modelle und Labore</button>
+            <a href="https://km.baden-wuerttemberg.de/fileadmin/redaktion/m-km/intern/PDF/Dateien/Gymnasium/Dokumente_Abitur/Abitur_2027/M_Mathematisch-naturwissenschaftliche_Formelsammlung.pdf#page=10" title="IQB-Formelsammlung · Gleichgewichte und Protonenübergänge, S. 10" target="_blank" rel="noopener noreferrer" aria-label="IQB-Formelsammlung in neuem Tab öffnen">IQB-Formelsammlung ↗</a>
+            <button type="button" id="mobil-design" aria-haspopup="dialog">Farben &amp; Erlebniswelten</button>
+          </div>
+        </details>
+        <button type="button" id="ml-open" aria-haspopup="dialog" aria-controls="ml-dialog" aria-label="Mein Lernstand">
+          <svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 16v-5m7 5V4m7 12V8"/></svg>
+          <span>Mein Lernstand</span>
         </button>
+        <button type="button" data-theme-button>Farbmodus</button>
       </nav>
     </div>
   </header>
+  <div id="kursleiste">
+    <nav class="wrap" aria-label="Lernbereich">
+      <details id="bereichswahl-menue">
+        <summary id="bereichswechsel" title="Lernbereich wechseln"></summary>
+        <div class="kopf-liste"><strong>Lernbereich wechseln</strong><a href="?bereich=auswahl">Alle Lernbereiche →</a></div>
+      </details>
+      <div id="hauptmenue">
+        <a href="#startseite" aria-current="page"><span>Übersicht</span><span>Start</span></a>
+        <a href="#themenmodule">Lernen</a>
+        <a href="#lernauftraege"><span>Lernaufträge</span><span>Aufträge</span></a>
+      </div>
+    </nav>
+  </div>
+  <dialog id="laborwahl" aria-labelledby="labtitle"><div class="heading"><h2 id="labtitle">Modelle und Labore</h2><button aria-label="Schließen">×</button></div>
+  <a href="Labor/index.html#le-chatelier">Gasgleichgewicht unter Druck →</a>
+  <a href="Labor/index.html#loeslichkeit">Löslichkeitsgleichgewicht →</a>
+  <a href="Labor/index.html#titration">Säure-Base-Titration →</a>
+  <a href="Labor/index.html#puffer">Pufferwirkung →</a>
+</dialog>
   <main class="wrap" id="inhalt" tabindex="-1">
     <template id="stand-status">
     <span id="lernstand" hidden></span>
@@ -109,7 +136,6 @@
           <div class="over">Leistungsfach</div>
           <h1>Chemie verstehen.<br>Üben. Entdecken.</h1>
           <p>Wähle ein Thema, wiederhole die Grundlagen oder starte direkt mit den Aufgaben.</p>
-          <a id="bereichswechsel" href="?bereich=auswahl">Lernbereich wechseln</a>
         </div>
         <figure><img src="bilder/fluoreszenzkolben.jpg" width="1500" height="2000" alt="Drei Erlenmeyerkolben mit rot, türkis und orange fluoreszierenden Lösungen."></figure>
       </section>
@@ -123,12 +149,7 @@
 </section>
 <aside class="daily" aria-label="Element des Tages"><div class="photo"><img alt="" id="bild"><div class="symbol"></div></div><div class="desc"><span class="eyebrow">Element des Tages</span><h2></h2><p></p><a class="action" href="?bereich=lk&tageselement=heute#entdecken">Zum Steckbrief →</a><details><summary>Bildnachweis</summary><a id="quelle"></a> · <a id="lizenz"></a></details></div></aside>
 
-<dialog aria-labelledby="labtitle"><div class="heading"><h2 id="labtitle">Modelle und Labore</h2><button aria-label="Schließen">×</button></div>
-  <a href="Labor/index.html#le-chatelier">Gasgleichgewicht unter Druck →</a>
-  <a href="Labor/index.html#loeslichkeit">Löslichkeitsgleichgewicht →</a>
-  <a href="Labor/index.html#titration">Säure-Base-Titration →</a>
-  <a href="Labor/index.html#puffer">Pufferwirkung →</a>
-</dialog>
+
 </template>
       <template id="lk-module">
       <div class="ueberblick">

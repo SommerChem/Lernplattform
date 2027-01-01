@@ -4,13 +4,21 @@
 
 | Stand | Was ist verfügbar? |
 | --- | --- |
-| Lokal | **7.1a** · Gemeinsame Startseite für Leistungsfach, Basisfach und Klassen 8–10. Basisfach und die drei Klassen sind als leere Lernbereiche mit eigenem Lernstand und gemeinsamem Auftragseditor registriert. |
+| Lokal | **7.1b** · Zweistufige Navigation und gemeinsame Startseite für Leistungsfach, Basisfach und Klassen 8–10. Basisfach und die drei Klassen sind als leere Lernbereiche mit eigenem Lernstand und gemeinsamem Auftragseditor registriert. |
 | Freigaben | LK 00–02 offen, 03 gesperrt, 04 und 05 in Planung. Neo Tokio über die Schnellchecks in 00–02. Vegas und Abitur-Endgegner bleiben gesperrt. |
-| Geprüft | 7.1a · Vorschau-Starter im Testmodus, alle fünf Bereichswechsel mit Rückweg, Laborauswahl, Tagessteckbrief und Layout bei 320, 390 und 1280 Pixeln. |
+| Geprüft | 7.1b · Vorschau-Starter im Testmodus, Wechsel zwischen allen fünf Lernbereichen, LK-Kurslinks, Logo, Laborauswahl, Lernstand im Basisfach und mobile Designauswahl. |
 | Offen | Sichtprüfung des Auftragseditors nach Neustart der Lehrkraft-Vorschau. Manueller Commit durch die Lehrkraft. |
-| Veröffentlichung | 7.1a liegt ausschließlich lokal vor. Letzte dokumentierte Live-Stichprobe am 30.12.2026 für 6.20.3. |
+| Veröffentlichung | 7.1b liegt ausschließlich lokal vor. Letzte dokumentierte Live-Stichprobe am 30.12.2026 für 6.20.3. |
 
 ## Januar 2027
+
+### 01.01.2027 · 7.1b · Zweistufige Navigation der Lernbereiche
+
+- Auf den fünf Bereichsstartseiten führt das Logo zur gemeinsamen Auswahl. Oben stehen Werkzeuge, Lernstand und Design. Die Farbpalette enthält auch den Hell- und Dunkelmodus. Auf dem Handy ist sie über das Menü erreichbar.
+- Die zweite Leiste wechselt den Lernbereich und speichert die Auswahl. Im Leistungsfach zeigt sie zusätzlich Übersicht, Lernen und Lernaufträge. Die vier vorbereiteten Bereiche bleiben ohne neue Fachinhalte.
+- Die Startseite und die Lernbereiche nutzen dieselbe Laborauswahl. Das Periodensystem und der Tagessteckbrief öffnen weiterhin im Leistungsfach. Die einzelnen Fachmodule behalten ihre bisherige Navigation.
+- Lokal bei 320 und 1280 Pixeln geprüft. Die mobile Farbauswahl wurde nach einer Korrektur erneut geöffnet und auf Sichtbarkeit geprüft.
+
 
 ### 01.01.2027 · 7.1a · Gemeinsame Startseite
 
