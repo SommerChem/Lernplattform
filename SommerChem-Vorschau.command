@@ -81,7 +81,15 @@ if test
   require 'stringio'
   pfade = ['index.html','bibliothek.html','Labor/bibliothek.js','Labor/bibliothek.css','periodensystem.html','Elemente/pse.js','Lernauftraege/auftraege.json','Lernauftraege/gruppen.js','Lernauftraege/ansicht.js','lernbereiche.js','kurszugang.js','fachseite.js','startseite.js','startseite.css','freigaben.js',theme,'Naturstoffe/Aminosaeuren/index.html','bilder/W17.jpg','kursdesign.css']
   pfade << 'auftraege' unless schueler
-  pfade.each do |path|
+  # Auch neu eingebundene lokale Ressourcen in beiden Vorschau-Modi prüfen.
+  %w[index.html bibliothek.html periodensystem.html Labor/index.html].each do |seite|
+    pfade << seite
+    File.read(seite).scan(/(?:src|href)="([^"?#:]+\.(?:js|css|svg|jpg|png|webp))(?:\?[^"]*)?"/i) do |asset,|
+      pfade << File.expand_path(asset, File.dirname(seite)).delete_prefix(Dir.pwd + '/')
+    end
+  end
+  pfade.uniq.each do |path|
+
     req = WEBrick::HTTPRequest.new(server.config)
     req.parse(StringIO.new("GET /#{path}?test=1 HTTP/1.1\r\nHost: #{host}\r\n\r\n"))
     res = WEBrick::HTTPResponse.new(server.config)
@@ -114,8 +122,8 @@ __END__
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f3f6f4;color:#153637;font:16px/1.5 system-ui,sans-serif;overflow-wrap:anywhere}
-header{background:#113938;color:white;padding:22px max(5%,(100% - 1040px)/2)}
-header a{color:#c3ede0;float:right}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:4px;background:#113938;color:white;padding:12px max(5%,(100% - 1040px)/2)}
+header a{color:#c3ede0;order:1;margin-left:auto;display:flex;align-items:center;min-height:44px}
 main{width:min(90%,1040px);margin:28px auto 80px}
 h1,h2,h3,p{margin:0 0 .65em}
 h1,h2{font:500 2rem/1.2 Georgia,serif}

@@ -4,13 +4,20 @@
 
 | Stand | Was ist verfügbar? |
 | --- | --- |
-| Lokal | **7.1e** · Einheitliche Lernbereichsstartseiten für Leistungsfach, Basisfach und Klassen 8–10. Basisfach und die drei Klassen sind als leere Lernbereiche mit eigenem Lernstand und gemeinsamem Auftragseditor registriert. |
+| Lokal | **7.1f** · Mobile Bedienung und erweiterte Vorschautests für die gemeinsame Plattform. Die vier neuen Lernbereiche bleiben ohne Fachmodule. |
 | Freigaben | LK 00–02 offen, 03 gesperrt, 04 und 05 in Planung. Neo Tokio über die Schnellchecks in 00–02. Vegas und Abitur-Endgegner bleiben gesperrt. |
-| Geprüft | 7.1e · Alle fünf Bereiche, Lernstand, mobile Tageskarte, Auftragsvorschau mit isolierten Testdaten und beide Vorschau-Modi im Testlauf. |
-| Offen | Sichtprüfung des Auftragseditors nach Neustart der Lehrkraft-Vorschau. Manueller Commit durch die Lehrkraft. |
-| Veröffentlichung | 7.1e liegt ausschließlich lokal vor. Letzte dokumentierte Live-Stichprobe am 30.12.2026 für 6.20.3. |
+| Geprüft | Startseite, fünf Lernbereiche, Bibliothek und PSE bei 320, 768 und 1280 px. Beide Vorschau-Modi im technischen Test. |
+| Offen | Sichtprüfung der geänderten Editor-Kopfzeile nach Neustart der Vorschau und der Schüleransicht im Browser. |
+| Veröffentlichung | 7.1f liegt ausschließlich lokal vor. Letzte dokumentierte Live-Stichprobe am 30.12.2026 für 6.20.3. |
 
 ## Januar 2027
+
+### 01.01.2027 · 7.1f · Mobile Bedienung und technische Prüfung
+
+- Logo und „Zum Steckbrief“ haben mindestens 44 px hohe Tippflächen. Suche und Themenwahl der Bibliothek verwenden 16 px Schrift. Außerhalb des Leistungsfachs heißt der mobile Menüpunkt „Farben und Helligkeit“.
+- Die Kopfzeile des lokalen Auftragseditors kann umbrechen. Der Rücklink hat eine größere Tippfläche.
+- Alle acht Plattformseiten blieben bei den drei geprüften Breiten ohne horizontalen Seitenüberlauf. Aus Klasse 8 führten beide Werkzeuge zurück zum richtigen Bereich.
+- Der Vorschautest erfasst zusätzlich direkt verlinkte Skripte, Stylesheets und Bilder der drei Einstiegsseiten und der Laborseite. 55 Pfade in der Lehrkraft-Vorschau und 54 in der Schüleransicht bestanden den Test. Freigaben und Designskript der Schüleransicht wurden mit den Originaldateien verglichen.
 
 ### 01.01.2027 · 7.1e · Einheitliche Lernbereichsstartseiten
 

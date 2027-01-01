@@ -114,6 +114,7 @@
   if (aktiv !== 'lk') {
     for (const t of templates) t.remove();
     if (register[aktiv]) {
+      by('mobil-design').textContent = 'Farben und Helligkeit';
       by('hauptmenue').remove();
       by('werkzeugwahl').querySelector('a[target]').remove();
     }
