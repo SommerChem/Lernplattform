@@ -6,6 +6,11 @@ window.SommerChemBereiche = (() => {
   // Pflege neuer Bereiche und Kapitel hier. Beispiel und Seitenvertrag in 7.0d.
   const fachbereiche = [
     {
+      id: 'basisfach', titel: 'Kursstufe – Basisfach', zusatz: 'In Vorbereitung', auftraege: true,
+      hinweis: 'Die Fachmodule für das Basisfach werden noch vorbereitet.',
+      module: []
+    },
+    {
       id: 'klasse-8', titel: 'Klasse 8', zusatz: 'In Vorbereitung', auftraege: true,
       hinweis: 'Die Fachmodule für Klasse 8 werden noch vorbereitet.',
       module: []
@@ -16,14 +21,14 @@ window.SommerChemBereiche = (() => {
       module: []
     },
     {
-      id: 'klasse-10', titel: 'Klasse 10', zusatz: 'Pilotbereich', auftraege: true,
+      id: 'klasse-10', titel: 'Klasse 10', zusatz: 'In Vorbereitung', auftraege: true,
       hinweis: 'Die Fachmodule für Klasse 10 werden noch vorbereitet.',
       module: []
     }
   ];
   const register = Object.create(null);
   register.lk = {
-    titel: 'Kursstufe – Leistungsfach', zusatz: 'Abitur 2028',
+    titel: 'Kursstufe – Leistungsfach',
     module: {
       '00': 'Grundlagen/', '01': 'ChemieLK_Abitur2028_Gleichgewicht/',
       '02': 'SaeureBase/', '03': 'Naturstoffe/Aminosaeuren/',

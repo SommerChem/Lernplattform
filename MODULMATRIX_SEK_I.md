@@ -1,6 +1,6 @@
 # SommerChem · Struktur der Sekundarstufe I
 
-**Lokaler Stand 7.0e** · Die Bereichsauswahl führt direkt zum jeweiligen Jahrgang. Das Leistungsfach bleibt ein eigener Lernbereich.
+**Lokaler Stand 7.0e.1** · Die Bereichsauswahl führt direkt zum jeweiligen Jahrgang. Die Kursstufe hat eigene Lernbereiche für Leistungsfach und Basisfach.
 
 | Lernbereich | Bereichs-ID | Direkteinstieg | Modulliste |
 |---|---|---|---|
@@ -13,7 +13,7 @@
 - **Navigation** · Lernbereich → Modul → Kapitel. Anzahl, Bezeichnungen und Reihenfolge bleiben offen.
 - **Freigaben** · Die Lehrkraft kann Module und einzelne Kapitel je Lernbereich freigeben.
 - **Lernstand** · Antworten, Bearbeitungsmarken, Fortsetzen und Sicherungen sind dem jeweiligen Lernbereich zugeordnet.
-- **Lernaufträge** · Der lokale Editor verwaltet alle drei Jahrgänge. Die Auswahl des Lernbereichs und der Lerngruppe bestimmt, welche Aufträge angezeigt werden.
+- **Lernaufträge** · Der lokale Editor verwaltet alle drei Jahrgänge und das Basisfach. Die Auswahl des Lernbereichs und der Lerngruppe bestimmt, welche Aufträge angezeigt werden.
 
 ## Gemeinsame Technik
 

@@ -82,9 +82,12 @@
         link.href = '?bereich=' + id;
         const name = document.createElement('strong');
         name.textContent = eintrag.titel;
-        const info = document.createElement('span');
-        info.textContent = eintrag.zusatz;
-        link.append(info, name);
+        if (eintrag.zusatz) {
+          const info = document.createElement('span');
+          info.textContent = eintrag.zusatz;
+          link.append(info);
+        }
+        link.append(name);
         link.addEventListener('click', event => {
           if (!event.defaultPrevented && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey && !waehlen(id)) {
             link.href = '?bereich=' + id + '&wahl=temporär';

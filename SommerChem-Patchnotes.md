@@ -1,16 +1,26 @@
 # SommerChem · Patchnotes
 
-**Stand 01.01.2027** · Kepler-Gymnasium Pforzheim · Chemie LK 2028
+**Stand 01.01.2027** · Kepler-Gymnasium Pforzheim · SommerChem
 
 | Stand | Was ist verfügbar? |
 | --- | --- |
-| Lokal | **7.0e** · Sek-I-Lernbereiche Klasse 8, 9 und 10 registriert; gemeinsamer lokaler Auftragseditor mit Lernbereichsauswahl. Alle drei Sek-I-Bereiche haben noch keine Fachmodule. Beide regulären Auftragskataloge sind leer. |
+| Lokal | **7.0e.1** · Leistungsfach, Basisfach und Klassen 8–10. Basisfach und die drei Klassen sind als leere Lernbereiche mit eigenem Lernstand und gemeinsamem Auftragseditor registriert. |
 | Freigaben | LK 00–02 offen, 03 gesperrt, 04 und 05 in Planung. Neo Tokio über die Schnellchecks in 00–02. Vegas und Abitur-Endgegner bleiben gesperrt. |
 | Geprüft | 7.0e: JavaScript-Syntax, Bereichsrouting, Gruppenfilter, getrennte Speicherschlüssel und bereichsgebundene Lernstandsdokumente in isolierten JavaScript-Kontexten; drei Vorschau-Starter im Testmodus. Browserabnahme von 7.0d siehe unten. |
 | Offen | Sichtprüfung der erweiterten Bereichsauswahl und des Editors nach Neustart der Lehrkraft-Vorschau. Manueller Commit durch die Lehrkraft. |
-| Veröffentlichung | 7.0e liegt ausschließlich lokal vor. Letzte dokumentierte Live-Stichprobe am 30.12.2026 für 6.20.3. |
+| Veröffentlichung | 7.0e.1 liegt ausschließlich lokal vor. Letzte dokumentierte Live-Stichprobe am 30.12.2026 für 6.20.3. |
 
 ## Januar 2027
+
+### 01.01.2027 · 7.0e.1 · Basisfach und Lernbereichsauswahl
+
+- Die Auswahl zeigt auf breiten Bildschirmen beide Kursstufenfächer nebeneinander und darunter die drei Klassen. Klasse 10 und das neue Basisfach tragen wie Klasse 8 und 9 den Hinweis „In Vorbereitung“. Die Auswahl und die Startseite des Leistungsfachs zeigen keinen Abiturjahrgang mehr.
+- Das Basisfach ist unter `?bereich=basisfach` ohne Fachmodule registriert. Die Sicherung verwendet weiter den kompatiblen Stand 7.0e. Die lokale Browserprüfung umfasste die fünf Links, die beiden Kursstufeneinstiege und den Rückweg zur Auswahl.
+
+### 01.01.2027 · 7.0e · Lokale Vorschau erneut öffnen
+
+- `SommerChem-Vorschau.command` öffnet in der Lehrkraftansicht direkt die Lernbereichsauswahl. Bei erneutem Start prüft der Starter die laufende Instanz anhand von Startseite und Freigaben. Das ursprüngliche Terminalfenster bleibt für den Betrieb geöffnet.
+- Schüleransicht und Auftragseditor behalten ihre eigenen Ziele. Ruby-Syntax und alle drei Testmodi geprüft. Erststart, Wiederaufruf, Fremddienst und Start ohne Browser mit simulierten Netzwerk- und Browseraufrufen getestet.
 
 ### 01.01.2027 · 7.0e · Sek-I-Bereiche für Klasse 8–10 vorbereiten
 

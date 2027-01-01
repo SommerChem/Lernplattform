@@ -19,14 +19,47 @@ unless schueler
   ersatz = {'freigaben.js'=>rules, theme=>design}
 end
 test = ARGV.include?('--test')
-server = WEBrick::HTTPServer.new(
+ziel = editor ? 'auftraege' : schueler ? '' : '?bereich=auswahl'
+adresse = "http://#{host}/#{ziel}"
+oeffnen = proc do
+  puts "SommerChem · #{adresse}"
+  unless ARGV.include?('--ohne-browser') || system('/usr/bin/open', adresse)
+    warn "Bitte diese Adresse im Browser öffnen: #{adresse}"
+  end
+end
+
+# Auch ältere, schon laufende Starter liefern die aktuelle index.html aus dem Projekt.
+def eigene_vorschau?(port, schueler)
+  require 'net/http'
+  http = Net::HTTP.new('127.0.0.1', port, nil)
+  http.open_timeout = http.read_timeout = 2
+  seite = http.get('/index.html')
+  return false unless seite.code == '200' && seite.body.b == File.binread('index.html')
+  regeln = http.get('/freigaben.js')
+  return false unless regeln.code == '200'
+  schueler ? regeln.body.b == File.binread('freigaben.js') : regeln.body.include?('window.sommerChemVorschau = true')
+rescue StandardError => e
+  warn "Laufende Vorschau konnte nicht geprüft werden: #{e.message}"
+  false
+end
+
+optionen = {
   BindAddress: '127.0.0.1', Port: port, DoNotListen: test, AccessLog: [],
+  StartCallback: oeffnen,
   RequestCallback: proc do |req,res|
     raise WEBrick::HTTPStatus::Forbidden unless req['host'] == host && !req.path.split('/').any? { |part| part.start_with?('.') }
     raise WEBrick::HTTPStatus::Forbidden if req.path =~ /\.command(?:\/|$)/i
     res['Cache-Control'] = 'no-store'
   end
-)
+}
+begin
+  server = WEBrick::HTTPServer.new(optionen)
+rescue Errno::EADDRINUSE
+  abort "Port #{port} ist belegt. Keine passende SommerChem-Vorschau erkannt. Bitte das bisherige Vorschaufenster prüfen." unless eigene_vorschau?(port, schueler)
+  puts 'Die Vorschau läuft bereits. Das ursprüngliche Terminalfenster bitte geöffnet lassen.'
+  oeffnen.call
+  exit
+end
 server.mount('/', WEBrick::HTTPServlet::FileHandler, Dir.pwd, FancyIndexing: false, NondisclosureName: ['.*','*.command'])
 unless schueler
   # Keine eigenständig aufrufbare HTML-Datei im statischen Angebot.
@@ -70,7 +103,6 @@ trap('INT') { server.shutdown }
 puts "SommerChem · #{schueler ? 'Schüleransicht' : 'Lehrkraft-Vorschau'} auf http://#{host}/"
 puts 'Zum Beenden in diesem Fenster Ctrl+C drücken.'
 puts "Auftragseditor auf http://#{host}/auftraege" unless schueler
-system('/usr/bin/open', "http://#{host}/#{editor ? 'auftraege' : ''}") unless ARGV.include?('--ohne-browser')
 server.start
 __END__
 <!doctype html>
