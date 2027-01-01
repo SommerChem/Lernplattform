@@ -3,7 +3,8 @@
   const mini = document.getElementById('tageselement');
   const karte = document.querySelector('#entdecken .portraet');
   const elemente = window.SommerChemElemente;
-  if (!mini || !karte || !elemente?.length) return;
+  const portal = document.querySelector('#portal .daily');
+  if ((!portal && (!mini || !karte)) || !elemente?.length) return;
 
   // Nur die lokale Sichtbarkeit merken, auch bei gesperrtem Speicher bedienbar.
   const key = 'sommerchem.tageselement.ausgeblendet';
@@ -27,14 +28,36 @@
       tag = nummer;
       titel = datum.format(jetzt);
       heute = elemente[(tag % elemente.length + elemente.length) % elemente.length];
-      tageskarte();
-      waehlen(folgen ? heute : auswahl);
+      if (portal) {
+        const foto = window.SommerChemFotos[heute.symbol];
+        const bild = portal.querySelector('img');
+        bild.src = 'Elemente/' + heute.symbol + '.jpg';
+        bild.alt = heute.bild;
+        portal.querySelector('.symbol').innerHTML = '<small>' + heute.nr + '</small>' + heute.symbol;
+        portal.querySelector('h2').textContent = heute.name;
+        portal.querySelector('p').textContent = heute.frage;
+        for (const [id,label,url] of [['quelle',foto.author,foto.source],['lizenz',foto.license,foto.licenseUrl]]) {
+          const a = portal.querySelector('#' + id);
+          a.textContent = label;
+          a.href = url;
+        }
+      } else {
+        tageskarte();
+        waehlen(folgen ? heute : auswahl);
+      }
     }
     clearTimeout(timer);
     // Stündlich neu abgleichen, damit auch die Zeitumstellung erfasst wird.
     const rest = 3600000 - (d.minute*60+d.second)*1000 - jetzt.getMilliseconds();
     timer = setTimeout(aktualisieren,rest + 40);
   }
+
+  function starten() {
+    aktualisieren();
+    window.addEventListener('pageshow',aktualisieren);
+    document.addEventListener('visibilitychange',() => { if (!document.hidden) aktualisieren(); });
+  }
+  if (portal) return starten();
 
   function anzeigen(neu) {
     verborgen = !neu;
@@ -819,7 +842,8 @@
     }
     direkt = false;
   });
-  aktualisieren();
-  window.addEventListener('pageshow',aktualisieren);
-  document.addEventListener('visibilitychange',() => { if (!document.hidden) aktualisieren(); });
+  starten();
+  if (location.hash === '#entdecken' && new URLSearchParams(location.search).get('tageselement') === 'heute') {
+    window.addEventListener('load', () => requestAnimationFrame(zumPortraet), {once:true});
+  }
 })();

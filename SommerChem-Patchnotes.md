@@ -4,13 +4,18 @@
 
 | Stand | Was ist verfügbar? |
 | --- | --- |
-| Lokal | **7.0e.1** · Leistungsfach, Basisfach und Klassen 8–10. Basisfach und die drei Klassen sind als leere Lernbereiche mit eigenem Lernstand und gemeinsamem Auftragseditor registriert. |
+| Lokal | **7.1a** · Gemeinsame Startseite für Leistungsfach, Basisfach und Klassen 8–10. Basisfach und die drei Klassen sind als leere Lernbereiche mit eigenem Lernstand und gemeinsamem Auftragseditor registriert. |
 | Freigaben | LK 00–02 offen, 03 gesperrt, 04 und 05 in Planung. Neo Tokio über die Schnellchecks in 00–02. Vegas und Abitur-Endgegner bleiben gesperrt. |
-| Geprüft | 7.0e: JavaScript-Syntax, Bereichsrouting, Gruppenfilter, getrennte Speicherschlüssel und bereichsgebundene Lernstandsdokumente in isolierten JavaScript-Kontexten; drei Vorschau-Starter im Testmodus. Browserabnahme von 7.0d siehe unten. |
-| Offen | Sichtprüfung der erweiterten Bereichsauswahl und des Editors nach Neustart der Lehrkraft-Vorschau. Manueller Commit durch die Lehrkraft. |
-| Veröffentlichung | 7.0e.1 liegt ausschließlich lokal vor. Letzte dokumentierte Live-Stichprobe am 30.12.2026 für 6.20.3. |
+| Geprüft | 7.1a · Vorschau-Starter im Testmodus, alle fünf Bereichswechsel mit Rückweg, Laborauswahl, Tagessteckbrief und Layout bei 320, 390 und 1280 Pixeln. |
+| Offen | Sichtprüfung des Auftragseditors nach Neustart der Lehrkraft-Vorschau. Manueller Commit durch die Lehrkraft. |
+| Veröffentlichung | 7.1a liegt ausschließlich lokal vor. Letzte dokumentierte Live-Stichprobe am 30.12.2026 für 6.20.3. |
 
 ## Januar 2027
+
+### 01.01.2027 · 7.1a · Gemeinsame Startseite
+
+- Unter `?bereich=auswahl` stehen die fünf Lernbereiche in einer Liste. Das Element des Tages erscheint daneben, mobil direkt unter dem Titelbild. Die Karte öffnet den passenden Steckbrief im bestehenden Periodensystem des Leistungsfachs.
+- Die Werkzeuge führen zum Periodensystem und zur Auswahl der vier vorhandenen Labore. Die gespeicherte Bereichswahl und die bisherigen Direktlinks bleiben erhalten. Basisfach und Klassen 8–10 bleiben ohne Fachmodule.
 
 ### 01.01.2027 · 7.0e.1 · Basisfach und Lernbereichsauswahl
 

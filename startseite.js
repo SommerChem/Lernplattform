@@ -2,7 +2,8 @@
   'use strict';
   const by = id => document.getElementById(id);
   const {aktiv, register, waehlen} = SommerChemBereiche;
-  const wahl = by('bereichswahl');
+  const portal = by('portal-vorlage');
+  const wahl = portal.content.querySelector('#bereichswahl');
   const wechsel = by('bereichswechsel');
   const templates = document.querySelectorAll('template[id^="lk-"]');
   async function fachmodule(bereich) {
@@ -18,7 +19,7 @@
     };
     const laden = element(box,'p','Freigaben werden geprüft …');
     laden.setAttribute('role','status');
-    wahl.after(box);
+    wechsel.closest(".photo-cover").after(box);
     document.querySelector('.photo-cover p').textContent = 'Hier findest du deine Fachmodule und die Freigaben für jedes Kapitel.';
     const fach = await kurszugang.fach;
     laden.remove();
@@ -70,24 +71,39 @@
       by('ml-title').textContent = 'Mein Lernstand · ' + titel;
       by('ml-stats').hidden = by('ml-items').hidden = true;
     } else {
+      const start = by('startinhalt');
+      start.replaceChildren(portal.content);
+      start.id = 'portal';
+      document.title = 'SommerChem · Startseite';
+      const nav = document.createElement('nav');
+      nav.id = 'portal-nav';
+      nav.setAttribute('aria-label','Direktzugriff');
+      nav.innerHTML = '<a href="#lernen">Lernbereiche</a><button type="button" data-labor>Labore</button><a href="?bereich=lk#entdecken">Periodensystem</a>';
+      by('werkzeuge').before(nav);
+      const dialog = start.querySelector('dialog');
+      for (const b of document.querySelectorAll('[data-labor]')) b.onclick = () => dialog.showModal();
+      dialog.querySelector('button').onclick = () => dialog.close();
       try {
         void localStorage.length;
       } catch {
-        document.querySelector('.photo-cover p').textContent = 'Der Browser sperrt den Speicher. Du kannst einen Bereich öffnen. Kopiere deine Eingaben vor dem Verlassen.';
+        const warnung = document.createElement('p');
+        start.before(warnung);
+        warnung.textContent = 'Der Browser sperrt den Speicher. Du kannst einen Bereich öffnen. Kopiere deine Eingaben vor dem Verlassen.';
       }
-      wechsel.remove();
+
       for (const [id, eintrag] of Object.entries(register)) {
         const link = document.createElement('a');
-        link.className = 'startkarte';
+        link.className = 'area';
         link.href = '?bereich=' + id;
         const name = document.createElement('strong');
         name.textContent = eintrag.titel;
         if (eintrag.zusatz) {
           const info = document.createElement('span');
           info.textContent = eintrag.zusatz;
-          link.append(info);
+          name.append(info);
         }
         link.append(name);
+        link.insertAdjacentHTML('beforeend','<span aria-hidden="true" class="arrow">→</span>');
         link.addEventListener('click', event => {
           if (!event.defaultPrevented && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey && !waehlen(id)) {
             link.href = '?bereich=' + id + '&wahl=temporär';
@@ -100,7 +116,7 @@
     document.documentElement.classList.remove('bereich-laedt');
     return;
   }
-  wahl.remove();
+  portal.remove();
   for (const t of templates) t.replaceWith(t.content);
   by('lk-auftragsplatz').replaceWith(by('lernauftraege'));
   const {module} = register.lk;
