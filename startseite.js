@@ -14,7 +14,7 @@
   }
   if (bisherigesPSE()) return;
   window.addEventListener('hashchange', bisherigesPSE);
-  for (const link of document.querySelectorAll('[data-pse]')) {
+  for (const link of document.querySelectorAll('[data-werkzeug]')) {
     const url = new URL(link.href);
     url.searchParams.set('von',aktiv);
     link.href = url.href;
@@ -63,15 +63,6 @@
     if (register[aktiv]) t.replaceWith(t.content);
     else t.remove();
   }
-  const dialog = by('laborwahl');
-  dialog.querySelector('button').onclick = () => dialog.close();
-  document.addEventListener('click', event => {
-    const trigger = event.target.closest('[data-labor]');
-    if (!trigger) return;
-    if (trigger.closest('details')) by('menue').focus();
-    dialog.showModal();
-  });
-
   // Beide Einstiege speichern nur bei einer normalen Bereichswahl die Präferenz.
   function bereichslink(id) {
     const link = document.createElement('a');
@@ -149,7 +140,7 @@
       const nav = document.createElement('nav');
       nav.id = 'portal-nav';
       nav.setAttribute('aria-label','Direktzugriff');
-      nav.innerHTML = '<a href="#lernen">Lernbereiche</a><button type="button" data-labor>Labore</button><a href="periodensystem.html">Periodensystem</a>';
+      nav.innerHTML = '<a href="#lernen">Lernbereiche</a><a href="bibliothek.html">Bibliothek</a><a href="periodensystem.html">Periodensystem</a>';
       by('werkzeuge').before(nav);
       try {
         void localStorage.length;

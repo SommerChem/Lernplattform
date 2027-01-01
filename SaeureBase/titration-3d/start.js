@@ -20,9 +20,9 @@
     try {
       // Bei fehlender WebGL-Bibliothek bleibt die SVG-Ansicht verfügbar.
       await Promise.all([load('chem.js'), load('three.min.js').catch(() => {})]);
-      await load('labor.js?v=6.19m');
+      await load('labor.js?v=7.1d');
     } catch {
-      host.textContent = 'Das 3D-Labor konnte nicht geladen werden. Lade die Seite neu oder nutze den Kurvenvergleich unten.';
+      host.textContent = 'Das 3D-Labor konnte nicht geladen werden. Lade die Seite neu.';
     } finally {
       host.removeAttribute('aria-busy');
     }

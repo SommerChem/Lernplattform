@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Modelle und Labore · SommerChem</title>
+  <link rel="icon" href="ChemieLK_Abitur2028_Gleichgewicht/assets/zeichen.svg">
+  <script src="lernbereiche.js?v=7.1c" data-register></script>
+  <script src="ChemieLK_Abitur2028_Gleichgewicht/assets/js/theme.js?v=7.0d"></script>
+  <link rel="stylesheet" href="SaeureBase/atlas.css?v=4">
+  <link rel="stylesheet" href="kursdesign.css?v=6.17g">
+  <link rel="stylesheet" href="startseite.css?v=7.1d">
+  <link rel="stylesheet" href="Labor/bibliothek.css?v=7.1d">
+  <script defer src="Labor/bibliothek.js?v=7.1d"></script>
+</head>
+<body id="startseite">
+  <a class="skip" href="#inhalt">Zum Inhalt</a>
+  <header class="kurskopf">
+    <div class="wrap kurskopf-innen">
+      <a class="brand" href="index.html?bereich=auswahl" title="Zur gemeinsamen Startseite">
+        <img src="ChemieLK_Abitur2028_Gleichgewicht/assets/zeichen.svg" width="37" height="37" alt="">
+        <span>
+          <span class="brand-line"><span>Sommer<span class="chem-akzent">Chem</span></span><span class="course-school">Kepler-Gymnasium Pforzheim</span></span>
+          <small>Chemie</small>
+        </span>
+      </a>
+      <nav id="werkzeuge" aria-label="Design">
+        <button type="button" data-theme-button>Farbmodus</button>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap" id="inhalt" tabindex="-1">
+    <a class="rueckweg" href="index.html?bereich=auswahl">← Zur Startseite</a>
+    <section id="sammlung" aria-labelledby="titel">
+      <div class="b-kopf">
+        <h1 id="titel">Modelle und Labore</h1>
+        <label class="b-suche">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+          <input type="search" aria-label="Bibliothek durchsuchen" placeholder="Thema oder Stichwort suchen" maxlength="100">
+        </label>
+      </div>
+      <div class="b-filter">
+        <div role="group" aria-label="Format"></div>
+        <select aria-label="Thema"><option value="">Alle Themen</option></select>
+      </div>
+      <div class="b-info"><span role="status"></span><button hidden>Filter zurücksetzen</button></div>
+      <div id="ergebnisse"></div>
+    </section>
+    <section id="versuch" data-pane hidden></section>
+  </main>
+</body>
+</html>

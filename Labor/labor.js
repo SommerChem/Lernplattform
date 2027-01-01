@@ -473,6 +473,14 @@ function route(){
         $('back').href=electroPath+'A05/modell';
         $('back').textContent='← A05 · Teilchenmodell';
     }
+    if(originPane === 'bibliothek') {
+        const ziel = new URL('../bibliothek.html',location.href);
+        const params = new URLSearchParams(location.search);
+        params.delete('aus');
+        ziel.search = params;
+        $('back').href = ziel;
+        $('back').textContent = '← Modelle und Labore';
+    }
     $('chapter').href = lab.root+(module03?'information':'wiederholen');
     const partner=$('partner');
     partner.hidden=!((gly || electro) && glyAllowed && electroAllowed);

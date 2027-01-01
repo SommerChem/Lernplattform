@@ -79,7 +79,7 @@ ersatz.each do |path,source|
 end
 if test
   require 'stringio'
-  pfade = ['index.html','Lernauftraege/auftraege.json','Lernauftraege/gruppen.js','Lernauftraege/ansicht.js','lernbereiche.js','kurszugang.js','fachseite.js','startseite.js','startseite.css','freigaben.js',theme,'Naturstoffe/Aminosaeuren/index.html','bilder/W17.jpg','kursdesign.css']
+  pfade = ['index.html','bibliothek.html','Labor/bibliothek.js','Labor/bibliothek.css','periodensystem.html','Elemente/pse.js','Lernauftraege/auftraege.json','Lernauftraege/gruppen.js','Lernauftraege/ansicht.js','lernbereiche.js','kurszugang.js','fachseite.js','startseite.js','startseite.css','freigaben.js',theme,'Naturstoffe/Aminosaeuren/index.html','bilder/W17.jpg','kursdesign.css']
   pfade << 'auftraege' unless schueler
   pfade.each do |path|
     req = WEBrick::HTTPRequest.new(server.config)

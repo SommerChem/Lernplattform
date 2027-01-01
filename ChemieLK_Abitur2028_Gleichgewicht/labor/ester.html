@@ -138,6 +138,14 @@ window.addEventListener('resize',render);let last=performance.now(),lastNumbers=
     $('back-chapter').href='../index.html#kapitel/grundlagen/ueben/dyn-start';
     $('back-chapter').textContent='← Zurück zu Übung 3';
 }
+const einstieg = new URLSearchParams(location.search);
+if(einstieg.get('aus') === 'bibliothek'){
+    einstieg.delete('aus');
+    const ziel = new URL('../../bibliothek.html',location.href);
+    ziel.search = einstieg;
+    $('back-chapter').href = ziel;
+    $('back-chapter').textContent = '← Modelle und Labore';
+}
 plotLegend();render();requestAnimationFrame(frame);
 
 </script></body></html>

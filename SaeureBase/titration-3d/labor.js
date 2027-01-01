@@ -35,7 +35,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) clamp(400px,35vw,566px);ga
 .lab,aside section,dialog{border:1px solid var(--border);border-radius:19px;box-shadow:0 3px 8px #18335205;background:white}
 .lab{display:flex;flex-direction:column;overflow:hidden}
 .stage{position:relative;flex:1;min-height:450px;container-type:size;overflow:hidden;background:radial-gradient(ellipse at 54% 40%,#fbfdff,#e6eff6 68%,#d1dfec 110%)}
-.stage:before{content:'';position:absolute;inset:0;pointer-events:none;background:url('titration-3d/labor.png') center/100% 100% no-repeat;opacity:var(--room-opacity,1);transform-origin:50% 0;transform:scale(var(--room-scale,1))}
+.stage:before{content:'';position:absolute;inset:0;pointer-events:none;background:url('${new URL('labor.png',document.currentScript.src).href}') center/100% 100% no-repeat;opacity:var(--room-opacity,1);transform-origin:50% 0;transform:scale(var(--room-scale,1))}
 #scene{position:absolute;inset:0;--reserve:48px;cursor:grab}
 #scene:active{cursor:grabbing}
 .tools,.stage-options,.drag,.label,.views,.compact{position:absolute}
