@@ -116,20 +116,22 @@ a{color:#08685c}
 #kopie{width:100%}
 </style>
 <script src="/Lernauftraege/modell.js"></script>
+<script src="/lernbereiche.js" data-editor></script>
 <script src="/Lernauftraege/gruppen.js"></script>
-<header><a href="/?bereich=lk">Zur LK-Vorschau</a><strong>SommerChem</strong> · Lokal</header>
+<header><a href="/?bereich=auswahl">Zur Bereichsauswahl</a><strong>SommerChem</strong> · Lokal</header>
 <main>
-<h1>Lernaufträge für Klasse 10</h1>
+<h1>Lernaufträge</h1>
 <p>Ein Link pro Lerngruppe zeigt ihre Aufgaben und alle gemeinsamen Aufträge. Fachinhalte bleiben für alle gleich. Die Links sind öffentlich einsehbar. Bitte keine persönlichen Daten eintragen.</p>
 <section>
 <h2>Arbeitsstand</h2>
+<label>Lernbereich<select id="bereich"></select></label>
 <p id="stand">Aufträge werden geladen …</p>
 <div class="zeile">
 <button id="neu" class="primaer" disabled>Neuer Lernauftrag</button>
 <label class="datei">Datei laden<input type="file" id="laden" accept=".json,application/json" disabled></label>
 <button id="export" disabled>Aufträge exportieren</button>
 </div>
-<small>Der Export enthält alle Aufträge. Ersetze anschließend <b>Lernauftraege/auftraege.json</b> im Projekt und lade die Schüleransicht neu.</small>
+<small>Der Export enthält die Aufträge aller hier verwalteten Lernbereiche. Ersetze anschließend <b>Lernauftraege/auftraege.json</b> im Projekt und lade die Schüleransicht neu.</small>
 </section>
 <section>
 <h2>Links für die Lerngruppen</h2>
@@ -152,7 +154,7 @@ a{color:#08685c}
 <label>Start (optional)<input id="start" type="date"></label>
 <label>Frist (optional)<input id="bis" type="date"></label>
 </div>
-<small>Gruppe leer lassen für alle. Sonst z. B. 10a eingeben. Buchstaben A–Z, Ziffern und Bindestriche sind möglich. Die Frist endet um Mitternacht in Berlin.</small>
+<small>Gruppe leer lassen für alle im gewählten Lernbereich. Sonst z. B. 8a, 9a oder 10a eingeben. Buchstaben A–Z, Ziffern und Bindestriche sind möglich. Die Frist endet um Mitternacht in Berlin.</small>
 <label>Lernziel<textarea id="ziel" required></textarea></label>
 <div id="teile"></div>
 <button type="button" id="mehr">+ Teilaufgabe</button>
@@ -167,6 +169,10 @@ a{color:#08685c}
 const G = SommerChemAuftraege, M = LKAuftragModell;
 const by = id => document.getElementById(id);
 const dialog = by('entwurf'), form = dialog.querySelector('form');
+const bereichswahl = by('bereich');
+for (const id of G.bereiche) bereichswahl.add(new Option(SommerChemBereiche.register[id].titel,id));
+if (G.bereiche.includes('klasse-10')) bereichswahl.value = 'klasse-10';
+const bereich = () => bereichswahl.value;
 const neu = ()=> 'a' + crypto.randomUUID();
 function element(tag,text='',klasse='') {
   const el = document.createElement(tag);
@@ -191,8 +197,8 @@ function adresse() {
   if (!url.pathname.endsWith('/') && !url.pathname.endsWith('/index.html')) url.pathname += '/';
   return url;
 }
-function links(ziel,gruppe,id) {
-  const pfad = start=>G.link('klasse-10',gruppe,id,start);
+function links(ziel,gruppe,id,bereichId=bereich()) {
+  const pfad = start=>G.link(bereichId,gruppe,id,start);
   const lokal = element('a','Lokal öffnen ↗');
   lokal.href = pfad('http://127.0.0.1:18767/');
   lokal.target = '_blank';
@@ -213,9 +219,10 @@ function anzeigen() {
   by('bekannt').replaceChildren();
   by('kopie').hidden = true;
   by('neu').disabled = by('export').disabled = false;
-  by('stand').textContent = daten.auftraege.length + ' Lernaufträge · ' +
+  const auftraege = daten.auftraege.filter(a=>a.bereich===bereich());
+  by('stand').textContent = auftraege.length + ' Lernaufträge im gewählten Bereich · ' +
     (geaendert ? 'Änderungen noch exportieren.' : 'Geprüfter Stand. Die Schüleransicht liest die Datei im Projektordner.');
-  const gruppen = new Set(daten.auftraege.map(a=>a.gruppe || ''));
+  const gruppen = new Set(auftraege.map(a=>a.gruppe || ''));
   for (const g of [...gruppen].sort()) {
     if (g) by('bekannt').append(new Option(g,g));
     const zeile = element('div','','zeile');
@@ -223,7 +230,7 @@ function anzeigen() {
     links(zeile,g);
     by('gruppen').append(zeile);
   }
-  for (const a of daten.auftraege) {
+  for (const a of auftraege) {
     const karte = element('article');
     const status = a.start && a.start>M.heute() ? 'Ab ' + a.start + ' · ' : '';
     karte.append(element('small',(a.gruppe || 'Alle')+' · '+status+M.frist(a.bis,M.heute())+' · '+a.minuten+' Min.'),element('h2',a.titel),element('p',a.ziel));
@@ -237,7 +244,7 @@ function anzeigen() {
       anzeigen();
       info('Auftrag aus dem Arbeitsstand entfernt.');
     }));
-    links(row,a.gruppe,a.id);
+    links(row,a.gruppe,a.id,a.bereich);
     karte.append(liste,row);
     by('liste').append(karte);
   }
@@ -324,6 +331,7 @@ function teil(t={}) {
 }
 function bearbeiten(vorlage,kopie=false) {
   const alt = kopie ? null : vorlage;
+  const zielbereich = vorlage?.bereich || bereich();
   by('titel').textContent = kopie ? 'Auftrag duplizieren' : alt ? 'Auftrag bearbeiten' : 'Neuer Lernauftrag';
   by('name').value = vorlage?.titel || '';
   for (const k of ['gruppe','ziel','sicherung','start','bis','minuten']) by(k).value = vorlage?.[k] || '';
@@ -336,7 +344,7 @@ function bearbeiten(vorlage,kopie=false) {
     try {
       const g = G.gruppe(by('gruppe').value);
       if (g && !G.erlaubt(g)) throw Error('Ungültige Lerngruppe. Bitte nur Buchstaben A–Z, Ziffern und Bindestriche verwenden.');
-      const a = {id:alt?.id || neu(),bereich:'klasse-10',titel:by('name').value.trim(),
+      const a = {id:alt?.id || neu(),bereich:zielbereich,titel:by('name').value.trim(),
         ziel:by('ziel').value.trim(),sicherung:by('sicherung').value.trim(),minuten:Number(by('minuten').value),
         aufgaben:[...by('teile').children].map(box=>box.lesen())};
       if (g) a.gruppe = g;
@@ -357,6 +365,7 @@ function bearbeiten(vorlage,kopie=false) {
 by('mehr').onclick = ()=>teil().focus();
 by('abbruch').onclick = ()=>dialog.close();
 by('neu').onclick = ()=>bearbeiten();
+bereichswahl.onchange = ()=>{ if (daten) anzeigen(); };
 by('export').onclick = ()=>{
   const a = element('a');
   a.download = 'auftraege.json';

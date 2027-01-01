@@ -4,13 +4,23 @@
 
 | Stand | Was ist verfügbar? |
 | --- | --- |
-| Lokal | **7.0d** · Module und Kapitel je Lernbereich registrieren und freigeben. Klasse 10 hat noch keine Fachmodule. Beide regulären Auftragskataloge sind leer. |
+| Lokal | **7.0e** · Sek-I-Lernbereiche Klasse 8, 9 und 10 registriert; gemeinsamer lokaler Auftragseditor mit Lernbereichsauswahl. Alle drei Sek-I-Bereiche haben noch keine Fachmodule. Beide regulären Auftragskataloge sind leer. |
 | Freigaben | LK 00–02 offen, 03 gesperrt, 04 und 05 in Planung. Neo Tokio über die Schnellchecks in 00–02. Vegas und Abitur-Endgegner bleiben gesperrt. |
-| Geprüft | Isolierte Chrome-Profile, Vergleich mit 7.0c, temporäres Modul mit zwei Kapiteln, Gruppenlinks, Direktziele, Sperre und Wiederfreigabe, Sicherung und Rücknahme, LK-Stichproben, Vorschau, Editor und vier Fensterbreiten. |
-| Offen | Persönliche Sichtprüfung und manueller Commit durch die Lehrkraft. Die laufende Lehrkraft-Vorschau für die neue Freigabedatei einmal neu starten. |
-| Veröffentlichung | 7.0d liegt ausschließlich lokal vor. Letzte dokumentierte Live-Stichprobe am 30.12.2026 für 6.20.3. |
+| Geprüft | 7.0e: JavaScript-Syntax, Bereichsrouting, Gruppenfilter, getrennte Speicherschlüssel und bereichsgebundene Lernstandsdokumente in isolierten JavaScript-Kontexten; drei Vorschau-Starter im Testmodus. Browserabnahme von 7.0d siehe unten. |
+| Offen | Sichtprüfung der erweiterten Bereichsauswahl und des Editors nach Neustart der Lehrkraft-Vorschau. Manueller Commit durch die Lehrkraft. |
+| Veröffentlichung | 7.0e liegt ausschließlich lokal vor. Letzte dokumentierte Live-Stichprobe am 30.12.2026 für 6.20.3. |
 
 ## Januar 2027
+
+### 01.01.2027 · 7.0e · Sek-I-Bereiche für Klasse 8–10 vorbereiten
+
+- Klasse 8 und 9 als eigenständige, zunächst leere Lernbereiche neben Klasse 10 und dem Leistungsfach registriert. Die Startseite übernimmt die Einträge automatisch aus dem bestehenden Register. Keine Fachkapitel angelegt und keine LK-Module oder Freigaben geändert.
+- Der lokale Auftragseditor führt dieselbe Liste der Lernbereiche wie die Schüleransicht. Die Klassenauswahl filtert Arbeitsstand und Gruppenlinks; neue Aufträge erhalten den gewählten Bereich. Beim Wechsel bleiben unexportierte Entwürfe der anderen Bereiche erhalten. Der Export enthält weiterhin den vollständigen gemeinsamen Sek-I-Auftragskatalog. Standard beim Öffnen bleibt Klasse 10.
+- Die Bereiche benutzen getrennte Speicherkennungen und Sicherungen (`klasse-8-v1`, `klasse-9-v1`, `klasse-10-v1`). Das Sicherungsformat bleibt Version 2; 7.0e schreibt seine eigene Plattformkennung und liest weiterhin die unterstützten 7.0c-/7.0d-Dateien. Alte Gruppenlinks ohne Bereich bleiben Klasse 10 zugeordnet. Ein explizit unbekannter Bereich führt zur Bereichsauswahl.
+- Die [Strukturübersicht](MODULMATRIX_SEK_I.md) und die Roadmap dokumentieren die leeren Lernbereiche. Die fachliche Planung ist zurückgestellt.
+- **Prüfung:** JavaScript-Syntax aller geänderten Skripte und des Editors, Ruby-Syntax des Vorschau-Starters, Lehrkraft-, Schüler- und Editor-Starter jeweils mit `--test` erfolgreich. Mit einem synthetischen Auftragskatalog in isolierten JavaScript-Kontexten Routing, Klassenfilter, getrennte Speicherschlüssel, Lernstandsdokumente für alle drei Klassen, Altlink, ungültigen Bereich, LK-Ziel und gemeinsame Editorregistrierung geprüft. Keine Testdaten im regulären Katalog hinterlassen. Ein zusätzlicher Browserlauf war aufgrund fehlender lokaler Socket-Berechtigung nicht möglich; die visuelle und interaktive Editor-Abnahme bleibt offen. Den lokalen Starter für das erneute Laden des Editors neu starten.
+
+**Dateien:** `lernbereiche.js`, `Lernauftraege/gruppen.js`, `SommerChem-Vorschau.command`, `index.html`, `fachseite.js`, `lernstand-bereich.js`, `lernstand-speicher.js`, `ROADMAP.md`, diese Patchnotes.
 
 ### 01.01.2027 · 7.0d · Bereichsbezogene Modul- und Kapitelfreigaben
 

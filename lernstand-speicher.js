@@ -75,7 +75,7 @@ window.SommerChemStand = (async () => {
   function exportText(raw,full,createdAt=new Date().toISOString()){
     let doc=current(raw);
     if(!full)doc={...doc,scope:'marken',fields:Object.fromEntries(Object.entries(doc.fields).filter(([k])=>isMark(k)))};
-    const text=json({...doc,formatVersion:2,platformVersion:'7.0d',bereich,createdAt});
+    const text=json({...doc,formatVersion:2,platformVersion:'7.0e',bereich,createdAt});
     assert(eq(source(text).doc,doc),'Die Sicherung ließ sich nicht zurücklesen.');
     return text;
   }
@@ -95,7 +95,7 @@ window.SommerChemStand = (async () => {
       const zeit=new Date(createdAt);
       assert(typeof createdAt==='string'&&Number.isFinite(zeit.getTime())&&zeit.toISOString()===createdAt,
         'Erstellungszeitpunkt fehlt oder ist ungültig.');
-      assert(['7.0c','7.0d'].includes(data.platformVersion),'Plattformstand nicht unterstützt.');
+      assert(['7.0c','7.0d','7.0e'].includes(data.platformVersion),'Plattformstand nicht unterstützt.');
       if(!lk)return {legacy:false,doc:vertrag.decode(data)};
       // Format 2 kapselt den unveränderten LK-Feldvertrag einschließlich der 6.20-Runden.
       if(legacy){

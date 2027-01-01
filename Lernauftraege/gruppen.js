@@ -5,10 +5,9 @@ const SommerChemAuftraege = (() => {
   const datei = new URL('auftraege.json',document.currentScript.src);
   const basis = new URL('../',datei);
   const modell = window.LKAuftragModell;
-  // Der lokale Editor aus 7.0b arbeitet eigenständig mit Klasse 10.
   const bereiche = window.SommerChemBereiche
     ? Object.keys(SommerChemBereiche.register).filter(id=>SommerChemBereiche.register[id].auftraege)
-    : ['klasse-10'];
+    : [];
   const gruppe = wert => wert.trim().toLowerCase();
   const erlaubt = wert => typeof wert === 'string' && /^[a-z0-9][a-z0-9-]{0,31}$/.test(wert);
   function felder(obj, keys) {
@@ -59,5 +58,5 @@ const SommerChemAuftraege = (() => {
     const liste = alle.filter(a=>!a.gruppe || (!unbekannt && a.gruppe === ziel));
     return {liste,ziel,unbekannt,gruppen:alle.some(a=>a.gruppe)};
   }
-  return {gruppe,erlaubt,pruefen,laden,link,auswahl};
+  return {bereiche:Object.freeze(bereiche),gruppe,erlaubt,pruefen,laden,link,auswahl};
 })();

@@ -51,7 +51,7 @@ window.SommerChemVertrag = (bereich, basis, katalog) => {
     for (const [key,name] of Object.entries(keys)) {
       if (own(raw,name)) fields[key] = readJSON(raw[name]);
     }
-    return decode({formatVersion:2,platformVersion:'7.0d',contentVersion:content,scope:'voll',fields,deleted:[]});
+    return decode({formatVersion:2,platformVersion:'7.0e',contentVersion:content,scope:'voll',fields,deleted:[]});
   }
   function encode(fields) {
     return Object.fromEntries(Object.entries(fields).map(([k,v])=>{

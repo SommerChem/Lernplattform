@@ -6,6 +6,16 @@ window.SommerChemBereiche = (() => {
   // Pflege neuer Bereiche und Kapitel hier. Beispiel und Seitenvertrag in 7.0d.
   const fachbereiche = [
     {
+      id: 'klasse-8', titel: 'Klasse 8', zusatz: 'In Vorbereitung', auftraege: true,
+      hinweis: 'Die Fachmodule für Klasse 8 werden noch vorbereitet.',
+      module: []
+    },
+    {
+      id: 'klasse-9', titel: 'Klasse 9', zusatz: 'In Vorbereitung', auftraege: true,
+      hinweis: 'Die Fachmodule für Klasse 9 werden noch vorbereitet.',
+      module: []
+    },
+    {
       id: 'klasse-10', titel: 'Klasse 10', zusatz: 'Pilotbereich', auftraege: true,
       hinweis: 'Die Fachmodule für Klasse 10 werden noch vorbereitet.',
       module: []
@@ -78,6 +88,8 @@ window.SommerChemBereiche = (() => {
       register[b.id] = {titel:b.id, zusatz:'Katalog prüfen', hinweis:e.message, fehler:true, module:[]};
     }
   }
+  // Der lokale Auftragseditor nutzt dasselbe Register ohne Navigations- oder Speicherwirkung.
+  if (Object.hasOwn(document.currentScript.dataset,'editor')) return Object.freeze({register,basis});
   const url = new URL(location.href);
   const wunsch = url.searchParams.get('bereich');
   const bekannt = id => typeof id === 'string' && Object.hasOwn(register, id);
@@ -116,7 +128,8 @@ window.SommerChemBereiche = (() => {
     // Gruppen- und Auftragslinks aus 7.0b. Der Anker bleibt auch ohne Präferenz eindeutig.
     if (/^#(?:lernauftrag-.+|auftraege(?:-archiv)?)$/.test(location.hash) ||
         (!wunsch && url.searchParams.has('gruppe'))) {
-      return register[wunsch]?.auftraege ? wunsch : 'klasse-10';
+      // Alte Gruppenlinks ohne Bereich gehören weiterhin zu Klasse 10.
+      return wunsch === null ? 'klasse-10' : register[wunsch]?.auftraege ? wunsch : 'auswahl';
     }
     if (wunsch !== null) return bekannt(wunsch) ? wunsch : 'auswahl';
     return ausLK() ? 'lk' : (fallback || bisherigerBereich());

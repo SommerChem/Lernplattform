@@ -26,7 +26,7 @@
       script.async = false;
       script.onload = resolve;
       script.onerror = reject;
-      script.src = new URL(pfad + '.js?v=7.0d',basis);
+      script.src = new URL(pfad + '.js?v=7.0e',basis);
       document.head.append(script);
     })));
   }
