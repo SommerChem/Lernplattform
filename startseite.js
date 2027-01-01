@@ -36,7 +36,7 @@
     };
     const laden = element(box,'p','Freigaben werden geprüft …');
     laden.setAttribute('role','status');
-    document.querySelector('.photo-cover').after(box);
+    document.querySelector('.ueberblick').after(box);
     document.querySelector('.photo-cover p').textContent = 'Hier findest du deine Fachmodule und die Freigaben für jedes Kapitel.';
     const fach = await kurszugang.fach;
     laden.remove();
@@ -128,6 +128,20 @@
       'Wähle deinen Lernbereich. Du kannst ihn jederzeit wechseln.';
     if (!bereich?.auftraege) by('lernauftraege').remove();
     if (bereich) {
+      // Die Werkzeugkarte füllt den Platz, bis es einen sichtbaren Auftrag gibt.
+      const werkzeuge = portal.content.querySelector('.tools');
+      werkzeuge.id = 'kurswerkzeuge';
+      werkzeuge.classList.add('startkarte');
+      werkzeuge.querySelector('h2').className = 'rubrik';
+      for (const link of werkzeuge.querySelectorAll('a')) {
+        const url = new URL(link.getAttribute('href'), location.href);
+        url.searchParams.set('von', aktiv);
+        link.href = url.href;
+      }
+      by('aktuell').hidden = true;
+      by('aktuell').before(werkzeuge);
+      portal.remove();
+      by('kernzahl').textContent = 'Bearbeitung und Sicherung';
       fachmodule(bereich);
       by('ml-open').disabled = true;
       by('ml-title').textContent = 'Mein Lernstand · ' + titel;

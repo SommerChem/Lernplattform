@@ -4,13 +4,21 @@
 
 | Stand | Was ist verfügbar? |
 | --- | --- |
-| Lokal | **7.1d** · Modell- und Simulationsbibliothek, eigenständiges Periodensystem und gemeinsame Startseite für Leistungsfach, Basisfach und Klassen 8–10. Basisfach und die drei Klassen sind als leere Lernbereiche mit eigenem Lernstand und gemeinsamem Auftragseditor registriert. |
+| Lokal | **7.1e** · Einheitliche Lernbereichsstartseiten für Leistungsfach, Basisfach und Klassen 8–10. Basisfach und die drei Klassen sind als leere Lernbereiche mit eigenem Lernstand und gemeinsamem Auftragseditor registriert. |
 | Freigaben | LK 00–02 offen, 03 gesperrt, 04 und 05 in Planung. Neo Tokio über die Schnellchecks in 00–02. Vegas und Abitur-Endgegner bleiben gesperrt. |
-| Geprüft | 7.1d · Alle 13 Angebote geöffnet, Suche, Filter und ausgewählte Rückwege geprüft. Beide Vorschau-Modi im Testlauf. |
+| Geprüft | 7.1e · Alle fünf Bereiche, Lernstand, mobile Tageskarte, Auftragsvorschau mit isolierten Testdaten und beide Vorschau-Modi im Testlauf. |
 | Offen | Sichtprüfung des Auftragseditors nach Neustart der Lehrkraft-Vorschau. Manueller Commit durch die Lehrkraft. |
-| Veröffentlichung | 7.1d liegt ausschließlich lokal vor. Letzte dokumentierte Live-Stichprobe am 30.12.2026 für 6.20.3. |
+| Veröffentlichung | 7.1e liegt ausschließlich lokal vor. Letzte dokumentierte Live-Stichprobe am 30.12.2026 für 6.20.3. |
 
 ## Januar 2027
+
+### 01.01.2027 · 7.1e · Einheitliche Lernbereichsstartseiten
+
+- Gemeinsame Übersicht mit Titelbild, bereichsbezogenem Lernstand und Element des Tages. Im Leistungsfach bleiben Auftragsvorschau, Fortschrittsanzeige und Modulgruppen erhalten.
+- In den Klassen 8–10 und im Basisfach führen Direktlinks zur Bibliothek und zum Periodensystem. Bei sichtbaren Aufträgen oder Archiv ersetzt die Auftragsvorschau die Werkzeugkarte. Die Werkzeuge bleiben im Kopfmenü erreichbar. Keine neuen Fachmodule.
+- Mobil steht die Tageskarte vor der Werkzeugkarte. Der Steckbrief führt zum jeweiligen Lernbereich zurück.
+- Browserprüfung der fünf Bereiche, unter anderem bei 320 und 1060 Pixeln. Auftragswechsel und Archiv wurden isoliert getestet, da der lokale Auftragskatalog leer ist.
+
 
 ### 01.01.2027 · 7.1d · Modelle und Labore
 

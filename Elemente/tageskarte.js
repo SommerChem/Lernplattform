@@ -82,7 +82,7 @@ window.SommerChemTag = function (anzeigen) {
         </div>
         <h2 tabindex="-1">${heute.name}</h2>
         <p>${heute.frage}</p>
-        <a href="periodensystem.html?von=lk&amp;tageselement=heute">Auflösung und Steckbrief →</a>
+        <a href="periodensystem.html?von=${encodeURIComponent(SommerChemBereiche.aktiv)}&amp;tageselement=heute">Auflösung und Steckbrief →</a>
       </div>`;
     mini.querySelector('.et-aus').onclick = () => anzeigen(false);
   }

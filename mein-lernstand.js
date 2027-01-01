@@ -346,7 +346,10 @@
     opener=event.currentTarget;
     dialog.showModal();by('title').focus({preventScroll:true});page='stats';render(true);
   };
-  if(compact)compact.onclick=by('open').onclick;
+  if(compact){
+    compact.onclick=by('open').onclick;
+    compact.disabled=false;
+  }
   by('close').onclick=()=>dialog.close();
   dialog.addEventListener('close',()=>{
     generation++;body.replaceChildren();

@@ -318,6 +318,14 @@
     }
   }
   function vorschau(aktuell, archiv) {
+    if (!lk) {
+      const werkzeuge = document.getElementById('kurswerkzeuge');
+      if (!werkzeuge || !kurz) return;
+      const vorhanden = aktuell.length > 0 || archiv.length > 0;
+      werkzeuge.hidden = vorhanden;
+      document.getElementById('aktuell').hidden = !vorhanden;
+      if (!vorhanden) return;
+    }
     kurz.replaceChildren();
     const [a] = aktuell;
     document.getElementById('dauer').textContent = a ? 'ca. ' + a.minuten + ' Min.' : '';
@@ -333,7 +341,7 @@
     const aktionen = element(kurz, 'div', '', 'kurzlinks');
     link(aktionen, 'Auftrag öffnen →', '#' + prefix + a.id, 'oeffnen');
     if (aktuell.length > 1 || archiv.length) {
-      if (aktuell.length > 1) link(aktionen, 'Alle Aufträge (' + aktuell.length + ' aktuell) →', '#lernauftraege');
+      if (aktuell.length > 1) link(aktionen, 'Alle Aufträge (' + aktuell.length + ' aktuell) →', uebersicht);
       else link(aktionen, 'Zum Archiv →', '#' + alt.id);
     }
   }
@@ -349,7 +357,7 @@
         [anker.selectionStart, anker.selectionEnd, anker.selectionDirection] : null;
       tag = neu;
       const {aktuell, archiv} = model.auswahl(liste, false, tag);
-      if (lk) vorschau(aktuell, archiv);
+      vorschau(aktuell, archiv);
       leer.hidden = !!aktuell.length;
       alt.hidden = !archiv.length;
       archivTitel.textContent = 'Archiv (' + archiv.length + ')';
