@@ -2,6 +2,23 @@
   'use strict';
   const by = id => document.getElementById(id);
   const {aktiv, register, waehlen} = SommerChemBereiche;
+  // Alte Lesezeichen auch bei nachträglichen Hash-Wechseln weiterleiten.
+  function bisherigesPSE() {
+    if (location.hash !== '#entdecken') return false;
+    const url = new URL('periodensystem.html',location.href);
+    const parameter = new URLSearchParams(location.search);
+    url.searchParams.set('von',parameter.get('bereich') || 'lk');
+    if (parameter.get('tageselement') === 'heute') url.searchParams.set('tageselement','heute');
+    location.replace(url.href);
+    return true;
+  }
+  if (bisherigesPSE()) return;
+  window.addEventListener('hashchange', bisherigesPSE);
+  for (const link of document.querySelectorAll('[data-pse]')) {
+    const url = new URL(link.href);
+    url.searchParams.set('von',aktiv);
+    link.href = url.href;
+  }
   const portal = by('portal-vorlage');
   const wahl = portal.content.querySelector('#bereichswahl');
   const wechsel = by('bereichswechsel');
@@ -132,7 +149,7 @@
       const nav = document.createElement('nav');
       nav.id = 'portal-nav';
       nav.setAttribute('aria-label','Direktzugriff');
-      nav.innerHTML = '<a href="#lernen">Lernbereiche</a><button type="button" data-labor>Labore</button><a href="?bereich=lk#entdecken">Periodensystem</a>';
+      nav.innerHTML = '<a href="#lernen">Lernbereiche</a><button type="button" data-labor>Labore</button><a href="periodensystem.html">Periodensystem</a>';
       by('werkzeuge').before(nav);
       try {
         void localStorage.length;
@@ -191,40 +208,35 @@
   kurszugang.modul00.then(z=>kachelFreigeben('00',z));
   kurszugang.modul03.then(z=>kachelFreigeben('03',z));
   const nav = by('hauptmenue');
-  by('pse-link').href = '#entdecken';
   document.querySelector('.skip').onclick = event => {
     event.preventDefault();
     by('inhalt').focus();
   };
   // Die Auftragsformulare bleiben beim Ansichtswechsel mitsamt ihren Eingaben erhalten.
-  const auftraege = by('lernauftraege'), entdecken = by('entdecken');
+  const auftraege = by('lernauftraege');
   const zurueck = document.querySelector('.rueckweg');
   function seite(sprung) {
     const hash = location.hash;
     const lernen = /^#(themenmodule|grundlagen|gleichgewichte|naturstoffe|modul0[0-5])$/.test(hash);
     const auftrag = hash === '#lernauftraege' || hash === '#lernauftraege-archiv' || hash.startsWith('#auftrag-');
-    const element = hash === '#entdecken';
-    const ziel = auftrag ? '#lernauftraege' : element ? '#entdecken' : lernen ? '#themenmodule' : '#startseite';
-    by('startinhalt').hidden = auftrag || element;
+    const ziel = auftrag ? '#lernauftraege' : lernen ? '#themenmodule' : '#startseite';
+    by('startinhalt').hidden = auftrag;
     auftraege.hidden = !auftrag;
-    entdecken.hidden = !element;
-    zurueck.hidden = !auftrag && !element;
+    zurueck.hidden = !auftrag;
     for (const link of nav.querySelectorAll('a')) {
       if (link.hash === ziel) link.setAttribute('aria-current','page');
       else link.removeAttribute('aria-current');
     }
-    if (element) by('pse-link').setAttribute('aria-current','page');
-    else by('pse-link').removeAttribute('aria-current');
     if (!sprung || hash.startsWith('#auftrag-')) return;
     if (hash === '#startseite' || !hash) {
       by('inhalt').focus({preventScroll:true});
       window.scrollTo(0,0);
-    } else if (element || lernen || hash === '#tageselement') {
+    } else if (lernen || hash === '#tageselement') {
       const abschnitt = by(hash.slice(1));
       if (!abschnitt) return;
       abschnitt.tabIndex = -1;
       abschnitt.focus({preventScroll:true});
-      (element ? zurueck : abschnitt).scrollIntoView({block:'start'});
+      abschnitt.scrollIntoView({block:'start'});
     }
   }
   seite(false);

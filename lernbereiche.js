@@ -93,8 +93,8 @@ window.SommerChemBereiche = (() => {
       register[b.id] = {titel:b.id, zusatz:'Katalog prüfen', hinweis:e.message, fehler:true, module:[]};
     }
   }
-  // Der lokale Auftragseditor nutzt dasselbe Register ohne Navigations- oder Speicherwirkung.
-  if (Object.hasOwn(document.currentScript.dataset,'editor')) return Object.freeze({register,basis});
+  // Auftragseditor und Periodensystem nutzen dasselbe Register ohne Navigations- oder Speicherwirkung.
+  if (Object.hasOwn(document.currentScript.dataset,'editor') || Object.hasOwn(document.currentScript.dataset,'register')) return Object.freeze({register,basis});
   const url = new URL(location.href);
   const wunsch = url.searchParams.get('bereich');
   const bekannt = id => typeof id === 'string' && Object.hasOwn(register, id);

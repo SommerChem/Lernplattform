@@ -16,7 +16,7 @@
   <script src="lernstand-bereich.js?v=7.0e"></script>
   <script src="kurszugang.js?v=7.0d"></script>
   <script src="lernstand-speicher.js?v=7.0e"></script>
-  <script defer src="startseite.js?v=7.1b"></script>
+  <script defer src="startseite.js?v=7.1c"></script>
   <script defer src="lernstand.js?v=7.0d"></script>
   <script>
     (() => {
@@ -55,10 +55,8 @@
   <link rel="stylesheet" href="lernstand.css?v=7.0d">
   <link rel="stylesheet" href="Elemente/tageskarte.css?v=6.19c">
   <script defer src="Elemente/daten.js?v=6.21b"></script>
-  <script defer src="Elemente/fotos.js?v=6.21c"></script>
-  <script defer src="Elemente/tageskarte.js?v=7.1a"></script>
+  <script defer src="Elemente/tageskarte.js?v=7.1c"></script>
   <link rel="stylesheet" href="startseite.css?v=7.1b.1">
-  <link rel="stylesheet" href="Elemente/pse.css?v=6.21d">
 </head>
 <body id="startseite">
   <a class="skip" href="#inhalt">Zum Inhalt</a>
@@ -89,8 +87,8 @@
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg>
           </summary>
           <div class="kopf-liste">
-            <a id="pse-link" href="?bereich=lk#entdecken">Periodensystem</a>
-            <a href="?bereich=lk&amp;tageselement=heute#entdecken">Element des Tages</a>
+            <a data-pse href="periodensystem.html">Periodensystem</a>
+            <a data-pse href="periodensystem.html?tageselement=heute">Element des Tages</a>
             <button type="button" data-labor aria-haspopup="dialog">Modelle und Labore</button>
             <a href="https://km.baden-wuerttemberg.de/fileadmin/redaktion/m-km/intern/PDF/Dateien/Gymnasium/Dokumente_Abitur/Abitur_2027/M_Mathematisch-naturwissenschaftliche_Formelsammlung.pdf#page=10" title="IQB-Formelsammlung · Gleichgewichte und Protonenübergänge, S. 10" target="_blank" rel="noopener noreferrer" aria-label="IQB-Formelsammlung in neuem Tab öffnen">IQB-Formelsammlung ↗</a>
             <button type="button" id="mobil-design" aria-haspopup="dialog">Farben &amp; Erlebniswelten</button>
@@ -145,9 +143,9 @@
 <section class="study" id="lernen"><div class="heading"><h2>Lernbereiche</h2></div><nav id="bereichswahl" aria-label="Lernbereich wählen"></nav></section>
 <section class="tools"><h2>Werkzeuge</h2>
 <button class="tool" data-labor><span class="icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8m-7 0v7l-6 9q-1 2 2 2h14q3 0 2-2l-6-9V3M6 15q3-2 6 0t6 0"/></svg></span><span class="label"><b>Modelle und Labore</b><small>Vier interaktive Simulationen</small></span><span class="arrow" aria-hidden="true">→</span></button>
-<a class="tool" href="?bereich=lk#entdecken"><span class="icon period" aria-hidden="true"><sup>6</sup>C</span><span class="label"><b>Periodensystem</b><small>Elemente erkunden und vergleichen</small></span><span class="arrow" aria-hidden="true">→</span></a>
+<a class="tool" href="periodensystem.html"><span class="icon period" aria-hidden="true"><sup>6</sup>C</span><span class="label"><b>Periodensystem</b><small>Elemente erkunden und vergleichen</small></span><span class="arrow" aria-hidden="true">→</span></a>
 </section>
-<aside class="daily" aria-label="Element des Tages"><div class="photo"><img alt="" id="bild"><div class="symbol"></div></div><div class="desc"><span class="eyebrow">Element des Tages</span><h2></h2><p></p><a class="action" href="?bereich=lk&tageselement=heute#entdecken">Zum Steckbrief →</a><details><summary>Bildnachweis</summary><a id="quelle"></a> · <a id="lizenz"></a></details></div></aside>
+<aside class="daily" aria-label="Element des Tages"><div class="photo"><img alt="" id="bild"><div class="symbol"></div></div><div class="desc"><span class="eyebrow">Element des Tages</span><h2></h2><p></p><a class="action" href="periodensystem.html?tageselement=heute">Zum Steckbrief →</a></div></aside>
 
 
 </template>
@@ -312,148 +310,7 @@
       </div>
     </dialog>
     </template>
-    <template id="lk-entdecken">
-    <div id="lk-auftragsplatz"></div>
-    <section id="entdecken" aria-labelledby="entdecktitel" tabindex="-1" hidden>
-      <div class="ps-top">
-        <h1 id="entdecktitel">Periodensystem</h1>
-        <div class="ps-suche" role="search">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
-          <input type="text" id="ps-input" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-label="Nach Name, Symbol oder Ordnungszahl suchen" placeholder="Name, Symbol oder Ordnungszahl" role="combobox" aria-autocomplete="list" aria-controls="ps-list" aria-expanded="false">
-          <button type="button" id="ps-reset" aria-label="Suche zurücksetzen" title="Suche zurücksetzen" hidden>×</button>
-          <div class="ps-popup" hidden>
-            <div role="listbox" aria-label="Suchergebnisse" id="ps-list"></div>
-            <p id="ps-leer" hidden>Kein Treffer. Probiere Eisen, Fe oder 26.</p>
-          </div>
-          <span class="ps-sr" id="ps-status" role="status"></span>
-        </div>
-        <button type="button" id="ps-heute"></button>
-      </div>
-      <div class="ps-panel">
-        <div class="ps-modus" role="group" aria-label="Ansicht der Elementkacheln">
-          <button type="button" aria-pressed="true" id="ps-kompakt">Kompakt</button>
-          <button type="button" aria-pressed="false" id="ps-erweitert">Erweitert</button>
-          <button type="button" id="ps-vergleichen" aria-haspopup="dialog" aria-controls="ps-vergleich">Vergleichen</button>
-          <small id="ps-lesart"></small>
-        </div>
-        <div class="ps-schluessel" role="group" aria-label="Legende der Elementkacheln">
-          <span><i data-stoff="nicht"></i>Nichtmetalle</span>
-          <span><i data-stoff="halb"></i>Halbmetalle</span>
-          <span><i data-stoff="metall"></i>Metalle</span>
-          <span><i data-stoff="offen"></i>Zuordnung offen</span>
-          <span id="ps-radio">Radioaktiv</span>
-          <span class="ps-zusatz"><b>EN</b> Elektronegativität</span>
-        </div>
-        <div id="ps-gruppen" role="group" aria-labelledby="hg-titel" aria-describedby="hg-tasten">
-          <span id="hg-titel">Hauptgruppen</span>
-          <span id="hg-rechts" aria-hidden="true">Hauptgruppen</span>
-          <span class="ps-sr" id="hg-tasten">Mit den Pfeiltasten eine Hauptgruppe wählen und mit der Eingabetaste öffnen.</span>
-        </div>
-        <div id="ps-tabelle">
-          <section id="ps-aktuell" aria-label="Ausgewähltes Element" aria-live="polite" aria-atomic="true"></section>
-          <div class="ps-mobil">
-            <div class="ps-kopf"><strong>Periode antippen</strong>
-              <button type="button" id="ps-gross" aria-haspopup="dialog" aria-controls="ps-plan">↗ Vergrößern</button>
-            </div>
-            <div id="ps-mini" role="group" aria-label="Perioden im Überblick"></div>
-            <div class="ps-perioden">
-              <button type="button" id="ps-zurueck" aria-label="Vorige Periode">←</button>
-              <select aria-label="Periode" id="ps-periode"></select>
-              <button type="button" id="ps-weiter" aria-label="Nächste Periode">→</button>
-            </div>
-          </div>
-          <div id="ps-felder" role="group" aria-label="Elemente nach Ordnungszahl" aria-describedby="ps-hilfe"></div>
-        </div>
-        <div class="ps-legende">
-          <span><b aria-hidden="true">★</b> Heute</span>
-          <span><i aria-hidden="true"></i> Auswahl</span>
-          <details>
-            <summary>So liest du das PSE</summary>
-            <p>Die Zahl über dem Symbol ist die Ordnungszahl. Sie gibt die Anzahl der Protonen im Atomkern an. Die Zeilen heißen Perioden, die Spalten Gruppen.</p>
-            <p><strong>Elektronegativität (EN).</strong> Der unterste Wert in der erweiterten Ansicht gibt an, wie stark ein Atom die Elektronen einer Bindung anzieht. Je größer der Wert, desto stärker die Anziehung. Die Werte folgen der Pauling-Skala in der IQB-Formelsammlung auf S. 71. Ein Strich bedeutet, dass dort kein Wert angegeben ist.</p>
-            <p><strong>Bilder.</strong> Tippe auf „Foto“, um den elementaren Stoff zu sehen. Bei Gasen zeigen manche Aufnahmen, wie die Stoffe in einer Entladungsröhre leuchten. Wechsle zur Illustration, um den Bezug zur Frage zu sehen. Unter jedem Foto führen die Links zum Original und zur Lizenz.</p>
-            <p><strong>Radioaktivität.</strong> Das Strahlensymbol markiert Elemente, bei denen alle bekannten Isotope radioaktiv sind. Ihre Atomkerne zerfallen spontan. Auch von unmarkierten Elementen gibt es radioaktive Isotope, etwa Kohlenstoff-14. Wie schnell die Kerne zerfallen, lässt sich am Symbol nicht ablesen.</p>
-            <p><strong>Stoffklassen.</strong> Die Farben folgen dem PSE³ von Klett. Bei Arsen, Selen und Zinn hängt die Zuordnung von der Form des elementaren Stoffs ab. Wähle eine zweifarbige Kachel, um die Unterschiede zu sehen. Für die Elemente 113 bis 118 lässt Klett die Zuordnung offen.</p>
-            <p>Die römischen Ziffern I bis VIII öffnen die Hauptgruppen. Sie stehen über den Gruppen 1, 2 und 13 bis 18. An der Hauptgruppennummer erkennst du, wie viele Außenelektronen ein neutrales Atom im Grundzustand hat. Helium hat nur zwei.</p>
-            <p>Wie in der IQB-Formelsammlung auf S. 71 stehen La und Ac in Gruppe 3. Zwischen La und Hf gehören die Elemente 58–71, zwischen Ac und Rf die Elemente 90–103. Für diese beiden Abschnitte gibt die Tabelle keine einzelnen Gruppennummern an.</p>
-            <p>In der erweiterten Ansicht steht direkt unter dem Symbol die Masse in u. Die mittlere Atommasse berücksichtigt die Häufigkeiten der Isotope. Ein Sternchen (*) kennzeichnet eine Isotopenmasse. Sie bezieht sich auf ein bestimmtes Isotop. Bei den Elementen 104–118 siehst du die ganzzahlige Massenzahl in eckigen Klammern aus der IQB-Tabelle. Sie zählt Protonen und Neutronen zusammen.</p>
-            <p id="ps-hilfe">Mit den Pfeiltasten wechselst du zwischen Feldern. Die Eingabetaste oder die Leertaste wählt ein Element aus. Mit Pos1 und Ende springst du zum ersten oder letzten sichtbaren Element.</p>
-          </details>
-        </div>
-      </div>
-      <dialog id="ps-plan" aria-labelledby="ps-plan-titel">
-        <div class="ps-kopf"><strong id="ps-plan-titel">Element auswählen</strong>
-          <button type="button" id="ps-plan-zu" autofocus>Schließen ×</button>
-        </div>
-        <small>Wische zur Seite, um alle Gruppen zu sehen.</small>
-        <div class="ps-planfeld">
-          <div id="ps-zeilennummern" aria-hidden="true"></div>
-          <div class="ps-rollen"><div id="ps-gesamt"></div></div>
-        </div>
-      </dialog>
-      <dialog id="ps-vergleich" aria-labelledby="pv-titel">
-        <div class="pv-kopf">
-          <h2 id="pv-titel">Elemente vergleichen</h2>
-          <button type="button" class="pv-zu" aria-label="Vergleich schließen" autofocus>×</button>
-        </div>
-        <div class="pv-inhalt">
-          <div class="pv-beispiele" role="group" aria-label="Beispielpaare">
-            <span>Beispiele</span>
-            <button type="button" data-paar="11,12">Na · Mg</button>
-            <button type="button" data-paar="3,11">Li · Na</button>
-            <button type="button" data-paar="2,10">He · Ne</button>
-          </div>
-          <div class="pv-auswahl">
-            <div class="pv-feld"><span aria-hidden="true"></span><select id="pv-links" aria-label="Linkes Element"></select></div>
-            <button type="button" id="pv-tausch" title="Seiten tauschen" aria-label="Seiten tauschen">⇄</button>
-            <div class="pv-feld"><span aria-hidden="true"></span><select id="pv-rechts" aria-label="Rechtes Element"></select></div>
-          </div>
-          <div id="pv-ergebnis"></div>
-          <div class="ps-sr" id="pv-status" role="status"></div>
-        </div>
-      </dialog>
-      <dialog id="ps-lichtbox" aria-labelledby="ps-fototitel">
-        <div class="ps-kopf"><strong id="ps-fototitel"></strong>
-          <button type="button" autofocus>Schließen ×</button>
-        </div>
-        <figure>
-          <div class="ps-motive" role="group" aria-label="Bild auswählen"></div>
-          <img alt="">
-          <figcaption aria-live="polite"></figcaption>
-        </figure>
-      </dialog>
-      <dialog id="ps-grafik" aria-labelledby="ps-modelltitel">
-        <div class="ps-kopf"><strong id="ps-modelltitel"></strong>
-          <button type="button" id="ps-grafik-zu" autofocus>Schließen ×</button>
-        </div>
-        <div id="ps-detail"></div>
-      </dialog>
-      <dialog id="ps-gruppeninfo" aria-labelledby="hg-nummer hg-name" aria-describedby="hg-elektronen hg-text">
-        <button type="button" id="hg-schliessen" aria-label="Gruppeninfo schließen" autofocus>×</button>
-        <div aria-live="polite" aria-atomic="true">
-          <div class="rubrik" id="hg-nummer"></div>
-          <h2 id="hg-name"></h2>
-          <strong id="hg-elektronen"></strong>
-          <p id="hg-text"></p>
-          <div class="hg-merk">
-            <h3 id="hg-merkpunkt"></h3>
-            <p id="hg-beispiel"></p>
-          </div>
-        </div>
-        <h3 id="hg-uebersicht"></h3>
-        <div id="hg-elemente" role="group" aria-labelledby="hg-uebersicht"></div>
-        <div class="hg-fuss">
-          <button type="button" id="hg-vor"></button>
-          <button type="button" id="hg-nach"></button>
-        </div>
-      </dialog>
-      <article class="portraet" hidden></article>
-      <div class="ps-links">
-        <a href="#tageselement">Zur Tageskarte</a>
-        <a href="#startseite">Zur Startseite</a>
-      </div>
-    </section>
-    </template>
+    <template id="lk-auftraege"><div id="lk-auftragsplatz"></div></template>
   </main>
   <div class="wrap">
     <footer class="foot">

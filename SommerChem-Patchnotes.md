@@ -4,13 +4,20 @@
 
 | Stand | Was ist verfügbar? |
 | --- | --- |
-| Lokal | **7.1b.1** · Zweistufige Navigation und gemeinsame Startseite für Leistungsfach, Basisfach und Klassen 8–10. Basisfach und die drei Klassen sind als leere Lernbereiche mit eigenem Lernstand und gemeinsamem Auftragseditor registriert. |
+| Lokal | **7.1c** · Eigenständiges Periodensystem und gemeinsame Startseite für Leistungsfach, Basisfach und Klassen 8–10. Basisfach und die drei Klassen sind als leere Lernbereiche mit eigenem Lernstand und gemeinsamem Auftragseditor registriert. |
 | Freigaben | LK 00–02 offen, 03 gesperrt, 04 und 05 in Planung. Neo Tokio über die Schnellchecks in 00–02. Vegas und Abitur-Endgegner bleiben gesperrt. |
-| Geprüft | 7.1b.1 · Farbpaletten auf Desktop und Handy. 7.1b · Vorschau-Starter im Testmodus, Wechsel zwischen allen fünf Lernbereichen, LK-Kurslinks, Logo, Laborauswahl, Lernstand im Basisfach und mobile Designauswahl. |
+| Geprüft | 7.1c · Fünf Rückwege, Direktlinks, Tagessteckbrief, mobile Suche und Vergleichsdialog. 118 Tageskarten und 88 Bilddateien mit Quellen offline geprüft. |
 | Offen | Sichtprüfung des Auftragseditors nach Neustart der Lehrkraft-Vorschau. Manueller Commit durch die Lehrkraft. |
-| Veröffentlichung | 7.1b.1 liegt ausschließlich lokal vor. Letzte dokumentierte Live-Stichprobe am 30.12.2026 für 6.20.3. |
+| Veröffentlichung | 7.1c liegt ausschließlich lokal vor. Letzte dokumentierte Live-Stichprobe am 30.12.2026 für 6.20.3. |
 
 ## Januar 2027
+
+### 01.01.2027 · 7.1c · Eigenständiges Periodensystem
+
+- `periodensystem.html` ist direkt erreichbar. Die Seite liest das Bereichsregister ohne Kursauswahl oder Lernstand. Der Rückweg führt zum aufrufenden Lernbereich, bei direktem Einstieg zur gemeinsamen Startseite.
+- `?tageselement=heute` öffnet Frage, Auflösung und Steckbrief. Alte Links mit `#entdecken` werden weitergeleitet. Die Tagesberechnung bleibt für alle Einstiege identisch (Europe/Berlin).
+- Die Tageskarte nutzt die Illustration. Bildnachweise der gesonderten Stofffotos stehen direkt beim jeweiligen Foto im Periodensystem. Damit funktionieren auch die 30 Tageskarten ohne Stofffoto.
+- Lokal geprüft mit dem Vorschau-Starter im Testmodus und im Browser. Bei 360 Pixeln Breite wurden Natrium über die Suche ausgewählt und der Vergleichsdialog geöffnet.
 
 ### 01.01.2027 · 7.1b.1 · Farbpaletten der gemeinsamen Startseite
 
