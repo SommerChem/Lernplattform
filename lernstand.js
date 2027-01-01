@@ -1,11 +1,19 @@
-(() => {
+(async () => {
   'use strict';
-  if (!window.LKTransfer) return;
+  const api=await window.SommerChemStand;
+  if (!api) return;
+  const lk=api.bereich==='lk', name=SommerChemBereiche.register[api.bereich].titel;
   const el=id=>document.getElementById('ls-'+id);
-  const api=window.LKTransfer, dlg=el('dialog'), status=el('status');
+  const dlg=el('dialog'), status=el('status');
+  el('title').textContent='Sichern und laden · '+name;
+  if(!lk){
+    el('full').nextElementSibling.textContent='Gesamter Lernstand · Alle gespeicherten Antworten und Markierungen dieses Bereichs, auch aus anderen Gruppenlinks und dem Archiv.';
+    el('small').nextElementSibling.textContent='Nur Bearbeitungsmarken · Ohne Antworten.';
+    el('load').querySelector('p').textContent='Wähle deine Sicherung für '+name+'. Schließe vorher alle anderen Tabs der Lernplattform.';
+  }
   let opener=el('open');
   function entwurf(){
-    const ort=window.lkAuftragsentwurf?.();
+    const ort=window.sommerChemAuftragsentwurf?.();
     const text=ort?'Nicht gespeichert · '+ort+'. Die Datei enthält nur den letzten gespeicherten Stand. Vor dem Laden oder Rückgängigmachen schließe dieses Fenster, kopiere offene Eingaben separat und wähle bei der Aufgabe „Erneut speichern“.':'';
     el('draft').textContent=text;
     show('draft',!!text);
@@ -33,7 +41,7 @@
     const url=URL.createObjectURL(new Blob([text],{type:'application/json;charset=utf-8'}));
     const a=document.createElement('a');
     a.href=url;
-    a.download='Chemie-LK-2028-'+kind+'-'+new Date().toISOString().slice(0,10)+'.json';
+    a.download=(lk?'Chemie-LK-2028':'SommerChem-'+api.bereich)+'-'+kind+'-'+new Date().toISOString().slice(0,10)+'.json';
     document.body.append(a);a.click();a.remove();
     setTimeout(()=>URL.revokeObjectURL(url),60000);
   }
@@ -76,19 +84,23 @@
     mode(false);opener.focus({preventScroll:true});
     if(refresh)location.reload();
   });
-  if(!api){
-    show('info',true);el('info').textContent='Die Sicherungsfunktion ist nicht vollständig geladen. Lade die Seite neu.';
-    el('open').disabled=true;return;
-  }
+  if(api.blocked)el('file').disabled=true;
   if(api.notice){el('info').textContent=api.notice;show('info',true)}
+  else if(new URLSearchParams(location.search).get('wahl')==='temporär'){
+    el('info').textContent='Der Browser konnte die Bereichswahl nicht speichern. Prüfe den freien Speicherplatz und kopiere ungesicherte Eingaben vor dem Verlassen.';
+    show('info',true);
+  }
   function fromHash(){
-    if(location.hash==='#lernstand'&&!dlg.open)open();
+    if(lk&&location.hash==='#lernstand'&&!dlg.open){
+      open();
+      if(new URLSearchParams(location.search).get('laden')==='modul-01')mode(true);
+    }
   }
   window.addEventListener('hashchange',fromHash);
   fromHash();
   for(const id of ['full','small'])el(id).onchange=()=>{
     el('download').disabled=api.blocked;
-    el('alternatives').replaceChildren();say('');
+    el('alternatives').replaceChildren();say(api.blocked?api.notice:'',false);
   };
   el('download').onclick=()=>{
     const full=el('full').checked;
@@ -123,8 +135,9 @@
   }
   function sichtbareAuftraege(){
     const m=window.LKAuftragModell;
-    if(!m?.liste)return new Map();
-    const {aktuell,archiv}=m.auswahl(m.liste,false);
+    const gefiltert=lk ? m.liste : SommerChemAuftraege.auswahl(api.katalog,api.bereich).liste;
+    if(!gefiltert)return new Map();
+    const {aktuell,archiv}=m.auswahl(gefiltert,false);
     const liste=[...aktuell,...archiv];
     return new Map(liste.map(a=>{
       const gleich=liste.some(b=>a!==b&&a.titel===b.titel);
@@ -135,7 +148,7 @@
     const keys=Object.keys(doc.fields).filter(k=>k.startsWith('la/'));
     const sichtbar=keys.filter(k=>!LKVergleich.locked(k,access));
     const zeilen=sichtbar.map(k=>title(k)+' · '+label(k));
-    if(keys.length>sichtbar.length)zeilen.push((keys.length-sichtbar.length)+' gesperrte Felder');
+    if(keys.length>sichtbar.length)zeilen.push((keys.length-sichtbar.length)+(lk?' gesperrte Felder':' Felder aus ausgeblendeten Aufträgen'));
     const box=el('tasks');
     box.firstElementChild.textContent='Lernaufträge in der Datei · '+keys.length+' Felder';
     box.lastElementChild.textContent=zeilen.join('\n');
@@ -149,6 +162,7 @@
       const i=eintrag.a.aufgaben.findIndex(t=>t.id===f);
       return eintrag.name+' · '+(i+1)+'. '+eintrag.a.aufgaben[i].titel;
     }
+    if(!lk)return 'Aufgabe '+m+' · '+id;
     if(m==='sc')return 'Schnellcheck · '+id+' · '+SommerRegister[id].title;
     if(m==='original')return 'Originalnotiz · '+id;
     if(m==='extras')return 'Selbstkontrolle · Gruppe '+id.slice(1);
@@ -160,6 +174,7 @@
   }
   function label(k){
     const [m,id,f,p,sub,i]=k.split('/');
+    if(!lk&&m!=='la')return f;
     if(m==='sc')return 'Gesamte Runde';
     if(m==='la')return p==='answer'?'Antwort':'Bearbeitet';
     if(id==='exam'&&sub)return p+' · '+(sub==='answer'?'Antwort':'BE '+(Number(i)+1));
@@ -216,7 +231,8 @@
     el('summary').textContent='Gleich · '+c.same+'   |   Abweichend · '+c.different+
       '\nNur in diesem Browser · '+c.local+'   |   Nur in der Datei · '+c.file+
       '\nAusdrücklich gelöscht · '+c.deleted+'   |   Nicht zuordenbar · '+c.unknown+
-      '\nDavon gesperrt · '+c.locked+(c.locked?' (vorhandene gesperrte Daten bleiben beim Zusammenführen unverändert)':'');
+      (lk?'\nDavon gesperrt · ':'\nDavon hier ausgeblendet · ')+c.locked+
+      (c.locked?' (vorhandene Werte dafür bleiben beim Zusammenführen unverändert)':'');
   }
   function selectMethod(method){
     for(const id of ['merge','single'])el(id).setAttribute('aria-pressed',String(method===id));
@@ -234,9 +250,9 @@
       const ready=!p.reason&&p.rows.length>0;
       const {added,updated,removed}=p.changes;
       const lines=[p.conflicts.length?'Noch offen · '+p.open+' von '+p.conflicts.length:'Keine Auswahl nötig.',
-        (p.open?'Vorläufig mit Browserwerten':'Nach der Übernahme')+' · '+added.length+' ergänzt · '+updated.length+' geändert · '+removed.length+' entfernt',
-        'Bestätigte Gruppen · '+p.groups+'   |   Ungültige Bestätigungen · '+p.invalid,
-        'Neue Extras · '+p.added+'   |   '+(p.style?'Design aus der Datei':'Design dieses Browsers')];
+        (p.open?'Vorläufig mit Browserwerten':'Nach der Übernahme')+' · '+added.length+' ergänzt · '+updated.length+' geändert · '+removed.length+' entfernt'];
+      if(lk)lines.push('Bestätigte Gruppen · '+p.groups+'   |   Ungültige Bestätigungen · '+p.invalid,
+        'Neue Extras · '+p.added+'   |   '+(p.style?'Design aus der Datei':'Design dieses Browsers'));
       if(p.retry.length)lines.push('Erneut prüfen · '+p.retry.length+'. Kontrolliere deine Eingaben und drücke „Prüfen“ bei '+p.retry.slice(0,8).map(title).join(', ')+(p.retry.length>8?' …':'')+'.');
       if(p.held)lines.push(api.heldMsg);
       if(p.recognized.length)lines.push('Schon vorhanden und in der Datei regulär erworben · '+p.recognized.length);
@@ -254,7 +270,7 @@
             /^extras\/(earned|unread)$/.test(k)?'Extras und Hinweise':title(k)+' · '+label(k);
           detail.push(verb+' · '+info);
         }
-        if(hidden)detail.push(verb+' · '+hidden+' gesperrte Felder');
+        if(hidden)detail.push(verb+' · '+hidden+(lk?' gesperrte Felder':' ausgeblendete Felder'));
       }
       el('changes').textContent=detail.join('\n');
       show('list',!!detail.length);
@@ -271,7 +287,7 @@
   function render(text,explicit=false){
     const p=api.inspect(text,el('design').checked,localStorage,access);
     if(plan&&(!LKVertrag.eq(p.raw,plan.raw)||p.previous!==plan.previous))throw Error('Der Browserstand hat sich geändert. Prüfe die Datei erneut.');
-    const comparison=LKVergleich.compare(LKVertrag.snapshot(p.raw,api.base,'6.15c').doc,p.doc,p.legacy,access);
+    const comparison=LKVergleich.compare(p.dst,p.doc,p.legacy,access);
     summary(comparison.counts);
     auftragsVorschau(p.doc);
     el('summary').textContent=p.scope+'\n'+el('summary').textContent;
@@ -288,29 +304,35 @@
     el('confirm').disabled=el('verify').disabled=true;
     const details=el('details');details.replaceChildren();
     const line=message=>{const node=document.createElement('p');node.textContent=message;details.append(node)};
-    line(p.scope+(p.legacy?' · Version 1':' · Plattform '+p.doc.platformVersion+' · Format 1 · '+p.doc.contentVersion));
-    line('Felder einschließlich Training\n'+p.amount.map((n,i)=>'0'+i+'  '+['Grundlagen','Gleichgewicht','Säure-Base','Naturstoffe'][i]+' · '+n).join('\n'));
-    line('Lernaufträge · '+Object.keys(p.doc.fields).filter(k=>k.startsWith('la/')).length+' Felder');
-    const locked=Object.keys(p.doc.fields).filter(k=>LKVergleich.locked(k,access)).length;
-    line('Textfelder mit Notizen oder Ausarbeitungen · '+p.privateCount+' (davon '+p.originals+' gemeinsame Originalnotizen)');
-    line('Konflikte · '+p.changed+'\nBei Ersatz entfallen · '+p.missing+
-      '\nAusgelassene Felder · '+p.omitted+(p.styleSkipped?' (davon Design · '+p.styleSkipped+')':'')+'\nLöschvermerke · '+p.doc.deleted.length+
-      '\nGesperrte Felder · '+locked+(locked?' (bleiben bis zur Freigabe unsichtbar)':'')+
-      '\nErneut prüfen · '+p.recheck+'\nUngültige Gruppenbestätigungen · '+p.invalid);
-    if(p.recheck){
-      const ids=p.retry.filter(k=>{
-        const [m,id]=k.split('/');
-        return !access[m]||access[m].alle||access[m].erlaubt(id.slice(0,3));
-      });
-      if(ids.length)line('Kontrolliere deine Eingaben und drücke erneut „Prüfen“. Die Eingaben bleiben erhalten.\n'+
-        ids.slice(0,8).map(k=>k.split('/').slice(0,2).join(' · ')).join(', ')+(ids.length>8?' …':''));
+    const datei=JSON.parse(text);
+    if(datei.formatVersion===2)line(name+' · Format 2 · '+new Date(datei.createdAt).toLocaleString('de-DE'));
+    else line(p.scope+(p.legacy?' · Version 1':' · Plattform '+p.doc.platformVersion+' · Format 1 · '+p.doc.contentVersion));
+    if(lk){
+      line('Felder einschließlich Training\n'+p.amount.map((n,i)=>'0'+i+'  '+['Grundlagen','Gleichgewicht','Säure-Base','Naturstoffe'][i]+' · '+n).join('\n'));
+      line('Lernaufträge · '+Object.keys(p.doc.fields).filter(k=>k.startsWith('la/')).length+' Felder');
+      const locked=Object.keys(p.doc.fields).filter(k=>LKVergleich.locked(k,access)).length;
+      line('Textfelder mit Notizen oder Ausarbeitungen · '+p.privateCount+' (davon '+p.originals+' gemeinsame Originalnotizen)');
+      line('Konflikte · '+p.changed+'\nBei Ersatz entfallen · '+p.missing+
+        '\nAusgelassene Felder · '+p.omitted+(p.styleSkipped?' (davon Design · '+p.styleSkipped+')':'')+'\nLöschvermerke · '+p.doc.deleted.length+
+        '\nGesperrte Felder · '+locked+(locked?' (bleiben bis zur Freigabe unsichtbar)':'')+
+        '\nErneut prüfen · '+p.recheck+'\nUngültige Gruppenbestätigungen · '+p.invalid);
+      if(p.recheck){
+        const ids=p.retry.filter(k=>{
+          const [m,id]=k.split('/');
+          return !access[m]||access[m].alle||access[m].erlaubt(id.slice(0,3));
+        });
+        if(ids.length)line('Kontrolliere deine Eingaben und drücke erneut „Prüfen“. Die Eingaben bleiben erhalten.\n'+
+          ids.slice(0,8).map(k=>k.split('/').slice(0,2).join(' · ')).join(', ')+(ids.length>8?' …':''));
+      }
+      if(p.held)line(p.held);
+      line('Bisherige Extras bleiben erhalten. Hinzu kommen '+p.added+'. '+(p.style?'Gespeicherte Designwerte werden übernommen.':'Dein Design bleibt erhalten.'));
+    }else{
+      line('Konflikte · '+p.changed+'\nBei Ersatz entfallen · '+p.missing);
     }
-    if(p.held)line(p.held);
-    line('Bisherige Extras bleiben erhalten. Hinzu kommen '+p.added+'. '+(p.style?'Gespeicherte Designwerte werden übernommen.':'Dein Design bleibt erhalten.'));
     if(p.reason)line(p.reason);
     else if(!p.rows.length)line('Keine Änderung nötig. Alle übertragbaren Daten sind bereits vorhanden oder es fehlen übertragbare Werte.');
     else {
-      line((p.replace?'Vollständiger Ersatz · ':'Übernahme · ')+(p.doc.scope==='marken'?'Nur Markierungen, Lernweg, letzte Seiten und Extras.':p.covered));
+      line((p.replace?'Vollständiger Ersatz · ':'Übernahme · ')+(p.doc.scope==='marken'?(lk?'Nur Markierungen, Lernweg, letzte Seiten und Extras.':'Nur Bearbeitungsmarken.'):p.covered));
       if(p.previous)line('Der bisherige Rücknahmepunkt wird ersetzt.');
     }
     show('design-box',!p.legacy&&Object.keys(p.doc.fields).some(k=>k.startsWith('design/')||k==='extras/choice'));
@@ -326,9 +348,9 @@
     const id=generation;
     try{
       say('Datei wird lokal geprüft …',false);
-      const [text,b,a]=await Promise.all([api.fileText(file),kurszugang.fuer('00',[...Array.from({length:21},(_,i)=>'B'+String(i+1).padStart(2,'0')),'lernzettel']),kurszugang.modul03]);
+      const [text,b,a]=lk?await Promise.all([api.fileText(file),kurszugang.fuer('00',[...Array.from({length:21},(_,i)=>'B'+String(i+1).padStart(2,'0')),'lernzettel']),kurszugang.modul03]):[await api.fileText(file)];
       if(id!==generation)return;
-      access={'00':b,'03':a,la:sichtbareAuftraege()};
+      access={bereich:api.bereich,'00':b,'03':a,la:sichtbareAuftraege()};
       render(text);el('review').focus();
     }catch(e){if(id===generation)say(failure(e))}
   };

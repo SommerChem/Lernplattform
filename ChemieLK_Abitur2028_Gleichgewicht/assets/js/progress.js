@@ -8,7 +8,7 @@ const replacedTasks = Object.freeze({
 const taskList = chapters.flatMap(c => c.tasks);
 const storageKey = 'chemie-lk-2028:' + location.pathname.replace(/index\.html$/, '') + 'v1';
 const newProgress = () => ({ version: 1, records: {}, exams: {}, visited: [], last: '' });
-let storageAvailable = true;
+let storageAvailable = true, unreadable = false;
 function escapeText(input) {
     return String(input ?? '').replace(/[&<>"']/g, x => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[x]));
 }
@@ -87,13 +87,14 @@ let progress = loadProgress();
 function loadProgress() {
     try {
         let v = localStorage.getItem(storageKey);
-        if (!v && location.pathname.includes('/ChemieLK_Abitur2028_Gleichgewicht/')) {
+        if (v === null && location.pathname.includes('/ChemieLK_Abitur2028_Gleichgewicht/')) {
             const parentPath = location.pathname.split('ChemieLK_Abitur2028_Gleichgewicht/')[0];
             v = localStorage.getItem('chemie-lk-2028:' + parentPath + 'v1');
         }
-        return v ? cleanProgress(JSON.parse(v)) : newProgress();
+        return v === null ? newProgress() : cleanProgress(JSON.parse(v));
     }
     catch {
+        unreadable = true;
         storageAvailable = false;
         return newProgress();
     }
@@ -106,6 +107,8 @@ function storageNotice() {
     }
 }
 function persist() {
+    // Einen unlesbaren Bestand nicht beim ersten Kapitelaufruf überschreiben.
+    if (unreadable) { storageNotice(); return; }
     try {
         window.lkSchreibspeicher().setItem(storageKey, JSON.stringify(progress));
         storageAvailable = true;

@@ -155,3 +155,12 @@ html:not([data-welt]) #startseite .photo-cover > div {
 @media(max-width:680px) {
   #bereichswahl {grid-template-columns:1fr;gap:12px}
 }
+#startseite .bereich-stand {
+  display:block;margin:16px 0 4px;padding:.65rem 1rem;min-height:44px;
+  border:1px solid currentColor;border-radius:9px;background:var(--kurs-karte);
+  color:var(--kurs-akzent);font:inherit;font-weight:700;cursor:pointer
+}
+#startseite .bereich-stand:is(:hover,:focus-visible) {text-decoration:underline}
+#startseite .bereich-stand:focus-visible {outline:3px solid currentColor;outline-offset:3px}
+#ml-dialog .ml-auftrag a {grid-template-columns:1fr auto}
+#ml-dialog .ml-auftrag h3 {margin-top:0}

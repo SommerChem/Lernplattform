@@ -1,7 +1,9 @@
 // Anzeige aus einer flüchtigen, geprüften Kopie. Kein Schreibzugriff auf das Profil.
-(()=>{
+(async ()=>{
   'use strict';
-  if (!window.LKTransfer) return;
+  const api=await window.SommerChemStand;
+  if (!api) return;
+  const lk=api.bereich==='lk';
   const by=id=>document.getElementById('ml-'+id);
   const dialog=by('dialog'), body=by('body');
   const node=(tag,text='',cls='')=>{
@@ -225,6 +227,39 @@
       }
     }
   }
+  function auftraege(){
+    const model=LKAuftragModell;
+    const {liste,gruppen}=SommerChemAuftraege.auswahl(api.katalog,api.bereich);
+    const {aktuell,archiv}=model.auswahl(liste,false);
+    const fields=api.view().fields;
+    const grid=node('div','','grid');
+    let begonnen=false;
+    for(const a of [...aktuell,...archiv]){
+      const keys=a.aufgaben.map(t=>model.key(a,t));
+      const antworten=count(keys,k=>hasText(fields[k+'answer']));
+      const haken=count(keys,k=>fields[k+'done']===true);
+      if(antworten||haken)begonnen=true;
+      const card=node('section','','card');
+      card.classList.add('ml-auftrag');
+      const h=node('h3'),link=node('a');
+      link.href='#lernauftrag-'+a.id;
+      link.append(node('span',a.titel),node('span','→'));
+      link.onclick=()=>dialog.close();
+      h.append(link);
+      card.append(h,node('p',archiv.includes(a)?'Archiv':model.frist(a.bis,model.heute()),'muted'),
+        line('Mit Antwort',fraction(antworten,keys.length)),line('Als bearbeitet markiert',fraction(haken,keys.length)));
+      grid.append(card);
+    }
+    const focus=document.activeElement?.getAttribute('href');
+    body.replaceChildren();
+    if(!begonnen)body.append(node('p',grid.childElementCount ?
+      'Hier ist noch nichts bearbeitet. Öffne einen Lernauftrag, um zu beginnen.' :
+      'Hier gibt es noch keinen Lernstand. Sobald Lernaufträge verfügbar sind, siehst du hier deine Bearbeitung.','hint'));
+    if(grid.childElementCount)body.append(grid);
+    if(gruppen)body.append(node('p','Du siehst die Aufträge für diesen Link. Für weitere Aufträge öffne den passenden Gruppenlink.','muted'));
+    body.append(node('p','Gezählt werden gespeicherte Teilaufgaben einschließlich freiwilliger Aufgaben.','muted'));
+    if(focus) Array.from(grid.querySelectorAll('a')).find(a=>a.getAttribute('href')===focus)?.focus({preventScroll:true});
+  }
   let page='stats',generation=0;
   async function render(reset=false){
     const id=++generation;
@@ -232,6 +267,7 @@
     by('items').setAttribute('aria-pressed',String(page==='items'));
     if(reset){body.replaceChildren(node('p','Lernstand wird gelesen …'));dialog.scrollTop=0}
     try{
+      if(!lk)return auftraege();
       const [basic,amino]=await Promise.all([grundlagen.routen(),kurszugang.modul03]);
       if(!dialog.open||id!==generation)return;
       const doc=LKTransfer.view();
@@ -251,7 +287,8 @@
       if(id!==generation)return;
       const msg=node('p','Der Lernstand lässt sich gerade nicht zuverlässig anzeigen. Schließe andere Tabs und lade neu. Behalte deine Browserdaten und Sicherungen.','hint');
       if(String(error.message).includes('Modul-01-Pfade'))msg.textContent='Zu Modul 01 gibt es unterschiedliche Speicherstände. Sichere die Varianten einzeln unter „Sichern und laden“.';
-      else if(window.LKTransfer?.blocked)msg.textContent=LKTransfer.notice;
+      else if(api.blocked)msg.textContent=api.notice;
+      else if(!lk)msg.textContent='Ein gespeicherter Eintrag ist unbekannt oder nicht lesbar. Prüfe den Auftragskatalog und behalte deine Browserdaten und Sicherungen.';
       msg.setAttribute('role','alert');body.replaceChildren(msg);
     }
   }
@@ -264,7 +301,7 @@
     trigger.click();
   }
   const compact=document.getElementById('kurzstand');
-  const meter=compact.querySelector('progress'), ratio=document.getElementById('anteil');
+  const meter=compact?.querySelector('progress'), ratio=document.getElementById('anteil');
   const label=document.getElementById('kernzahl');
   async function overview(){
     try {
@@ -283,10 +320,12 @@
     }
   }
   let opener;
-  compact.onclick=by('open').onclick=event=>{
+  by('open').disabled=false;
+  by('open').onclick=event=>{
     opener=event.currentTarget;
     dialog.showModal();by('title').focus({preventScroll:true});page='stats';render(true);
   };
+  if(compact)compact.onclick=by('open').onclick;
   by('close').onclick=()=>dialog.close();
   dialog.addEventListener('close',()=>{
     generation++;body.replaceChildren();
@@ -297,7 +336,7 @@
   let timer;
   function schedule(){
     clearTimeout(timer);
-    timer=setTimeout(()=>{overview();if(dialog.open)render()},50);
+    timer=setTimeout(()=>{if(lk)overview();if(dialog.open)render()},50);
   }
   schedule();
   for(const event of ['storage','pageshow','focus'])window.addEventListener(event,schedule);

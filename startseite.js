@@ -5,7 +5,12 @@
   const wahl = by('bereichswahl');
   const wechsel = by('bereichswechsel');
   const templates = document.querySelectorAll('template[id^="lk-"]');
+  for (const t of document.querySelectorAll('template[id^="stand-"]')) {
+    if (register[aktiv]) t.replaceWith(t.content);
+    else t.remove();
+  }
   if (aktiv !== 'lk') {
+    const stand = by('ml-open');
     for (const t of templates) t.remove();
     by('hauptmenue').remove();
     by('menue').remove();
@@ -19,18 +24,20 @@
     document.querySelector('.photo-cover .over').textContent = bereich?.zusatz || 'SommerChem';
     document.querySelector('.photo-cover h1').textContent = titel;
     document.querySelector('.photo-cover p').textContent = bereich?.hinweis ||
-      'Deine Auswahl bleibt in diesem Browser gespeichert. Du kannst sie jederzeit ändern.';
+      'Wähle deinen Lernbereich. Du kannst ihn jederzeit wechseln.';
     if (!bereich?.auftraege) by('lernauftraege').remove();
-    else {
-      // Der Hinweis für ungesicherte Antworten wird auch ohne LK-Dialog gebraucht.
-      const warnung = document.createElement('p');
-      warnung.id = 'wechselwarnung';
-      warnung.className = 'la-warnung la-fehler';
-      warnung.tabIndex = -1;
-      warnung.hidden = true;
-      by('lernauftraege').before(warnung);
-    }
-    if (!bereich) {
+    if (bereich) {
+      stand.disabled = true;
+      stand.className = 'bereich-stand';
+      wechsel.before(stand);
+      by('ml-title').textContent = 'Mein Lernstand · ' + titel;
+      by('ml-stats').hidden = by('ml-items').hidden = true;
+    } else {
+      try {
+        void localStorage.length;
+      } catch {
+        document.querySelector('.photo-cover p').textContent = 'Der Browser sperrt den Speicher. Du kannst einen Bereich öffnen. Kopiere deine Eingaben vor dem Verlassen.';
+      }
       wechsel.remove();
       for (const [id, eintrag] of Object.entries(register)) {
         const link = document.createElement('a');
@@ -42,7 +49,9 @@
         info.textContent = eintrag.zusatz;
         link.append(info, name);
         link.addEventListener('click', event => {
-          if (!event.defaultPrevented && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) waehlen(id);
+          if (!event.defaultPrevented && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey && !waehlen(id)) {
+            link.href = '?bereich=' + id + '&wahl=temporär';
+          }
         });
         wahl.append(link);
       }

@@ -177,7 +177,16 @@ window.lernabschluss = (() => {
     refresh=()=>run();
     run();
   }
-  window.addEventListener('storage',()=>refresh?.());
+  // Ein Linkwechsel, Lernauftrag oder Farbwechsel ist kein Anlass für eine Fachprüfung.
+  const lernfelder=['Grundlagen/grundlagen:v1:','SaeureBase/saeure-base:v1:',
+    'Naturstoffe/Aminosaeuren/naturstoffe:aminosaeuren:v1:','extras:v1:L'];
+  window.addEventListener('storage',({key})=>{
+    if(key===null)return refresh?.();
+    const start='chemie-lk-2028:'+base;
+    if(!key.startsWith(start))return;
+    const feld=key.slice(start.length);
+    if(lernfelder.some(p=>feld.startsWith(p)) || /^(?:ChemieLK_Abitur2028_Gleichgewicht\/){0,2}v1$/.test(feld))refresh?.();
+  });
   window.addEventListener('pageshow',e=>{if(e.persisted) refresh?.();});
   if(document.querySelector('#liste') && typeof grundlagen!=='undefined') {
     grundlagen.routen().then(r=>{

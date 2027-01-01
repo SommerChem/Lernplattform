@@ -5,7 +5,10 @@ const SommerChemAuftraege = (() => {
   const datei = new URL('auftraege.json',document.currentScript.src);
   const basis = new URL('../',datei);
   const modell = window.LKAuftragModell;
-  const bereiche = ['klasse-10'];
+  // Der lokale Editor aus 7.0b arbeitet eigenständig mit Klasse 10.
+  const bereiche = window.SommerChemBereiche
+    ? Object.keys(SommerChemBereiche.register).filter(id=>SommerChemBereiche.register[id].auftraege)
+    : ['klasse-10'];
   const gruppe = wert => wert.trim().toLowerCase();
   const erlaubt = wert => typeof wert === 'string' && /^[a-z0-9][a-z0-9-]{0,31}$/.test(wert);
   function felder(obj, keys) {
@@ -21,8 +24,8 @@ const SommerChemAuftraege = (() => {
       if (!felder(a,['bereich','gruppe','id','titel','minuten','start','bis','ziel','sicherung','aufgaben']) ||
           !bereiche.includes(a.bereich) || (a.gruppe !== undefined && !erlaubt(a.gruppe)))
         throw Error(ort + 'Bereich, Gruppenbezeichnung oder Datenfelder ungültig.');
-      if (ids.has(a.id)) throw Error(ort + 'Kennung doppelt vergeben.');
-      ids.add(a.id);
+      if (ids.has(a.bereich + '/' + a.id)) throw Error(ort + 'Kennung doppelt vergeben.');
+      ids.add(a.bereich + '/' + a.id);
       if (a.start && a.bis && a.start > a.bis) throw Error(ort + 'Frist liegt vor dem Start.');
       if (!modell.pruefen([a])) throw Error(ort + 'Bitte Angaben, Termine und mindestens eine Pflichtaufgabe prüfen.');
       for (const t of a.aufgaben) {
@@ -56,21 +59,5 @@ const SommerChemAuftraege = (() => {
     const liste = alle.filter(a=>!a.gruppe || (!unbekannt && a.gruppe === ziel));
     return {liste,ziel,unbekannt,gruppen:alle.some(a=>a.gruppe)};
   }
-  // Keine LK-Felder lesen oder schreiben. Ein Duplikat hat eine neue Auftrags-ID.
-  function speicher(bereich) {
-    const prefix = 'sommerchem:' + basis.pathname + bereich + ':lernauftraege:v1:';
-    return (feld,wert,vorher)=>{
-      const key = prefix + feld;
-      const roh = localStorage.getItem(key);
-      const alt = roh === null ? undefined : JSON.parse(roh);
-      const gueltig = v=>feld.endsWith('/done') ? typeof v === 'boolean' :
-        typeof v === 'string' && v.length <= 16000;
-      if (roh !== null && !gueltig(alt)) throw Error('Unlesbare Antwort.');
-      if (wert === undefined) return alt;
-      if (vorher !== alt || !gueltig(wert)) throw Error('Antwort wurde inzwischen geändert.');
-      localStorage.setItem(key,JSON.stringify(wert));
-      return wert;
-    };
-  }
-  return {gruppe,erlaubt,pruefen,laden,link,auswahl,speicher};
+  return {gruppe,erlaubt,pruefen,laden,link,auswahl};
 })();

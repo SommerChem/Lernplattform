@@ -235,9 +235,11 @@ register(choice,obj({on:bool,world:one('',...worlds),sticker:one('',...badges)},
 for(const [name,values] of [['farbschema',['light','dark']],['designpalette',C.palettes],['farbmodus',C.modes]])
  register('design/'+name,one(...values),'chemielk28-'+name,true)
 // Eigenständige Aufträge bleiben außerhalb der Modulstatistik und der Freischaltungen.
+const vorschauKeys=new Set()
 for(const a of window.LKAuftragModell?.liste || [])for(const t of a.aufgaben){
  const k=LKAuftragModell.key(a,t), local=prefixes.la+a.id+':'+t.id+':'
- register(k+'answer',str(16000),local+'answer')
+ if(a.vorschau){vorschauKeys.add(local+'answer');vorschauKeys.add(local+'done');continue}
+ register(k+'answer',t.typ==='auswahl'?one('',...t.optionen.map(o=>o.id)):str(16000),local+'answer')
  register(k+'done',bool,local+'done')
 }
 // Pro Kapitel genau ein übertragbarer Versuch. Die Reihenfolge ist Teil desselben Stands.
@@ -483,7 +485,7 @@ function compare(left,right){
  return out
 }
 
-return Object.freeze({json,eq,assert,own,readJSON,decode,oldG,snapshot,encodeLegacy,verify,compare,physical,keys,keyG,tag,prefixes,reward,fresh,choice,isMark,limit,content,volleSammlung,earnedIDs,lengthUTF,buildG,
+return Object.freeze({json,eq,assert,own,readJSON,decode,oldG,snapshot,encodeLegacy,verify,compare,physical,keys,keyG,tag,prefixes,vorschauKeys,reward,fresh,choice,isMark,limit,content,volleSammlung,earnedIDs,lengthUTF,buildG,
  overview:{
    tasks:[
      ...Object.entries(modules).filter(([k,u])=>!u.old&&k!=='03/demo-glycin/').map(([key,{m,t,fields}])=>

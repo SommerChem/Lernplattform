@@ -19,6 +19,7 @@ window.LKVergleich=(()=>{
     return k;
   }
   function locked(k,access){
+    if(access?.bereich && access.bereich!=='lk')return k.startsWith('la/')&&!access.la.has(k.split('/')[1]);
     if(group(k))return groupTasks[Number(k.slice(-2))-1].some(t=>locked(t,access));
     if(k.startsWith('sc/')){
       const id=k.slice(3),m=SommerRegister[id].m;
@@ -33,8 +34,9 @@ window.LKVergleich=(()=>{
   }
   function compare(dst,doc,legacy,access){
     const a=dst.fields,b=doc.fields,deleted=new Set(doc.deleted);
+    const einzeln=access?.bereich && access.bereich!=='lk';
     const relevant=k=>legacy?k.startsWith('01/')||['extras/L06','extras/L07'].includes(k):
-      doc.scope!=='marken'||isMark(k);
+      doc.scope!=='marken'||(einzeln?k.endsWith('/done'):isMark(k));
     const counts={same:0,local:0,file:0,different:0,deleted:0,unknown:0,locked:0};
     const units=new Map(),skip=new Set();
     for(const k of union(Object.keys(a),[...Object.keys(b),...deleted]).filter(relevant).sort()){
@@ -45,7 +47,7 @@ window.LKVergleich=(()=>{
         if(deleted.has(k))counts.unknown++;
         continue;
       }
-      const id=unit(k);
+      const id=einzeln?k:unit(k);
       if(!units.has(id))units.set(id,{id,keys:[],conflict:false,complete:false});
       const u=units.get(id);
       u.keys.push(k);
@@ -57,7 +59,7 @@ window.LKVergleich=(()=>{
     for(const u of units.values()){
       const hasLocal=u.keys.some(k=>own(a,k)),hasFile=u.keys.some(k=>own(b,k));
       // Eine abgegebene Fassung darf nie fremde Entwürfe, Zeiten oder BE erhalten.
-      if(exam(u.id)&&hasLocal&&hasFile){
+      if(!einzeln&&exam(u.id)&&hasLocal&&hasFile){
         const submitted=k=>k.endsWith('/done')||k.startsWith('02/submitted/');
         const bound=u.keys.some(k=>submitted(k)&&(a[k]===true||b[k]===true));
         const differs=u.keys.some(k=>!eq(a[k],b[k]));
@@ -155,5 +157,22 @@ window.LKVergleich=(()=>{
       recognized:(file.fields[reward]||[]).filter(id=>dst.held?.includes(id)),
       added:(next[reward]||[]).filter(id=>!(c.a[reward]||[]).includes(id)).length};
   }
-  return Object.freeze({compare,evaluate,locked});
+  // Unabhängige Einzelfelder ohne LK-Prüfnachweise, Gruppen oder Belohnungen.
+  function bereich(dst,doc,access,decisions){
+    const c=compare(dst,doc,false,access),next={...c.a};
+    const changes={added:[],updated:[],removed:[]};
+    const valid=new Set(c.conflicts.map(u=>u.id));
+    for(const [k,v] of Object.entries(decisions))
+      assert(valid.has(k)&&['local','file'].includes(v),'Auswahl nicht mehr gültig.');
+    for(const [k,v] of Object.entries(c.b)){
+      if(eq(c.a[k],v))continue;
+      if(own(c.a,k) && (!valid.has(k)||decisions[k]!=='file'))continue;
+      next[k]=v;
+      changes[own(c.a,k)?'updated':'added'].push(k);
+    }
+    const open=c.conflicts.filter(u=>!own(decisions,u.id)).length;
+    return {next,changes,counts:c.counts,conflicts:c.conflicts,open,local:c.a,
+      invalid:0,retry:[],held:false,groups:0,recognized:[],added:0};
+  }
+  return Object.freeze({compare,evaluate,locked,bereich});
 })();

@@ -254,50 +254,21 @@ function dashboard() {
     })) + '<h2>Abiturtraining</h2>' + table(['Komplex', 'Bearbeitung', 'Selbstbewertung'], cases.map(e => {
         const r = progress.exams[e.id], ss = scoreSummary(e, r);
         return ['<a href="#pruefung/' + e.id + '">' + e.title + '</a>', r?.done ? 'abgegeben' : r && Object.values(r.answers).some(a => a.trim()) ? 'begonnen' : 'offen', ss.complete ? ss.sum + ' / ' + examMax(e) + ' BE' : r?.done ? 'ausstehend / in Arbeit' : '–'];
-    })) + '</section><section class="panel noprint"><h2>Lernstand verwalten · nur Modul 01</h2><p>Diese Datei enthält nur Chemisches Gleichgewicht einschließlich Training. Gemeinsame Originalnotizen und Extras sicherst du auf der <a href="../index.html#lernstand">Themenübersicht</a>. Dort kannst du auch eine ältere Datei mit Vorschau und Rücknahme laden.</p><div class="button-row"><button id="export">JSON exportieren</button><button id="import">JSON importieren</button><button id="print">Übersicht drucken</button><button id="reset">Daten zurücksetzen</button></div><input id="upload" type="file" accept=".json,application/json" hidden><p role="status" id="file-msg"></p></section>';
+    })) + '</section><section class="panel noprint"><h2>Lernstand verwalten · nur Modul 01</h2><p>Diese Datei enthält nur Chemisches Gleichgewicht einschließlich Training. Gemeinsame Originalnotizen und Extras sicherst du auf der <a href="../index.html#lernstand">Themenübersicht</a>. Dort lädst du auch deine Moduldatei mit Vorschau und Rücknahme.</p><div class="button-row"><button id="export">JSON exportieren</button><a class="btn" id="import" href="../index.html?bereich=lk&amp;laden=modul-01#lernstand">JSON mit Vorschau laden</a><button id="print">Übersicht drucken</button><button id="reset">Daten zurücksetzen</button></div><p role="status" id="file-msg"></p></section>';
 }
 function wireDashboard() {
     const $ = x => document.getElementById(x);
     $('export').onclick = () => {
-        const url = URL.createObjectURL(new Blob([JSON.stringify(progress, null, 2)], { type: 'application/json' }));
+        const stand = {formatVersion:2, platformVersion:'7.0c', contentVersion:'gleichgewicht-v1',
+            bereich:'lk', createdAt:new Date().toISOString(), scope:'modul-01', modul:progress};
+        const url = URL.createObjectURL(new Blob([JSON.stringify(stand, null, 2)], { type: 'application/json' }));
         const a = document.createElement('a');
         a.href = url;
-        a.download = 'ChemieLK28-Lernstand.json';
+        a.download = 'ChemieLK28-Modul-01.json';
         document.body.append(a);
         a.click();
         a.remove();
         setTimeout(() => URL.revokeObjectURL(url), 3000);
-    };
-    const upload = $('upload');
-    const message = $('file-msg');
-    $('import').onclick = () => upload.click();
-    upload.onchange = async () => {
-        const file = upload.files[0];
-        if (!file)
-            return;
-        const isCurrentSelection = () => upload.isConnected && upload.files[0] === file;
-        message.textContent = '';
-        try {
-            if (file.size > 8 * 1024 * 1024)
-                throw Error();
-            const candidate = cleanProgress(JSON.parse(await file.text()));
-            if (!isCurrentSelection() || !confirm('Nur Modul 01 einschließlich Training ersetzen und seine Gruppenbestätigungen zurücksetzen? Hier gibt es keine Rücknahme. Die Themenübersicht bietet Vorschau und Sicherung.'))
-                return;
-            window.lernabschluss?.changed(5);
-            window.lernabschluss?.changed(6);
-            progress = candidate;
-            persist();
-            render();
-            $('file-msg').textContent = storageAvailable ? 'Lernstand geladen.' : 'Nur vorübergehend geladen. Datei aufbewahren.';
-        }
-        catch {
-            if (isCurrentSelection())
-                message.textContent = 'Die Datei passt nicht zum Lernstandformat dieser Plattform. Dein bisheriger Lernstand bleibt erhalten.';
-        }
-        finally {
-            if (isCurrentSelection())
-                upload.value = '';
-        }
     };
     $('print').onclick = () => window.print();
     $('reset').onclick = () => {
@@ -306,7 +277,7 @@ function wireDashboard() {
         progress = newProgress();
         persist();
         render();
-        $('file-msg').textContent = 'Der Lernstand wurde zurückgesetzt.';
+        $('file-msg').textContent = storageAvailable ? 'Der Lernstand wurde zurückgesetzt.' : 'Nur auf dieser Seite zurückgesetzt. Der Browserspeicher ist nicht verfügbar.';
     };
 }
 function examDirectory() {

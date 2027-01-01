@@ -8,18 +8,17 @@
   const gruppen = SommerChemAuftraege;
   const prefix = lk ? 'auftrag-' : 'lernauftrag-';
   const uebersicht = lk ? '#lernauftraege' : '#auftraege';
-  let liste, speichernFeld;
+  const api = await window.SommerChemStand;
+  if (!api?.auftragFeld) { root.hidden = false; return; }
+  const speichernFeld = api.auftragFeld;
+  let liste;
   if (lk) {
-    if (!model?.liste || !window.LKTransfer?.auftragFeld || LKTransfer.blocked) return;
+    if (!model?.liste) return;
     liste = model.liste;
-    speichernFeld = LKTransfer.auftragFeld;
   } else {
     if (!register[aktiv]?.auftraege) return;
-    let auswahl;
-    try { auswahl = gruppen.auswahl(await gruppen.laden(),aktiv); }
-    catch { root.hidden = false; return; }
+    const auswahl = gruppen.auswahl(api.katalog,aktiv);
     liste = auswahl.liste;
-    speichernFeld = gruppen.speicher(aktiv);
     if (!liste.length && !auswahl.gruppen && !auswahl.unbekannt &&
         !location.hash.startsWith('#' + prefix) && !location.hash.startsWith(uebersicht)) return;
     root.hidden = false;
@@ -45,7 +44,7 @@
     if (!feld) return '';
     return feld.box.isConnected ? feld.ort : 'Derzeit ausgeblendeter Auftrag';
   };
-  if (lk) window.lkAuftragsentwurf = entwurf;
+  window.sommerChemAuftragsentwurf = entwurf;
   function warnen(event) {
     event.preventDefault();
     event.returnValue = true;
@@ -261,7 +260,7 @@
     body.id = card.id + '-blatt';
     start.setAttribute('aria-controls', body.id);
     element(body, 'p', a.ziel, 'la-ziel');
-    element(body, 'small', 'Freitexte werden nicht automatisch geprüft. Du entscheidest, wann du „Bearbeitet“ ankreuzt. Deine Eingaben bleiben in diesem Browser. Es erfolgt keine Abgabe.' +
+    element(body, 'small', 'Freitexte werden nicht automatisch geprüft. Du entscheidest, wann du „Bearbeitet“ ankreuzt. Bei Speicherfehlern kopiere deine Eingaben vor dem Verlassen. Es erfolgt keine Abgabe.' +
       (a.aufgaben.some(t=>t.link) ? ' „Nachlesen“ öffnet die Erklärung im selben Tab. Von dort kommst du direkt zu deiner Aufgabe zurück.' : ''));
     function update() {
       const erledigt = pflicht.filter(n => n.checked).length;

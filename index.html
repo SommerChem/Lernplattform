@@ -7,15 +7,16 @@
   <title>SommerChem · Themenübersicht</title>
   <script src="Lernauftraege/katalog.js?v=6.17g"></script>
   <script src="Lernauftraege/modell.js?v=6.17g"></script>
-  <script src="schnellcheck/stand.js?v=7.0a"></script>
+  <script src="schnellcheck/stand.js?v=7.0c"></script>
   <script src="schnellcheck/register.js?v=6.24"></script>
-  <script src="lernstand-vertrag.js?v=6.20"></script>
-  <script src="lernstand-vergleich.js?v=6.20"></script>
-  <script src="lernbereiche.js?v=7.0b2"></script>
-  <script src="lernstand-speicher.js?v=7.0a"></script>
-  <script defer src="Lernauftraege/gruppen.js?v=7.0b"></script>
-  <script defer src="startseite.js?v=7.0b2"></script>
-  <script defer src="lernstand.js?v=7.0a"></script>
+  <script src="lernstand-vertrag.js?v=7.0c"></script>
+  <script src="lernstand-vergleich.js?v=7.0c"></script>
+  <script src="lernbereiche.js?v=7.0c"></script>
+  <script src="Lernauftraege/gruppen.js?v=7.0c"></script>
+  <script src="lernstand-bereich.js?v=7.0c"></script>
+  <script src="lernstand-speicher.js?v=7.0c"></script>
+  <script defer src="startseite.js?v=7.0c"></script>
+  <script defer src="lernstand.js?v=7.0c"></script>
   <script>
     (() => {
       function legacy() {
@@ -32,15 +33,15 @@
     })();
   </script>
   <link rel="icon" href="ChemieLK_Abitur2028_Gleichgewicht/assets/zeichen.svg">
-  <script src="ChemieLK_Abitur2028_Gleichgewicht/assets/js/theme.js?v=7.0a"></script>
+  <script src="ChemieLK_Abitur2028_Gleichgewicht/assets/js/theme.js?v=7.0c"></script>
   <link rel="stylesheet" href="SaeureBase/atlas.css?v=4">
   <link rel="stylesheet" href="kursdesign.css?v=6.17g">
   <script src="kurszugang.js?v=6.9b"></script>
   <link rel="stylesheet" href="freigabe.css?v=6.9b">
-  <script defer src="Grundlagen/zugang.js"></script>
-  <link rel="stylesheet" href="Lernauftraege/ansicht.css?v=7.0b">
-  <script defer src="Lernauftraege/ansicht.js?v=7.0b"></script>
-  <script defer src="mein-lernstand.js?v=7.0a"></script>
+  <script defer src="Grundlagen/zugang.js?v=7.0c"></script>
+  <link rel="stylesheet" href="Lernauftraege/ansicht.css?v=7.0c">
+  <script defer src="Lernauftraege/ansicht.js?v=7.0c"></script>
+  <script defer src="mein-lernstand.js?v=7.0c"></script>
   <style>
     html body .photo-cover h1 { font-size:clamp(26px,3.8vw,48px); hyphens:none; }
     .photo-cover > div { padding-block:clamp(24px,3vw,40px); }
@@ -51,12 +52,12 @@
       .photo-cover figure { min-height:210px; }
     }
   </style>
-  <link rel="stylesheet" href="lernstand.css?v=6.18">
+  <link rel="stylesheet" href="lernstand.css?v=7.0c">
   <link rel="stylesheet" href="Elemente/tageskarte.css?v=6.19c">
   <script defer src="Elemente/daten.js?v=6.21b"></script>
   <script defer src="Elemente/fotos.js?v=6.21c"></script>
   <script defer src="Elemente/tageskarte.js?v=6.21d"></script>
-  <link rel="stylesheet" href="startseite.css?v=7.0b2">
+  <link rel="stylesheet" href="startseite.css?v=7.0c">
   <link rel="stylesheet" href="Elemente/pse.css?v=6.21d">
 </head>
 <body id="startseite">
@@ -96,7 +97,7 @@
     </div>
   </header>
   <main class="wrap" id="inhalt" tabindex="-1">
-    <template id="lk-status">
+    <template id="stand-status">
     <span id="lernstand" hidden></span>
     <p id="ls-info" role="status" hidden></p>
     <button id="ls-open" type="button" aria-haspopup="dialog" aria-controls="ls-dialog" hidden>Lernstand sichern und laden</button>
@@ -194,6 +195,8 @@
     </section>
     <template id="lk-werkzeuge">
     <a class="rueckweg" href="#startseite" hidden>← Zurück zur Startseite</a>
+    </template>
+    <template id="stand-dialoge">
     <dialog id="ml-dialog" aria-labelledby="ml-title">
       <header>
         <div class="ml-row">
@@ -271,6 +274,8 @@
         <details><summary>Grenzen der Sicherung</summary><p>Die Datei enthält nur dauerhaft lesbare Einträge dieses Browsers und Ordners. Bei Speicherwarnungen können neue Antworten nur im offenen Tab stehen. Kopiere sie vor dem Schließen separat. Offene Labore und Zwischenschritte werden nicht gesichert. Bei direkter Dateiöffnung können Browser jede Seite getrennt speichern. Kontrolliere die Anzahl der Felder vor einem Wechsel und behalte die alte Seite.</p></details>
       </div>
     </dialog>
+    </template>
+    <template id="lk-entdecken">
     <div id="lk-auftragsplatz"></div>
     <section id="entdecken" aria-labelledby="entdecktitel" tabindex="-1" hidden>
       <div class="ps-top">

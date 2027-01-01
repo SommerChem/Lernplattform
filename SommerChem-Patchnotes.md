@@ -4,13 +4,64 @@
 
 | Stand | Was ist verfügbar? |
 | --- | --- |
-| Lokal | **7.0b** · Ein gemeinsamer Bereich für Klasse 10 mit Lernaufträgen für alle oder einzelne Lerngruppen. Noch keine Fachmodule oder regulären Aufträge in Klasse 10. |
+| Lokal | **7.0c** · Eigener Lernstand und eigene Sicherung je Bereich. Bestehende LK-Daten und Klasse-10-Antworten bleiben an ihren Speicherorten. Klasse 10 hat noch keine Fachmodule oder regulären Aufträge. |
 | Freigaben | LK 00–02 offen, 03 gesperrt, 04 und 05 in Planung. Neo Tokio über die Schnellchecks in 00–02. Vegas und Abitur-Endgegner bleiben gesperrt. |
-| Geprüft | Lokaler Editor, Gruppenlinks, unabhängige Aufgaben und Fristen, Archiv, Antwortspeicherung und LK-Rückwege in Chrome. |
-| Offen | Sichtprüfung und manueller Commit durch die Lehrkraft. Vollständige Lernstandstrennung und mögliche Migration folgen in 7.0c. |
-| Veröffentlichung | 7.0b liegt ausschließlich lokal vor. Letzte dokumentierte Live-Stichprobe am 30.12.2026 für 6.20.3. |
+| Geprüft | Isolierte Chrome-Profile, Vergleich mit 7.0b, Gruppenlinks, Bereichswechsel, Wiederherstellung und Rücknahme, Speicherfehler, Freigaben, Editor und vier Fensterbreiten. |
+| Offen | Persönliche Sichtprüfung und manueller Commit durch die Lehrkraft. Physische Mobilgeräte und weitere Browser sind noch ungeprüft. |
+| Veröffentlichung | 7.0c liegt ausschließlich lokal vor. Letzte dokumentierte Live-Stichprobe am 30.12.2026 für 6.20.3. |
 
 ## Januar 2027
+
+### 01.01.2027 · 7.0c · Bereichsbezogene Lernstände und kompatible Datensicherung
+
+**Für Lernende** · „Mein Lernstand“ zeigt im Leistungsfach weiterhin die freigegebenen Module und die Sammlung. In Klasse 10 öffnet die Schaltfläche beim Titelbild eine Übersicht der Aufträge des aktuellen Links einschließlich Archiv. Sie zeigt je Auftrag die Anzahl der Antworten und der Bearbeitungsmarken. Ohne Bearbeitung erscheint ein Hinweis. Über den Titel geht es direkt zum Auftrag. „Sichern und laden“ ist in beiden Bereichen verfügbar.
+
+**Speicherübersicht und Bestandsschutz**
+
+Der Basispfad `P` ist der Installationsordner mit abschließendem Schrägstrich. Für die Tabelle steht `L` für `chemie-lk-2028:<P>` und `B` für `sommerchem:<P><Bereichs-ID>:`. Alle bisherigen Schlüssel bleiben erhalten. Es gibt keine Migration, automatische Kopie oder Bereinigung beim Bereichswechsel.
+
+| Daten | Bisher und ab 7.0c |
+| --- | --- |
+| Navigation | `sommerchem:<P>lernbereich:v1` merkt die Auswahl. Direktziele und URL bestimmen den Bereich der geöffneten Seite. Änderungen der Auswahl in anderen Tabs ändern seine Speicherziele nicht. |
+| LK 00, 02, 03 | Die bestehenden Modulpräfixe unter `L` bleiben ausschließlich dem LK zugeordnet. Dazu zählen Eingaben, Rechenwege, Notizen, Markierungen, Prüfnachweise, Lernweg, letzte Seite, Training, Zeiten und Bewertungen. Die Übersicht berechnet Fortschritte aus zugänglichen Aufgaben. |
+| LK 01 | Das bisherige Objekt unter `L` + `ChemieLK_Abitur2028_Gleichgewicht/v1` enthält auch Hinweise, aufgedeckte Lösungen, Wiederholungen und Kapitelbesuche. Eltern- und Doppelordner werden weiterhin erkannt. Unterschiedliche Fassungen separat sichern. |
+| Originalnotizen und Schnellchecks | `<P>abi-original:` gilt für gemeinsame Originalnotizen innerhalb des LK. `L` + `schnellcheck:v1:` enthält pro Kapitel die komplette Runde mit Reihenfolge, Auswahl, Versuch und Ergebnissen. |
+| Lernaufträge | LK unverändert unter `L` + `lernauftraege:v1:`. Klasse 10 unverändert unter `B` + `lernauftraege:v1:la/<Auftrag>/<Teilaufgabe>/answer` bzw. `done`. Gruppenname, Link und Termine sind keine Schlüsselbestandteile. Neue Auftrags-ID bedeutet eigener Stand. |
+| Neue Fachfelder | `B` + `fach:v1:<Modul>/<Aufgabe>/<Feld>` ist für registrierte Fachfelder vorbereitet. Klasse 10 hat noch keine Einträge. |
+| Gestaltung und Extras | `chemielk28-*` enthält gemeinsame Farbpräferenzen. Die Besuchsfarbe bleibt im Tab. PSE-Anzeigeoptionen bleiben außerhalb der Sicherung. `L` + `extras:v1:` hält LK-Selbstkontrollen, erworbene Welten, Sticker, Hinweise und Motivauswahl. Der Erwerbsnachweis `transfer:v1:regulaer` bleibt lokal im LK. |
+| Wiederherstellung | Bisheriges LK-Journal unter `L` + `transfer:v1:journal`, eigenes Journal unter `B` + `transfer:v1:journal`. Offene Eingaben, flüchtige Modulwerte, Versuchsaufbauten und Journale sind keine Exportfelder. |
+
+**Übertragung**
+
+- Neue JSON-Dateien enthalten Format 2, Plattformstand, Inhaltskennung, `bereich`, UTC-Zeitpunkt `createdAt` und Umfang. Die Feldnamen enthalten Aufgaben- und Teilaufgabenkennungen. Die LK-Gesamtsicherung verwendet weiterhin intern den bisherigen Feldvertrag. Unterstützte Dateien mit Format 1 und frühere Einzeldateien von Modul 01 ohne Bereich gehören zum LK.
+- Die Vollsicherung in Klasse 10 umfasst alle gespeicherten Aufträge des Bereichs, auch aus anderen Gruppenlinks. Die Teilsicherung enthält nur Bearbeitungsmarken. Katalogdaten, Lerngruppen, Links, Auswahl, Freigaberegeln und Vorschauzustände werden nicht mitgesichert. Die Dateien enthalten private Texte im Klartext.
+- Die Vorschau unterscheidet gleiche, neue, abweichende und ausgeblendete Felder. Bei falschem Bereich nennt sie das passende Ziel. Unbekannte Kennungen, ungültige Werte, nicht unterstützte Versionen und doppelte JSON-Felder verhindern die Übernahme. Beim Zusammenführen bleiben bestehende ausgeblendete Angaben geschützt. Für Konflikte dort zuerst den passenden Link öffnen.
+- Vor dem Ersetzen den Zielstand herunterladen, die Datei zur Kontrolle erneut auswählen und bestätigen. Der Schreibplan prüft den Ausgangsstand nochmals, reserviert Speicherplatz und liest Änderungen zurück. Pro Bereich gibt es einen Rücknahmepunkt. Spätere Änderungen an betroffenen Werten verhindern die Rücknahme. Bei abgebrochenem Import oder abgebrochener Rücknahme wird die Zielfassung vor der Wiederherstellung geprüft.
+- Modul 01 bietet weiterhin den Einzelexport. „JSON mit Vorschau laden“ öffnet jetzt die gemeinsame geschützte Übernahme statt des früheren direkten Ersetzens. Ein unlesbares Modulobjekt bleibt beim Kapitelaufruf erhalten.
+- LK-Farbwerte bleiben beim Import optional. Die bisherige Sammlung und die Herkunftsprüfung bleiben erhalten. Die erweiterte Designvorschau speichert keine nur zur Vorschau verfügbaren Motive als Auswahl. LK-Selbstkontrollen reagieren in anderen Tabs nur auf passende Fachfelder. Weder Lernaufträge noch Klasse 10 lösen LK-Belohnungen aus. Neo Tokio setzt weiterhin die gültigen Abschlüsse in 00–02 voraus.
+
+**Dateien**
+
+- Neu ist `lernstand-bereich.js` für die Zuordnung und Prüfung der Feldtypen weiterer Lernbereiche.
+- Einstieg und Anzeige betreffen `index.html`, `lernbereiche.js`, `startseite.js`, `startseite.css`, `mein-lernstand.js`, `Lernauftraege/gruppen.js` und `Lernauftraege/ansicht.js`.
+- Sicherung und Übernahme betreffen `lernstand-vertrag.js`, `lernstand-speicher.js`, `lernstand-vergleich.js` und `lernstand.js`.
+- LK-Zugriffe und Extras betreffen `Grundlagen/zugang.js`, `lernabschluss.js`, `schnellcheck/stand.js` sowie im Ordner `ChemieLK_Abitur2028_Gleichgewicht/` die Dateien `index.html`, `assets/js/app.js`, `assets/js/progress.js` und `assets/js/theme.js`. Außerdem wurde diese Datei aktualisiert. Beide regulären Auftragskataloge, Freigaben und Starter sind unverändert.
+
+**Lokale Abnahme**
+
+- **Chrome mit isolierten Profilen** · Erstbesuch, Erkennung des LK-Bestands, beide Wechselrichtungen, Neuladen, Zurück und Vorwärts, Neustart mit demselben Testprofil, parallele Tabs und Konflikt bei gleichzeitiger Bearbeitung. Gegenüber 7.0b blieben die synthetischen Rohwerte und alle 17 LK-Exportfelder identisch. Darunter waren Eingaben, Rechenweg, Markierungen, Hinweis, aufgedeckte Lösung, Originalnotiz, laufende und abgeschlossene Runde, Design, Extras und Lernauftrag. Die vorherige Klasse-10-Antwort samt Haken blieb erhalten.
+- **Übertragung in Chrome** · Echte Downloads und Dateiauswahl, zweites Profil, alte und neue LK-Dateien einschließlich Modul 01, Vollsicherung und Markendatei von Klasse 10, Variantenvergleich, falsche und passende Zielsicherung, Abbruch, Übernahme, Rücknahme und Schutz späterer Eingaben. Falsche Bereiche, defekte Dateien, unbekannte Versionen, Aufgaben und Feldwerte wurden abgewiesen. Der jeweils andere Stand blieb unverändert. Tatsächlich ausgeschöpfter Speicher im Testprofil, anschließende Freigabe und erneutes Speichern geprüft.
+- **Regression und Darstellung** · Schüleransicht 18767 mit 00–02 offen, 03 gesperrt, 04–05 in Planung. B01 im Browser beantwortet und fortgesetzt, S07 mit Auftragsrückweg. Lehrkraftansicht 18765 und Editor mit Erstellung, Duplikat, Export und erneutem Einlesen. Alle drei Startervarianten mit `--test` geprüft. Tastatur, sichtbarer Fokus und Überlauf bei 320, 390, 768 und 1366 px geprüft. Keine JavaScript-Ausnahmen oder fehlenden Ressourcen in den abschließenden Stichproben.
+- **Simulationen im Testprofil** · Testkataloge für 10a, 10b und einen gemeinsamen Auftrag, geänderte Gruppe und Frist, Archiv und gleiche Fachkennung `00/B01-01/note` über die produktiven Speicherfunktionen. Unterordner, Teilfreigaben, 43 und 44 abgeschlossene LK-Runden, Vorschauauswahl, gesperrter Speicher, beschädigte Werte und Journale, erzwungener Schreibfehler im Import und wiederhergestellte Seite über `pageshow`. Die simulierten Inhalte lagen ausschließlich in der Testumgebung. Die bereits laufende Lehrkraft-Vorschau hielt das Designskript vom Start im Speicher. Die neue Ersetzung wurde im Testprofil nachgebildet und mit dem Starter selbst über `--test` geprüft.
+- **Grenzen** · Keine vollständige Kapitelprüfung, keine physischen Mobilgeräte, weiteren Browser oder erzwungenen Prozessabbrüche. Ein Gruppenlink ist kein Zugriffsschutz. Pro Browserprofil und Installationspfad gibt es einen Stand je Bereich. Unbekannte lokale Felder blockieren die vollständige Sicherung und Übernahme. Deshalb Aufträge möglichst im Archiv belassen und vor dem Entfernen sichern. Bei Speicherfehlern Eingaben separat kopieren. Eigener Dateivergleich ohne Git. Keine Onlineprüfung, Veröffentlichung oder Paketbildung.
+
+**Persönliche Sichtprüfung**
+
+1. Bei bereits laufender Lehrkraft-Vorschau diese für das aktuelle Designskript einmal neu starten. Die lokalen Startwege aus 7.0b bleiben gleich. Für Tests ein separates Browserprofil verwenden.
+2. In der [Schüleransicht](http://127.0.0.1:18767/?bereich=auswahl) zuerst das Leistungsfach öffnen. Unter „Mein Lernstand“ Statistik, Sammlung und „Sichern und laden“ ansehen. Eine JSON-Datei herunterladen.
+3. Über „Lernbereich wechseln“ Klasse 10 öffnen. Im leeren regulären Angebot den Hinweis unter „Mein Lernstand“ prüfen. Die LK-Datei dort zur Vorschau auswählen. Erwartet wird der Verweis auf das Leistungsfach. Danach dorthin zurückwechseln und den Ausgangsstand vergleichen.
+
+**Nächste Jahrgangsstufe** · Im Register von `lernbereiche.js` eine dauerhafte ID, Titel, Modulpfade, gegebenenfalls `auftraege: true` und freigegebene `felder` mit Typ `text` oder `bool` eintragen. Im Fachmodul den Bereich fest zuordnen und die geprüfte Schnittstelle `(await SommerChemStand).feld(kennung, wert, vorher)` für registrierte Felder nutzen. Für komplexere Formate die Prüfung und Anzeige ergänzen. Fachzugang und Statistik separat definieren. Den lokalen Editor bei Bedarf um den neuen Katalogbereich erweitern. Pro Bereich stabile Auftrags- und Teilaufgaben-IDs verwenden. Kollisionstest, Sicherungsrundlauf und Rücknahme mit der neuen Stufe wiederholen.
 
 ### 01.01.2027 · 7.0b · Lernaufträge für verschiedene Lerngruppen
 

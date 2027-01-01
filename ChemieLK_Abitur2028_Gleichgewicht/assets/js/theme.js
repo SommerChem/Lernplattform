@@ -7,7 +7,7 @@
 
     let stopped=false;
     try {
-        const marker=localStorage.getItem(journalKey);
+        const marker=lkAktiv ? localStorage.getItem(journalKey) : null;
         if(marker!==null&&!marker.startsWith('U')){
             stopped=true;
             if(!window.LKTransfer && ![transferRoot.pathname,transferRoot.pathname+'index.html'].includes(location.pathname))
@@ -28,7 +28,7 @@
         }catch{/* Im Zweifel bei der Sicherung getrennt führen. */}
     };
     window.addEventListener('storage',e=>{
-        if(e.key!==journalKey)return;
+        if(!lkAktiv||e.key!==journalKey)return;
         stopped=true;
         const warn=()=>{
             if(document.getElementById('lk-tabwarnung'))return;
@@ -322,6 +322,12 @@
             });
             if(sticker) decorate(badgeFile(sticker),'lk-sticker',195,195);
         }
+        // Die erweiterte Lehrkraftansicht darf ihre Vorschauauswahl nicht als Erwerb speichern.
+        function saveChoice(value) {
+            const earned=saved('erworben');
+            const owned=id=>!id || (Array.isArray(earned) && earned.includes(({Kat:'W04',Capi:'W12'})[id]||id));
+            return owned(value.world) && owned(value.sticker) && write(prefix+'wahl',JSON.stringify(value));
+        }
         function sync() {
             const earned=saved('erworben'), data=saved('wahl');
             // Vorschauwelten bleiben auch bei alten lokalen Testständen gesperrt.
@@ -422,7 +428,7 @@
                 const next={...choice,on:true};
                 if(selected.world) next.world=selected.world;
                 if(selected.sticker) next.sticker=selected.sticker;
-                if(!write(prefix+'wahl',JSON.stringify(next))){
+                if(!saveChoice(next)){
                     hint.textContent='Deine Auswahl konnte nicht gespeichert werden.';
                     return;
                 }
@@ -519,8 +525,8 @@
                     if(choice.world) selectPalette(worlds[choice.world][2]);
                 }
             }
-            panel.querySelector('p[role=status]').textContent=write(prefix+'wahl',JSON.stringify(choice))?
-                'Auswahl gespeichert.':'Speicher eingeschränkt. Auswahl nur auf dieser Seite aktiv.';
+            panel.querySelector('p[role=status]').textContent=saveChoice(choice)?
+                'Auswahl gespeichert.':'Auswahl nur auf dieser Seite aktiv.';
             pressed();
             paint();
         });

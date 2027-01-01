@@ -66,7 +66,7 @@ function beschreibung(s){
 // Erst nach der Auswertung laden Kapitel das gemeinsame Register nach.
 const registerURL=new URL('register.js?v=6.24',document.currentScript.src);
 function belohnung(){
- if(!window.lkSchreibspeicher)return;
+ if(!window.lkSchreibspeicher || (window.SommerChemBereiche && SommerChemBereiche.aktiv !== 'lk'))return;
  try{
   const store=window.lkSchreibspeicher(),prefix='chemie-lk-2028:'+base;
   const key=prefix+'extras:v1:erworben', earned=JSON.parse(store.getItem(key)??'[]');

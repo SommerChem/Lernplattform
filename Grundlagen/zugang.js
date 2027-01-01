@@ -1,6 +1,7 @@
 // Derselbe Freigabeentscheid für Themenstart, Übersicht und spätere Kapitel.
 const grundlagen = (() => {
   'use strict';
+  if (window.SommerChemBereiche && SommerChemBereiche.aktiv !== 'lk') return;
   const nummer = '00';
   const ids = Array.from({length:21}, (_,i) => 'B' + String(i+1).padStart(2,'0'));
   // Nur abgenommene Dateien mit ihren tatsächlichen Aufgaben-IDs und Phasen eintragen.

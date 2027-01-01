@@ -15,7 +15,7 @@ window.SommerChemBereiche = (() => {
       }
     },
     'klasse-10': {
-      titel: 'Klasse 10', zusatz: 'Pilotbereich', auftraege: true, module: {},
+      titel: 'Klasse 10', zusatz: 'Pilotbereich', auftraege: true, module: {}, felder: {},
       hinweis: 'Die Fachmodule für Klasse 10 werden noch vorbereitet.'
     }
   };
@@ -52,10 +52,15 @@ window.SommerChemBereiche = (() => {
   const lkZiel = () => legacy() || url.searchParams.has('auftrag') ||
     /^#(?:startseite|start|themenmodule|grundlagen|gleichgewichte|naturstoffe|modul0[0-5]|tageselement|entdecken|lernstand|lernauftraege(?:-archiv)?|auftrag-.+)$/.test(location.hash);
 
-  function einstieg() {
+  function einstieg(fallback) {
     if (lkZiel()) return 'lk';
+    // Gruppen- und Auftragslinks aus 7.0b. Der Anker bleibt auch ohne Präferenz eindeutig.
+    if (/^#(?:lernauftrag-.+|auftraege(?:-archiv)?)$/.test(location.hash) ||
+        (!wunsch && url.searchParams.has('gruppe'))) {
+      return register[wunsch]?.auftraege ? wunsch : 'klasse-10';
+    }
     if (bekannt(wunsch) || wunsch === 'auswahl') return wunsch;
-    return ausLK() ? 'lk' : bisherigerBereich();
+    return ausLK() ? 'lk' : (fallback || bisherigerBereich());
   }
   const aktiv = einstieg();
   // Den Verlaufseintrag festhalten. Zurück darf nicht die neue Präferenz übernehmen.
@@ -63,15 +68,16 @@ window.SommerChemBereiche = (() => {
     url.searchParams.set('bereich', aktiv);
     try { history.replaceState(history.state, '', url); } catch { /* Lokale Datei */ }
   }
-  if (aktiv !== 'lk') {
-    document.documentElement.classList.add('bereich-laedt');
-    window.addEventListener('hashchange', () => {
-      if (lkZiel() && !legacy()) location.reload();
-    });
-  }
+  if (aktiv !== 'lk') document.documentElement.classList.add('bereich-laedt');
+  window.addEventListener('hashchange', () => {
+    if (!legacy() && einstieg(aktiv) !== aktiv) location.reload();
+  });
   function waehlen(id) {
     if (!bekannt(id)) return;
-    try { localStorage.setItem(speicher, id); } catch { /* Link bleibt benutzbar. */ }
+    try {
+      localStorage.setItem(speicher, id);
+      return localStorage.getItem(speicher) === id;
+    } catch { return false; }
   }
   return Object.freeze({register, aktiv, waehlen, legacy});
 })();
