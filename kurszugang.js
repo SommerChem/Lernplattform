@@ -1,25 +1,6 @@
 // Eine Regel für Themenstart und Modulrouter. Keine Einträge im Lern- oder Farbspeicher.
 const kurszugang = (() => {
   'use strict';
-  // Die Verwaltung braucht ausschließlich die Regelfunktion, ohne Vorschau-Overrides.
-  function fehler(regel, ids) {
-    if (!regel || !['alle','einzeln','gesperrt'].includes(regel.modus) ||
-        !Array.isArray(regel.liste) || Object.keys(regel).length !== 2)
-      return 'Modus oder Kapitelliste fehlt oder ist ungültig.';
-    if (regel.modus !== 'einzeln' && regel.liste.length) return 'Kapitelliste nur bei „Einzeln“ möglich.';
-    if (new Set(regel.liste).size !== regel.liste.length) return 'Kapitel doppelt ausgewählt.';
-    for (const id of regel.liste) if (!ids.includes(id)) return 'Unbekanntes Kapitel „' + id + '“.';
-    return '';
-  }
-  function auswerten(regel, ids) {
-    const ok = !fehler(regel, ids);
-    const alle = ok && regel.modus === 'alle';
-    const einzeln = ok && regel.modus === 'einzeln';
-    const offen = new Set(alle ? ids : einzeln ? regel.liste : []);
-    return {alle, einzeln, aktiv: offen.size > 0, erlaubt: id => offen.has(id)};
-  }
-  if (document.currentScript.hasAttribute('data-nur-regeln')) return {fehler, auswerten};
-
   const datei = new URL('freigaben.js', document.currentScript.src);
   datei.searchParams.set('stand', Date.now());
   const bereit = new Promise(resolve => {
@@ -42,11 +23,13 @@ const kurszugang = (() => {
   });
 
   async function fuer(nummer, kennungen) {
-    const regel = auswerten((await bereit)?.[nummer], kennungen);
-    // Im LK bleibt die Übersicht bei „einzeln“ auch ohne Kapitel erreichbar.
-    // Zur Vollfreigabe zählt auch die technische Beispielseite von 03.
-    return {...regel, aktiv: regel.alle || regel.einzeln,
-      erlaubt: id => regel.erlaubt(id) || (nummer === '03' && regel.alle && id === 'beispiel')};
+    const regel = (await bereit)?.[nummer];
+    const gueltig = regel && Object.keys(regel).length === 2 &&
+      Array.isArray(regel.liste) && [...regel.liste].every(id => kennungen.includes(id));
+    const alle = Boolean(gueltig && regel.modus === 'alle');
+    const einzeln = Boolean(gueltig && regel.modus === 'einzeln');
+    const offen = new Set(einzeln ? regel.liste : []);
+    return { alle, einzeln, aktiv: alle || einzeln, erlaubt: id => alle || offen.has(id) };
   }
   const modul03 = fuer('03', [
     ...Array.from({ length: 15 }, (_, i) => 'A' + String(i + 1).padStart(2, '0')), 'lernzettel'
@@ -60,5 +43,5 @@ const kurszugang = (() => {
   window.addEventListener('pageshow', event => {
     if (event.persisted) location.reload();
   });
-  return { modul03, schloss, fuer, fehler, auswerten };
+  return { modul03, schloss, fuer };
 })();

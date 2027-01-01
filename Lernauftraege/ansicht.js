@@ -1,20 +1,51 @@
-(() => {
+(async () => {
   'use strict';
   const root = document.getElementById('lernauftraege');
+  if (!root) return;
   const model = window.LKAuftragModell;
-  if (!model?.liste || !window.LKTransfer?.auftragFeld || LKTransfer.blocked) return;
-  // Auch lokal nur den regulären Unterrichtskatalog zeigen.
+  const {aktiv,register} = SommerChemBereiche;
+  const lk = aktiv === 'lk';
+  const gruppen = SommerChemAuftraege;
+  const prefix = lk ? 'auftrag-' : 'lernauftrag-';
+  const uebersicht = lk ? '#lernauftraege' : '#auftraege';
+  let liste, speichernFeld;
+  if (lk) {
+    if (!model?.liste || !window.LKTransfer?.auftragFeld || LKTransfer.blocked) return;
+    liste = model.liste;
+    speichernFeld = LKTransfer.auftragFeld;
+  } else {
+    if (!register[aktiv]?.auftraege) return;
+    let auswahl;
+    try { auswahl = gruppen.auswahl(await gruppen.laden(),aktiv); }
+    catch { root.hidden = false; return; }
+    liste = auswahl.liste;
+    speichernFeld = gruppen.speicher(aktiv);
+    if (!liste.length && !auswahl.gruppen && !auswahl.unbekannt &&
+        !location.hash.startsWith('#' + prefix) && !location.hash.startsWith(uebersicht)) return;
+    root.hidden = false;
+    const kopf = document.getElementById('la-titel');
+    kopf.id = uebersicht.slice(1);
+    root.setAttribute('aria-labelledby',kopf.id);
+    kopf.textContent = 'Lernaufträge' + (auswahl.ziel && !auswahl.unbekannt ? ' · ' + auswahl.ziel : '');
+    if (auswahl.unbekannt || (auswahl.gruppen && !auswahl.ziel)) {
+      const info = document.createElement('p');
+      info.textContent = (auswahl.unbekannt ? 'Die Lerngruppe im Link ist unbekannt. ' : '') +
+        'Für die Aufgaben deiner Lerngruppe öffne den Link deiner Lehrkraft.';
+      kopf.parentNode.after(info);
+    }
+  }
   const kurz = document.getElementById('kurzauftrag');
   const wechsel = document.getElementById('wechselwarnung');
   const karten = new Map();
   // Auch Fehler in einer anderen oder inzwischen zugeklappten Aufgabe berücksichtigen.
   const ungesichert = new Map();
   // Der gemeinsame Dialog muss vor einer Übernahme auch geschlossene Karten beachten.
-  window.lkAuftragsentwurf = () => {
+  const entwurf = () => {
     const feld = ungesichert.values().next().value;
     if (!feld) return '';
     return feld.box.isConnected ? feld.ort : 'Derzeit ausgeblendeter Auftrag';
   };
+  if (lk) window.lkAuftragsentwurf = entwurf;
   function warnen(event) {
     event.preventDefault();
     event.returnValue = true;
@@ -30,7 +61,7 @@
       warnung.tabIndex = -1;
       hilfe.after(warnung);
     }
-    const ort = window.lkAuftragsentwurf();
+    const ort = entwurf();
     warnung.textContent = 'Nachlesen pausiert. In „' + ort + '“ ist eine Änderung nicht gespeichert. Kopiere deine Eingabe und wähle dort „Erneut speichern“.';
     warnung.focus();
   }
@@ -67,7 +98,7 @@
     if (wechsel.hidden) return;
     wechsel.textContent = (wechselversuch ? 'Seitenwechsel pausiert. ' : 'Änderung nicht gespeichert. ') +
       'Kopiere deine Eingabe und wähle „Erneut speichern“. ';
-    if (feld.box.isConnected) link(wechsel, window.lkAuftragsentwurf(), '#' + feld.box.id);
+    if (feld.box.isConnected) link(wechsel, entwurf(), '#' + feld.box.id);
     if (wechselversuch) wechsel.focus();
   }
   window.addEventListener('hashchange', () => zeigeWarnung());
@@ -134,7 +165,7 @@
   function aufgabe(parent, a, t, i, update) {
     const box = element(parent, 'section', '', 'la-aufgabe');
     const key = model.key(a,t);
-    box.id = model.aufgabenHash(a,t).slice(1);
+    box.id = prefix + a.id + '/' + t.id;
     const titel = element(box, 'h4', (i+1) + '. ' + t.titel + (t.freiwillig ? ' · freiwillig' : ''));
     titel.tabIndex = -1;
     element(box, 'p', t.text);
@@ -175,7 +206,7 @@
     function binde(name, {node, lesen, setzen}, event) {
       let vorher;
       try {
-        vorher = LKTransfer.auftragFeld(key + name);
+        vorher = speichernFeld(key + name);
         setzen(vorher);
       } catch {
         fehler.add(name);
@@ -183,7 +214,7 @@
       }
       function speichern() {
         try {
-          vorher = LKTransfer.auftragFeld(key + name, lesen(), vorher);
+          vorher = speichernFeld(key + name, lesen(), vorher);
           fehler.delete(name);
           versuche.delete(name);
           if (ungesichert.delete(key + name) && !ungesichert.size) {
@@ -208,10 +239,11 @@
   }
   function karte(parent, a) {
     const card = element(parent, 'article', '', 'la-karte');
-    card.id = 'auftrag-' + a.id;
+    card.id = prefix + a.id;
     const kopf = element(card, 'div', '', 'la-zeile');
     const info = element(kopf, 'div', '', 'la-info');
     const meta = element(info, 'div', '', 'la-termin');
+    if (!lk) element(meta,'small',a.gruppe ? 'Gruppe ' + a.gruppe : 'Für alle');
     if (a.vorschau) element(meta, 'small', 'Vorschau');
     const termin = element(meta, 'strong');
     termin.setAttribute('aria-live', 'polite');
@@ -229,7 +261,8 @@
     body.id = card.id + '-blatt';
     start.setAttribute('aria-controls', body.id);
     element(body, 'p', a.ziel, 'la-ziel');
-    element(body, 'small', 'Freitexte werden nicht automatisch geprüft. Du entscheidest, wann du „Bearbeitet“ ankreuzt. Deine Eingaben bleiben in diesem Browser. Es erfolgt keine Abgabe. „Nachlesen“ öffnet die Erklärung im selben Tab. Von dort kommst du direkt zu deiner Aufgabe zurück.');
+    element(body, 'small', 'Freitexte werden nicht automatisch geprüft. Du entscheidest, wann du „Bearbeitet“ ankreuzt. Deine Eingaben bleiben in diesem Browser. Es erfolgt keine Abgabe.' +
+      (a.aufgaben.some(t=>t.link) ? ' „Nachlesen“ öffnet die Erklärung im selben Tab. Von dort kommst du direkt zu deiner Aufgabe zurück.' : ''));
     function update() {
       const erledigt = pflicht.filter(n => n.checked).length;
       balken.max = pflicht.length;
@@ -241,11 +274,11 @@
     element(body, 'h4', 'Für dein Heft');
     element(body, 'p', a.sicherung);
     const abschluss = element(body, 'div', '', 'la-zeile');
-    link(abschluss, 'Zurück zur Übersicht', '#lernauftraege');
+    link(abschluss, 'Zurück zur Übersicht', uebersicht);
     function anzeigen(offen, ziel) {
       body.hidden = !offen;
       start.textContent = offen ? 'Schließen' : 'Auftrag öffnen';
-      start.href = offen ? '#lernauftraege' : '#' + card.id;
+      start.href = offen ? uebersicht : '#' + card.id;
       start.setAttribute('aria-expanded', String(offen));
       if (offen) {
         if (card.parentNode === alt) alt.open = true;
@@ -258,10 +291,12 @@
   }
 
   document.getElementById('la-ladefehler').remove();
+  const fehlt = element(root,'p','Dieser Auftrag ist unter diesem Link derzeit nicht verfügbar.','la-fehler');
+  fehlt.hidden = true;
   const leer = element(root, 'p', 'Zurzeit gibt es keinen aktuellen Lernauftrag.');
   const laufend = element(root, 'div');
   const alt = element(root, 'details', '', 'la-archiv');
-  alt.id = 'lernauftraege-archiv';
+  alt.id = uebersicht.slice(1) + '-archiv';
   const archivTitel = element(alt, 'summary');
   element(alt, 'p', 'Die Frist ist vorbei. Du kannst hier weiterarbeiten.');
   const zeitinfo = element(root, 'p', 'Für die Termine zählt die Uhr deines Geräts in Berliner Zeit. Der letzte Tag zählt ganz.');
@@ -270,7 +305,7 @@
     // Dieselben Karten behalten, auch mit noch nicht speicherbaren Eingaben.
     let davor = null;
     for (const a of [...liste].reverse()) {
-      const id = '#auftrag-' + a.id;
+      const id = '#' + prefix + a.id;
       if (!karten.has(id)) karte(parent, a);
       const {card, body, termin} = karten.get(id);
       termin.textContent = model.frist(a.bis, tag);
@@ -297,7 +332,7 @@
     const n = a.aufgaben.length;
     element(kurz, 'p', model.frist(a.bis, tag) + ' · ' + n + (n === 1 ? ' Teilaufgabe' : ' Teilaufgaben'));
     const aktionen = element(kurz, 'div', '', 'kurzlinks');
-    link(aktionen, 'Auftrag öffnen →', '#auftrag-' + a.id, 'oeffnen');
+    link(aktionen, 'Auftrag öffnen →', '#' + prefix + a.id, 'oeffnen');
     if (aktuell.length > 1 || archiv.length) {
       if (aktuell.length > 1) link(aktionen, 'Alle Aufträge (' + aktuell.length + ' aktuell) →', '#lernauftraege');
       else link(aktionen, 'Zum Archiv →', '#' + alt.id);
@@ -314,13 +349,13 @@
       const auswahl = anker?.matches('textarea,input[type=text]') ?
         [anker.selectionStart, anker.selectionEnd, anker.selectionDirection] : null;
       tag = neu;
-      const {aktuell, archiv} = model.auswahl(model.liste, false, tag);
-      vorschau(aktuell, archiv);
+      const {aktuell, archiv} = model.auswahl(liste, false, tag);
+      if (lk) vorschau(aktuell, archiv);
       leer.hidden = !!aktuell.length;
       alt.hidden = !archiv.length;
       archivTitel.textContent = 'Archiv (' + archiv.length + ')';
       zeitinfo.hidden = !archiv.length && !aktuell.some(a => a.bis || a.start);
-      const sichtbar = new Set([...aktuell, ...archiv].map(a => '#auftrag-' + a.id));
+      const sichtbar = new Set([...aktuell, ...archiv].map(a => '#' + prefix + a.id));
       for (const [id, k] of karten) if (!sichtbar.has(id)) {
         k.anzeigen(false);
         k.card.remove();
@@ -347,6 +382,7 @@
     const karte = hash.split('/')[0];
     const ziel = hash.includes('/') ? document.getElementById(hash.slice(1)) : null;
     const gueltig = karten.get(karte)?.card.isConnected && (hash === karte || ziel?.classList.contains('la-aufgabe'));
+    fehlt.hidden = !hash.startsWith('#' + prefix) || !!gueltig;
     const oeffnen = gueltig ? karten.get(karte) : null;
     for (const k of karten.values()) if (k !== oeffnen) k.anzeigen(false);
     if (oeffnen) oeffnen.anzeigen(true, ziel);
@@ -354,14 +390,15 @@
       alt.open = true;
       archivTitel.focus({preventScroll:true});
       alt.scrollIntoView({block:'start'});
-    } else if (hash === '#lernauftraege' || hash === '#' + alt.id || hash.startsWith('#auftrag-')) {
+    } else if (hash === uebersicht || hash === '#' + alt.id || hash.startsWith('#' + prefix)) {
       root.focus({preventScroll:true});
-      document.querySelector('.rueckweg').scrollIntoView({block:'start'});
+      (lk ? document.querySelector('.rueckweg') : root).scrollIntoView({block:'start'});
     }
   }
   window.addEventListener('hashchange', route);
   // Der native Fragmentsprung kann beim Laden den Fokus wieder auf body setzen.
-  if (location.hash.startsWith('#auftrag-') || location.hash === '#lernauftraege' || location.hash === '#' + alt.id) {
-    window.addEventListener('pageshow', () => setTimeout(route, 0), {once:true});
+  if (location.hash.startsWith('#' + prefix) || location.hash === uebersicht || location.hash === '#' + alt.id) {
+    if (document.readyState === 'complete') route();
+    else window.addEventListener('pageshow', () => setTimeout(route, 0), {once:true});
   } else route();
 })();

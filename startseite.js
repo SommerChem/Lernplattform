@@ -20,7 +20,16 @@
     document.querySelector('.photo-cover h1').textContent = titel;
     document.querySelector('.photo-cover p').textContent = bereich?.hinweis ||
       'Deine Auswahl bleibt in diesem Browser gespeichert. Du kannst sie jederzeit ändern.';
-    if (bereich?.klassencode) SommerChemKlassenansicht.start(aktiv, wahl);
+    if (!bereich?.auftraege) by('lernauftraege').remove();
+    else {
+      // Der Hinweis für ungesicherte Antworten wird auch ohne LK-Dialog gebraucht.
+      const warnung = document.createElement('p');
+      warnung.id = 'wechselwarnung';
+      warnung.className = 'la-warnung la-fehler';
+      warnung.tabIndex = -1;
+      warnung.hidden = true;
+      by('lernauftraege').before(warnung);
+    }
     if (!bereich) {
       wechsel.remove();
       for (const [id, eintrag] of Object.entries(register)) {
@@ -44,6 +53,7 @@
   }
   wahl.remove();
   for (const t of templates) t.replaceWith(t.content);
+  by('lk-auftragsplatz').replaceWith(by('lernauftraege'));
   const {module} = register.lk;
   by('modul01').href = module['01'] + 'index.html#start';
   by('modul02').href = module['02'] + 'index.html';
