@@ -4,13 +4,18 @@
 
 | Stand | Was ist verfügbar? |
 | --- | --- |
-| Lokal | **7.1b** · Zweistufige Navigation und gemeinsame Startseite für Leistungsfach, Basisfach und Klassen 8–10. Basisfach und die drei Klassen sind als leere Lernbereiche mit eigenem Lernstand und gemeinsamem Auftragseditor registriert. |
+| Lokal | **7.1b.1** · Zweistufige Navigation und gemeinsame Startseite für Leistungsfach, Basisfach und Klassen 8–10. Basisfach und die drei Klassen sind als leere Lernbereiche mit eigenem Lernstand und gemeinsamem Auftragseditor registriert. |
 | Freigaben | LK 00–02 offen, 03 gesperrt, 04 und 05 in Planung. Neo Tokio über die Schnellchecks in 00–02. Vegas und Abitur-Endgegner bleiben gesperrt. |
-| Geprüft | 7.1b · Vorschau-Starter im Testmodus, Wechsel zwischen allen fünf Lernbereichen, LK-Kurslinks, Logo, Laborauswahl, Lernstand im Basisfach und mobile Designauswahl. |
+| Geprüft | 7.1b.1 · Farbpaletten auf Desktop und Handy. 7.1b · Vorschau-Starter im Testmodus, Wechsel zwischen allen fünf Lernbereichen, LK-Kurslinks, Logo, Laborauswahl, Lernstand im Basisfach und mobile Designauswahl. |
 | Offen | Sichtprüfung des Auftragseditors nach Neustart der Lehrkraft-Vorschau. Manueller Commit durch die Lehrkraft. |
-| Veröffentlichung | 7.1b liegt ausschließlich lokal vor. Letzte dokumentierte Live-Stichprobe am 30.12.2026 für 6.20.3. |
+| Veröffentlichung | 7.1b.1 liegt ausschließlich lokal vor. Letzte dokumentierte Live-Stichprobe am 30.12.2026 für 6.20.3. |
 
 ## Januar 2027
+
+### 01.01.2027 · 7.1b.1 · Farbpaletten der gemeinsamen Startseite
+
+- Titelbild und Schriftakzente, Lernbereiche, Tageskarte und Werkzeuge übernehmen die gewählte Palette. Die Fotos bleiben unverändert.
+- Lokal mit Weihnachten im Dunkelmodus, Violett und GTA 6 im Hellmodus geprüft (980 und 390 Pixel).
 
 ### 01.01.2027 · 7.1b · Zweistufige Navigation der Lernbereiche
 

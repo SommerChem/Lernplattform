@@ -159,14 +159,25 @@ html:not([data-welt]) #startseite .photo-cover > div {
 #portal {display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:22px;margin:24px auto 48px;color:var(--kurs-text)}
 #portal :is(h1,h2,p) {margin:0}
 #portal :is(h1,h2,strong) {font:normal clamp(26px,2.4vw,36px)/1.1 Georgia,serif;letter-spacing:-.035em;color:inherit}
-#portal .hero {grid-column:1/-1;position:relative;overflow:hidden;border-radius:22px;display:flex;align-items:center;background:#103638;color:#fffef5;min-height:clamp(265px,24vw,334px);isolation:isolate}
-#portal .hero img {position:absolute;inset:0 0 0 auto;width:52%;height:100%;object-fit:cover;object-position:50% 56%;z-index:-2}
-#portal .hero:after {content:"";position:absolute;inset:0;background:linear-gradient(90deg,#103638 46%,transparent 69%);z-index:-1}
+/* Original behält die bisherigen Titel- und Kartenfarben im hellen Modus. */
+#portal {
+  --titelgrund:var(--kurs-nav);
+  --titelakzent:color-mix(in srgb,var(--kurs-gold) 60%,white);
+  --tagesgrund:color-mix(in srgb,var(--kurs-karte) 85%,var(--kurs-akzent));
+  --pse-grund:color-mix(in srgb,var(--kurs-karte) 72%,var(--kurs-gold));
+  --pse-farbe:var(--kurs-text);
+}
+html[data-palette=original]:not([data-theme=dark]) #portal {
+  --titelgrund:#103638;--titelakzent:#a7ead1;--tagesgrund:#e8f6ed;
+  --pse-grund:#faebd3;--pse-farbe:#87500a;
+}
+#portal .hero {grid-column:1/-1;position:relative;overflow:hidden;border-radius:22px;display:flex;align-items:center;background:var(--banner,var(--titelgrund));color:#fffef5;min-height:clamp(265px,24vw,334px);isolation:isolate}
+#portal .hero img {position:absolute;inset:0 0 0 auto;width:52%;height:100%;object-fit:cover;object-position:50% 56%;z-index:-1;mask-image:linear-gradient(90deg,transparent,#000 42%)}
 #portal .copy {padding:clamp(22px,3.2vw,48px)}
 #portal h1 {font-size:clamp(37px,4.7vw,68px);line-height:1.04}
-#portal h1 em {color:#a7ead1}
+#portal h1 em {color:var(--titelakzent)}
 #portal .eyebrow {display:block;font:700 12px/1.45 system-ui;text-transform:uppercase;letter-spacing:.085em;color:var(--sc-farbe)}
-#portal .hero .eyebrow {color:#c7ebdb;margin-bottom:20px}
+#portal .hero .eyebrow {color:color-mix(in srgb,var(--titelakzent) 55%,white);margin-bottom:20px}
 #portal .study {background:var(--kurs-karte);border-radius:22px;padding:var(--sc-abstand)}
 #portal .heading,#laborwahl .heading {display:flex;align-items:center;justify-content:space-between;margin-bottom:15px}
 #portal .area,#portal .tool {display:flex;align-items:center;justify-content:space-between;text-align:left;gap:10px;width:100%;text-decoration:none;color:inherit;font:inherit;cursor:pointer}
@@ -175,10 +186,10 @@ html:not([data-welt]) #startseite .photo-cover > div {
 #portal strong span {display:block;font:13px system-ui;letter-spacing:0;color:var(--kurs-sekund);margin-top:6px}
 #portal .arrow {border-radius:50%;width:34px;height:34px;flex:none;background:var(--kurs-hell);display:grid;place-items:center;color:var(--sc-farbe);font:20px system-ui}
 #portal .area:first-child .arrow,#portal :is(.area,.tool):hover .arrow {background:var(--sc-farbe);color:var(--kurs-karte)}
-#portal .daily {grid-area:2/2;display:grid;grid-template-rows:minmax(210px,1fr) auto;overflow:hidden;border-radius:22px;background:color-mix(in srgb,var(--kurs-karte) 90%,#16ac77)}
+#portal .daily {grid-area:2/2;display:grid;grid-template-rows:minmax(210px,1fr) auto;overflow:hidden;border-radius:22px;background:var(--tagesgrund)}
 #portal .photo {position:relative}
 #portal .photo img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-#portal .symbol {position:absolute;bottom:18px;left:22px;border-radius:9px;background:#fffef4;color:#123b3d;font:42px Georgia;padding:5px 13px 8px}
+#portal .symbol {position:absolute;bottom:18px;left:22px;border-radius:9px;background:var(--kurs-karte);color:var(--kurs-text);font:42px Georgia;padding:5px 13px 8px}
 #portal .symbol small {display:block;font:11px system-ui}
 #portal .desc {padding:clamp(20px,2vw,28px);overflow-wrap:anywhere}
 #portal .daily h2 {margin:7px 0 9px;font-size:clamp(26px,3vw,38px)}
@@ -187,6 +198,9 @@ html:not([data-welt]) #startseite .photo-cover > div {
 #portal details {margin-top:10px;font-size:12px;color:var(--kurs-sekund)}
 #portal summary {cursor:pointer}
 #portal details a {color:inherit;text-decoration:underline}
+html[data-farbverlauf] #portal :is(.study,.tool) {
+  background-image:linear-gradient(115deg,var(--kurs-karte) 52%,var(--kurs-hell));
+}
 #portal .tools {grid-column:1/-1;display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
 #portal .tools h2 {grid-column:1/-1}
 #portal .tool {padding:18px;background:var(--kurs-karte);border:1px solid var(--kurs-linie);border-radius:16px}
@@ -194,8 +208,8 @@ html:not([data-welt]) #startseite .photo-cover > div {
 #portal .tool small {color:var(--kurs-sekund);display:block;font-size:14px;margin-top:3px}
 #portal .label {margin-right:auto}
 #portal .icon {display:grid;place-items:center;background:var(--kurs-hell);border-radius:12px;flex:none;width:52px;height:52px}
-#portal .icon img {width:33px}
-#portal .period {font:26px Georgia;position:relative;background:#faebd3;color:#87500a;padding-top:7px}
+#portal .icon svg {width:30px;color:var(--sc-farbe)}
+#portal .period {font:26px Georgia;position:relative;background:var(--pse-grund);color:var(--pse-farbe);padding-top:7px}
 #portal .period sup {position:absolute;left:8px;top:3px;font:11px system-ui}
 #laborwahl {background:var(--kurs-karte);color:inherit;width:min(500px,92%);border:none;border-radius:20px;padding:24px;margin:auto}
 #laborwahl::backdrop {background:#062629a8}
@@ -210,8 +224,7 @@ html:not([data-welt]) #startseite .photo-cover > div {
 @media(max-width:760px){
  #portal {display:flex;flex-direction:column;gap:20px}
  #portal .hero {min-height:240px;align-items:end;order:-2}
- #portal .hero img {width:100%}
- #portal .hero:after {background:linear-gradient(transparent,#022628ef)}
+ #portal .hero img {width:100%;mask-image:linear-gradient(#000,#0003 55%,transparent 92%)}
  #portal h1 {font-size:clamp(28px,8.4vw,43px)}
  #portal .daily {display:grid;grid-template-columns:32% minmax(0,1fr);grid-template-rows:auto;order:-1}
  #portal .symbol {font-size:26px;left:10px;bottom:10px;padding:4px 9px}
