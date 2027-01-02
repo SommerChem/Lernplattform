@@ -1,6 +1,6 @@
 # SommerChem – Strategische Roadmap
 
-**Stand:** 01.01.2027  
+**Stand:** 02.01.2027  
 **Geltungsbereich:** Gesamtprojekt SommerChem, unabhängig von Branch und Version
 
 ## 1. Langfristiges Ziel
@@ -53,9 +53,9 @@ Diese Datei ist eine langfristige strategische Referenz für die Projektentwickl
 
 Änderungen an den strategischen Prioritäten werden mit der Projektleitung abgestimmt und hier dokumentiert. Konkrete Implementierungsstände, Versionsnummern und abgeschlossene Arbeitspakete gehören weiterhin in die Patchnotes.
 
-## 6. Vorbereitung der Sekundarstufe I (Klassen 8–10)
+## 6. Modulplanung für die Sekundarstufe I und das Basisfach
 
-Die [Strukturübersicht für die Klassen 8 bis 10](MODULMATRIX_SEK_I.md) beschreibt die drei eigenständigen Lernbereiche und ihre gemeinsame technische Grundlage. Für diesen Ausbauschritt bleiben alle drei Modullisten leer. Anzahl, Themen und Reihenfolge der Module und Kapitel sind offen.
+Die [Modulmatrix](MODULMATRIX_SEK_I.md) enthält die abgestimmte Reihenfolge für 29 Module. Die Jahrgangszuordnung ist noch mit dem Schulcurriculum abzugleichen. Die Bereichsseiten zeigen die Module bereits an. Kapitel und Aufgaben folgen beim fachlichen Ausbau.
 
 ## 7. Änderungshistorie
 
@@ -63,3 +63,4 @@ Die [Strukturübersicht für die Klassen 8 bis 10](MODULMATRIX_SEK_I.md) beschre
 |---|---|
 | 01.01.2027 | Strategisches Zielbild und Prioritäten für 2027 festgelegt. Ausschließlicher Fokus auf Chemie; Ausbau der inhaltlichen Breite und zentrale Mediathek als langfristige Ziele. |
 | 01.01.2027 | Gemeinsame technische Struktur für Klasse 8, 9 und 10 festgehalten. Die inhaltliche Planung ist zurückgestellt. |
+| 02.01.2027 | 7.2 · Modulfolge für die Klassen 8–10 und das Basisfach mit Bildungsplanbezügen entworfen. |

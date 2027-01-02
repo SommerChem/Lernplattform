@@ -1,16 +1,48 @@
 # SommerChem · Patchnotes
 
-**Stand 01.01.2027** · Kepler-Gymnasium Pforzheim · SommerChem
+**Stand 02.01.2027** · Kepler-Gymnasium Pforzheim · SommerChem
 
 | Stand | Was ist verfügbar? |
 | --- | --- |
-| Lokal | **7.1f** · Mobile Bedienung und erweiterte Vorschautests für die gemeinsame Plattform. Die vier neuen Lernbereiche bleiben ohne Fachmodule. |
+| Lokal | **7.3** · 29 Themenmodule in Klasse 8–10 und im Basisfach, jeweils in Vorbereitung. |
 | Freigaben | LK 00–02 offen, 03 gesperrt, 04 und 05 in Planung. Neo Tokio über die Schnellchecks in 00–02. Vegas und Abitur-Endgegner bleiben gesperrt. |
-| Geprüft | Startseite, fünf Lernbereiche, Bibliothek und PSE bei 320, 768 und 1280 px. Beide Vorschau-Modi im technischen Test. |
-| Offen | Sichtprüfung der geänderten Editor-Kopfzeile nach Neustart der Vorschau und der Schüleransicht im Browser. |
-| Veröffentlichung | 7.1f liegt ausschließlich lokal vor. Letzte dokumentierte Live-Stichprobe am 30.12.2026 für 6.20.3. |
+| Geprüft | Beide Vorschautests, Skriptsyntax, Modulfolge und Freigaben mit simulierten Kapiteln. |
+| Offen | Sichtprüfung der neuen Karten auf Desktop und Mobilgeräten sowie der geänderten Editor-Kopfzeile nach Neustart der Vorschau und der Schüleransicht im Browser. |
+| Veröffentlichung | Push von 7.1f durch die Lehrkraft bestätigt. 7.3 liegt lokal vor. |
 
 ## Januar 2027
+
+### 02.01.2027 · 7.3 · Themenmodule auf den Bereichsseiten
+
+- Klasse 8, 9, 10 und Basisfach zeigen 6, 7, 7 und 9 Module in insgesamt zwölf Kategorien. Die Karten verwenden die Kursfarben. Auf schmalen Bildschirmen stehen die Kategorien über den Karten.
+- Titel, Kategorie und Kapitel stehen in `lernbereiche.js`. In `freigaben.js` hat jede Kombination aus Bereich und Modul eine eigene Regel. Alle 29 Regeln stehen auf `gesperrt`. Ohne verfügbare Kapitel erscheint „In Vorbereitung“ ohne Link. Der Lernstand zählt leere Module nicht als Kapitel.
+- 55 und 54 Pfade in den technischen Vorschautests bestanden. In einer simulierten Seitenumgebung stimmen Reihenfolge, Titel und Nummern mit der Matrix überein. Mit Testkapiteln wurden Sperre, Einzel- und Gesamtfreigabe sowie ein fehlendes Ziel geprüft. Die lokale Umgebung blockierte den Vorschauport und der Browser den direkten Dateiaufruf. Die Sichtprüfung steht aus.
+
+### 02.01.2027 · 7.2d · Basisfach und Abschluss der Modulfolge
+
+- Neun Module in der Reihenfolge des Leistungsfachs. Modul 00 wiederholt Grundlagen. Die Module 03–05 gliedern die Naturstoffe und schließen mit einem Vergleich einschließlich der Nukleinsäuren.
+- Die vier Bereiche umfassen 29 geplante Module. Alle 39 Teilkompetenzen aus Abschnitt 3.3 sind in der Matrix vertreten. Die Schüleransicht bleibt unverändert.
+
+### 02.01.2027 · 7.2c · Organische Chemie in Klasse 10
+
+- Sieben Module von den Alkanen bis zur Veresterung. Oxidationszahlen verbinden Alkohole mit Aldehyden und Ketonen.
+- Modul 10.03 enthält ein kurzes Beispiel zum Polymeraufbau und einen freiwilligen Kunststoffexkurs. Insgesamt 26 geplante Module.
+
+### 02.01.2027 · 7.2b · Modulfolge für Klasse 9
+
+- Sieben Module in Klasse 9. Auf Atombau und Periodensystem folgen Metalle und Redoxreaktionen vor Ionen und Salzen. Molekülbau und Wechselwirkungen erhalten eigene Module.
+- Nach der Stöchiometrie schließen Säuren und Basen einschließlich Titration in der Regel Klasse 9 ab. Klasse 10 bleibt der organischen Chemie vorbehalten. Insgesamt 24 geplante Module.
+
+### 02.01.2027 · 7.2a · Übergang von Klasse 8 zu Klasse 9
+
+- Klasse 8 umfasst im Entwurf sechs Module mit einem eigenen Einstieg ins Experimentieren. Das einfache Atommodell erklärt die Massenerhaltung. Der differenzierte Atombau und das Periodensystem eröffnen Klasse 9.
+- Insgesamt 22 geplante Module. Die Schüleransicht bleibt unverändert.
+
+### 02.01.2027 · 7.2 · Modulplanung für Klasse 8 bis 10 und das Basisfach
+
+- [Modulmatrix](MODULMATRIX_SEK_I.md) und Roadmap aktualisiert. Je fünf Module pro Jahrgang und sechs im Basisfach. Keine neuen Lerninhalte oder Änderungen an der Schüleransicht.
+- Nummernprüfung für Bildungsplan V2, Abschnitte 3.2 und 3.3. Alle 65 bzw. 39 nummerierten Teilkompetenzen sind zugeordnet. Die fachliche Detailprüfung folgt beim Kapitelentwurf.
+- Offen bleibt die Abstimmung mit Schulcurriculum und Büchern, insbesondere die Platzierung von Säuren und Basen in Klasse 9 oder 10.
 
 ### 01.01.2027 · 7.1f · Mobile Bedienung und technische Prüfung
 

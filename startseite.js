@@ -37,19 +37,29 @@
     const laden = element(box,'p','Freigaben werden geprüft …');
     laden.setAttribute('role','status');
     document.querySelector('.ueberblick').after(box);
-    document.querySelector('.photo-cover p').textContent = 'Hier findest du deine Fachmodule und die Freigaben für jedes Kapitel.';
     const fach = await kurszugang.fach;
     laden.remove();
     const weiter = fach.fortsetzen();
     if (weiter) element(box,'a','Fortsetzen · ' + weiter.titel + ' →').href = weiter.href;
+    element(box,'h2','Themenmodule');
+    const gruppen = new Map();
     for (const m of fach.module) {
-      const karte = element(box,'section','');
+      const name = m.kategorie || 'Weitere Module';
+      if (!gruppen.has(name)) {
+        const gruppe = element(box,'section','');
+        gruppe.className = 'fachgruppe';
+        element(gruppe,'h3',name);
+        const raster = element(gruppe,'div','');
+        raster.className = 'fachraster';
+        gruppen.set(name,raster);
+      }
+      const karte = element(gruppen.get(name),'section','');
       karte.className = 'startkarte';
       const kopf = element(karte,'div','');
-      kopf.className = 'startzeile';
-      element(kopf,'span','Modul ' + m.id).className = 'rubrik';
-      element(kopf,'strong',m.status);
-      element(karte,'h2',m.titel);
+      kopf.className = 'modulkopf';
+      element(kopf,'span',m.id).className = 'modulnummer';
+      element(kopf,'h4',m.titel);
+      element(kopf,'span',m.status).className = 'modulstatus';
       for (const k of m.kapitel) {
         const zeile = element(karte,k.href?'a':'div','');
         zeile.className = 'fachzeile';

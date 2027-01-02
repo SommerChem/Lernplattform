@@ -8,22 +8,55 @@ window.SommerChemBereiche = (() => {
     {
       id: 'basisfach', titel: 'Kursstufe – Basisfach', zusatz: 'In Vorbereitung', auftraege: true,
       hinweis: 'Die Fachmodule für das Basisfach werden noch vorbereitet.',
-      module: []
+      module: [
+        {id:'00', titel:'Grundlagen und Wiederholung', kategorie:'Grundlagen', kapitel:[]},
+        {id:'01', titel:'Chemisches Gleichgewicht', kategorie:'Gleichgewichte', kapitel:[]},
+        {id:'02', titel:'Säure-Base-Gleichgewichte', kategorie:'Gleichgewichte', kapitel:[]},
+        {id:'03', titel:'Aminosäuren, Peptide und Proteine', kategorie:'Naturstoffe', kapitel:[]},
+        {id:'04', titel:'Kohlenhydrate', kategorie:'Naturstoffe', kapitel:[]},
+        {id:'05', titel:'Fette', kategorie:'Naturstoffe', kapitel:[]},
+        {id:'06', titel:'Chemische Energetik', kategorie:'Energie und Werkstoffe', kapitel:[]},
+        {id:'07', titel:'Kunststoffe', kategorie:'Energie und Werkstoffe', kapitel:[]},
+        {id:'08', titel:'Elektrochemie', kategorie:'Energie und Werkstoffe', kapitel:[]}
+      ]
     },
     {
       id: 'klasse-8', titel: 'Klasse 8', zusatz: 'In Vorbereitung', auftraege: true,
       hinweis: 'Die Fachmodule für Klasse 8 werden noch vorbereitet.',
-      module: []
+      module: [
+        {id:'01', titel:'Einführung in die Chemie', kategorie:'Stoffe und Experimente', kapitel:[]},
+        {id:'02', titel:'Stoffe und ihre Eigenschaften', kategorie:'Stoffe und Experimente', kapitel:[]},
+        {id:'03', titel:'Stoffgemische und Trennverfahren', kategorie:'Stoffe und Experimente', kapitel:[]},
+        {id:'04', titel:'Die chemische Reaktion', kategorie:'Chemische Reaktionen', kapitel:[]},
+        {id:'05', titel:'Luft und Verbrennung', kategorie:'Chemische Reaktionen', kapitel:[]},
+        {id:'06', titel:'Wasser und Wasserstoff', kategorie:'Chemische Reaktionen', kapitel:[]}
+      ]
     },
     {
       id: 'klasse-9', titel: 'Klasse 9', zusatz: 'In Vorbereitung', auftraege: true,
       hinweis: 'Die Fachmodule für Klasse 9 werden noch vorbereitet.',
-      module: []
+      module: [
+        {id:'01', titel:'Atombau und Periodensystem', kategorie:'Atome, Metalle und Salze', kapitel:[]},
+        {id:'02', titel:'Metalle und Redoxreaktionen', kategorie:'Atome, Metalle und Salze', kapitel:[]},
+        {id:'03', titel:'Ionen und Salze', kategorie:'Atome, Metalle und Salze', kapitel:[]},
+        {id:'04', titel:'Moleküle und Elektronenpaarbindung', kategorie:'Moleküle und Wasser', kapitel:[]},
+        {id:'05', titel:'Zwischenmolekulare Wechselwirkungen und Wasser', kategorie:'Moleküle und Wasser', kapitel:[]},
+        {id:'06', titel:'Chemisches Rechnen und Stöchiometrie', kategorie:'Rechnen und Lösungen', kapitel:[]},
+        {id:'07', titel:'Säuren und Basen', kategorie:'Rechnen und Lösungen', kapitel:[]}
+      ]
     },
     {
       id: 'klasse-10', titel: 'Klasse 10', zusatz: 'In Vorbereitung', auftraege: true,
       hinweis: 'Die Fachmodule für Klasse 10 werden noch vorbereitet.',
-      module: []
+      module: [
+        {id:'01', titel:'Einführung in die organische Chemie und Alkane', kategorie:'Kohlenwasserstoffe', kapitel:[]},
+        {id:'02', titel:'Erdöl, Erdgas und Energieträger', kategorie:'Kohlenwasserstoffe', kapitel:[]},
+        {id:'03', titel:'Alkene und Reaktionen der Kohlenwasserstoffe', kategorie:'Kohlenwasserstoffe', kapitel:[]},
+        {id:'04', titel:'Alkohole', kategorie:'Alkohole und Carbonylverbindungen', kapitel:[]},
+        {id:'05', titel:'Aldehyde und Ketone', kategorie:'Alkohole und Carbonylverbindungen', kapitel:[]},
+        {id:'06', titel:'Carbonsäuren', kategorie:'Carbonsäuren und Ester', kapitel:[]},
+        {id:'07', titel:'Ester und Veresterung', kategorie:'Carbonsäuren und Ester', kapitel:[]}
+      ]
     }
   ];
   const register = Object.create(null);

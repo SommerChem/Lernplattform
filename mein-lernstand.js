@@ -268,8 +268,9 @@
     }
     const focus=document.activeElement?.getAttribute('href');
     body.replaceChildren();
-    if(fach.module.length) body.append(node('p','Hier siehst du nur freigegebene Kapitel. Gespeicherte Einträge gesperrter Kapitel bleiben in der Gesamtsicherung enthalten.','hint'));
-    if(!begonnen&&!fach.module.length)body.append(node('p',grid.childElementCount ?
+    const hatKapitel=fach.module.some(m=>m.kapitel.length);
+    if(hatKapitel) body.append(node('p','Hier siehst du nur freigegebene Kapitel. Gespeicherte Einträge gesperrter Kapitel bleiben in der Gesamtsicherung enthalten.','hint'));
+    if(!begonnen&&!hatKapitel)body.append(node('p',grid.childElementCount ?
       'Hier ist noch nichts bearbeitet. Öffne einen Lernauftrag, um zu beginnen.' :
       'Hier gibt es noch keinen Lernstand. Sobald Lernaufträge verfügbar sind, siehst du hier deine Bearbeitung.','hint'));
     if(grid.childElementCount)body.append(grid);

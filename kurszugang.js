@@ -98,7 +98,8 @@ const kurszugang = (() => {
         if (frei) k.keys.forEach(key=>felder.add(key));
         return {...k, href:frei ? mitGruppe(k.url).href : null};
       });
-      return {id:m.id,titel:m.titel,status:regel.status,kapitel};
+      return {id:m.id, titel:m.titel, kategorie:m.kategorie, kapitel,
+        status:kapitel.length ? regel.status : 'In Vorbereitung'};
     }));
     const ziel = (mid,kid) => module.find(m=>m.id===mid)?.kapitel.find(k=>k.id===kid && k.href);
     const punkt = 'sommerchem:' + basis.pathname + aktiv + ':fortsetzen:v1';
