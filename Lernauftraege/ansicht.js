@@ -9,7 +9,7 @@
   const prefix = lk ? 'auftrag-' : 'lernauftrag-';
   const uebersicht = lk ? '#lernauftraege' : '#auftraege';
   const api = await window.SommerChemStand;
-  if (!api?.auftragFeld) { root.hidden = false; return; }
+  if (!api?.auftragFeld) return;
   const speichernFeld = api.auftragFeld;
   let liste;
   if (lk) {
@@ -19,9 +19,6 @@
     if (!register[aktiv]?.auftraege) return;
     const auswahl = gruppen.auswahl(api.katalog,aktiv);
     liste = auswahl.liste;
-    if (!liste.length && !auswahl.gruppen && !auswahl.unbekannt &&
-        !location.hash.startsWith('#' + prefix) && !location.hash.startsWith(uebersicht)) return;
-    root.hidden = false;
     const kopf = document.getElementById('la-titel');
     kopf.id = uebersicht.slice(1);
     root.setAttribute('aria-labelledby',kopf.id);
@@ -399,7 +396,7 @@
       alt.scrollIntoView({block:'start'});
     } else if (hash === uebersicht || hash === '#' + alt.id || hash.startsWith('#' + prefix)) {
       root.focus({preventScroll:true});
-      (lk ? document.querySelector('.rueckweg') : root).scrollIntoView({block:'start'});
+      (document.querySelector('.rueckweg') || root).scrollIntoView({block:'start'});
     }
   }
   window.addEventListener('hashchange', route);

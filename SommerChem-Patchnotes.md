@@ -4,13 +4,25 @@
 
 | Stand | Was ist verfügbar? |
 | --- | --- |
-| Lokal | **7.3** · 29 Themenmodule in Klasse 8–10 und im Basisfach, jeweils in Vorbereitung. |
+| Lokal | **7.3b** · Vertikale Ausrichtung der Themenmodule in allen fünf Lernbereichen. |
 | Freigaben | LK 00–02 offen, 03 gesperrt, 04 und 05 in Planung. Neo Tokio über die Schnellchecks in 00–02. Vegas und Abitur-Endgegner bleiben gesperrt. |
-| Geprüft | Beide Vorschautests, Skriptsyntax, Modulfolge und Freigaben mit simulierten Kapiteln. |
-| Offen | Sichtprüfung der neuen Karten auf Desktop und Mobilgeräten sowie der geänderten Editor-Kopfzeile nach Neustart der Vorschau und der Schüleransicht im Browser. |
-| Veröffentlichung | Push von 7.1f durch die Lehrkraft bestätigt. 7.3 liegt lokal vor. |
+| Geprüft | Alle 35 Modulkarten in der Lehrkraft-Vorschau bei 320, 390, 768, 1100 und 1280 px. |
+| Offen | Sichtprüfung der Editor-Kopfzeile und der separaten Schüleransicht. |
+| Veröffentlichung | Push von 7.1f durch die Lehrkraft bestätigt. 7.3b liegt lokal vor. |
 
 ## Januar 2027
+
+### 02.01.2027 · 7.3b · Ausrichtung der Modulkarten
+
+- Die 29 Karten ohne Kapitel zentrieren Nummer, Titel und Status gemeinsam in der Höhe. Das gilt auch für die kurzen Titel neben Modul 03 im Basisfach. Karten mit Kapitelzeilen behalten ihre Ausrichtung am oberen Rand.
+- Im Leistungsfach umfasst das Symbol bei einer sichtbaren Statuszeile alle drei Textzeilen.
+- Lokale Browserprüfung aller 35 Karten bei fünf Breiten. Keine horizontalen Überläufe der Karten und kein messbarer vertikaler Versatz auf ganze Pixel gerundet.
+
+### 02.01.2027 · 7.3a · Bereichsnavigation und Modultitel
+
+- Klasse 8–10 und Basisfach erhalten Übersicht, Lernen und Lernaufträge mit eigenen Ankern `#startinhalt`, `#fachmodule` und `#auftraege`. Die bisherigen LK-Links bleiben erhalten. Die Auftragsansicht zeigt auch bei leerem Katalog einen Hinweis und einen Rückweg.
+- Die Modultitel und Kategorien verwenden keine automatische Silbentrennung mehr. In schmalen Karten steht dem Titel die gesamte Kartenbreite zur Verfügung.
+- Technische Tests mit 55 und 54 Pfaden sowie simulierte Ansichtswechsel und Direkteinstiege in die Auftragsübersicht mit leerem Katalog bestanden. Die Sichtprüfung im Browser steht aus.
 
 ### 02.01.2027 · 7.3 · Themenmodule auf den Bereichsseiten
 

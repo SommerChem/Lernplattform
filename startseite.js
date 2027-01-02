@@ -125,7 +125,6 @@
     for (const t of templates) t.remove();
     if (register[aktiv]) {
       by('mobil-design').textContent = 'Farben und Helligkeit';
-      by('hauptmenue').remove();
       by('werkzeugwahl').querySelector('a[target]').remove();
     }
     document.querySelector('.foot').remove();
@@ -154,10 +153,12 @@
       portal.remove();
       by('kernzahl').textContent = 'Bearbeitung und Sicherung';
       fachmodule(bereich);
+      navigation(false);
       by('ml-open').disabled = true;
       by('ml-title').textContent = 'Mein Lernstand · ' + titel;
       by('ml-stats').hidden = by('ml-items').hidden = true;
     } else {
+      document.querySelector('.rueckweg').remove();
       const start = by('startinhalt');
       start.replaceChildren(portal.content);
       start.id = 'portal';
@@ -223,49 +224,68 @@
   }
   kurszugang.modul00.then(z=>kachelFreigeben('00',z));
   kurszugang.modul03.then(z=>kachelFreigeben('03',z));
-  const nav = by('hauptmenue');
-  document.querySelector('.skip').onclick = event => {
-    event.preventDefault();
-    by('inhalt').focus();
-  };
-  // Die Auftragsformulare bleiben beim Ansichtswechsel mitsamt ihren Eingaben erhalten.
-  const auftraege = by('lernauftraege');
-  const zurueck = document.querySelector('.rueckweg');
-  function seite(sprung) {
-    const hash = location.hash;
-    const lernen = /^#(themenmodule|grundlagen|gleichgewichte|naturstoffe|modul0[0-5])$/.test(hash);
-    const auftrag = hash === '#lernauftraege' || hash === '#lernauftraege-archiv' || hash.startsWith('#auftrag-');
-    const ziel = auftrag ? '#lernauftraege' : lernen ? '#themenmodule' : '#startseite';
-    by('startinhalt').hidden = auftrag;
-    auftraege.hidden = !auftrag;
-    zurueck.hidden = !auftrag;
-    for (const link of nav.querySelectorAll('a')) {
-      if (link.hash === ziel) link.setAttribute('aria-current','page');
-      else link.removeAttribute('aria-current');
+  navigation(true);
+
+  function navigation(lk) {
+    // Die alten LK-Anker bleiben für Lesezeichen reserviert.
+    const start = lk ? '#startseite' : '#startinhalt';
+    const module = lk ? '#themenmodule' : '#fachmodule';
+    const liste = lk ? '#lernauftraege' : '#auftraege';
+    const einzel = lk ? '#auftrag-' : '#lernauftrag-';
+    const nav = by('hauptmenue');
+    const links = nav.querySelectorAll('a');
+    const auftraege = by('lernauftraege');
+    const zurueck = document.querySelector('.rueckweg');
+    if (!lk) {
+      links[0].href = zurueck.href = start;
+      links[1].href = module;
+      links[2].href = liste;
+      links[1].hidden = !by('fachmodule');
+      links[2].hidden = !auftraege;
+      zurueck.textContent = '← Zurück zur Übersicht';
+      if (auftraege) auftraege.before(zurueck);
     }
-    if (!sprung || hash.startsWith('#auftrag-')) return;
-    if (hash === '#startseite' || !hash) {
-      by('inhalt').focus({preventScroll:true});
-      window.scrollTo(0,0);
-    } else if (lernen || hash === '#tageselement') {
-      const abschnitt = by(hash.slice(1));
-      if (!abschnitt) return;
-      abschnitt.tabIndex = -1;
-      abschnitt.focus({preventScroll:true});
-      abschnitt.scrollIntoView({block:'start'});
-    }
-  }
-  seite(false);
-  window.addEventListener('hashchange', () => seite(true));
-  nav.addEventListener('click', event => {
-    const link = event.target.closest('a');
-    if (link && link.hash === location.hash && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+    document.querySelector('.skip').onclick = event => {
       event.preventDefault();
-      seite(true);
-      if (link.hash === '#lernauftraege') {
-        auftraege.focus({preventScroll:true});
-        zurueck.scrollIntoView({block:'start'});
+      by('inhalt').focus();
+    };
+    // Die Formulare bleiben beim Wechsel mitsamt ihren Eingaben erhalten.
+    function seite(sprung) {
+      const hash = location.hash;
+      const lernen = hash === module || (lk && /^#(grundlagen|gleichgewichte|naturstoffe|modul0[0-5])$/.test(hash));
+      const auftrag = !!auftraege && (hash === liste || hash === liste + '-archiv' || hash.startsWith(einzel));
+      const ziel = auftrag ? liste : lernen ? module : start;
+      by('startinhalt').hidden = auftrag;
+      if (auftraege) auftraege.hidden = !auftrag;
+      zurueck.hidden = !auftrag;
+      for (const link of links) {
+        if (link.hash === ziel) link.setAttribute('aria-current','page');
+        else link.removeAttribute('aria-current');
+      }
+      if (!sprung || hash.startsWith(einzel)) return;
+      if (hash === start || !hash) {
+        by('inhalt').focus({preventScroll:true});
+        window.scrollTo(0,0);
+      } else if (lernen || hash === '#tageselement') {
+        const abschnitt = by(hash.slice(1));
+        if (!abschnitt) return;
+        abschnitt.tabIndex = -1;
+        abschnitt.focus({preventScroll:true});
+        abschnitt.scrollIntoView({block:'start'});
       }
     }
-  });
+    seite(false);
+    window.addEventListener('hashchange', () => seite(true));
+    nav.addEventListener('click', event => {
+      const link = event.target.closest('a');
+      if (link && link.hash === location.hash && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+        event.preventDefault();
+        seite(true);
+        if (link.hash === liste && auftraege) {
+          auftraege.focus({preventScroll:true});
+          zurueck.scrollIntoView({block:'start'});
+        }
+      }
+    });
+  }
 })();
